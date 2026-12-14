@@ -64,7 +64,7 @@ export default function useDisplaySettings ({ viewmodel }) {
         pointSize: viewmodel.value.pointSize,
         pointShape: viewmodel.value.pointShape,
         showGrid: viewmodel.value.showGrid,
-        model1: { displayMode: viewmodel.value.model1.displayMode, edgesVisible: viewmodel.value.model1.edgesVisible, meshEdgesVisible: viewmodel.value.model1.meshEdgesVisible, nonSharpEdgesVisible: viewmodel.value.model1.nonSharpEdgesVisible, meshFaceEdgesVisible: viewmodel.value.model1.meshFaceEdgesVisible }
+        model1: { displayMode: viewmodel.value.model1.displayMode, edgesVisible: viewmodel.value.model1.edgesVisible, meshNakedEdgesVisible: viewmodel.value.model1.meshNakedEdgesVisible, meshEdgesVisible: viewmodel.value.model1.meshEdgesVisible, meshCreaseEdgesVisible: viewmodel.value.model1.meshCreaseEdgesVisible, nonSharpEdgesVisible: viewmodel.value.model1.nonSharpEdgesVisible, tangentSeamsVisible: viewmodel.value.model1.tangentSeamsVisible, surfaceIsocurvesVisible: viewmodel.value.model1.surfaceIsocurvesVisible, meshFaceEdgesVisible: viewmodel.value.model1.meshFaceEdgesVisible }
       }
       window.localStorage.setItem(VIEW_SETTINGS_STORAGE_KEY, JSON.stringify(payload))
       displaySettingsMessage.value = 'Display parameters saved locally'
@@ -87,6 +87,17 @@ export default function useDisplaySettings ({ viewmodel }) {
         payload.meshPrecision = DEFAULT_MESH_PRECISION
         payload.workerCount = DEFAULT_MESH_WORKER_COUNT
         payload.version = 5
+        window.localStorage.setItem(VIEW_SETTINGS_STORAGE_KEY, JSON.stringify(payload))
+      }
+      // Mesh geometry edges became a default-on setting. A profile saved before that still
+      // carries meshEdgesVisible:false, and the Object.assign below would restore it, so the
+      // menu toggle stayed unticked forever however the code default was changed. Migrate it
+      // once, the same way the meshing defaults above were migrated; the user can still turn
+      // it off afterwards and that choice persists.
+      if (!(Number(payload.version) >= 6)) {
+        if (payload.model1 == null || typeof payload.model1 !== 'object') payload.model1 = {}
+        payload.model1.meshEdgesVisible = true
+        payload.version = 6
         window.localStorage.setItem(VIEW_SETTINGS_STORAGE_KEY, JSON.stringify(payload))
       }
       viewmodel.value.edgeWidth = normalizeEdgeWidth(payload.edgeWidth)
@@ -119,7 +130,7 @@ export default function useDisplaySettings ({ viewmodel }) {
     viewmodel.value.pointShape = 'square'
     viewmodel.value.edgeWidth = 1
     viewmodel.value.viewportSettings = normalizeViewportSettings()
-    viewmodel.value.model1.nonSharpEdgesVisible = true
+    Object.assign(viewmodel.value.model1, { edgesVisible: true, nonSharpEdgesVisible: true, tangentSeamsVisible: true, surfaceIsocurvesVisible: true })
     updatePointSize()
     PandaUIApp.updateVisibility()
     displaySettingsMessage.value = 'Display parameters reset to defaults'

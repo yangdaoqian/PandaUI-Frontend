@@ -7,7 +7,7 @@ export default class MeshTriangleEdges {
   material = null
 
   ensure (mesh, resources) {
-    if (!mesh.isMesh || !mesh.geometry?.attributes?.position) return
+    if (!mesh.isMesh || mesh.userData?.cadText || !mesh.geometry?.attributes?.position) return
     const existing = mesh.children.find(child => child.userData.meshFaceEdges)
     if (existing) return existing
     const source = mesh.geometry
@@ -47,7 +47,6 @@ export default class MeshTriangleEdges {
     lines.name = 'Mesh triangle edges'
     lines.userData.meshFaceEdges = true
     lines.renderOrder = 21
-    lines.raycast = () => {}
     mesh.add(lines)
     return lines
   }

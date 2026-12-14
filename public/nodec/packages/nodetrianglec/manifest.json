@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "abiVersion": 1,
+  "abiVersion": 2,
   "id": "nodetrianglec",
   "name": "NodeTriangleC",
-  "version": "0.1.0",
-  "stage": "registration-only",
+  "version": "0.3.0",
+  "stage": "hybrid",
   "module": "NodeTriangleC.wasm",
   "nodes": [
     {
@@ -13,7 +13,7 @@
       "nickname": "Facet",
       "description": "Create a facetted dome",
       "category": "Triangulation",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Points",
@@ -52,7 +52,13 @@
           "type": "surface",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "190c0070-8cbf-4347-94c2-d84bbb488d55"
+      }
     },
     {
       "id": "1eb4f6ff-3547-4184-bead-1b01e7cfd668",
@@ -60,7 +66,7 @@
       "nickname": "Del",
       "description": "Delaunay triangulation",
       "category": "Triangulation",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Points",
@@ -85,7 +91,13 @@
           "type": "mesh",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "1eb4f6ff-3547-4184-bead-1b01e7cfd668"
+      }
     },
     {
       "id": "415750fd-c0ec-4411-84d0-01f28ab23066",
@@ -93,7 +105,7 @@
       "nickname": "Substrate",
       "description": "Substrate algorithm inspired by Jared Tarbell (Complexification.net)",
       "category": "Triangulation",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Border",
@@ -139,7 +151,13 @@
           "type": "line",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "415750fd-c0ec-4411-84d0-01f28ab23066"
+      }
     },
     {
       "id": "458ed0e0-19a3-419b-8ead-f524925b8a35",
@@ -147,7 +165,7 @@
       "nickname": "Prox",
       "description": "Search for two-dimensional proximity within a point list",
       "category": "Triangulation",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Points",
@@ -200,7 +218,13 @@
           "type": "integer",
           "access": "tree"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "458ed0e0-19a3-419b-8ead-f524925b8a35"
+      }
     },
     {
       "id": "5184b8cb-b71e-4def-a590-cd2c9bc58906",
@@ -208,7 +232,7 @@
       "nickname": "Project",
       "description": "Project a point onto a collection of shapes",
       "category": "Triangulation",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Point",
@@ -247,7 +271,13 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "5184b8cb-b71e-4def-a590-cd2c9bc58906"
+      }
     },
     {
       "id": "7b181be1-30e7-4a97-915a-1b461741aef8",
@@ -255,7 +285,7 @@
       "nickname": "VCell",
       "description": "Compute a single 3D Voronoi cell",
       "category": "Triangulation",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Point",
@@ -287,7 +317,13 @@
           "type": "brep",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "7b181be1-30e7-4a97-915a-1b461741aef8"
+      }
     },
     {
       "id": "8102032b-9699-4949-ab12-3017a31d1062",
@@ -295,7 +331,7 @@
       "nickname": "QT",
       "description": "A two-dimensional quadtree structure",
       "category": "Triangulation",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Points",
@@ -341,7 +377,13 @@
           "type": "point",
           "access": "tree"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "8102032b-9699-4949-ab12-3017a31d1062"
+      }
     },
     {
       "id": "93d0dcbc-6207-4745-aaf7-fe57a880f959",
@@ -349,7 +391,7 @@
       "nickname": "IVRay",
       "description": "Compute a single isovist sample at a location",
       "category": "Triangulation",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Sample",
@@ -395,7 +437,13 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "93d0dcbc-6207-4745-aaf7-fe57a880f959"
+      }
     },
     {
       "id": "9d0c5284-ea24-4f9f-a183-ef57fc48b5b8",
@@ -403,7 +451,7 @@
       "nickname": "Hull",
       "description": "Compute the planar, convex hull for a collection of points",
       "category": "Triangulation",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Points",
@@ -442,7 +490,13 @@
           "type": "integer",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "9d0c5284-ea24-4f9f-a183-ef57fc48b5b8"
+      }
     },
     {
       "id": "9d4854fe-70db-4863-967b-4120d0b6d2e4",
@@ -450,7 +504,7 @@
       "nickname": "VorGroup",
       "description": "Compute a custom set of nested voronoi diagrams.",
       "category": "Triangulation",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Boundary",
@@ -489,7 +543,13 @@
           "type": "curve",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "9d4854fe-70db-4863-967b-4120d0b6d2e4"
+      }
     },
     {
       "id": "a4011be0-1c91-45bd-8280-17dd3a9f46f1",
@@ -497,7 +557,7 @@
       "nickname": "Voronoi",
       "description": "Planar voronoi diagram for a collection of points",
       "category": "Triangulation",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Points",
@@ -536,7 +596,13 @@
           "type": "curve",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "a4011be0-1c91-45bd-8280-17dd3a9f46f1"
+      }
     },
     {
       "id": "a59a68ad-fdd6-41dd-88f0-d7a6fb8d2e16",
@@ -544,7 +610,7 @@
       "nickname": "OcT",
       "description": "A three-dimensional oc-tree structure",
       "category": "Triangulation",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Points",
@@ -583,7 +649,13 @@
           "type": "point",
           "access": "tree"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "a59a68ad-fdd6-41dd-88f0-d7a6fb8d2e16"
+      }
     },
     {
       "id": "ba9bb57a-61cf-4207-a1c4-994e371ba4f9",
@@ -591,7 +663,7 @@
       "nickname": "Voronoi³",
       "description": "Volumetric voronoi diagram for a collection of points",
       "category": "Triangulation",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Points",
@@ -623,7 +695,13 @@
           "type": "boolean",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "ba9bb57a-61cf-4207-a1c4-994e371ba4f9"
+      }
     },
     {
       "id": "cab92254-1c79-4e5a-9972-0a4412b35c88",
@@ -631,7 +709,7 @@
       "nickname": "IVist",
       "description": "Compute an isovist sampling at a location",
       "category": "Triangulation",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Plane",
@@ -684,7 +762,13 @@
           "type": "integer",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "cab92254-1c79-4e5a-9972-0a4412b35c88"
+      }
     },
     {
       "id": "db2a4d25-23fa-4887-8983-ee5293cc82c0",
@@ -692,7 +776,7 @@
       "nickname": "Con",
       "description": "Delaunay connectivity",
       "category": "Triangulation",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Points",
@@ -724,7 +808,13 @@
           "type": "line",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "db2a4d25-23fa-4887-8983-ee5293cc82c0"
+      }
     },
     {
       "id": "e45aa4a0-e40d-421c-a335-5185dd131836",
@@ -732,7 +822,7 @@
       "nickname": "MSmooth",
       "description": "Smooth the vertices of a mesh",
       "category": "Triangulation",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -778,7 +868,13 @@
           "type": "mesh",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "e45aa4a0-e40d-421c-a335-5185dd131836"
+      }
     },
     {
       "id": "e504d619-4467-437a-92fa-c6822d16b066",
@@ -786,7 +882,7 @@
       "nickname": "Prox",
       "description": "Search for three-dimensional proximity within a point list",
       "category": "Triangulation",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Points",
@@ -832,7 +928,13 @@
           "type": "integer",
           "access": "tree"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "e504d619-4467-437a-92fa-c6822d16b066"
+      }
     },
     {
       "id": "e7ffb3af-2d77-4804-a260-755308bf8285",
@@ -840,7 +942,7 @@
       "nickname": "SFit",
       "description": "Fit a sphere to a 3D collection of points",
       "category": "Triangulation",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Points",
@@ -872,7 +974,13 @@
           "type": "surface",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "e7ffb3af-2d77-4804-a260-755308bf8285"
+      }
     }
   ]
 }

@@ -24,7 +24,7 @@ function renderedDisplayMode () {
 class Mode {
   constructor (name = null) {
     this.name = name
-    this.backgroundStyle = 'Single Color'
+    this.backgroundStyle = 'Drafting sheet'
     this.backgroundColor = 'rgb(157,163,170)'
     this.backgroundGradientTop = 'rgb(54,109,168)'
     this.backgroundGradientBottom = 'rgb(165,165,165)'
@@ -48,9 +48,7 @@ let DisplayMode = {
   defaultModes: () => {
     return new Mode().defaultModes()
   },
-  backgroundModes: ['Single Color', '2 Color Gradient'] // , 'Bridge2',
-  // 'MilkyWay', 'Park2', 'Park3Med', 'pisa', 'skyboxsun25deg',
-  // 'SwedishRoyalCastle']
+  backgroundModes: ['Single Color', '2 Color Gradient', 'Drafting sheet']
 }
 
 export default DisplayMode

@@ -6,13 +6,14 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import * as THREE from 'three'
 import SceneUtilities from '../SceneUtilities'
-import DisplayMode from '../DisplayMode'
+import { createDraftingBackdrop, setDraftingGridContrast } from '../display/DraftingBackdrop'
 
 export default {
   setup () {
     const host = ref(null)
     let renderer
     let scene
+    let backdrop
     let camera
     let observer
     let frame
@@ -28,6 +29,7 @@ export default {
       renderer.getDrawingBufferSize(viewportSize)
       camera.aspect = width / height
       camera.updateProjectionMatrix()
+      backdrop.material.uniforms.viewport.value.set(width, height)
       renderer.render(scene, camera)
     }
 
@@ -61,8 +63,10 @@ export default {
         renderer = new THREE.WebGLRenderer({ antialias: true })
         host.value.appendChild(renderer.domElement)
         scene = new THREE.Scene()
-        scene.background = new THREE.Color(DisplayMode.defaultModes()[1].backgroundColor)
+        backdrop = createDraftingBackdrop()
+        scene.add(backdrop)
         const grid = SceneUtilities.createGrid()
+        setDraftingGridContrast(grid, true)
         // Give the login viewport its own shader viewport size; do not modify
         // the main document renderer's shared uniforms or scene state.
         grid.traverse(object => {
@@ -92,11 +96,6 @@ export default {
 </script>
 
 <style scoped>
-.login-scene { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: #9da3aa; }
+.login-scene { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: #f8f5ef; }
 .login-scene :deep(canvas) { display: block; width: 100%; height: 100%; }
-.login-scene::after {
-  content: ''; position: absolute; inset: 0; opacity: 0.75;
-  background: radial-gradient(ellipse at 12% 15%, rgb(112 190 240 / 28%), transparent 60%), radial-gradient(ellipse at 90% 85%, rgb(135 220 187 / 26%), transparent 60%), linear-gradient(135deg, rgb(234 245 255 / 10%), rgb(216 199 246 / 16%) 60%, rgb(235 255 244 / 10%));
-  backdrop-filter: blur(4px) saturate(90%); -webkit-backdrop-filter: blur(4px) saturate(90%);
-}
 </style>

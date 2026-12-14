@@ -7,15 +7,21 @@
   var GraphGroup = PandaUI.GraphGroup
   function ensureGroups (graph) { return graph._groups || (graph._groups = []) }
   var portTypeAliases = Object.assign(Object.create(null), { float: 'number', double: 'number', decimal: 'number', int: 'integer', int32: 'integer', bool: 'boolean', text: 'string', vec2: 'vector', vec3: 'vector', vec4: 'vector', vector3d: 'vector', point3d: 'point', nurbscurve: 'curve', polycurve: 'curve', polyline: 'curve', linecurve: 'line', nurbssurface: 'surface', polysurface: 'brep', matrix: 'transform', matrix4: 'transform', xform: 'transform', colour: 'color', object: 'generic', any: 'generic', action: 'event' })
-  var portTypeColors = Object.assign(Object.create(null), { generic: '#657080', number: '#936519', integer: '#987b25', boolean: '#a34255', string: '#7d5297', vector: '#347642', point: '#b15139', plane: '#237a83', line: '#277d9e', circle: '#42699d', curve: '#245e9d', surface: '#90557f', brep: '#53498e', mesh: '#347e70', geometry: '#566477', transform: '#7c5185', color: '#a84678', event: '#a4622d' })
+  var portTypeColors = Object.assign(Object.create(null), { generic: '#657080', number: '#936519', integer: '#987b25', boolean: '#a34255', string: '#7d5297', vector: '#347642', point: '#b15139', plane: '#237a83', line: '#277d9e', circle: '#42699d', curve: '#245e9d', surface: '#90557f', brep: '#53498e', mesh: '#347e70', geometry: '#566477', transform: '#7c5185', color: '#a84678', event: '#a4622d', array: '#5f7d8c', table: '#5d7085', interval: '#6f7f3d', interval2d: '#71854a', rectangle: '#7a6a45', box: '#7d6748', group: '#63707d', quat: '#7a5b8d', path: '#4f7280', material: '#8a5c6d', texture: '#8b6a4f', field: '#4d7a72', location: '#a0623a', time: '#6a6f92', guid: '#6d6a5d', clippingplane: '#5c6f84', scene_object: '#5a6f7e', pnurbs: '#6b7f8a', subd: '#6b7f8a' })
+
+  function paramCast () { return global.PandaUIKernel && global.PandaUIKernel.ParamCast }
+  function paramTree () { return global.PandaUIKernel && global.PandaUIKernel.ParamTree }
 
   function executionStatus (node) {
     var state = node && node._executionState || 'ready'
     if (state === 'running') return { label: 'Computing ' + formatElapsed(node), color: '#ffc247' }
-    if (state === 'success') return { label: 'Computed', color: '#42c98b' }
+    var mesh = node && node._meshTiming
+    if (mesh && mesh.pending) return { label: 'Meshing ' + formatDuration(performance.now() - mesh.started), color: '#ffc247' }
+    var meshLabel = mesh ? ' · ' + (mesh.outcome === 'complete' ? 'Meshed' : 'Meshing ' + mesh.outcome) + ' ' + formatDuration(mesh.elapsed) : ''
+    if (state === 'success') return { label: 'Computed' + meshLabel, color: '#42c98b' }
     if (state === 'error') return { label: 'Error', color: '#ff5252' }
     if (state === 'aborting') return { label: 'Aborting', color: '#ffc247' }
-    if (state === 'warning') return { label: 'Warning', color: '#e6a23c' }
+    if (state === 'warning') return { label: 'Warning' + meshLabel, color: '#e6a23c' }
     return { label: 'Ready to Compute', color: '#ffffff' }
   }
 
@@ -23,8 +29,26 @@
     var elapsed = Number(node && node._executionElapsedMs)
     if ((!isFinite(elapsed) || elapsed < 0) && node && node._executionStartedAt) elapsed = Math.max(0, Date.now() - node._executionStartedAt)
     if (!isFinite(elapsed) || elapsed < 0) elapsed = 0
-    return elapsed >= 1000 ? (elapsed / 1000).toFixed(elapsed >= 10000 ? 0 : 1) + ' s' : Math.round(elapsed) + ' ms'
+    return formatDuration(elapsed)
   }
+
+  function formatDuration (elapsed) {
+    return elapsed >= 1000 ? (elapsed / 1000).toFixed(1) + ' s' : Math.round(elapsed) + ' ms'
+  }
+
+  // Parameter nodes draw as one compact pill instead of a card with a header band.
+  //
+  // The old shape spent a 28px title row on the type name and then repeated that
+  // same name as a label under both ports, with an empty body underneath - three
+  // copies of "Curve" and a lot of dead space. A parameter carries exactly one
+  // value in and one out, so a single row is enough: type name, an edge chip on
+  // each side, and the stored value beside the name when it adds anything.
+  //
+  // The node's saved size is left alone (documents keep their historical [w, h]);
+  // nodeBodyHeight() reports the pill's real height instead, so hit-testing,
+  // fit-to-view and link endpoints all follow without touching saved documents.
+  var COMPACT_NODE_BODY_HEIGHT = 8
+  function compactNodeHeight () { return PandaUI.NODE_TITLE_HEIGHT + COMPACT_NODE_BODY_HEIGHT }
 
   function GraphCanvas (container, graph) {
     this.container = typeof container === 'string' ? document.querySelector(container) : container
@@ -66,6 +90,7 @@
     this.editorModeActive = true
     this._modeLayoutNodes = new WeakSet()
     this.appearance = NodeAppearance.normalize()
+    this.paramIcons = PandaUI.ParamIcons || global.PandaUIParamIcons || null
     var kernel = global.PandaUIKernel || {}
     var ensureAttributes = function (node) { return node && typeof node.getNodeAttributes === 'function' ? node.getNodeAttributes() : node && node._attributes }
     this.renderer = typeof kernel.CanvasRenderer === 'function' ? new kernel.CanvasRenderer(this, ensureAttributes) : null
@@ -108,12 +133,28 @@
   GraphCanvas.prototype.slotPosition = function (node, input, index) {
     var count = input ? node.inputs.length : node.outputs.length
     if (node.flags && node.flags.collapsed) return [node.pos[0] + (input ? 0 : this.nodeDisplayWidth(node)), node.pos[1] - PandaUI.NODE_TITLE_HEIGHT * 0.5, count]
+    // A compact node keeps its one port per side on the pill's centre line, which is
+    // above pos[1] - the body box is only a few pixels tall.
+    if (this.isCompactNode(node)) {
+      return [node.pos[0] + (input ? 0 : this.nodeDisplayWidth(node)), node.pos[1] - PandaUI.NODE_TITLE_HEIGHT + compactNodeHeight() / 2, count]
+    }
     var y = node.pos[1] + 34 + index * 22
     return [node.pos[0] + (input ? 0 : node.size[0]), y, count]
   }
   GraphCanvas.prototype.nodeAt = function (point) {
+    var panels = this.panelRects
+    if (panels && panels.size) {
+      var x = (point[0] + this.offset[0]) * this.scale
+      var y = (point[1] + this.offset[1]) * this.scale
+      var hit = null
+      panels.forEach(function (rect, node) {
+        if (x >= rect.x && x <= rect.x + rect.width && y >= rect.y && y <= rect.y + rect.height) hit = node
+      })
+      if (hit) return hit
+    }
     for (var i = this.graph._nodes.length - 1; i >= 0; i--) {
       var node = this.graph._nodes[i]
+      if (panels && panels.has(node)) continue
       if (point[0] >= node.pos[0] && point[0] <= node.pos[0] + this.nodeDisplayWidth(node) && point[1] >= node.pos[1] - PandaUI.NODE_TITLE_HEIGHT && point[1] <= node.pos[1] + this.nodeBodyHeight(node)) return node
     }
     return null
@@ -164,6 +205,9 @@
   }
   GraphCanvas.prototype.nodeResizeHandleAt = function (point, node) {
     if (!node || node.resizable === false || node.flags && node.flags.collapsed) return false
+    // The compact pill has a fixed height and is not resizable, so there is no handle
+    // to grab even though the node may still carry a taller saved size.
+    if (this.isCompactNode(node)) return false
     var handleSize = 14 / this.scale
     return point[0] >= node.pos[0] + node.size[0] - handleSize && point[0] <= node.pos[0] + node.size[0] + handleSize * 0.25 &&
       point[1] >= node.pos[1] + node.size[1] - handleSize && point[1] <= node.pos[1] + node.size[1] + handleSize * 0.25
@@ -177,7 +221,31 @@
     return node.size
   }
   GraphCanvas.prototype.nodeBodyHeight = function (node) {
-    return node && node.flags && node.flags.collapsed ? 0 : node.size[1]
+    if (node && node.flags && node.flags.collapsed) return 0
+    if (this.isCompactNode(node)) return COMPACT_NODE_BODY_HEIGHT
+    return node.size[1]
+  }
+  // widgetUI values that host a full DOM surface rather than a small inline control.
+  // Only these get an opaque card: a compact slider or toggle keeps the transparent body
+  // every other node has, so this change stays scoped to the panel the user sees as
+  // see-through.
+  var OPAQUE_PANEL_WIDGETS = ['chat']
+  GraphCanvas.prototype.hasWidgetPanel = function (node) {
+    if (!node || !node.widgetUI) return false
+    return OPAQUE_PANEL_WIDGETS.indexOf(node.widgetUI) >= 0
+  }
+  // A parameter node renders as the compact pill. Collapsed nodes already use their
+  // own 28px shape, so they are excluded rather than double-compacted.
+  //
+  // The definition lives on the constructor (Runtime.registerNode assigns it there and
+  // NodeTooltip reads it the same way); the instance property is only a fallback for
+  // documents whose nodes were built by hand.
+  GraphCanvas.prototype.isCompactNode = function (node) {
+    if (!node) return false
+    if (node.flags && node.flags.collapsed) return false
+    var constructor = node.constructor
+    var definition = (constructor && constructor.pandauiDefinition) || node.pandauiDefinition
+    return !!(definition && definition.isParam)
   }
   GraphCanvas.prototype.nodeDisplayWidth = function (node) {
     return node && node.flags && node.flags.collapsed ? Math.max(90, Number(node._collapsed_width) || 120) : node.size[0]
@@ -212,6 +280,7 @@
     var right = Math.max(rectangle[0], rectangle[2])
     var bottom = Math.max(rectangle[1], rectangle[3])
     return this.graph._nodes.filter(function (node) {
+      if (this.panelRects && this.panelRects.has(node)) return false
       var width = this.nodeDisplayWidth(node)
       var height = this.nodeBodyHeight(node) + PandaUI.NODE_TITLE_HEIGHT
       return node.pos[0] + width >= left && node.pos[0] <= right && node.pos[1] + this.nodeBodyHeight(node) >= top && node.pos[1] - PandaUI.NODE_TITLE_HEIGHT <= bottom && height > 0
@@ -233,6 +302,7 @@
   GraphCanvas.prototype.updateGroupNodes = function (group) {
     if (!group) return []
     group._nodes = this.graph._nodes.filter(function (node) {
+      if (this.panelRects && this.panelRects.has(node)) return false
       var centerX = node.pos[0] + this.nodeDisplayWidth(node) * 0.5
       var centerY = node.pos[1] + this.nodeBodyHeight(node) * 0.5
       return centerX >= group.pos[0] && centerX <= group.pos[0] + group.size[0] && centerY >= group.pos[1] && centerY <= group.pos[1] + group.size[1]
@@ -263,6 +333,7 @@
     var source = this.graph.getNodeById(link.origin_id)
     var target = this.graph.getNodeById(link.target_id)
     if (!source || !target) return null
+    if ((source.flags && source.flags.collapsed) || (target.flags && target.flags.collapsed)) return null
     var start = this.slotPosition(source, false, link.origin_slot)
     var end = this.slotPosition(target, true, link.target_slot)
     if (this.appearance.linkShape === 'straight') return { start: start, end: end, control1: start, control2: end }
@@ -357,6 +428,10 @@
   }
   GraphCanvas.prototype.fitView = function (nodes) {
     nodes = nodes && nodes.length ? nodes : this.graph._nodes
+    if (this.panelRects && nodes.length) {
+      nodes = nodes.filter(function (node) { return !this.panelRects.has(node) }, this)
+      if (!nodes.length) return
+    }
     var groups = this.renderGroups ? ensureGroups(this.graph) : []
     if (!nodes.length && !groups.length) { this.scale = 1; this.offset = [0, 0]; this.ds.scale = 1; this.ds.offset = this.offset; this.setDirty(); return }
     var left = Infinity; var top = Infinity; var right = -Infinity; var bottom = -Infinity
@@ -504,13 +579,18 @@
     var widget = hit.widget
     var node = hit.node
     var oldValue = widget.property ? node.properties[widget.property] : widget.value
+    var previousSliderValue = node.properties.value
     widget.value = value
     if (widget.property) node.properties[widget.property] = value
-    if (typeof widget.callback === 'function') widget.callback(value, widget, node)
-    if (typeof this.graph.onWidgetChanged === 'function') this.graph.onWidgetChanged(node, widget.name, value, oldValue, widget)
+    if (typeof widget.callback === 'function') this.graph.interactiveEdit(function () { widget.callback(value, widget, node) })
+    this.graph.notifyWidgetChange(node, widget.name, function () {
+      if (typeof node.graph.onWidgetChanged === 'function') node.graph.onWidgetChanged(node, widget.name, value, oldValue, widget)
+      if (oldValue !== value) node.graph.events.emit('widget-changed', { node: node, widget: widget, value: value, oldValue: oldValue })
+    })
     node.setDirtyCanvas(true, true)
-    this.graph.invalidateNode(node, { source: true, propagate: true, reason: reason || 'widget' })
-    if (oldValue !== value) this.graph.events.emit('widget-changed', { node: node, widget: widget, value: value, oldValue: oldValue })
+    if (node.type === 'widget/slider' && widget === node.valueWidget) {
+      if (previousSliderValue !== node.properties.value) this.graph.enqueueSliderValue(node, node.properties.value)
+    } else this.graph.invalidateNode(node, { source: true, propagate: true, reason: reason || 'widget' })
   }
   GraphCanvas.prototype.activateWidget = function (hit, point) {
     var widget = hit.widget
@@ -549,6 +629,136 @@
     if (step > 0) value = Math.round(value / step) * step
     this.setWidgetValue(hit, value, 'widget-slider')
   }
+  GraphCanvas.prototype.canConnectPorts = function (fromType, toType) {
+    if (!PandaUI.isValidConnection) return true
+    return !!PandaUI.isValidConnection(fromType, toType)
+  }
+
+  // The port types a node type would have, without building a full node.
+  //
+  // The add-menu needs to know this before any node exists, and the registered
+  // constructors only declare ports by calling addInput/addOutput while running. A bare
+  // object off the prototype is enough for that: the port helpers only touch inputs,
+  // outputs, widgets, properties and size. onNodeCreated is deliberately skipped, since
+  // that is where a node would take side effects (buffers, subscriptions).
+  //
+  // Returns null when the probe throws; callers must read null as "unknown", never as
+  // "no ports" - hiding a type we failed to inspect would be worse than listing it.
+  GraphCanvas.prototype.nodePortTypes = function (type) {
+    var constructor = PandaUI.nodeTypes[type]
+    if (!constructor) return null
+    if (constructor._pandauiPortTypesProbed) return constructor._pandauiPortTypes
+    var signature = null
+    try {
+      var probe = Object.create(constructor.prototype)
+      probe.id = null
+      probe.type = type
+      probe.title = constructor.title || type
+      probe.inputs = []
+      probe.outputs = []
+      probe.widgets = []
+      probe.properties = {}
+      probe.flags = {}
+      probe.size = [180, 80]
+      probe.graph = null
+      probe.resizable = true
+      constructor.call(probe)
+      signature = {
+        inputs: (probe.inputs || []).map(function (port) { return port && port.type }),
+        outputs: (probe.outputs || []).map(function (port) { return port && port.type })
+      }
+    } catch (_) {
+      signature = null
+    }
+    constructor._pandauiPortTypesProbed = true
+    constructor._pandauiPortTypes = signature
+    return signature
+  }
+
+  // Would choosing this node type actually complete the dangling wire?
+  //
+  // This mirrors addNodeAt: a wire dragged out of an INPUT needs the chosen node to have a
+  // compatible OUTPUT, and one dragged out of an OUTPUT needs a compatible INPUT. A type
+  // that passes here is one that will really connect, so the menu cannot offer a dead end.
+  GraphCanvas.prototype.connectionMatchesNode = function (connection, type) {
+    if (!connection) return true
+    var signature = this.nodePortTypes(type)
+    if (!signature) return true
+    var wantOutput = connection.direction === 'input'
+    var ports = wantOutput ? signature.outputs : signature.inputs
+    if (!ports.length) return false
+    return ports.some(function (portType) {
+      return wantOutput
+        ? this.canConnectPorts(portType, connection.type)
+        : this.canConnectPorts(connection.type, portType)
+    }, this)
+  }
+
+  // The set of node types that can accept `connection`, ordered by how directly they answer
+  // the wire. Ranking, closest first:
+  //
+  //   0. the parameter node for exactly this type ("just give me a Curve")
+  //   1. a node with an exact same-type port
+  //   2. a node whose port is compatible through a conversion
+  //   3. anything else that still has a usable port
+  //
+  // The parameter node wins over an exact port match because dragging a wire into empty
+  // space usually means "I want a value of this type here", not "run a function that
+  // returns one" - and the parameter node is the one entry whose whole purpose is that.
+  GraphCanvas.prototype.connectionNodeTypes = function (connection) {
+    var Cast = paramCast()
+    var wanted = connection && connection.type ? (Cast ? Cast.parse(connection.type).key : connection.type) : null
+    var matches = this.availableNodeTypes().filter(function (type) {
+      return this.connectionMatchesNode(connection, type)
+    }, this)
+    var paramOfType = new Set()
+    var exact = new Set()
+    var shared = new Set()
+    matches.forEach(function (type) {
+      var constructor = PandaUI.nodeTypes[type]
+      var definition = constructor && constructor.pandauiDefinition
+      var declared = definition && definition.parameterType
+      if (wanted && definition && definition.isParam && declared) {
+        var declaredKey = Cast ? Cast.parse(declared).key : declared
+        if (declaredKey === wanted) paramOfType.add(type)
+      }
+      var signature = this.nodePortTypes(type)
+      if (!signature || !wanted) return
+      var wantOutput = connection.direction === 'input'
+      var ports = wantOutput ? signature.outputs : signature.inputs
+      var parsed = ports.map(function (portType) { return Cast ? Cast.parse(portType).key : portType })
+      if (parsed.indexOf(wanted) >= 0) exact.add(type)
+      else if (parsed.some(function (key) { return Cast && Cast.compatible(wanted, key) }, this)) shared.add(type)
+    }, this)
+    return matches.sort(function (left, right) {
+      var rank = function (type) {
+        if (paramOfType.has(type)) return 0
+        if (exact.has(type)) return 1
+        if (shared.has(type)) return 2
+        return 3
+      }
+      var delta = rank(left) - rank(right)
+      if (delta !== 0) return delta
+      return this.nodeMenuLabel(left).localeCompare(this.nodeMenuLabel(right)) || left.localeCompare(right)
+    }.bind(this))
+  }
+  // A short, self-clearing notice: refusing a wire must be visible without a modal.
+  GraphCanvas.prototype.flashConnectionRefusal = function (clientX, clientY) {
+    if (!this.canvas || !this.canvas.ownerDocument || !this.canvas.ownerDocument.body) return
+    var notice = this.canvas.ownerDocument.createElement('div')
+    notice.className = 'pandaui-node-toast'
+    notice.setAttribute('role', 'status')
+    notice.textContent = 'These ports have no compatible conversion'
+    notice.style.left = Math.max(8, (Number(clientX) || 0) - 110) + 'px'
+    notice.style.top = Math.max(8, (Number(clientY) || 0) - 44) + 'px'
+    this.canvas.ownerDocument.body.appendChild(notice)
+    var remove = function () { if (notice.parentNode) notice.parentNode.removeChild(notice) }
+    if (typeof global.setTimeout === 'function') {
+      notice.style.opacity = '1'
+      global.setTimeout(function () { notice.style.opacity = '0' }, 1400)
+      global.setTimeout(remove, 1900)
+    } else remove()
+  }
   GraphCanvas.prototype.bindEvents = function () {
     this.canvas.addEventListener('contextmenu', function (event) {
       event.preventDefault()
@@ -573,8 +783,9 @@
         this.setDirty()
         return
       }
-      var slot = this.slotAt(point)
       var node = this.nodeAt(point)
+      var panel = this.panelRects && this.panelRects.get(node)
+      var slot = panel ? null : this.slotAt(point)
       var group = node ? null : this.groupAt(point)
       var widget = event.button === 0 ? this.widgetAt(point) : null
       var resizing = event.button === 0 && node && this.nodeResizeHandleAt(point, node)
@@ -582,6 +793,9 @@
       if (panning) {
         this.pointer = { mode: 'pan', start: point, startClient: [event.clientX, event.clientY], lastClient: [event.clientX, event.clientY], moved: false, button: event.button }
         this.canvas.style.cursor = 'grabbing'
+      } else if (event.button === 0 && panel) {
+        this.selectNode(node, event.shiftKey)
+        this.pointer = { mode: node.flags && node.flags.pinned ? 'node-click' : 'panel', node: node, origin: [panel.x, panel.y], startClient: [event.clientX, event.clientY], button: 0 }
       } else if (resizing) {
         this.selectNode(node, event.shiftKey)
         this.pointer = { mode: 'resize', node: node, start: point, originSize: node.size.slice(), moved: false, button: event.button }
@@ -613,7 +827,7 @@
         if ((event.ctrlKey || event.metaKey) && this.selected_nodes[node.id]) this.deselectNode(node)
         else {
           if (!this.selected_nodes[node.id]) this.selectNode(node, event.shiftKey)
-          var dragNodes = Object.keys(this.selected_nodes).map(function (id) { return this.selected_nodes[id] }, this).filter(function (selected) { return !(selected.flags && selected.flags.pinned) })
+          var dragNodes = Object.keys(this.selected_nodes).map(function (id) { return this.selected_nodes[id] }, this).filter(function (selected) { return !(selected.flags && selected.flags.pinned) && !(this.panelRects && this.panelRects.has(selected)) }, this)
           this.pointer = {
             mode: node.flags && node.flags.pinned ? 'node-click' : 'node',
             node: node,
@@ -669,6 +883,11 @@
       if (this.pointer.mode === 'node') {
         this.updateEdgePan(event.clientX, event.clientY)
         this.applyNodeDrag(point)
+      } else if (this.pointer.mode === 'panel' && this.pointer.moved) {
+        this.pointer.node.properties.panelPosition = [
+          this.pointer.origin[0] + event.clientX - this.pointer.startClient[0],
+          this.pointer.origin[1] + event.clientY - this.pointer.startClient[1]
+        ]
       } else if (this.pointer.mode === 'resize') {
         this.resizeNodeTo(
           this.pointer.node,
@@ -699,7 +918,9 @@
       else if (this.pointer.mode === 'node-interaction' && typeof this.pointer.node.onMouseMove === 'function') {
         event.canvasX = point[0]
         event.canvasY = point[1]
-        this.pointer.node.onMouseMove(event, [point[0] - this.pointer.node.pos[0], point[1] - this.pointer.node.pos[1]], this)
+        this.graph.interactiveEdit(function () {
+          this.pointer.node.onMouseMove(event, [point[0] - this.pointer.node.pos[0], point[1] - this.pointer.node.pos[1]], this)
+        }.bind(this))
       }
       if (this.interactionController) this.interactionController.handlePointer('move', event)
       this.setDirty()
@@ -710,12 +931,18 @@
         var pendingConnection = this.connecting
         var target = this.slotAt(point)
         var connected = false
+        var refused = false
         if (pendingConnection.direction === 'input' && target && !target.input) {
-          connected = !!this.graph.connect(target.node, target.index, pendingConnection.node, pendingConnection.index, { append: true })
+          var targetOutput = target.node.outputs[target.index]
+          if (targetOutput && !this.canConnectPorts(targetOutput.type, pendingConnection.type)) refused = true
+          else connected = !!this.graph.connect(target.node, target.index, pendingConnection.node, pendingConnection.index, { append: true })
         } else if (pendingConnection.direction === 'output' && target && target.input) {
-          connected = !!this.graph.connect(pendingConnection.node, pendingConnection.index, target.node, target.index)
+          var targetInput = target.node.inputs[target.index]
+          if (targetInput && !this.canConnectPorts(pendingConnection.type, targetInput.type)) refused = true
+          else connected = !!this.graph.connect(pendingConnection.node, pendingConnection.index, target.node, target.index)
         }
-        if (!connected && this.pointer && this.pointer.moved) {
+        if (refused) this.flashConnectionRefusal(event.clientX, event.clientY)
+        else if (!connected && this.pointer && this.pointer.moved) {
           this.showAddNodeMenu(event.clientX, event.clientY, point, [], {
             node: pendingConnection.node,
             index: pendingConnection.index,
@@ -730,6 +957,7 @@
         this.clearSelection()
         this.selected_group = null
       } else if (this.pointer && this.pointer.mode === 'node' && this.pointer.moved) this.graph.commitHistory('move-node', Object.values(this.selected_nodes))
+      else if (this.pointer && this.pointer.mode === 'panel' && this.pointer.moved) this.graph.commitHistory('move-panel', this.pointer.node)
       else if (this.pointer && this.pointer.mode === 'resize' && this.pointer.moved) this.graph.commitHistory('resize-node', this.pointer.node)
       else if (this.pointer && (this.pointer.mode === 'group' || this.pointer.mode === 'group-resize') && this.pointer.moved) this.graph.commitHistory('edit-group', [this.pointer.group].concat((this.pointer.nodes || []).map(function (entry) { return entry.node || entry })))
       else if (this.pointer && this.pointer.mode.indexOf('widget') === 0) this.graph.commitHistory('widget', this.pointer.widget && this.pointer.widget.node)
@@ -753,7 +981,20 @@
     this.canvas.addEventListener('dblclick', function (event) {
       if (event.button !== 0 || !this.editorModeActive) return
       var point = this.toGraph(event.clientX, event.clientY)
+      var slot = this.slotAt(point)
+      if (slot && slot.input) {
+        event.preventDefault()
+        event.stopPropagation()
+        this.openInputValueDialog(slot.node, slot.index, 'single')
+        return
+      }
       var node = this.nodeAt(point)
+      if (node && node.parameterType) {
+        event.preventDefault()
+        event.stopPropagation()
+        this.openParameterNodeDialog(node, 'single')
+        return
+      }
       if (node && typeof node.onDblClick === 'function') node.onDblClick(event, point, this)
       else if (!node && !this.groupAt(point)) {
         event.preventDefault()
@@ -765,7 +1006,7 @@
       event.preventDefault()
       var before = this.toGraph(event.clientX, event.clientY)
       var node = this.nodeAt(before)
-      if (node && typeof node.onMouseWheel === 'function' && node.onMouseWheel(event, [before[0] - node.pos[0], before[1] - node.pos[1]], this)) {
+      if (node && typeof node.onMouseWheel === 'function' && this.graph.interactiveEdit(function () { return node.onMouseWheel(event, [before[0] - node.pos[0], before[1] - node.pos[1]], this) }.bind(this))) {
         this.setDirty()
         return
       }
@@ -827,6 +1068,7 @@
   GraphCanvas.prototype.draw = function () {
     this.dirty = false
     this.syncNodeModeLayout()
+    this.panelRects = global.PandaUIPanelRects ? global.PandaUIPanelRects(this) : null
     var context = this.context
     context.setTransform(this.ratio, 0, 0, this.ratio, 0, 0)
     context.clearRect(0, 0, this.canvas.width / this.ratio, this.canvas.height / this.ratio)
@@ -839,11 +1081,30 @@
     if (typeof this.onDrawBackground === 'function') this.onDrawBackground(context)
     if (this.renderGroups) ensureGroups(this.graph).forEach(function (group) { this.drawGroup(context, group) }, this)
     this.graph.links.forEach(function (link) { this.drawLink(context, link) }, this)
-    this.graph._nodes.forEach(function (node) { if (this.isNodeVisible(node)) this.drawNode(context, node) }, this)
+    this.graph._nodes.forEach(function (node) { if (!(this.panelRects && this.panelRects.has(node)) && this.isNodeVisible(node)) this.drawNode(context, node) }, this)
     if (this.connecting) this.drawTemporaryLink(context)
     if (this.selectionRect) this.drawSelectionRectangle(context, this.selectionRect)
     if (typeof this.onDrawForeground === 'function') this.onDrawForeground(context)
     context.restore()
+    if (this.panelRects) this.panelRects.forEach(function (rect, node) {
+      var style = this.appearance
+      var title = PandaUI.NODE_TITLE_HEIGHT
+      context.save()
+      context.beginPath()
+      this.roundedRect(context, rect.x, rect.y, rect.width, rect.height, style.cornerRadius)
+      var lightInk = global.frameElement && global.frameElement.ownerDocument.documentElement.dataset.panelInk === 'light'
+      context.fillStyle = lightInk ? '#fff' : '#000'
+      context.shadowColor = lightInk ? '#000' : '#fff'
+      context.shadowBlur = 2
+      context.font = '600 ' + style.titleFontSize + 'px ' + style.fontFamily
+      context.textBaseline = 'middle'
+      context.fillText(node.title || node.type, rect.x + 10, rect.y + title / 2, Math.max(1, rect.width - 20))
+      context.shadowBlur = 0
+      context.strokeStyle = this.selected_nodes[node.id] ? style.selectedBorderColor : style.borderColor
+      var border = this.selected_nodes[node.id] ? style.selectedBorderWidth : style.borderWidth
+      if (!(node.flags && node.flags.collapsed) && border > 0) { context.lineWidth = border; context.stroke() }
+      context.restore()
+    }, this)
     if (typeof global.PandaUISyncPanelNodes === 'function') global.PandaUISyncPanelNodes(this)
     if (typeof global.PandaUISyncWidgetControls === 'function') global.PandaUISyncWidgetControls(this)
   }
@@ -864,6 +1125,10 @@
   GraphCanvas.prototype.portTypeKey = function (type) {
     if (type === -1) return 'event'
     if (type == null || type === 0 || type === '*' || type === '') return 'generic'
+    // Prefer the shared parameter vocabulary so `[point]`, `Rhino.Geometry.Point`
+    // and `point` all paint with the same colour and glyph.
+    var Cast = paramCast()
+    if (Cast) return Cast.parse(type).key
     var key = String(type).toLowerCase().trim().replace(/\[\]$/, '').split('.').pop().replace(/^(gh_|param_)/, '')
     return portTypeAliases[key] || key
   }
@@ -881,6 +1146,54 @@
     var type = source && source.outputs[link.origin_slot] && source.outputs[link.origin_slot].type
     if (this.portTypeKey(type) === 'generic') type = target && target.inputs[link.target_slot] && target.inputs[link.target_slot].type
     return this.portTypeColor(type)
+  }
+  GraphCanvas.prototype.inputSourceType = function (node, index) {
+    if (!node || !node.getInputLinks) return null
+    var ids = node.getInputLinks(index)
+    if (!ids.length) return null
+    var link = this.graph.links.get(String(ids[0]))
+    var source = link && this.graph.getNodeById(link.origin_id)
+    var output = source && source.outputs[link.origin_slot]
+    return output ? output.type : null
+  }
+  // Describes how a wire is converted at its input, for the port ring and menus.
+  GraphCanvas.prototype.portCastStyle = function (node, index) {
+    var port = node && node.inputs && node.inputs[index]
+    if (!port) return null
+    var sourceType = this.inputSourceType(node, index)
+    if (sourceType == null) return null
+    var Cast = paramCast()
+    if (!Cast) return null
+    var source = Cast.parse(sourceType)
+    var target = Cast.parse(port.type)
+    if (source.key === target.key && source.list === target.list && source.accepted.length === 1 && target.accepted.length === 1) return null
+    var castable = Cast.canCast(sourceType, port.type)
+    return {
+      fromType: sourceType,
+      castable: castable,
+      castColor: castable ? this.portTypeColor(sourceType) : '#d9534f',
+      dashed: !castable,
+      label: Cast.describe(sourceType, port.type)
+    }
+  }
+  GraphCanvas.prototype.connectionHint = function (point) {
+    if (!this.connecting) return null
+    var target = this.slotAt(point)
+    if (!target) return null
+    if (this.connecting.direction === 'input' && target.input) return null
+    if (this.connecting.direction === 'output' && !target.input) return null
+    var ports = target.input ? target.node.inputs : target.node.outputs
+    var port = ports[target.index]
+    if (!port) return null
+    var fromType = this.connecting.direction === 'input' ? port.type : this.connecting.type
+    var toType = this.connecting.direction === 'input' ? this.connecting.type : port.type
+    var Cast = paramCast()
+    return {
+      fromType: fromType,
+      toType: toType,
+      castable: Cast ? Cast.canCast(fromType, toType) : true,
+      label: Cast ? Cast.describe(fromType, toType) : ''
+    }
   }
   GraphCanvas.prototype.drawGroup = function (context, group) {
     var selected = this.selected_group === group
@@ -913,16 +1226,32 @@
     context.restore()
   }
   GraphCanvas.prototype.drawTemporaryLink = function (context) {
+    if (this.connecting.node.flags && this.connecting.node.flags.collapsed) return
     var fromInput = this.connecting.direction === 'input'
     var a = fromInput ? this.connecting.current : this.connecting.start
     var b = fromInput ? this.connecting.start : this.connecting.current
     var distance = this.appearance.linkShape === 'straight' ? 0 : Math.max(50, Math.abs(b[0] - a[0]) * 0.45)
+    var hint = this.connectionHint(this.connecting.current)
+    var incompatible = hint && !hint.castable
     context.save()
     context.globalAlpha = this.appearance.linkOpacity
-    context.strokeStyle = this.appearance.linkColorMode === 'custom' ? this.appearance.linkColor : this.portTypeColor(this.connecting.type)
+    context.strokeStyle = incompatible
+      ? '#d9534f'
+      : this.appearance.linkColorMode === 'custom' ? this.appearance.linkColor : this.portTypeColor(this.connecting.type)
     context.lineWidth = this.appearance.linkWidth / this.scale
+    if (incompatible && typeof context.setLineDash === 'function') context.setLineDash([5, 4])
     context.beginPath(); context.moveTo(a[0], a[1]); context.bezierCurveTo(a[0] + distance, a[1], b[0] - distance, b[1], b[0], b[1]); context.stroke()
+    if (typeof context.setLineDash === 'function') context.setLineDash([])
     context.restore()
+    if (incompatible) {
+      context.save()
+      context.font = '11px ' + this.appearance.fontFamily
+      context.fillStyle = '#ffb3ae'
+      context.textAlign = 'center'
+      context.textBaseline = 'bottom'
+      context.fillText('No conversion', this.connecting.current[0], this.connecting.current[1] - 10)
+      context.restore()
+    }
   }
   GraphCanvas.prototype.roundedRect = function (context, x, y, width, height, radius) {
     if (typeof context.roundRect === 'function') { context.roundRect(x, y, width, height, radius); return }
@@ -934,9 +1263,130 @@
     context.arcTo(x, y + height, x, y, value)
     context.arcTo(x, y, x + width, y, value)
   }
+  // The pill-shaped parameter node. Drawn instead of the card shape when
+  // isCompactNode() holds; the node's own onDrawForeground value text is not used
+  // here because the value sits inline with the title instead of below it.
+  GraphCanvas.prototype.drawCompactNode = function (context, node, selected) {
+    var settings = this.appearance
+    var width = this.nodeDisplayWidth(node)
+    var height = compactNodeHeight()
+    var top = -PandaUI.NODE_TITLE_HEIGHT
+    var midY = top + height / 2
+    var Cast = paramCast()
+    var type = node.parameterType || (node.properties && node.properties.type) || 'generic'
+
+    context.save(); context.filter = 'none'; context.globalAlpha = 1
+    context.translate(node.pos[0], node.pos[1])
+    context.shadowColor = 'transparent'
+
+    // Status caption above the pill, coloured like the execution state.
+    var execution = executionStatus(node)
+    context.fillStyle = execution.color
+    context.font = '12px ' + settings.fontFamily
+    context.textAlign = 'left'
+    context.textBaseline = 'middle'
+    context.fillText(execution.label, 0, top - 12)
+
+    var radius = height / 2
+    context.beginPath(); this.roundedRect(context, 0, top, width, height, radius)
+    if (settings.backgroundOpacity > 0) {
+      context.fillStyle = NodeAppearance.rgba(settings.backgroundColor, settings.backgroundOpacity)
+      context.fill()
+    }
+    context.strokeStyle = selected ? settings.selectedBorderColor : settings.borderColor
+    var borderWidth = selected ? settings.selectedBorderWidth : settings.borderWidth
+    if (borderWidth > 0) {
+      context.lineWidth = borderWidth / this.scale
+      context.beginPath(); this.roundedRect(context, 0, top, width, height, radius); context.stroke()
+    }
+
+    // One chip per side, sitting on the outline at the vertical centre. A tangle of
+    // icons would undo the point of the compact shape, so these are the only marks.
+    var icons = this.paramIcons || PandaUI.ParamIcons || null
+    var iconSize = Math.max(0, Number(settings.portIconSize) || 0)
+    var useIcons = settings.showPortIcons !== false && !!icons && iconSize > 0 && this.scale >= 0.45
+    var inset = useIcons ? iconSize / 2 + 6 : 10
+    if (useIcons) {
+      if (node.inputs.length) {
+        var inputCast = this.portCastStyle(node, 0)
+        icons.drawChip(context, node.inputs[0].type, 0, midY, iconSize, {
+          fill: this.portTypeColor(node.inputs[0].type),
+          glyph: 'rgba(255, 255, 255, 0.94)',
+          scale: this.scale,
+          persistent: node.inputs[0].persistentData !== undefined,
+          castColor: inputCast ? inputCast.castColor : null,
+          castDashed: inputCast ? inputCast.dashed : false
+        })
+      }
+      if (node.outputs.length) {
+        icons.drawChip(context, type, width, midY, iconSize, {
+          fill: this.portTypeColor(type),
+          glyph: 'rgba(255, 255, 255, 0.94)',
+          scale: this.scale
+        })
+      }
+    } else {
+      context.fillStyle = this.portTypeColor(type)
+      if (node.inputs.length) { context.beginPath(); context.arc(0, midY, settings.portRadius, 0, Math.PI * 2); context.fill() }
+      if (node.outputs.length) { context.beginPath(); context.arc(width, midY, settings.portRadius, 0, Math.PI * 2); context.fill() }
+    }
+
+    // Title, plus the stored value when it says something the title does not.
+    // A wired input makes the pill show the live source value instead, in the
+    // link colour, so a pass-through parameter is visibly distinct.
+    var title = typeof node.getTitle === 'function' ? String(node.getTitle()) : String(node.title || node.type)
+    var connected = node.inputs.length > 0 && typeof node.isInputConnected === 'function' && node.isInputConnected(0)
+    var detail = ''
+    if (Cast) {
+      var value = connected ? node.getInputData(0) : node.properties && node.properties.value
+      var text = Cast.format(value, type, { detail: false })
+      if (text && text !== title && text !== 'No data' && text !== 'Null' && text !== '—') detail = text
+    }
+    var textLeft = inset + 2
+    var textRight = width - inset - 2
+    context.textAlign = 'left'
+    context.textBaseline = 'middle'
+    context.font = '600 ' + settings.titleFontSize + 'px ' + settings.fontFamily
+    if (detail) {
+      var detailFont = '11px ' + settings.fontFamily
+      context.font = detailFont
+      var detailWidth = context.measureText(detail).width
+      var available = Math.max(1, textRight - textLeft)
+      var titleFont = '600 ' + settings.titleFontSize + 'px ' + settings.fontFamily
+      context.font = titleFont
+      var titleWidth = context.measureText(title).width
+      // Drop the value rather than let it crowd or clip the name.
+      if (titleWidth + 6 + detailWidth <= available) {
+        context.fillStyle = settings.titleColor
+        context.fillText(title, textLeft, midY, available)
+        context.font = detailFont
+        context.fillStyle = connected ? '#7fc4ef' : settings.textColor
+        context.globalAlpha = connected ? 1 : 0.75
+        context.fillText(detail, textLeft + titleWidth + 6, midY + 0.5, Math.max(1, available - titleWidth - 6))
+        context.globalAlpha = 1
+      } else {
+        context.fillStyle = settings.titleColor
+        context.fillText(title, textLeft, midY, available)
+      }
+    } else {
+      context.fillStyle = settings.titleColor
+      context.fillText(title, textLeft, midY, Math.max(1, textRight - textLeft))
+    }
+
+    if (node._widgetRenderError || node._executionError) {
+      context.fillStyle = '#ff8a80'
+      context.font = '11px Arial'
+      context.textAlign = 'left'
+      context.fillText(String(node._widgetRenderError || node._executionError).slice(0, 60), 8, midY, Math.max(1, width - 16))
+    }
+    context.restore()
+  }
+
   GraphCanvas.prototype.drawNode = function (context, node) {
     var settings = this.appearance
     var selected = !!this.selected_nodes[node.id]
+    var compact = this.isCompactNode(node)
+    if (compact) { this.drawCompactNode(context, node, selected); return }
     var bodyHeight = this.nodeBodyHeight(node)
     var width = this.nodeDisplayWidth(node)
     var stateColors = { idle: '#ffffff', ready: '#ffffff', running: '#f4be4f', success: '#49b675', warning: '#d99b24', error: '#d94f4f', aborting: '#f4be4f', aborted: '#ffffff' }
@@ -951,24 +1401,44 @@
     context.fillText(execution.label, 0, -40)
     context.save()
     context.beginPath(); this.roundedRect(context, 0, -28, width, bodyHeight + 28, settings.cornerRadius); context.clip()
-    if (bodyHeight && settings.backgroundOpacity > 0) {
-      context.fillStyle = NodeAppearance.rgba(settings.backgroundColor, settings.backgroundOpacity); context.fillRect(0, 0, width, bodyHeight)
+    // A widget panel is a real surface, so its node gets an opaque card.
+    //
+    // backgroundOpacity defaults to 0, which is right for a plain node - only the title
+    // band and border show. For a node that hosts a DOM panel it is wrong: the panel sits
+    // inset by 12px and the title band is 25% opaque, so the canvas grid showed through
+    // the margins and the whole panel read as semi-transparent. Painting the body and the
+    // title band solid gives the panel a card to sit on.
+    var opaquePanel = this.hasWidgetPanel(node)
+    if (bodyHeight && (settings.backgroundOpacity > 0 || opaquePanel)) {
+      context.fillStyle = NodeAppearance.rgba(settings.backgroundColor, opaquePanel ? 1 : settings.backgroundOpacity)
+      context.fillRect(0, 0, width, bodyHeight)
     }
-    context.fillStyle = NodeAppearance.rgba(settings.titleBackgroundColor, settings.titleOpacity); context.fillRect(0, -28, width, 28)
+    context.fillStyle = NodeAppearance.rgba(settings.titleBackgroundColor, opaquePanel ? 1 : settings.titleOpacity); context.fillRect(0, -28, width, 28)
     context.restore()
     context.strokeStyle = selected ? settings.selectedBorderColor : settings.borderColor
     var borderWidth = selected ? settings.selectedBorderWidth : settings.borderWidth
-    if (borderWidth > 0) {
+    var collapsed = node.flags && node.flags.collapsed
+    if (!collapsed && borderWidth > 0) {
       context.lineWidth = borderWidth / this.scale
       context.beginPath(); this.roundedRect(context, 0, -28, width, bodyHeight + 28, settings.cornerRadius); context.stroke()
     }
-    if (settings.showStatusLine) {
+    if (!collapsed && settings.showStatusLine) {
       context.strokeStyle = color; context.lineWidth = 1 / this.scale
       context.beginPath(); context.moveTo(1, 0); context.lineTo(width - 1, 0); context.stroke()
     }
+    var titleLeft = 10
+    if (this.paramIcons && node.parameterType) {
+      this.paramIcons.drawChip(context, node.parameterType, 13, -14, 14, {
+        fill: this.portTypeColor(node.parameterType),
+        glyph: 'rgba(255, 255, 255, 0.94)',
+        scale: this.scale,
+        outline: false
+      })
+      titleLeft = 25
+    }
     context.fillStyle = settings.titleColor; context.font = '600 ' + settings.titleFontSize + 'px ' + settings.fontFamily
     context.textBaseline = 'middle'; context.textAlign = 'left'
-    context.fillText(typeof node.getTitle === 'function' ? node.getTitle() : (node.title || node.type), 10, -14, Math.max(1, width - (settings.showStatusBadge ? 42 : 20)))
+    context.fillText(typeof node.getTitle === 'function' ? node.getTitle() : (node.title || node.type), titleLeft, -14, Math.max(1, width - titleLeft - (settings.showStatusBadge ? 32 : 10)))
     if (!(node.flags && node.flags.collapsed) && typeof node.onDrawBackground === 'function') {
       context.save(); node.onDrawBackground(this.nodeContentContext(context), this); context.restore()
     }
@@ -977,15 +1447,48 @@
     var labelWidth = function (ports) { return ports.reduce(function (maximum, port) { var metrics = context.measureText(port.name); return Math.max(maximum, metrics && metrics.width || String(port.name).length * settings.fontSize * 0.6) }, 0) }
     var inputWidth = labelWidth(node.inputs); var outputWidth = labelWidth(node.outputs)
     var labelScale = Math.min(1, Math.max(1, width - 32) / Math.max(1, inputWidth + outputWidth))
+    var Cast = paramCast()
+    var icons = this.paramIcons || PandaUI.ParamIcons || null
+    var iconSize = Math.max(0, Number(settings.portIconSize) || 0)
+    var useIcons = settings.showPortIcons !== false && !!icons && iconSize > 0 && this.scale >= 0.45
+    var labelInset = useIcons ? Math.max(10, iconSize / 2 + 3) : 10
     if (!(node.flags && node.flags.collapsed)) node.inputs.forEach(function (slot, index) {
-      var y = 34 + index * 22; context.fillStyle = settings.portColorMode === 'custom' ? settings.portColor : this.portTypeColor(slot.type)
-      context.beginPath(); context.arc(0, y, settings.portRadius, 0, Math.PI * 2); context.fill()
-      context.fillStyle = portTextColor; context.textAlign = 'left'; context.fillText(slot.name, 10, y, Math.max(1, inputWidth * labelScale))
+      var y = 34 + index * 22
+      var color = settings.portColorMode === 'custom' ? settings.portColor : this.portTypeColor(slot.type)
+      if (useIcons) {
+        var cast = this.portCastStyle(node, index)
+        var parsed = Cast ? Cast.parse(slot.type) : null
+        icons.drawChip(context, slot.type, 0, y, iconSize, {
+          fill: color,
+          glyph: 'rgba(255, 255, 255, 0.94)',
+          scale: this.scale,
+          persistent: slot.persistentData !== undefined,
+          list: !!(parsed && parsed.list),
+          castColor: cast ? cast.castColor : null,
+          castDashed: cast ? cast.dashed : false
+        })
+      } else {
+        context.fillStyle = color
+        context.beginPath(); context.arc(0, y, settings.portRadius, 0, Math.PI * 2); context.fill()
+      }
+      context.fillStyle = portTextColor; context.textAlign = 'left'; context.fillText(slot.name, labelInset, y, Math.max(1, inputWidth * labelScale))
     }, this)
     if (!(node.flags && node.flags.collapsed)) node.outputs.forEach(function (slot, index) {
-      var y = 34 + index * 22; context.fillStyle = settings.portColorMode === 'custom' ? settings.portColor : this.portTypeColor(slot.type)
-      context.beginPath(); context.arc(node.size[0], y, settings.portRadius, 0, Math.PI * 2); context.fill()
-      context.fillStyle = portTextColor; context.textAlign = 'right'; context.fillText(slot.name, node.size[0] - 10, y, Math.max(1, outputWidth * labelScale))
+      var y = 34 + index * 22
+      var color = settings.portColorMode === 'custom' ? settings.portColor : this.portTypeColor(slot.type)
+      if (useIcons) {
+        var parsed = Cast ? Cast.parse(slot.type) : null
+        icons.drawChip(context, slot.type, node.size[0], y, iconSize, {
+          fill: color,
+          glyph: 'rgba(255, 255, 255, 0.94)',
+          scale: this.scale,
+          list: !!(parsed && parsed.list)
+        })
+      } else {
+        context.fillStyle = color
+        context.beginPath(); context.arc(node.size[0], y, settings.portRadius, 0, Math.PI * 2); context.fill()
+      }
+      context.fillStyle = portTextColor; context.textAlign = 'right'; context.fillText(slot.name, node.size[0] - labelInset, y, Math.max(1, outputWidth * labelScale))
     }, this)
     var widgetY = this.widgetStartOffset(node)
     if (!node.widgetUI && !(node.flags && node.flags.collapsed)) node.widgets.forEach(function (widget, index) {
@@ -1025,7 +1528,9 @@
         if (key === 'fillText' || key === 'strokeText') return function () {
           target.save(); target.globalAlpha = 1; target.filter = 'none'; target.shadowColor = 'transparent'
           target.fillStyle = canvas.appearance.textColor; target.strokeStyle = canvas.appearance.textColor
-          target.font = target.font.replace(/[\d.]+px\s+.+$/, canvas.appearance.fontSize + 'px ' + canvas.appearance.fontFamily)
+          // Icon fonts encode glyphs/ligatures, not ordinary text. Replacing
+          // their family makes toolbar names spill across adjacent buttons.
+          if (!/(?:icons|symbols|fontawesome)/i.test(target.font)) target.font = target.font.replace(/[\d.]+px\s+.+$/, canvas.appearance.fontSize + 'px ' + canvas.appearance.fontFamily)
           target[key].apply(target, arguments); target.restore()
         }
         var value = target[key]
@@ -1136,6 +1641,30 @@
     this.scheduleMenuFit(this.menu || menu)
     return item
   }
+  GraphCanvas.prototype.addMenuHeading = function (menu, label) {
+    var heading = document.createElement('div')
+    heading.className = 'pandaui-node-menu__section'
+    heading.textContent = label
+    menu.appendChild(heading)
+    this.scheduleMenuFit(this.menu || menu)
+    return heading
+  }
+  GraphCanvas.prototype.addMenuNote = function (menu, label) {
+    var note = document.createElement('div')
+    note.className = 'pandaui-node-menu__note'
+    note.textContent = label
+    menu.appendChild(note)
+    this.scheduleMenuFit(this.menu || menu)
+    return note
+  }
+  GraphCanvas.prototype.addMenuSeparator = function (menu) {
+    var separator = document.createElement('div')
+    separator.className = 'pandaui-node-menu__separator'
+    separator.setAttribute('role', 'separator')
+    menu.appendChild(separator)
+    this.scheduleMenuFit(this.menu || menu)
+    return separator
+  }
   GraphCanvas.prototype.nodeMenuColor = function (value) {
     var palette = ['#83c5be', '#8ecae6', '#a8dadc', '#b8a1e5', '#f4a261', '#e9c46a', '#e5989b', '#90be6d', '#f28482', '#cdb4db', '#72b7b2', '#f6bd60']
     var key = String(value || 'node')
@@ -1222,24 +1751,201 @@
     }.bind(this))
     this.addMenuItem(menu, 'Copy', function () { this.selectNode(node); this.copySelection() }.bind(this))
     this.addMenuItem(menu, 'Duplicate', function () { this.selectNode(node); this.duplicateSelection() }.bind(this))
-    if (node.inputs.length) this.addMenuItem(menu, 'Disconnect Inputs >', function () { this.showDisconnectMenu(x, y, node, true) }.bind(this))
-    if (node.outputs.length) this.addMenuItem(menu, 'Disconnect Outputs >', function () { this.showDisconnectMenu(x, y, node, false) }.bind(this))
+    if (!node.parameterType) this.addMenuItem(menu, 'Rename…', function () {
+      var name = global.prompt('Node name', node.title || '')
+      if (name == null) return
+      node.title = String(name) || node.title
+      this.graph.commitHistory('rename-node', node)
+      this.setDirty()
+    }.bind(this))
+    if (node.parameterType) {
+      var Cast = paramCast()
+      var parameterLabel = Cast ? Cast.label(node.parameterType) : String(node.parameterType)
+      this.addMenuSeparator(menu)
+      this.addMenuHeading(menu, 'Parameter')
+      this.addMenuItem(menu, 'Rename…', function () {
+        var name = global.prompt('Parameter name (blank shows the type name)', node.properties.name || '')
+        if (name == null) return
+        if (typeof node.setName === 'function') node.setName(name)
+        else {
+          node.properties.name = String(name)
+          this.graph.commitHistory('parameter-name', node)
+        }
+        this.setDirty()
+      }.bind(this))
+      // Geometry parameters read their value off the scene or draw it directly.
+      // There is no text form for them, so the value dialogs are not offered.
+      var nodePick = this.parameterPickOptions(node.parameterType, {
+        nodeId: node.id,
+        apply: function (values, scope) {
+          var value = values.length === 1 && (!scope || scope.mode !== 'tree') ? values[0] : values
+          node.setValue(value)
+          if (this.graph) this.graph.commitHistory('parameter-value', node)
+        }.bind(this)
+      })
+      var nodeTyped = !Cast || typeof Cast.canType !== 'function' || Cast.canType(node.parameterType)
+      if (nodePick && !nodeTyped) {
+        if (nodePick.canPick) this.addMenuItem(menu, 'Pick from Scene', function () { this.runParameterPick(nodePick, 'pick') }.bind(this))
+        if (nodePick.canDraw) this.addMenuItem(menu, 'Draw ' + parameterLabel, function () { this.runParameterPick(nodePick, 'draw') }.bind(this))
+      } else {
+        this.addMenuItem(menu, 'Set ' + parameterLabel + '…', function () { this.openParameterNodeDialog(node, 'single') }.bind(this))
+        this.addMenuItem(menu, 'Set Multiple ' + (Cast ? Cast.pluralLabel(node.parameterType) : parameterLabel) + '…', function () { this.openParameterNodeDialog(node, 'list') }.bind(this))
+        this.addMenuItem(menu, 'Manage ' + parameterLabel + ' Collection…', function () { this.openParameterNodeDialog(node, 'tree') }.bind(this))
+        if (nodePick && (nodePick.canPick || nodePick.canDraw)) {
+          if (nodePick.canPick) this.addMenuItem(menu, 'Pick from Scene', function () { this.runParameterPick(nodePick, 'pick') }.bind(this))
+          if (nodePick.canDraw) this.addMenuItem(menu, 'Draw ' + parameterLabel, function () { this.runParameterPick(nodePick, 'draw') }.bind(this))
+        }
+      }
+      if (Cast && Cast.isGeometry(node.parameterType) && node.outputs[0]) {
+        this.addMenuItem(menu, 'Add to Scene', function () { node.outputs[0].addToScene() })
+      }
+      var clearParameter = this.addMenuItem(menu, 'Clear Values', function () {
+        node.setValue(null)
+        this.graph.commitHistory('parameter-value', node)
+        this.setDirty()
+      }.bind(this))
+      clearParameter.disabled = node.properties.value == null
+      // The parameter types are listed directly: no extra submenu level.
+      this.addMenuSeparator(menu)
+      this.addMenuHeading(menu, 'Parameter type')
+      var keys = PandaUI.ParameterNodes && PandaUI.ParameterNodes.keys || []
+      keys.forEach(function (key) {
+        var item = this.addMenuItem(menu, (key === node.parameterType ? '● ' : '') + PandaUI.ParameterNodes.label(key), function () {
+          node.applyParameterType(key)
+          this.setDirty()
+        }.bind(this))
+        item.disabled = key === node.parameterType
+      }, this)
+    }
+    if (node.type === 'param/cast') {
+      var conversionCast = paramCast()
+      var conversionKeys = PandaUI.ParameterNodes && PandaUI.ParameterNodes.keys || []
+      this.addMenuSeparator(menu)
+      this.addMenuHeading(menu, 'Convert from')
+      conversionKeys.forEach(function (key) {
+        if (key === 'generic') return
+        var item = this.addMenuItem(menu, (key === node.properties.fromType ? '● ' : '') + conversionCast.label(key), function () {
+          node.properties.fromType = key
+          node.onConfigure()
+          this.graph.invalidateNode(node, { source: true, propagate: true, reason: 'cast-conversion' })
+          this.graph.commitHistory('cast-conversion', node)
+          this.setDirty()
+        }.bind(this))
+        item.disabled = key === node.properties.fromType
+      }, this)
+      this.addMenuHeading(menu, 'Convert to')
+      conversionKeys.forEach(function (key) {
+        if (key === 'generic') return
+        var item = this.addMenuItem(menu, (key === node.properties.toType ? '● ' : '') + conversionCast.label(key), function () {
+          node.properties.toType = key
+          node.onConfigure()
+          this.graph.invalidateNode(node, { source: true, propagate: true, reason: 'cast-conversion' })
+          this.graph.commitHistory('cast-conversion', node)
+          this.setDirty()
+        }.bind(this))
+        item.disabled = key === node.properties.toType || !conversionCast.canCast(node.properties.fromType, key)
+      }, this)
+    }
+    this.addMenuSeparator(menu)
+    // Per-port disconnect items are listed inline instead of behind a submenu.
+    if (node.inputs.length) {
+      this.addMenuHeading(menu, 'Disconnect input')
+      var anyInputLinked = false
+      node.inputs.forEach(function (port, index) {
+        var count = node.getInputLinks(index).length
+        if (count) anyInputLinked = true
+        var item = this.addMenuItem(menu, (index + 1) + '. ' + (port.label || port.name) + ' (' + count + ')', function () { node.disconnectInput(index) }.bind(this))
+        item.disabled = count === 0
+      }, this)
+      var allInputs = this.addMenuItem(menu, 'All inputs', function () { this.disconnectNodeInputs(node) }.bind(this))
+      allInputs.disabled = !anyInputLinked
+    }
+    if (node.outputs.length) {
+      this.addMenuHeading(menu, 'Disconnect output')
+      var anyOutputLinked = false
+      node.outputs.forEach(function (port, index) {
+        var count = (port.links || []).length
+        if (count) anyOutputLinked = true
+        var item = this.addMenuItem(menu, (index + 1) + '. ' + (port.label || port.name) + ' (' + count + ')', function () { node.disconnectOutput(index) }.bind(this))
+        item.disabled = count === 0
+      }, this)
+      var allOutputs = this.addMenuItem(menu, 'All outputs', function () { this.disconnectNodeOutputs(node) }.bind(this))
+      allOutputs.disabled = !anyOutputLinked
+    }
     this.addMenuItem(menu, 'Bring to Front', function () { this.moveNodeInRenderOrder(node, true) }.bind(this))
     this.addMenuItem(menu, 'Send to Back', function () { this.moveNodeInRenderOrder(node, false) }.bind(this))
-    this.addMenuItem(menu, 'Runtime Information >', function () { this.showRuntimeMenu(x, y, node) }.bind(this))
+    this.addMenuSeparator(menu)
+    // Runtime messages are shown in the menu itself rather than a submenu.
+    this.addMenuHeading(menu, 'Runtime information')
+    var messages = node._runtimeMessages || {}
+    var sections = [
+      { title: 'Request Error', values: node._executionError ? [node._executionError] : [] },
+      { title: 'Errors', values: messages.errors || [] },
+      { title: 'Warnings', values: messages.warnings || [] },
+      { title: 'Remarks', values: messages.remarks || [] }
+    ]
+    var runtimeText = sections.filter(function (section) { return section.values.length }).map(function (section) {
+      return section.title + ': ' + section.values.map(String).join('; ')
+    }).join('\n')
+    this.addMenuNote(menu, 'State: ' + (node._executionState || 'idle') + (runtimeText ? '\n' + runtimeText : '\nNo runtime messages.'))
     ;(typeof node.getExtraMenuOptions === 'function' ? node.getExtraMenuOptions(this) || [] : []).forEach(function (option) { this.addMenuItem(menu, option.content || option.label || 'Action', function () { if (option.callback) option.callback(node, option, null, menu, this) }) }, this)
   }
   GraphCanvas.prototype.showPortMenu = function (x, y, hit) {
     var node = hit.node
-    var port = (hit.input ? node.inputs : node.outputs)[hit.index]
+    var ports = hit.input ? node.inputs : node.outputs
+    var port = ports[hit.index]
     if (!port) return
+    var Cast = paramCast()
     var menu = this.createMenu(x, y)
     menu.dataset.portDirection = hit.input ? 'input' : 'output'
     menu.dataset.portIndex = String(hit.index)
-    var heading = document.createElement('div')
-    heading.style.cssText = 'padding:8px 12px;font-weight:600;overflow-wrap:anywhere;'
-    heading.textContent = (hit.input ? 'Input: ' : 'Output: ') + port.name + ' (' + this.portTypeKey(port.type) + ')'
-    menu.appendChild(heading)
+    var typeLabel = Cast ? Cast.label(port.type) : String(port.type || 'Any')
+    this.addMenuHeading(menu, (hit.input ? 'Input' : 'Output') + ' · ' + (port.name || ('Port ' + (hit.index + 1))))
+    var notes = ['Type: ' + typeLabel]
+    if (hit.input) {
+      var sourceType = this.inputSourceType(node, hit.index)
+      if (sourceType != null) notes.push('Wire: ' + (Cast ? (Cast.describe(sourceType, port.type) || 'Same type') : String(sourceType)))
+      if (port.persistentData !== undefined) notes.push('Stored: ' + (Cast ? Cast.format(port.persistentData, port.type) : String(port.persistentData)))
+    }
+    this.addMenuNote(menu, notes.join('\n'))
+    this.addMenuSeparator(menu)
+    if (hit.input) {
+      // A geometry value only exists in the scene, so it gets scene actions
+      // instead of value dialogs that could only store a string.
+      var portPick = this.parameterPickOptions(port.type, {
+        nodeId: node.id,
+        apply: function (values, scope) {
+          var value = values.length === 1 && (!scope || scope.mode !== 'tree') ? values[0] : values
+          this.setInputPersistentData(node, hit.index, value)
+        }.bind(this)
+      })
+      var portTyped = !Cast || typeof Cast.canType !== 'function' || Cast.canType(port.type)
+      if (portPick && !portTyped) {
+        if (portPick.canPick) this.addMenuItem(menu, 'Pick from Scene', function () { this.runParameterPick(portPick, 'pick') }.bind(this))
+        if (portPick.canDraw) this.addMenuItem(menu, 'Draw ' + typeLabel, function () { this.runParameterPick(portPick, 'draw') }.bind(this))
+      } else {
+        this.addMenuItem(menu, 'Set ' + typeLabel + '…', function () { this.openInputValueDialog(node, hit.index, 'single') }.bind(this))
+        this.addMenuItem(menu, 'Set Multiple ' + (Cast ? Cast.pluralLabel(port.type) : typeLabel) + '…', function () { this.openInputValueDialog(node, hit.index, 'list') }.bind(this))
+        this.addMenuItem(menu, 'Manage ' + typeLabel + ' Collection…', function () { this.openInputValueDialog(node, hit.index, 'tree') }.bind(this))
+      }
+      var clear = this.addMenuItem(menu, 'Clear Values', function () { this.setInputPersistentData(node, hit.index, undefined) }.bind(this))
+      clear.disabled = port.persistentData === undefined
+      var Tree = paramTree()
+      if (Tree) {
+        this.addMenuSeparator(menu)
+        this.addMenuHeading(menu, 'Data tree')
+        this.addMenuItem(menu, 'Data Access…', function () { this.showDataAccessMenu(x, y, node, hit.index) }.bind(this))
+        this.addMenuItem(menu, 'Tree Operation…', function () { this.showTreeOpMenu(x, y, node, hit.index) }.bind(this))
+        var treeNote = Tree.describe({ op: port.treeOp, access: port.dataAccess })
+        if (treeNote) this.addMenuNote(menu, treeNote)
+      }
+      this.addMenuSeparator(menu)
+      this.addMenuItem(menu, 'Extract Parameter', function () { this.createParameterFromPort(node, hit.index, true) }.bind(this))
+      this.addMenuSeparator(menu)
+    } else {
+      this.addMenuItem(menu, 'Create Parameter', function () { this.createParameterFromPort(node, hit.index, false) }.bind(this))
+      this.addMenuSeparator(menu)
+    }
     var addToggle = function (label, key) {
       var item = this.addMenuItem(menu, label, function () {
         port.previewAttributes[key] = port.previewAttributes[key] === false
@@ -1260,48 +1966,208 @@
     addToggle('Preview Mesh', 'meshVisible')
     addToggle('Preview Edges / Points', 'wireVisible')
     this.addMenuItem(menu, 'Zoom', function () { port.zoomPreview() })
-    if (!hit.input) this.addMenuItem(menu, 'Bake', function () { port.bakePreview() })
+    if (!hit.input || (Cast && Cast.isGeometry(port.type))) this.addMenuItem(menu, 'Add to Scene', function () { port.addToScene() })
+    this.addMenuSeparator(menu)
     var disconnect = this.addMenuItem(menu, 'Disconnect', function () {
       if (hit.input) node.disconnectInput(hit.index)
       else node.disconnectOutput(hit.index)
     })
     disconnect.disabled = hit.input ? !node.getInputLinks(hit.index).length : !(port.links && port.links.length)
-    this.addMenuItem(menu, 'Node Menu >', function () { this.showNodeMenu(x, y, node) }.bind(this))
+    // No link into the node menu: a port's declared type belongs to its node, so
+    // there is nothing type-related to change from here. Node-level actions stay
+    // on the node body's own context menu.
   }
-  GraphCanvas.prototype.showDisconnectMenu = function (x, y, node, isInput) {
+  GraphCanvas.prototype.setInputDataOption = function (node, index, options) {
+    var port = node && node.inputs && node.inputs[index]
+    if (!port || port.direction !== 'input') return false
+    if (options && Object.prototype.hasOwnProperty.call(options, 'access')) port.setDataAccess(options.access)
+    if (options && Object.prototype.hasOwnProperty.call(options, 'op')) port.setTreeOp(options.op)
+    if (this.graph) {
+      this.graph.commitHistory('input-data-tree', node)
+      this.graph.invalidateNode(node, { source: true, propagate: true, reason: 'input-data-tree' })
+    }
+    this.setDirty()
+    return true
+  }
+  GraphCanvas.prototype.showDataAccessMenu = function (x, y, node, index) {
+    var Tree = paramTree()
+    var port = node && node.inputs && node.inputs[index]
+    if (!Tree || !port) return
     var menu = this.createMenu(x, y)
-    this.addMenuItem(menu, '< Back', function () { this.showNodeMenu(x, y, node) }.bind(this))
-    var ports = isInput ? node.inputs : node.outputs
-    var disconnect = function (index) { if (isInput) node.disconnectInput(index); else node.disconnectOutput(index) }
-    var all = this.addMenuItem(menu, isInput ? 'All Inputs' : 'All Outputs', function () {
-      if (isInput) this.disconnectNodeInputs(node); else this.disconnectNodeOutputs(node)
-    }.bind(this))
-    all.disabled = !ports.some(function (port, index) { return isInput ? node.isInputConnected(index) : node.isOutputConnected(index) })
-    ports.forEach(function (port, index) {
-      var count = isInput ? node.getInputLinks(index).length : (port.links || []).length
-      var item = this.addMenuItem(menu, (index + 1) + '. ' + (port.label || port.name) + ' (' + count + ')', function () { disconnect(index) })
-      item.disabled = count === 0
+    this.addMenuItem(menu, '< Back', function () { this.showPortMenu(x, y, { node: node, input: true, index: index }) }.bind(this))
+    this.addMenuHeading(menu, 'Data access')
+    Tree.accesses.forEach(function (access) {
+      var item = this.addMenuItem(menu, (access === (port.dataAccess || '') ? '● ' : '') + Tree.accessLabel(access), function () {
+        this.setInputDataOption(node, index, { access: access })
+      }.bind(this))
+      item.disabled = access === (port.dataAccess || '')
     }, this)
+    this.addMenuNote(menu, 'Item keeps one value, List a flat list, Tree the branch paths. The value is unchanged until applied.')
   }
-  GraphCanvas.prototype.showRuntimeMenu = function (x, y, node) {
+  GraphCanvas.prototype.showTreeOpMenu = function (x, y, node, index) {
+    var Tree = paramTree()
+    var port = node && node.inputs && node.inputs[index]
+    if (!Tree || !port) return
     var menu = this.createMenu(x, y)
-    this.addMenuItem(menu, '< Back', function () { this.showNodeMenu(x, y, node) }.bind(this))
-    var messages = node._runtimeMessages || {}
-    var sections = [
-      { title: 'Request Error', values: node._executionError ? [node._executionError] : [] },
-      { title: 'Errors', values: messages.errors || [] },
-      { title: 'Warnings', values: messages.warnings || [] },
-      { title: 'Remarks', values: messages.remarks || [] }
-    ]
-    var content = document.createElement('div')
-    content.style.cssText = 'padding:8px 12px;max-width:420px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;'
-    content.setAttribute('role', 'status')
-    var state = 'State: ' + (node._executionState || 'idle')
-    content.textContent = state + '\n\n' + (sections.filter(function (section) { return section.values.length }).map(function (section) {
-      return section.title + '\n' + section.values.map(String).join('\n')
-    }).join('\n\n') || 'No runtime messages.')
-    menu.appendChild(content)
-    this.scheduleMenuFit(menu)
+    this.addMenuItem(menu, '< Back', function () { this.showPortMenu(x, y, { node: node, input: true, index: index }) }.bind(this))
+    this.addMenuHeading(menu, 'Tree operation')
+    Tree.ops.forEach(function (op) {
+      var item = this.addMenuItem(menu, (op === (port.treeOp || '') ? '● ' : '') + Tree.opLabel(op), function () {
+        this.setInputDataOption(node, index, { op: op })
+      }.bind(this))
+      item.disabled = op === (port.treeOp || '')
+    }, this)
+    this.addMenuNote(menu, 'Flatten merges branches, Graft gives every item its own branch, Simplify removes shared indices.')
+  }
+  GraphCanvas.prototype.setInputPersistentData = function (node, index, value) {
+    var port = node && node.inputs && node.inputs[index]
+    if (!port || port.direction !== 'input') return false
+    var Cast = paramCast()
+    if (value === undefined) port.clearPersistentData()
+    else port.setPersistentData(Cast ? Cast.cloneValue(value) : value)
+    if (this.graph) {
+      this.graph.commitHistory('input-persistent-data', node)
+      this.graph.invalidateNode(node, { source: true, propagate: true, reason: 'input-persistent-data' })
+    }
+    this.setDirty()
+    return true
+  }
+  // Starts a scene pick or draw session from a menu entry and applies the result.
+  GraphCanvas.prototype.runParameterPick = function (options, mode) {
+    if (!options) return null
+    return Promise.resolve()
+      .then(function () { return options.request(mode) })
+      .then(function (result) {
+        if (!result || result.cancelled || !result.values || !result.values.length) return null
+        options.onPicked(result.values, { mode: mode })
+        return result.values
+      })
+      .catch(function (failure) {
+        if (options.onError) options.onError(failure)
+        return null
+      })
+  }
+  // Describes the scene-pick capability for a parameter type, so a value dialog
+  // can offer "Pick from Scene" / "Draw …" only when the host can serve it.
+  GraphCanvas.prototype.parameterPickOptions = function (type, options) {
+    var Pick = PandaUI.ParamPick || global.PandaUIParamPick
+    if (!Pick || !Pick.available()) return null
+    options = options || {}
+    return {
+      canPick: Pick.canPick(type),
+      canDraw: Pick.canDraw(type),
+      request: function (mode) { return Pick.request({ type: type, mode: mode, nodeId: options.nodeId }) },
+      onPicked: function (values, scope) {
+        if (typeof options.apply === 'function') options.apply(values, scope)
+        this.setDirty()
+      }.bind(this),
+      onError: function (failure) {
+        this.flashConnectionRefusal ? this.flashConnectionRefusal(failure && failure.message) : null
+        if (global.console) global.console.warn('Parameter pick failed:', failure && failure.message)
+      }.bind(this)
+    }
+  }
+  GraphCanvas.prototype.openInputValueDialog = function (node, index, mode) {
+    var port = node && node.inputs && node.inputs[index]
+    var Dialog = PandaUI.ParamDataDialog || global.PandaUIParamDataDialog
+    if (!port || !Dialog) return null
+    var Cast = paramCast()
+    var current = port.persistentData
+    if (mode === 'single' && current !== undefined) {
+      if (Array.isArray(current)) current = current[0]
+      else if (Cast && Cast.isTree(current)) current = current.datas && current.datas[0]
+    } else if (mode === 'list' && current !== undefined && !Array.isArray(current)) current = [current]
+    // Unset inputs start from the type's built-in default, like a Grasshopper parameter.
+    if (current === undefined && Cast) current = Cast.defaultValue(port.type)
+    var typeLabel = Cast ? Cast.label(port.type) : String(port.type || 'Value')
+    var title = mode === 'single' ? 'Set ' + typeLabel : mode === 'list' ? 'Set Multiple ' + (Cast ? Cast.pluralLabel(port.type) : typeLabel) : 'Manage ' + typeLabel + ' Collection'
+    return Dialog.open({
+      title: title,
+      type: port.type,
+      value: current,
+      mode: mode,
+      color: this.portTypeColor(port.type),
+      persistent: current !== undefined,
+      hint: 'Stored on "' + (port.name || 'input') + '" and used while this input is disconnected.',
+      pick: this.parameterPickOptions(port.type, {
+        nodeId: node && node.id,
+        apply: function (values, scope) {
+          // A single pick sets the value; several become a list, like Grasshopper.
+          var value = values.length === 1 ? values[0] : values
+          if (scope && scope.mode === 'tree') value = values
+          this.setInputPersistentData(node, index, value)
+        }.bind(this)
+      }),
+      onCommit: function (value) { this.setInputPersistentData(node, index, value) }.bind(this),
+      onClear: function () { this.setInputPersistentData(node, index, undefined) }.bind(this)
+    })
+  }
+  GraphCanvas.prototype.openParameterNodeDialog = function (node, mode) {
+    var Dialog = PandaUI.ParamDataDialog || global.PandaUIParamDataDialog
+    if (!node || !Dialog) return null
+    var Cast = paramCast()
+    var current = node.properties.value
+    if (mode === 'single' && current !== undefined) {
+      if (Array.isArray(current)) current = current[0]
+      else if (Cast && Cast.isTree(current)) current = current.datas && current.datas[0]
+    } else if (mode === 'list' && current !== undefined && !Array.isArray(current)) current = [current]
+    var typeLabel = Cast ? Cast.label(node.parameterType) : String(node.parameterType || 'Value')
+    return Dialog.open({
+      title: mode === 'single' ? 'Set ' + typeLabel : mode === 'list' ? 'Set Multiple ' + (Cast ? Cast.pluralLabel(node.parameterType) : typeLabel) : 'Manage ' + typeLabel + ' Collection',
+      type: node.parameterType,
+      value: current,
+      mode: mode,
+      color: this.portTypeColor(node.parameterType),
+      persistent: node.properties.value !== undefined,
+      hint: 'Stored on this parameter node and output to the graph.',
+      pick: this.parameterPickOptions(node.parameterType, {
+        nodeId: node && node.id,
+        apply: function (values, scope) {
+          // A single pick sets the value; several become a list, like Grasshopper.
+          var value = values.length === 1 && (!scope || scope.mode !== 'tree') ? values[0] : values
+          node.setValue(value)
+          if (this.graph) this.graph.commitHistory('parameter-value', node)
+        }.bind(this)
+      }),
+      onCommit: function (value) {
+        node.setValue(value)
+        if (this.graph) this.graph.commitHistory('parameter-value', node)
+      }.bind(this),
+      onClear: function () {
+        node.setValue(null)
+        if (this.graph) this.graph.commitHistory('parameter-value', node)
+      }.bind(this)
+    })
+  }
+  GraphCanvas.prototype.createParameterFromPort = function (node, index, isInput) {
+    var ports = isInput ? node.inputs : node.outputs
+    var port = ports && ports[index]
+    if (!port) return null
+    var Cast = paramCast()
+    var value = port.persistentData
+    if (value === undefined) value = isInput ? node.getInputData(index) : port._data
+    var key = Cast ? Cast.nodeKey(port.type) : 'generic'
+    var parameterTypes = PandaUI.ParameterNodes && PandaUI.ParameterNodes.keys || []
+    var type = 'param/' + (parameterTypes.indexOf(key) === -1 ? 'generic' : key)
+    if (!PandaUI.nodeTypes[type]) return null
+    var created = PandaUI.createNode(type)
+    if (!created) return null
+    created.properties.value = value === undefined ? Cast ? Cast.defaultValue(key) : null : (Cast ? Cast.cloneValue(value) : value)
+    // The stored input value is copied, not moved: undoing the extraction must
+    // leave the original parameter intact.
+    var root = this
+    this.graph.batchChanges(function () {
+      var x = isInput
+        ? node.pos[0] - Math.max(200, created.size[0]) - 32
+        : node.pos[0] + this.nodeDisplayWidth(node) + 40
+      var y = node.pos[1] + (isInput ? 34 + index * 22 - 28 : 0)
+      created.pos = [x, y]
+      this.graph.add(created, { silent: true })
+      if (isInput) this.graph.connect(created, 0, node, index, { silent: true })
+      else this.graph.connect(node, index, created, 0, { silent: true })
+    }.bind(this), { label: isInput ? 'extract-parameter' : 'create-parameter' })
+    root.selectNode(created)
+    return created
   }
   GraphCanvas.prototype.showGroupMenu = function (x, y, group) {
     var menu = this.createMenu(x, y)
@@ -1320,8 +2186,47 @@
     this.addMenuItem(menu, 'Delete Group', function () { this.graph.removeGroup(group); if (this.selected_group === group) this.selected_group = null }.bind(this))
   }
   GraphCanvas.prototype.showLinkMenu = function (x, y, link) {
+    var source = this.graph.getNodeById(link.origin_id)
+    var target = this.graph.getNodeById(link.target_id)
+    var output = source && source.outputs[link.origin_slot]
+    var input = target && target.inputs[link.target_slot]
     var menu = this.createMenu(x, y)
+    this.addMenuHeading(menu, 'Connection')
+    this.addMenuNote(menu, (source ? source.title || source.type : '?') + ' · ' + (output ? output.name : '?') + '\n→ ' + (target ? target.title || target.type : '?') + ' · ' + (input ? input.name : '?'))
+    var Cast = paramCast()
+    if (output && input) {
+      var conversion = Cast ? Cast.describe(output.type, input.type) : ''
+      this.addMenuNote(menu, 'Conversion: ' + (conversion || 'Same type'))
+    }
+    this.addMenuSeparator(menu)
+    var insert = this.addMenuItem(menu, 'Insert Cast Node', function () { this.insertCastNode(link) }.bind(this))
+    insert.disabled = !(output && input) || (Cast ? !Cast.canCast(output.type, input.type) : false) || !PandaUI.nodeTypes['param/cast']
     this.addMenuItem(menu, 'Delete Connection', function () { this.graph.removeLink(link.id) }.bind(this))
+  }
+  GraphCanvas.prototype.insertCastNode = function (link) {
+    var source = this.graph.getNodeById(link.origin_id)
+    var target = this.graph.getNodeById(link.target_id)
+    var output = source && source.outputs[link.origin_slot]
+    var input = target && target.inputs[link.target_slot]
+    if (!source || !target || !output || !input) return null
+    var node = PandaUI.createNode('param/cast')
+    if (!node) return null
+    var Cast = paramCast()
+    node.properties.fromType = Cast ? Cast.parse(output.type).key : 'generic'
+    node.properties.toType = Cast ? Cast.parse(input.type).key : 'generic'
+    if (node.inputs[0]) node.inputs[0].type = node.properties.fromType
+    if (node.outputs[0]) node.outputs[0].type = node.properties.toType
+    var start = this.slotPosition(source, false, link.origin_slot)
+    var end = this.slotPosition(target, true, link.target_slot)
+    node.pos = [Math.min(start[0], end[0]) + Math.max(30, Math.abs(end[0] - start[0]) * 0.35), (start[1] + end[1]) / 2 - 28]
+    this.graph.batchChanges(function () {
+      this.graph.removeLink(link.id, { silent: true })
+      this.graph.add(node, { silent: true })
+      this.graph.connect(source, link.origin_slot, node, 0, { silent: true })
+      this.graph.connect(node, 0, target, link.target_slot, { silent: true })
+    }.bind(this), { label: 'insert-cast' })
+    this.selectNode(node)
+    return node
   }
   GraphCanvas.prototype.availableNodeTypes = function (includeHidden) {
     return Object.keys(PandaUI.nodeTypes).sort().filter(function (type) {
@@ -1336,24 +2241,26 @@
   // Presentation paths only. Registered type strings remain serialization keys.
   var nodeMenuRoots = ['Panels', 'Parameters', 'Data', 'Math', 'Geometry', 'Transform', 'Display', 'Render', 'Robotics', 'Scripting', 'AI', 'Extensions']
   var nodeMenuAliases = {
-    panels: ['Panels'], params: ['Parameters'], parameters: ['Parameters'],
+    panels: ['Panels'], params: ['Parameters'], parameters: ['Parameters'], param: ['Parameters'],
     input: ['Parameters', 'Input'], widget: ['Parameters', 'Input'],
     basic: ['Data', 'Basic'], convert: ['Data', 'Conversion'], list: ['Data', 'Lists'],
     sets: ['Data', 'Sets'], string: ['Data', 'Text'], pandaui: ['Data', 'Trees'], data: ['Data'],
     math: ['Math'], maths: ['Math'], math3d: ['Math', '3D'], logic: ['Math', 'Logic'],
-    geometry: ['Geometry', 'Utilities'], curve: ['Geometry', 'Curves'], surface: ['Geometry', 'Surfaces'],
+    annotations: ['Geometry', 'Annotation'], geometry: ['Geometry', 'Utilities'], curve: ['Geometry', 'Curve'], surface: ['Geometry', 'Surfaces'],
     mesh: ['Geometry', 'Meshes'], vector: ['Geometry', 'Vectors'], intersect: ['Geometry', 'Intersection'],
-    mnurbs: ['Geometry', 'SubD'], transform: ['Transform'], display: ['Display'], render: ['Render'],
-    robot: ['Robotics'], robotics: ['Robotics'], 'kuka|prc': ['Robotics', 'KUKA prc'],
+    mnurbs: ['Geometry', 'PNurbs'], transform: ['Transform'], display: ['Display'], render: ['Render'],
+    robot: ['Robotics'], robotics: ['Robotics'], roboarm: ['Robotics', 'RoboArm'], 'kuka|prc': ['Robotics', 'RoboArm'],
     wb: ['Geometry', 'Meshes', 'WeaverBird'], graph: ['Scripting', 'Graph'], events: ['Scripting', 'Events'],
     mantis: ['Scripting', 'Mantis'], scripting: ['Scripting'], ai: ['AI'], extensions: ['Extensions']
   }
   var wasmMenuAliases = {
-    nodecurvec: ['Geometry', 'Curves'], nodepointc: ['Geometry', 'Points'],
+    nodecurvec: ['Geometry', 'Curve'], nodepointc: ['Geometry', 'Points'],
     nodemeshc: ['Geometry', 'Meshes'], nodesurfacec: ['Geometry', 'Surfaces'],
-    nodemathc: ['Math'], nodexformc: ['Transform'], nodetrianglec: ['Geometry', 'Triangulation']
+    nodesurfacesubc: ['Geometry', 'SurfaceSub'],
+    nodemathc: ['Math'], nodexformc: ['Transform'], nodetrianglec: ['Geometry', 'Triangulation'],
+    kukanodec: ['Robotics', 'RoboArm']
   }
-  var nodeMenuAcronyms = Object.assign(Object.create(null), { ai: 'AI', ui: 'UI', uv: 'UV', rgb: 'RGB', rgba: 'RGBA', xyz: 'XYZ', xy: 'XY', xz: 'XZ', yz: 'YZ', '3d': '3D', '2d': '2D', subd: 'SubD', nurbs: 'NURBS', wasm: 'WASM' })
+  var nodeMenuAcronyms = Object.assign(Object.create(null), { ai: 'AI', ui: 'UI', uv: 'UV', rgb: 'RGB', rgba: 'RGBA', xyz: 'XYZ', xy: 'XY', xz: 'XZ', yz: 'YZ', '3d': '3D', '2d': '2D', subd: 'PNurbs', pnurbs: 'PNurbs', nurbs: 'NURBS', wasm: 'WASM' })
   function nodeCategoryLabel (value) {
     if (nodeMenuAcronyms[String(value).toLowerCase()]) return nodeMenuAcronyms[String(value).toLowerCase()]
     return String(value).replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[_-]+/g, ' ').trim().split(/\s+/).map(function (word) {
@@ -1368,8 +2275,11 @@
     var prefix
     if (first === 'wasm') {
       var packageName = parts.shift() || 'Other'
+      if (packageName.toLowerCase() === 'nodexformc' && /^(pnurbs|subd)$/i.test(parts[0])) {
+        return ['Geometry', 'PNurbs'].concat(parts.slice(1).filter(Boolean).map(nodeCategoryLabel))
+      }
       prefix = Object.prototype.hasOwnProperty.call(wasmMenuAliases, packageName.toLowerCase()) ? wasmMenuAliases[packageName.toLowerCase()] : null
-      prefix = prefix ? prefix.concat('WASM') : ['Extensions', 'WASM', nodeCategoryLabel(packageName)]
+      prefix = prefix || ['Extensions', nodeCategoryLabel(packageName)]
     } else if (first === 'nodec') {
       // Current NodeC/Edit nodes are control-point tools; keep future modules visible.
       if (String(parts[0]).toLowerCase() === 'edit') { parts.shift(); prefix = ['Geometry', 'Control Points'] }
@@ -1379,11 +2289,16 @@
     }
     return prefix.concat(parts.filter(Boolean).map(nodeCategoryLabel))
   }
+  GraphCanvas.originalCommandNames = {
+    'WASM/NodeXformC/PNurbs/a574d42f-b2c6-5190-888b-db6ced4e5ee2': 'tsknife',
+    'WASM/NodeXformC/PNurbs/b1b26a5c-719b-4337-8780-d7baafa4ad06': 'tsquadball',
+    'WASM/NodeXformC/PNurbs/e3b34a19-76db-4c46-815d-0d46bc32d855': 'tsmakeuniform'
+  }
   GraphCanvas.prototype.nodeMenuLabel = function (type) {
     var ctor = PandaUI.nodeTypes[type]
     var definition = ctor && ctor.pandauiDefinition || {}
     var label = ctor && ctor.title || type.split('/').pop()
-    if (definition.execution === 'wasm-package' && definition.metadata && definition.metadata.frontendImplementation && definition.metadata.frontendImplementation.status === 'placeholder') label += ' · Pending'
+    if (definition.execution === 'wasm-package' && definition.metadata && definition.metadata.frontendImplementation && ['placeholder', 'unavailable'].includes(definition.metadata.frontendImplementation.status)) label += ' \u00b7 Unavailable'
     return label
   }
   GraphCanvas.prototype.addNodeAt = function (type, graphPoint, connection) {
@@ -1413,26 +2328,126 @@
     this.scheduleMenuFit(menu)
     var title = document.createElement('div')
     title.className = 'pandaui-node-menu__title'
-    title.textContent = categoryPath.length ? 'Add Node / ' + categoryPath.join(' / ') : (connection ? 'Add Node to Connection' : 'Add Node')
+    var Cast = paramCast()
+    var connectionLabel = connection && connection.type
+      ? (Cast ? Cast.label(connection.type) : String(connection.type))
+      : ''
+    title.textContent = categoryPath.length
+      ? 'Add Node / ' + categoryPath.join(' / ')
+      : (connection ? 'Add Node to ' + connectionLabel + ' Connection' : 'Add Node')
     menu.appendChild(title)
 
     var list = document.createElement('div')
     list.className = 'pandaui-node-menu__list'
     menu.appendChild(list)
 
+    // A dangling wire opens a FLAT list of node types, never a folder tree.
+    //
+    // Two reasons. The candidate set is already small - a Curve wire narrows the catalogue
+    // from 96 types to 27 - so a category level would cost a click to reach a handful of
+    // entries. And a wire implies one question: which node takes this value? Making the
+    // user walk Geometry > Curves to answer it is the long way round.
+    //
+    // The category is still visible as a dim suffix on each row, so the entries keep their
+    // context without becoming folders. Browsing without a wire keeps the category tree,
+    // which is right there: the whole catalogue would be an unusable flat list.
+    if (connection) {
+      var offered = this.connectionNodeTypes(connection)
+      // Search field above the candidate list.
+      //
+      // The rows are ranked by match quality (see connectionNodeTypes) rather than sorted
+      // alphabetically, and each label carries a dim "Category / Sub" suffix, so finding one
+      // entry by eye means reading the whole list. A wire is also drawn while the menu is open,
+      // which keeps the pointer busy. Typing narrows the list instead.
+      //
+      // Only shown when there is something to search: an empty list already explains itself
+      // with the note below, and a search box over nothing would just be another dead control.
+      var search = null
+      if (offered.length) {
+        search = document.createElement('input')
+        search.type = 'search'
+        search.className = 'pandaui-node-menu__search'
+        search.placeholder = 'Search ' + offered.length + ' node' + (offered.length === 1 ? '' : 's')
+        search.setAttribute('aria-label', 'Search nodes that accept this connection')
+        search.autocomplete = 'off'
+        menu.insertBefore(search, list)
+      }
+
+      // connectionNodeTypes() already ranked the entries (matching parameter node first,
+      // then exact port matches); re-sorting would throw that away, so filtering preserves
+      // the incoming order.
+      var renderConnectionList = function (query) {
+        var needle = String(query == null ? '' : query).trim().toLowerCase()
+        var matches = offered.filter(function (type) {
+          if (!needle) return true
+          var nodeType = PandaUI.nodeTypes[type] || {}
+          return GraphCanvas.originalCommandNames?.[type]?.includes(needle) || type.toLowerCase().indexOf(needle) >= 0 ||
+            String(nodeType.title || '').toLowerCase().indexOf(needle) >= 0 ||
+            String(nodeType.desc || '').toLowerCase().indexOf(needle) >= 0 ||
+            this.nodeMenuPath(type).join(' / ').toLowerCase().indexOf(needle) >= 0
+        }, this)
+        list.innerHTML = ''
+        if (!matches.length) {
+          // "Nothing fits" is a real answer rather than a blank panel, so say which side the
+          // wire needs instead of showing an empty menu.
+          if (!offered.length) {
+            this.addMenuNote(list, 'No node accepts ' + connectionLabel + ' on its ' +
+              (connection.direction === 'input' ? 'output' : 'input') + '.')
+          } else {
+            this.addMenuNote(list, 'No matching node. ' + offered.length + ' accept ' + connectionLabel + '.')
+          }
+          return matches
+        }
+        matches.forEach(function (type) {
+          var path = this.nodeMenuPath(type).join(' / ')
+          var label = this.nodeMenuLabel(type) + (path ? '  \u00b7  ' + path : '')
+          var nodeItem = this.addMenuItem(list, label, function () {
+            this.addNodeAt(type, graphPoint, connection)
+          }.bind(this))
+          nodeItem.title = (PandaUI.nodeTypes[type].desc || '') + '\n' + type
+          this.styleNodeMenuItem(nodeItem, this.nodeMenuPath(type)[0])
+        }, this)
+        return matches
+      }.bind(this)
+
+      renderConnectionList('')
+      if (search) {
+        search.addEventListener('input', function () { renderConnectionList(search.value) })
+        // Enter takes the top match and Escape dismisses: a search box implies both, and without
+        // them the pointer would have to leave the field to act on the result.
+        search.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter') {
+            event.preventDefault()
+            var matches = renderConnectionList(search.value)
+            if (matches.length) {
+              this.closeMenu()
+              this.addNodeAt(matches[0], graphPoint, connection)
+            }
+          } else if (event.key === 'Escape') {
+            event.preventDefault()
+            event.stopPropagation()
+            this.closeMenu()
+          }
+        }.bind(this))
+        setTimeout(function () { search.focus() }, 0)
+      }
+      return
+    }
+
     if (categoryPath.length) {
-      this.addMenuItem(list, '← Back', function () {
+      this.addMenuItem(list, '\u2190 Back', function () {
         this.showAddNodeMenu(x, y, graphPoint, categoryPath.slice(0, -1), connection)
       }.bind(this))
-    } else if (!connection) {
+    } else {
       if (Object.keys(this.selected_nodes).length > 1) this.addMenuItem(list, 'Group Selected Nodes', function () { this.groupSelection() }.bind(this))
-      this.addMenuItem(list, '＋ Group', function () { this.addGroupAt(graphPoint) }.bind(this))
+      this.addMenuItem(list, '\uff0b Group', function () { this.addGroupAt(graphPoint) }.bind(this))
       if (GraphCanvas.clipboard && GraphCanvas.clipboard.nodes && GraphCanvas.clipboard.nodes.length) this.addMenuItem(list, 'Paste', function () { this.pasteSelection(graphPoint) }.bind(this))
     }
 
+    var candidateTypes = this.availableNodeTypes()
     var categories = new Set()
     var directTypes = []
-    this.availableNodeTypes().forEach(function (type) {
+    candidateTypes.forEach(function (type) {
       var parts = this.nodeMenuPath(type)
       var matches = categoryPath.every(function (part, index) { return parts[index] === part })
       if (!matches) return
@@ -1440,11 +2455,15 @@
       else directTypes.push(type)
     }, this)
 
+    if (!categories.size && !directTypes.length) {
+      this.addMenuNote(list, 'No nodes are registered here.')
+    }
+
     Array.from(categories).sort(function (left, right) {
       if (!categoryPath.length) return nodeMenuRoots.indexOf(left) - nodeMenuRoots.indexOf(right)
       return left.localeCompare(right)
     }).forEach(function (category) {
-      var categoryItem = this.addMenuItem(list, category + ' ›', function () {
+      var categoryItem = this.addMenuItem(list, category + ' \u203a', function () {
         this.showAddNodeMenu(x, y, graphPoint, categoryPath.concat(category), connection)
       }.bind(this))
       this.styleNodeMenuItem(categoryItem, categoryPath.concat(category)[0])
@@ -1470,7 +2489,7 @@
       var query = search.value.trim().toLowerCase()
       this.availableNodeTypes(true).filter(function (type) {
         var ctor = PandaUI.nodeTypes[type]
-        return !query || type.toLowerCase().indexOf(query) >= 0 || String(ctor.title || '').toLowerCase().indexOf(query) >= 0 || this.nodeMenuPath(type).join(' / ').toLowerCase().indexOf(query) >= 0
+        return !query || GraphCanvas.originalCommandNames[type]?.includes(query) || type.toLowerCase().includes(query) || String(ctor.title || '').toLowerCase().includes(query) || this.nodeMenuPath(type).join(' / ').toLowerCase().includes(query)
       }, this).slice(0, 120).forEach(function (type) {
         var item = this.addMenuItem(list, this.nodeMenuLabel(type) + '  ·  ' + this.nodeMenuPath(type).join(' / '), function () { this.addNodeAt(type, graphPoint) }.bind(this))
         item.title = type

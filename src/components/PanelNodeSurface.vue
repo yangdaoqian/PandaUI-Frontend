@@ -34,6 +34,10 @@ export default {
 
 <style>
 .pandaui-panel.pandaui-panel-node {
+  --panel-ink: #000;
+  --panel-halo: rgba(255, 255, 255, 0.72);
+  --node-text-color: var(--panel-ink);
+  --node-title-color: var(--panel-ink);
   position: fixed;
   z-index: 1010;
   transform-origin: top left;
@@ -43,11 +47,19 @@ export default {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   color: var(--node-text-color, #eef2f4);
+  text-shadow: 0 0 2px var(--panel-halo);
   font-family: var(--node-font-family, Arial);
   font-size: var(--node-font-size, 12px);
   border-radius: 4px;
   pointer-events: auto;
 }
+:root[data-panel-ink="light"] .pandaui-panel.pandaui-panel-node {
+  --panel-ink: #fff;
+  --panel-halo: rgba(0, 0, 0, 0.8);
+}
+.pandaui-panel-node .pandaui-panel__toolbar,
+.pandaui-panel-node .q-toggle__label,
+.pandaui-panel-node .q-btn--flat:not([class*="text-"]) { color: var(--panel-ink) !important; }
 .pandaui-panel-node .pandaui-panel__toolbar {
   background: transparent !important;
   box-shadow: none !important;

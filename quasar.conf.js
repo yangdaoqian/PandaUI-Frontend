@@ -107,6 +107,10 @@ module.exports = function (ctx) {
     devServer: {
       https: false,
       port: 9000,
+      setupMiddlewares (middlewares, server) {
+        server.app.use('/ai-gateway', require('./scripts/pixmoving-gateway'))
+        return middlewares
+      },
       open: true, // opens browser window automatically
       proxy: {
           '/api': backendDevProxy()

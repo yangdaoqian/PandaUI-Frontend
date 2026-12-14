@@ -7,6 +7,7 @@
     this.nodes = new Map()
     this.links = new Map()
     this.lastNodeId = 0
+    this.previewOwnerSerial = 0
     this.lastLinkId = 0
     this.canvases = new Set()
     this.events = new kernel.DocumentEventBus(this)
@@ -17,6 +18,12 @@
     this._flushPromise = null
     this._solutionPromise = null
     this._solutionRequested = false
+    this._sliderSteps = []
+    this._activeInteractionSteps = []
+    this._interactionDue = 0
+    this._lastInteractionStarted = 0
+    this._solutionWake = null
+    this._interactionDepth = 0
     this._batchDepth = 0
     this.history = new kernel.CommandHistory(this)
     this.revision = 0
@@ -67,6 +74,7 @@
     if (node.id == null) node.id = ++this.lastNodeId
     this.lastNodeId = Math.max(this.lastNodeId, Number(node.id) || 0)
     node.graph = this
+    node._previewOwnerSerial = ++this.previewOwnerSerial
     this._nodes.push(node)
     this.nodes.set(String(node.id), node)
     this.dependencyGraph.invalidate()
@@ -87,6 +95,7 @@
     }, this)
     var index = this._nodes.indexOf(node)
     if (index >= 0) this._nodes.splice(index, 1)
+    this.scheduler.discardNodePreviews(node, true)
     this.nodes.delete(String(node.id))
     this._dirty.delete(String(node.id))
     this.dependencyGraph.invalidate()
@@ -176,6 +185,11 @@
       links: Array.from(this.links.values()).map(function (link) { return Object.assign({}, link) })
     }
   }
+  function normalizeNodeType (type) {
+    var legacyType = String(type || '')
+    if (legacyType === 'Panels/Files' || legacyType === 'Panels/File' || legacyType === 'Panels/Document Manager') return 'Panels/Document'
+    return legacyType
+  }
   GraphDocument.prototype.configure = function (data, options) {
     data = data || {}
     options = options || {}
@@ -185,15 +199,16 @@
       this.lastNodeId = Number(data.lastNodeId || data.last_node_id || 0)
       this.lastLinkId = Number(data.lastLinkId || data.last_link_id || 0)
       ;(data.nodes || []).forEach(function (saved) {
-        var node = PandaUI.nodeTypes[saved.type]
-          ? PandaUI.createNode(saved.type, saved.title)
-          : PandaUI.createMissingNode(saved.type, saved.title)
+        var nodeType = normalizeNodeType(saved.type)
+        var node = PandaUI.nodeTypes[nodeType]
+          ? PandaUI.createNode(nodeType, saved.title)
+          : PandaUI.createMissingNode(nodeType, saved.title)
         if (!node) return
         node.id = saved.id
         node.configure(saved)
-        if (!PandaUI.nodeTypes[saved.type]) {
-          node.type = String(saved.type || '')
-          node.missingType = node.type
+        if (!PandaUI.nodeTypes[nodeType]) {
+          node.type = nodeType
+          node.missingType = nodeType
           node._isMissingNode = true
           node.title = saved.title || 'Missing Node'
           node.boxcolor = '#b65c45'
@@ -203,8 +218,13 @@
       var links = Array.isArray(data.links) ? data.links : Object.keys(data.links || {}).map(function (key) { return data.links[key] })
       links.forEach(function (saved) {
         if (Array.isArray(saved)) saved = { id: saved[0], origin_id: saved[1], origin_slot: saved[2], target_id: saved[3], target_slot: saved[4], type: saved[5] }
-        this.connect(this.getNodeById(saved.origin_id), saved.origin_slot, this.getNodeById(saved.target_id), saved.target_slot, { id: saved.id, silent: true, append: true })
+        var source = this.getNodeById(saved.origin_id); var target = this.getNodeById(saved.target_id)
+        var origin = source && source._restoredOutputSlotMap ? source._restoredOutputSlotMap[saved.origin_slot] : saved.origin_slot
+        var destination = target && target._restoredInputSlotMap ? target._restoredInputSlotMap[saved.target_slot] : saved.target_slot
+        if (origin == null || destination == null) return
+        this.connect(source, origin, target, destination, { id: saved.id, silent: true, append: true })
       }, this)
+      this._nodes.forEach(function (node) { delete node._restoredInputSlotMap; delete node._restoredOutputSlotMap })
     } finally {
       this._restoring = false
     }
@@ -230,6 +250,10 @@
   GraphDocument.prototype.setStepMode = function (enabled) { this.stepMode = enabled !== false; if (this.stepMode) this.requestSolution(); return this.stepMode }
   GraphDocument.prototype.invalidateNode = function (node, options) {
     if (!node) return this
+    if ((!options || options.schedule !== false) && (this._interactionDepth || options && /^(widget(?:-|$)|node-drag$)/.test(options.reason || ''))) {
+      this.enqueueInteraction(node)
+      return this
+    }
     this._dirty.add(String(node.id))
     if (options && options.propagate) {
       var queue = [node]
@@ -255,22 +279,30 @@
   GraphDocument.prototype.executeNode = async function (node, token) {
     if (!node || node.graph !== this || token !== this._solutionToken || typeof node.onExecute !== 'function') return
     var refresh = {
-      snapshots: node.outputs.map(function (output) { return { data: output._data, rawValue: output.rawValue } }),
+      token: token,
+      snapshots: node.outputs.map(function (output) { return { data: output._data, rawValue: output.rawValue, revision: output._dataRevision } }),
+      rollback: function () {
+        node.outputs.forEach(function (output, index) {
+          var previous = refresh.snapshots[index]
+          if (!previous) return
+          output._data = previous.data
+          output.rawValue = previous.rawValue
+          output._dataRevision = previous.revision
+        })
+      },
+      previews: new Map(),
       updated: new Set()
     }
     node._outputRefreshTransaction = refresh
     if (typeof node.setExecutionState === 'function') node.setExecutionState('running')
     else { node._executionState = 'running'; node._executionError = null }
     node._executionCancellationRequested = false
-    if (typeof this.onBeforeNodeSolution === 'function') this.onBeforeNodeSolution(node)
     var context = node.createExecutionContext({ solutionToken: token })
     try {
-      await node.onExecute()
+      if (typeof this.onBeforeNodeSolution === 'function') this.onBeforeNodeSolution(node)
+      if (!context.signal.aborted && token === this._solutionToken) await node.onExecute()
       if (context.signal.aborted || token !== this._solutionToken) {
-        node.outputs.forEach(function (output, index) {
-          output._data = refresh.snapshots[index].data
-          output.rawValue = refresh.snapshots[index].rawValue
-        })
+        refresh.rollback()
         if (typeof node.setExecutionState === 'function') node.setExecutionState('ready')
         else node._executionState = 'ready'
         return
@@ -299,6 +331,7 @@
           input.drawPreviewWire()
         }
       })
+      this.scheduler.commitPreviews(node, refresh.previews)
       if (node._executionState === 'running') {
         var messages = node._runtimeMessages || {}
         var hasErrors = Array.isArray(messages.errors) && messages.errors.length > 0
@@ -308,16 +341,15 @@
       }
       if (typeof this.onAfterNodeSolution === 'function') this.onAfterNodeSolution(node)
     } catch (error) {
-      node.outputs.forEach(function (output, index) {
-        output._data = refresh.snapshots[index].data
-        output.rawValue = refresh.snapshots[index].rawValue
-      })
+      refresh.rollback()
       if (context.signal.aborted || token !== this._solutionToken || error && error.name === 'AbortError') {
         if (typeof node.setExecutionState === 'function') node.setExecutionState('ready')
         else { node._executionState = 'ready'; node._executionError = null }
-      } else if (typeof node.setExecutionState === 'function') node.setExecutionState('error', error)
-      else { node._executionState = 'error'; node._executionError = error.message || String(error) }
-      if (typeof this.onNodeSolutionError === 'function') this.onNodeSolutionError(node, error)
+      } else {
+        if (typeof node.setExecutionState === 'function') node.setExecutionState('error', error)
+        else { node._executionState = 'error'; node._executionError = error.message || String(error) }
+        if (typeof this.onNodeSolutionError === 'function') this.onNodeSolutionError(node, error)
+      }
     } finally {
       if (node._outputRefreshTransaction === refresh) node._outputRefreshTransaction = null
       node.clearExecutionContext(context)

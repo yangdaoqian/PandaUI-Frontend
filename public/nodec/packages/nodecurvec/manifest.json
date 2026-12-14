@@ -1,19 +1,58 @@
 {
   "schemaVersion": 1,
-  "abiVersion": 1,
+  "abiVersion": 2,
   "id": "nodecurvec",
   "name": "NodeCurveC",
-  "version": "0.1.0",
-  "stage": "registration-only",
+  "version": "0.3.0",
+  "stage": "hybrid",
   "module": "NodeCurveC.wasm",
   "nodes": [
+    {
+      "id": "0991ac99-6a0b-47a9-b07d-dd510ca57f0f",
+      "name": "Curve | Self",
+      "nickname": "CX",
+      "description": "Solve all self intersection events for a curve.",
+      "category": "Curve",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Curve",
+          "nickname": "C",
+          "description": "Curve for self-intersections",
+          "type": "curve",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Points",
+          "nickname": "P",
+          "description": "Intersection events",
+          "type": "point",
+          "access": "list"
+        },
+        {
+          "name": "Params",
+          "nickname": "t",
+          "description": "Parameters on curve",
+          "type": "number",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "0991ac99-6a0b-47a9-b07d-dd510ca57f0f"
+      }
+    },
     {
       "id": "0a80e903-e15b-4992-9675-19b2c488e853",
       "name": "Circle Fit [OBSOLETE]",
       "nickname": "CFit",
       "description": "Create tangent circles",
       "category": "Curve",
-      "status": "pending",
+      "status": "unavailable",
       "inputs": [
         {
           "name": "Circle A",
@@ -52,7 +91,8 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "unavailableReason": "Removed from the current NodeCurveC registry; retained for saved-graph compatibility."
     },
     {
       "id": "0b04e8b9-00d7-47a7-95c3-0d51e654fe88",
@@ -60,7 +100,7 @@
       "nickname": "InCurves",
       "description": "Test a point for multiple closed curve containment.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Point",
@@ -99,7 +139,13 @@
           "type": "point",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "0b04e8b9-00d7-47a7-95c3-0d51e654fe88"
+      }
     },
     {
       "id": "0ca0a214-396c-44ea-b22f-d3a1757c32d6",
@@ -107,7 +153,8 @@
       "nickname": "Rectangle",
       "description": "Create a rectangle on a plane",
       "category": "Curve",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeCurveC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Plane",
@@ -161,7 +208,7 @@
       "nickname": "CLX",
       "description": "Solve intersection events for a curve and a line.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -200,7 +247,13 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "0e3173b6-91c6-4845-a748-e45d4fdbc262"
+      }
     },
     {
       "id": "11bbd48b-bb0a-4f1b-8167-fa297590390d",
@@ -208,7 +261,7 @@
       "nickname": "End",
       "description": "Extract the end points of a curve.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -233,7 +286,13 @@
           "type": "point",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "11bbd48b-bb0a-4f1b-8167-fa297590390d"
+      }
     },
     {
       "id": "139619d2-8b18-47b6-b3b9-bf4fec0d6eb1",
@@ -241,7 +300,7 @@
       "nickname": "TweenCrv",
       "description": "Tween between two curves.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve A",
@@ -262,7 +321,8 @@
           "nickname": "F",
           "description": "Tween factor (0.0=Curve A, 1.0=Curve B",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "0.5"
         }
       ],
       "outputs": [
@@ -273,7 +333,13 @@
           "type": "curve",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "139619d2-8b18-47b6-b3b9-bf4fec0d6eb1"
+      }
     },
     {
       "id": "14cf43b6-5eb9-460f-899c-bdece732213a",
@@ -281,7 +347,7 @@
       "nickname": "BlendCPt",
       "description": "Create a blend curve between two curves that intersects a point.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve A",
@@ -309,7 +375,8 @@
           "nickname": "C",
           "description": "Continuity of blend (1=tangency, 2=curvature)",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "2"
         }
       ],
       "outputs": [
@@ -320,7 +387,13 @@
           "type": "curve",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "14cf43b6-5eb9-460f-899c-bdece732213a"
+      }
     },
     {
       "id": "164d0429-e5f5-4292-aa80-3f88d43cdac2",
@@ -328,7 +401,7 @@
       "nickname": "Eval",
       "description": "Evaluate a curve at the specified parameter.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "unavailable",
       "inputs": [
         {
           "name": "Curve",
@@ -360,7 +433,8 @@
           "type": "vector",
           "access": "item"
         }
-      ]
+      ],
+      "unavailableReason": "Removed from the current NodeCurveC registry; retained for saved-graph compatibility."
     },
     {
       "id": "188edd02-14a9-4828-a521-34995b0d1e4a",
@@ -368,7 +442,7 @@
       "nickname": "LenD",
       "description": "Measure the length of a curve subdomain.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -393,7 +467,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "188edd02-14a9-4828-a521-34995b0d1e4a"
+      }
     },
     {
       "id": "1a38d325-98de-455c-93f1-bca431bc1243",
@@ -401,7 +481,7 @@
       "nickname": "Offset",
       "description": "Offset a curve with a specified distance.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -415,14 +495,24 @@
           "nickname": "D",
           "description": "Offset distance",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1.0"
         },
         {
           "name": "Plane",
           "nickname": "P",
           "description": "Plane for offset operation",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Corners",
+          "nickname": "C",
+          "description": "None = 0, Sharp = 1, Round = 2, Smooth = 3, Chamfer = 4",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "1"
         }
       ],
       "outputs": [
@@ -433,7 +523,13 @@
           "type": "curve",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "1a38d325-98de-455c-93f1-bca431bc1243"
+      }
     },
     {
       "id": "1f798a28-9de6-47b5-8201-cac57256b777",
@@ -441,7 +537,7 @@
       "nickname": "FLine",
       "description": "Fit a line to a collection of points.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Points",
@@ -459,7 +555,13 @@
           "type": "line",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "1f798a28-9de6-47b5-8201-cac57256b777"
+      }
     },
     {
       "id": "1f8e1ff7-8278-4421-b39d-350e71d85d37",
@@ -467,7 +569,7 @@
       "nickname": "NurbCrv",
       "description": "Construct a nurbs curve from control points, weights and knots.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Points",
@@ -481,7 +583,8 @@
           "nickname": "W",
           "description": "Optional control point weights",
           "type": "number",
-          "access": "list"
+          "access": "list",
+          "optional": true
         },
         {
           "name": "Knots",
@@ -513,7 +616,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "1f8e1ff7-8278-4421-b39d-350e71d85d37"
+      }
     },
     {
       "id": "21ca41ee-bc18-4ac8-ba20-713e7edf541e",
@@ -521,7 +630,8 @@
       "nickname": "Iso",
       "description": "Create {uv} isocurves on a surface.",
       "category": "Curve",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeCurveC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Surface",
@@ -561,7 +671,7 @@
       "nickname": "Flip",
       "description": "Flip a curve using an optional guide curve.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -575,7 +685,8 @@
           "nickname": "G",
           "description": "Optional guide curve",
           "type": "curve",
-          "access": "item"
+          "access": "item",
+          "optional": true
         }
       ],
       "outputs": [
@@ -593,7 +704,13 @@
           "type": "boolean",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "22990b1f-9be6-477c-ad89-f775cd347105"
+      }
     },
     {
       "id": "23862862-049a-40be-b558-2418aacbd916",
@@ -601,7 +718,7 @@
       "nickname": "DArc",
       "description": "Retrieve the base plane, radius and angle domain of an arc.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Arc",
@@ -633,7 +750,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "23862862-049a-40be-b558-2418aacbd916"
+      }
     },
     {
       "id": "26949c81-9b50-43b7-ac49-3203deb6eec7",
@@ -641,7 +764,7 @@
       "nickname": "Trim",
       "description": "Trim a curve with multiple regions.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -662,7 +785,8 @@
           "nickname": "P",
           "description": "Optional solution plane. If omitted the curve best-fit plane is used.",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "optional": true
         }
       ],
       "outputs": [
@@ -680,7 +804,13 @@
           "type": "curve",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "26949c81-9b50-43b7-ac49-3203deb6eec7"
+      }
     },
     {
       "id": "269eaa85-9997-4d77-a9ba-4c58cb45c9d3",
@@ -688,7 +818,7 @@
       "nickname": "Disc",
       "description": "Find all discontinuities along a curve.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -702,7 +832,8 @@
           "nickname": "L",
           "description": "Level of discontinuity to test for (1=C1, 2=C2, 3=Cinfinite)",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1"
         }
       ],
       "outputs": [
@@ -720,7 +851,13 @@
           "type": "number",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "269eaa85-9997-4d77-a9ba-4c58cb45c9d3"
+      }
     },
     {
       "id": "275671d4-3e87-40bd-8aff-8e6a5fdbb892",
@@ -728,7 +865,7 @@
       "nickname": "Cat",
       "description": "Create a catenary chain between two points.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Point A",
@@ -756,7 +893,8 @@
           "nickname": "G",
           "description": "Direction of gravity",
           "type": "vector",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Vector(-ON_3dVector::ZAxis)"
         }
       ],
       "outputs": [
@@ -767,7 +905,13 @@
           "type": "curve",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "275671d4-3e87-40bd-8aff-8e6a5fdbb892"
+      }
     },
     {
       "id": "282bf4eb-668a-4a2c-81af-2432ac863ddd",
@@ -775,7 +919,7 @@
       "nickname": "MatchCrv",
       "description": "Match two curves.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve A",
@@ -796,7 +940,8 @@
           "nickname": "C",
           "description": "Continuity of match (0=position, 1=tangency, 2=curvature)",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1"
         }
       ],
       "outputs": [
@@ -807,7 +952,13 @@
           "type": "curve",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "282bf4eb-668a-4a2c-81af-2432ac863ddd"
+      }
     },
     {
       "id": "28b1c4d4-ab1c-4309-accd-1b7a954ed948",
@@ -815,7 +966,7 @@
       "nickname": "InCircle",
       "description": "Create the incircle of a triangle.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Corner A",
@@ -861,7 +1012,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "28b1c4d4-ab1c-4309-accd-1b7a954ed948"
+      }
     },
     {
       "id": "2956d989-3599-476f-bc92-1d847aff98b6",
@@ -869,7 +1026,7 @@
       "nickname": "ToPoly",
       "description": "Convert a curve to a polyline.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -883,28 +1040,32 @@
           "nickname": "Td",
           "description": "Deviation tolerance",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "0.0"
         },
         {
           "name": "Tolerance (angle)",
           "nickname": "Ta",
           "description": "Angle tolerance in radians",
-          "type": "generic",
-          "access": "item"
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
         },
         {
           "name": "MinEdge",
           "nickname": "E-",
           "description": "Optional minimum allowed segment length",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "optional": true
         },
         {
           "name": "MaxEdge",
           "nickname": "E+",
           "description": "Optional maximum allowed segment length",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "optional": true
         }
       ],
       "outputs": [
@@ -922,7 +1083,52 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "2956d989-3599-476f-bc92-1d847aff98b6"
+      }
+    },
+    {
+      "id": "2ad2a4d4-3de1-42f6-a4b8-f71835f35710",
+      "name": "Shatter",
+      "nickname": "Shatter",
+      "description": "Shatter a curve into segments.",
+      "category": "Curve",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Curve",
+          "nickname": "C",
+          "description": "Curve to trim",
+          "type": "curve",
+          "access": "item"
+        },
+        {
+          "name": "Parameters",
+          "nickname": "t",
+          "description": "Parameters to split at",
+          "type": "number",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Segments",
+          "nickname": "S",
+          "description": "Shattered remains",
+          "type": "curve",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "2ad2a4d4-3de1-42f6-a4b8-f71835f35710"
+      }
     },
     {
       "id": "2b2a4145-3dff-41d4-a8de-1ea9d29eef33",
@@ -930,7 +1136,7 @@
       "nickname": "IntCrv",
       "description": "Create an interpolated curve through a set of points.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Vertices",
@@ -944,21 +1150,24 @@
           "nickname": "D",
           "description": "Curve degree",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "3"
         },
         {
           "name": "Periodic",
           "nickname": "P",
           "description": "Periodic curve",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "false"
         },
         {
           "name": "KnotStyle",
           "nickname": "K",
           "description": "Knot spacing (0=uniform, 1=chord, 2=sqrtchord)",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1"
         }
       ],
       "outputs": [
@@ -983,7 +1192,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "2b2a4145-3dff-41d4-a8de-1ea9d29eef33"
+      }
     },
     {
       "id": "2dc44b22-b1dd-460a-a704-6462d6e91096",
@@ -991,7 +1206,7 @@
       "nickname": "Crv CP",
       "description": "Find the closest point on a curve.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Point",
@@ -1030,7 +1245,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "2dc44b22-b1dd-460a-a704-6462d6e91096"
+      }
     },
     {
       "id": "2f407944-81c3-4062-a485-276454ec4b8c",
@@ -1038,7 +1259,7 @@
       "nickname": "Fillet",
       "description": "Fillet the sharp corners of a curve.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -1063,7 +1284,13 @@
           "type": "curve",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "2f407944-81c3-4062-a485-276454ec4b8c"
+      }
     },
     {
       "id": "3092caf0-7cf9-4885-bcc0-e635d878832a",
@@ -1071,7 +1298,7 @@
       "nickname": "Trim",
       "description": "Trim a curve with a region.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -1092,7 +1319,8 @@
           "nickname": "P",
           "description": "Optional solution plane. If omitted the curve best-fit plane is used.",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "optional": true
         }
       ],
       "outputs": [
@@ -1110,7 +1338,13 @@
           "type": "curve",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "3092caf0-7cf9-4885-bcc0-e635d878832a"
+      }
     },
     {
       "id": "30ce59ce-22a1-49ee-9e21-e6d16b3684a8",
@@ -1118,7 +1352,7 @@
       "nickname": "BzSpan",
       "description": "Construct a bezier span from endpoints and tangents.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Start point",
@@ -1171,7 +1405,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "30ce59ce-22a1-49ee-9e21-e6d16b3684a8"
+      }
     },
     {
       "id": "323f3245-af49-4489-8677-7a2c73664077",
@@ -1179,7 +1419,7 @@
       "nickname": "Cls",
       "description": "Test if a curve is closed or periodic.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -1204,7 +1444,13 @@
           "type": "boolean",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "323f3245-af49-4489-8677-7a2c73664077"
+      }
     },
     {
       "id": "33359c6d-984e-42f3-a869-0c3364ab33b6",
@@ -1212,7 +1458,7 @@
       "nickname": "M2D Perspective",
       "description": "Define a perspective view for a Make2D solution",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Camera",
@@ -1225,11 +1471,25 @@
           "name": "Frame",
           "nickname": "F",
           "description": "Projection framing.",
-          "type": "generic",
+          "type": "rectangle",
           "access": "item"
         }
       ],
-      "outputs": []
+      "outputs": [
+        {
+          "name": "View",
+          "nickname": "V",
+          "description": "Parallel view",
+          "type": "make2dview",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "33359c6d-984e-42f3-a869-0c3364ab33b6"
+      }
     },
     {
       "id": "342aa574-1327-4bc2-8daf-203da2a45676",
@@ -1237,7 +1497,7 @@
       "nickname": "FitLoft",
       "description": "Create a loft fitted through a set of curves.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curves",
@@ -1251,21 +1511,24 @@
           "nickname": "Nu",
           "description": "Number of points along curve direction",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "15"
         },
         {
           "name": "Degree U",
           "nickname": "Du",
           "description": "Degree along curve direction",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "5"
         },
         {
           "name": "Degree V",
           "nickname": "Dv",
           "description": "Degree perpendicular to curve direction",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "5"
         }
       ],
       "outputs": [
@@ -1276,7 +1539,59 @@
           "type": "surface",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "342aa574-1327-4bc2-8daf-203da2a45676"
+      }
+    },
+    {
+      "id": "3eba04bc-00e8-416d-b58f-a3dc8b3e22e2",
+      "name": "Trim with Brep",
+      "nickname": "Trim",
+      "description": "Trim a curve with a Brep.",
+      "category": "Curve",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Curve",
+          "nickname": "C",
+          "description": "Curve to trim",
+          "type": "curve",
+          "access": "item"
+        },
+        {
+          "name": "Brep",
+          "nickname": "B",
+          "description": "Brep to trim against",
+          "type": "brep",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Inside",
+          "nickname": "Ci",
+          "description": "Split curves inside the Brep",
+          "type": "curve",
+          "access": "list"
+        },
+        {
+          "name": "Outside",
+          "nickname": "Co",
+          "description": "Split curves outside the Brep",
+          "type": "curve",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "3eba04bc-00e8-416d-b58f-a3dc8b3e22e2"
+      }
     },
     {
       "id": "3edc4fbd-24c6-43de-aaa8-5bdf0704373d",
@@ -1284,7 +1599,7 @@
       "nickname": "Swing",
       "description": "Create a polycurve consisting of arcs defined by center points.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Centers",
@@ -1298,7 +1613,8 @@
           "nickname": "P",
           "description": "Optional plane for swing arc solution. If omitted, the best fit plane is used.",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "optional": true
         },
         {
           "name": "Radius",
@@ -1330,7 +1646,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "3edc4fbd-24c6-43de-aaa8-5bdf0704373d"
+      }
     },
     {
       "id": "3fc08088-d75d-43bc-83cc-7a654f156cb7",
@@ -1338,17 +1660,31 @@
       "nickname": "M2D Parallel",
       "description": "Define a parallel view for a Make2D solution",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Projection",
           "nickname": "P",
           "description": "View projection.",
-          "type": "generic",
+          "type": "rectangle",
           "access": "item"
         }
       ],
-      "outputs": []
+      "outputs": [
+        {
+          "name": "View",
+          "nickname": "V",
+          "description": "Parallel view",
+          "type": "make2dview",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "3fc08088-d75d-43bc-83cc-7a654f156cb7"
+      }
     },
     {
       "id": "424eb433-2b3a-4859-beaf-804d8af0afd7",
@@ -1356,7 +1692,7 @@
       "nickname": "CP",
       "description": "Extract the nurbs control points and knots of a curve.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -1388,7 +1724,13 @@
           "type": "number",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "424eb433-2b3a-4859-beaf-804d8af0afd7"
+      }
     },
     {
       "id": "429cbba9-55ee-4e84-98ea-876c44db879a",
@@ -1396,7 +1738,7 @@
       "nickname": "SubCrv",
       "description": "Construct a curve from the sub-domain of a base curve.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Base curve",
@@ -1421,7 +1763,13 @@
           "type": "curve",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "429cbba9-55ee-4e84-98ea-876c44db879a"
+      }
     },
     {
       "id": "42ad8dc1-b0c0-40df-91f5-2c46e589e6c2",
@@ -1429,7 +1777,7 @@
       "nickname": "Seam",
       "description": "Adjust the seam of a closed curve.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -1454,7 +1802,13 @@
           "type": "curve",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "42ad8dc1-b0c0-40df-91f5-2c46e589e6c2"
+      }
     },
     {
       "id": "46b5564d-d3eb-4bf1-ae16-15ed132cfd88",
@@ -1462,28 +1816,31 @@
       "nickname": "Ellipse",
       "description": "Create an ellipse defined by base plane and two radii.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Plane",
           "nickname": "P",
           "description": "Base plane of ellipse",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
         },
         {
           "name": "Radius 1",
           "nickname": "R1",
           "description": "Radius in {x} direction",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1.0"
         },
         {
           "name": "Radius 2",
           "nickname": "R2",
           "description": "Radius in {y} direction",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1.0"
         }
       ],
       "outputs": [
@@ -1508,7 +1865,13 @@
           "type": "point",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "46b5564d-d3eb-4bf1-ae16-15ed132cfd88"
+      }
     },
     {
       "id": "47886835-e3ff-4516-a3ed-1b419f055464",
@@ -1516,7 +1879,7 @@
       "nickname": "Circle",
       "description": "Create a circle defined by three points.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Point A",
@@ -1562,7 +1925,54 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "47886835-e3ff-4516-a3ed-1b419f055464"
+      }
+    },
+    {
+      "id": "4ac24770-e38b-4363-be38-551a3b134707",
+      "name": "Make2D Scene View",
+      "nickname": "M2D Scene",
+      "description": "Use the current or a captured PandaUI 3D scene view for Make2D",
+      "category": "Curve",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Name",
+          "nickname": "N",
+          "description": "Current, or the name of a captured 3D scene view.",
+          "type": "string",
+          "access": "item",
+          "defaultExpression": "\"Current\""
+        },
+        {
+          "name": "Clip",
+          "nickname": "C",
+          "description": "If true, the view will be clipped to the frustum.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "true"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "View",
+          "nickname": "V",
+          "description": "Parallel view",
+          "type": "make2dview",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "4ac24770-e38b-4363-be38-551a3b134707"
+      }
     },
     {
       "id": "4b87eb13-f87c-4ff1-ae0e-6c9f1f2aecbd",
@@ -1570,7 +1980,7 @@
       "nickname": "FilEdge",
       "description": "Fillet some edges of a brep.",
       "category": "FilletEdge",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Shape",
@@ -1584,28 +1994,32 @@
           "nickname": "B",
           "description": "Fillet blend type",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "0"
         },
         {
           "name": "Metric",
           "nickname": "M",
           "description": "Fillet metric type",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "0"
         },
         {
           "name": "Edges",
           "nickname": "E",
           "description": "Edge indices to fillet",
           "type": "integer",
-          "access": "list"
+          "access": "list",
+          "optional": true
         },
         {
           "name": "Radii",
           "nickname": "R",
           "description": "Fillet radii/measures per edge",
           "type": "number",
-          "access": "list"
+          "access": "list",
+          "optional": true
         }
       ],
       "outputs": [
@@ -1616,7 +2030,59 @@
           "type": "brep",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "4b87eb13-f87c-4ff1-ae0e-6c9f1f2aecbd"
+      }
+    },
+    {
+      "id": "4bdc2eb0-24ed-4c90-a27b-a32db069eaef",
+      "name": "Split with Brep",
+      "nickname": "Split",
+      "description": "Split a curve with a Brep.",
+      "category": "Curve",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Curve",
+          "nickname": "C",
+          "description": "Curve to split",
+          "type": "curve",
+          "access": "item"
+        },
+        {
+          "name": "Brep",
+          "nickname": "B",
+          "description": "Brep to split with",
+          "type": "brep",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Curve",
+          "nickname": "C",
+          "description": "Split curves",
+          "type": "curve",
+          "access": "list"
+        },
+        {
+          "name": "Points",
+          "nickname": "P",
+          "description": "Split points",
+          "type": "point",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "4bdc2eb0-24ed-4c90-a27b-a32db069eaef"
+      }
     },
     {
       "id": "4c4e56eb-2f04-43f9-95a3-cc46a14f495a",
@@ -1624,7 +2090,7 @@
       "nickname": "Ln",
       "description": "Create a line between two points.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Start Point",
@@ -1649,7 +2115,13 @@
           "type": "line",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "4c4e56eb-2f04-43f9-95a3-cc46a14f495a"
+      }
     },
     {
       "id": "4c619bc9-39fd-4717-82a6-1e07ea237bbe",
@@ -1657,7 +2129,7 @@
       "nickname": "Line",
       "description": "Create a line segment defined by start point, tangent and length.}",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Start",
@@ -1671,14 +2143,16 @@
           "nickname": "D",
           "description": "Line tangent (direction)",
           "type": "vector",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Vector(ON_3dVector::ZAxis)"
         },
         {
           "name": "Length",
           "nickname": "L",
           "description": "Line length",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1.0"
         }
       ],
       "outputs": [
@@ -1689,7 +2163,13 @@
           "type": "line",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "4c619bc9-39fd-4717-82a6-1e07ea237bbe"
+      }
     },
     {
       "id": "50b204ef-d3de-41bb-a006-02fba2d3f709",
@@ -1697,7 +2177,7 @@
       "nickname": "CircleTT",
       "description": "Create a circle tangent to two curves.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve A",
@@ -1729,7 +2209,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "50b204ef-d3de-41bb-a006-02fba2d3f709"
+      }
     },
     {
       "id": "510c4a63-b9bf-42e7-9d07-9d71290264da",
@@ -1737,7 +2223,7 @@
       "nickname": "Ln2Pl",
       "description": "Create a line between two planes.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Line",
@@ -1769,7 +2255,13 @@
           "type": "line",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "510c4a63-b9bf-42e7-9d07-9d71290264da"
+      }
     },
     {
       "id": "575660b1-8c79-4b8d-9222-7ab4a6ddb359",
@@ -1777,35 +2269,39 @@
       "nickname": "Rec 2Pt",
       "description": "Create a rectangle from a base plane and two points",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Plane",
           "nickname": "P",
           "description": "Rectangle base plane",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
         },
         {
           "name": "Point A",
           "nickname": "A",
           "description": "First corner point.",
           "type": "point",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Point(ON_3dPoint(0.0, 0.0, 0.0))"
         },
         {
           "name": "Point B",
           "nickname": "B",
           "description": "Second corner point.",
           "type": "point",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Point(ON_3dPoint(10.0, 5.0, 0.0))"
         },
         {
           "name": "Radius",
           "nickname": "R",
           "description": "Rectangle corner fillet radius",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "0.0"
         }
       ],
       "outputs": [
@@ -1823,7 +2319,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "575660b1-8c79-4b8d-9222-7ab4a6ddb359"
+      }
     },
     {
       "id": "5816ec9c-f170-4c59-ac44-364401ff84cd",
@@ -1831,7 +2333,7 @@
       "nickname": "Planar",
       "description": "Test a curve for planarity.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -1863,7 +2365,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "5816ec9c-f170-4c59-ac44-364401ff84cd"
+      }
     },
     {
       "id": "5909dbcb-4950-4ce4-9433-7cf9e62ee011",
@@ -1871,7 +2379,7 @@
       "nickname": "BlendC",
       "description": "Create a blend curve between two curves.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve A",
@@ -1892,21 +2400,24 @@
           "nickname": "Fa",
           "description": "Bulge factor at A",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1.0"
         },
         {
           "name": "Bulge B",
           "nickname": "Fb",
           "description": "Bulge factor at B",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1.0"
         },
         {
           "name": "Continuity",
           "nickname": "C",
           "description": "Continuity of blend (0=position, 1=tangency, 2=curvature)",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "2"
         }
       ],
       "outputs": [
@@ -1917,7 +2428,13 @@
           "type": "curve",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "5909dbcb-4950-4ce4-9433-7cf9e62ee011"
+      }
     },
     {
       "id": "59e94548-cefd-4774-b3de-48142fc783fb",
@@ -1925,7 +2442,7 @@
       "nickname": "PCen",
       "description": "Find the center point (average) for a polyline.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Polyline",
@@ -1957,7 +2474,59 @@
           "type": "point",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "59e94548-cefd-4774-b3de-48142fc783fb"
+      }
+    },
+    {
+      "id": "5b742537-9bcb-4f06-9613-866da5bf845e",
+      "name": "Split with Breps",
+      "nickname": "Split",
+      "description": "Split a curve with multiple Breps.",
+      "category": "Curve",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Curve",
+          "nickname": "C",
+          "description": "Curve to trim",
+          "type": "curve",
+          "access": "item"
+        },
+        {
+          "name": "Brep",
+          "nickname": "B",
+          "description": "Brep to trim against",
+          "type": "brep",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Curve",
+          "nickname": "C",
+          "description": "Split curves",
+          "type": "curve",
+          "access": "list"
+        },
+        {
+          "name": "Points",
+          "nickname": "P",
+          "description": "Split points",
+          "type": "point",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "5b742537-9bcb-4f06-9613-866da5bf845e"
+      }
     },
     {
       "id": "5c270622-ee80-45a4-b07a-bd8ffede92a2",
@@ -1965,7 +2534,7 @@
       "nickname": "CPLoft",
       "description": "Create a loft through curve control points.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curves",
@@ -1979,7 +2548,8 @@
           "nickname": "D",
           "description": "Degree perpendicular to curve direction",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "5"
         }
       ],
       "outputs": [
@@ -1990,7 +2560,13 @@
           "type": "surface",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "5c270622-ee80-45a4-b07a-bd8ffede92a2"
+      }
     },
     {
       "id": "5c5fbc42-3e1d-4081-9cf1-148d0b1d9610",
@@ -1998,7 +2574,7 @@
       "nickname": "SmoothPLine",
       "description": "Smooth the vertices of a polyline curve.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Polyline",
@@ -2012,14 +2588,16 @@
           "nickname": "S",
           "description": "Smoothing strength (0 = none, 1 = maximum)",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1.0"
         },
         {
           "name": "Times",
           "nickname": "T",
           "description": "Number of times to apply the smoothing operation",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1"
         }
       ],
       "outputs": [
@@ -2030,7 +2608,13 @@
           "type": "curve",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "5c5fbc42-3e1d-4081-9cf1-148d0b1d9610"
+      }
     },
     {
       "id": "62cc9684-6a39-422e-aefa-ed44643557b9",
@@ -2038,7 +2622,7 @@
       "nickname": "Ext",
       "description": "Extend a curve by a specified distance.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -2052,7 +2636,8 @@
           "nickname": "T",
           "description": "Type of extension (0=Line, 1=Arc, 2=Smooth)",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "0"
         },
         {
           "name": "Start",
@@ -2077,7 +2662,13 @@
           "type": "curve",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "62cc9684-6a39-422e-aefa-ed44643557b9"
+      }
     },
     {
       "id": "64ff9813-8fe8-4708-ac9f-61b825213e83",
@@ -2085,7 +2676,7 @@
       "nickname": "EdgesDir",
       "description": "Select brep edges based on edge direction",
       "category": "FilletEdge",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Brep",
@@ -2106,14 +2697,16 @@
           "nickname": "R",
           "description": "If true, angle test includes the reflex angle",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "true"
         },
         {
           "name": "Angle",
           "nickname": "A",
           "description": "Direction angle tolerance.",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "0.0"
         }
       ],
       "outputs": [
@@ -2138,7 +2731,13 @@
           "type": "string",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "64ff9813-8fe8-4708-ac9f-61b825213e83"
+      }
     },
     {
       "id": "66d2a68e-2f1d-43d2-a53b-c6a4d17e627b",
@@ -2146,7 +2745,7 @@
       "nickname": "CPoly",
       "description": "Extract the nurbs control polygon of a curve.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -2171,7 +2770,13 @@
           "type": "point",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "66d2a68e-2f1d-43d2-a53b-c6a4d17e627b"
+      }
     },
     {
       "id": "679a9c6a-ab97-4c20-b02c-680f9a9a1a44",
@@ -2179,7 +2784,7 @@
       "nickname": "InEllipse",
       "description": "Create the inscribed ellipse (Steiner ellipse) of a triangle.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Corner A",
@@ -2218,7 +2823,13 @@
           "type": "plane",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "679a9c6a-ab97-4c20-b02c-680f9a9a1a44"
+      }
     },
     {
       "id": "6b021f56-b194-4210-b9a1-6cef3b7d0848",
@@ -2226,7 +2837,7 @@
       "nickname": "Eval",
       "description": "Evaluate a curve at a certain factor along its length. Length factors can be supplied both in curve units and normalized units. Change the [N] parameter to toggle between the two modes.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -2247,7 +2858,8 @@
           "nickname": "N",
           "description": "If True, the Length factor is normalized (0.0 ~ 1.0)",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "true"
         }
       ],
       "outputs": [
@@ -2272,7 +2884,52 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "6b021f56-b194-4210-b9a1-6cef3b7d0848"
+      }
+    },
+    {
+      "id": "6b5812f5-bb36-4d74-97fc-5a1f2f77452d",
+      "name": "Pull Curve",
+      "nickname": "Pull",
+      "description": "Pull a curve onto a surface.",
+      "category": "Curve",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Curve",
+          "nickname": "C",
+          "description": "Curve to pull",
+          "type": "curve",
+          "access": "item"
+        },
+        {
+          "name": "Surface",
+          "nickname": "S",
+          "description": "Surface that pulls",
+          "type": "surface",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Curve",
+          "nickname": "C",
+          "description": "Curve pulled onto the surface",
+          "type": "curve",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "6b5812f5-bb36-4d74-97fc-5a1f2f77452d"
+      }
     },
     {
       "id": "6b7ba278-5c9d-42f1-a61d-6209cbd44907",
@@ -2280,7 +2937,7 @@
       "nickname": "CrvProx",
       "description": "Find the pair of closest points between two curves.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve A",
@@ -2319,7 +2976,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "6b7ba278-5c9d-42f1-a61d-6209cbd44907"
+      }
     },
     {
       "id": "6d4b82a7-8c1d-4bec-af7b-ca321ba4beb1",
@@ -2327,7 +2990,7 @@
       "nickname": "LLX",
       "description": "Solve intersection events for two lines.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Line 1",
@@ -2373,7 +3036,13 @@
           "type": "point",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "6d4b82a7-8c1d-4bec-af7b-ca321ba4beb1"
+      }
     },
     {
       "id": "6f0993e8-5f2f-4fc0-bd73-b84bc240e78e",
@@ -2381,7 +3050,7 @@
       "nickname": "KinkCrv",
       "description": "Construct an interpolated curve through a set of points with a kink angle threshold.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Vertices",
@@ -2395,14 +3064,16 @@
           "nickname": "D",
           "description": "Curve degree",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "3"
         },
         {
           "name": "Angle",
           "nickname": "A",
           "description": "Kink angle threshold (in radians)",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "ON_PI / 18.0"
         }
       ],
       "outputs": [
@@ -2427,7 +3098,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "6f0993e8-5f2f-4fc0-bd73-b84bc240e78e"
+      }
     },
     {
       "id": "6fb21315-a032-400e-a80f-248687f5507f",
@@ -2435,7 +3112,7 @@
       "nickname": "Fillet",
       "description": "Fillet the sharp corners of a curve by distance.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -2460,7 +3137,13 @@
           "type": "curve",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "6fb21315-a032-400e-a80f-248687f5507f"
+      }
     },
     {
       "id": "70905be1-e22f-4fa8-b9ae-e119d417904f",
@@ -2468,7 +3151,7 @@
       "nickname": "EdgesCls",
       "description": "Select closed edges.",
       "category": "FilletEdge",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Brep",
@@ -2482,7 +3165,8 @@
           "nickname": "T",
           "description": "If true, consecutive tangent edges will be taken into account.",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "false"
         }
       ],
       "outputs": [
@@ -2514,7 +3198,13 @@
           "type": "integer",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "70905be1-e22f-4fa8-b9ae-e119d417904f"
+      }
     },
     {
       "id": "7159ef59-e4ef-44b8-8cb2-91231e278292",
@@ -2522,7 +3212,7 @@
       "nickname": "PArc",
       "description": "Create a polycurve consisting of arc and line segments.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Vertices",
@@ -2536,14 +3226,16 @@
           "nickname": "T",
           "description": "Optional tangent vector at start.",
           "type": "vector",
-          "access": "item"
+          "access": "item",
+          "optional": true
         },
         {
           "name": "Closed",
           "nickname": "C",
           "description": "Close the polyarc curve.",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "false"
         }
       ],
       "outputs": [
@@ -2554,7 +3246,13 @@
           "type": "curve",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "7159ef59-e4ef-44b8-8cb2-91231e278292"
+      }
     },
     {
       "id": "71b5b089-500a-4ea6-81c5-2f960441a0e8",
@@ -2562,7 +3260,7 @@
       "nickname": "PLine",
       "description": "Create a polyline connecting a number of points.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Vertices",
@@ -2576,7 +3274,8 @@
           "nickname": "C",
           "description": "Close polyline",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "false"
         }
       ],
       "outputs": [
@@ -2587,7 +3286,13 @@
           "type": "curve",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "71b5b089-500a-4ea6-81c5-2f960441a0e8"
+      }
     },
     {
       "id": "71e99dbb-2d79-4f02-a8a6-e87a09d54f47",
@@ -2595,7 +3300,7 @@
       "nickname": "EdgesFaces",
       "description": "Select all brep edges that delineate certain faces",
       "category": "FilletEdge",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Brep",
@@ -2627,7 +3332,13 @@
           "type": "integer",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "71e99dbb-2d79-4f02-a8a6-e87a09d54f47"
+      }
     },
     {
       "id": "73269f6a-9645-4638-8d5e-88064dd289bd",
@@ -2635,7 +3346,7 @@
       "nickname": "EdgesPt",
       "description": "Select brep edges based on point coincidence",
       "category": "FilletEdge",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Brep",
@@ -2656,14 +3367,16 @@
           "nickname": "V",
           "description": "Minimum valence of points per edge",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1"
         },
         {
           "name": "Tolerance",
           "nickname": "T",
           "description": "Optional coincidence tolerance.",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "optional": true
         }
       ],
       "outputs": [
@@ -2688,7 +3401,13 @@
           "type": "string",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "73269f6a-9645-4638-8d5e-88064dd289bd"
+      }
     },
     {
       "id": "748f214a-bc64-4556-9da5-4fa59a30c5c7",
@@ -2696,7 +3415,7 @@
       "nickname": "CrvNear",
       "description": "Find the object nearest to a curve.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -2735,7 +3454,13 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "748f214a-bc64-4556-9da5-4fa59a30c5c7"
+      }
     },
     {
       "id": "75d0442c-1aa3-47cf-bd94-457b42c16e9f",
@@ -2743,7 +3468,7 @@
       "nickname": "PLX",
       "description": "Solve intersection event for a line and a plane.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Line",
@@ -2782,7 +3507,13 @@
           "type": "point",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "75d0442c-1aa3-47cf-bd94-457b42c16e9f"
+      }
     },
     {
       "id": "75eb156d-d023-42f9-a85e-2f2456b8bcce",
@@ -2790,7 +3521,7 @@
       "nickname": "IntCrv(t)",
       "description": "Create an interpolated curve through a set of points with tangents.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Vertices",
@@ -2804,21 +3535,24 @@
           "nickname": "Ts",
           "description": "Tangent at start of curve",
           "type": "vector",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Vector(ON_3dVector::ZeroVector)"
         },
         {
           "name": "Tangent End",
           "nickname": "Te",
           "description": "Tangent at end of curve",
           "type": "vector",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Vector(ON_3dVector::ZeroVector)"
         },
         {
           "name": "KnotStyle",
           "nickname": "K",
           "description": "Knot spacing (0=uniform, 1=chord, 2=sqrtchord)",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1"
         }
       ],
       "outputs": [
@@ -2843,7 +3577,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "75eb156d-d023-42f9-a85e-2f2456b8bcce"
+      }
     },
     {
       "id": "75f4b0fd-9721-47b1-99e7-9c098b342e67",
@@ -2851,7 +3591,7 @@
       "nickname": "BiArc",
       "description": "Create a bi-arc based on endpoints and tangents.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Start Point",
@@ -2886,7 +3626,8 @@
           "nickname": "R",
           "description": "Ratio of bi-arc segment weight",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "0.5"
         }
       ],
       "outputs": [
@@ -2911,7 +3652,13 @@
           "type": "curve",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "75f4b0fd-9721-47b1-99e7-9c098b342e67"
+      }
     },
     {
       "id": "769f9064-17f5-4c4a-921f-c3a0ee05ba3a",
@@ -2919,7 +3666,7 @@
       "nickname": "CatEx",
       "description": "Create a variable catenary chain between two points.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Point A",
@@ -2954,7 +3701,8 @@
           "nickname": "G",
           "description": "Direction of gravity",
           "type": "vector",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Vector(-ON_3dVector::ZAxis)"
         }
       ],
       "outputs": [
@@ -2972,7 +3720,13 @@
           "type": "curve",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "769f9064-17f5-4c4a-921f-c3a0ee05ba3a"
+      }
     },
     {
       "id": "8073a420-6bec-49e3-9b18-367f6fd76ac3",
@@ -2980,7 +3734,7 @@
       "nickname": "Join",
       "description": "Join as many curves as possible",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curves",
@@ -2994,7 +3748,8 @@
           "nickname": "P",
           "description": "Preserve direction of input curves",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "false"
         }
       ],
       "outputs": [
@@ -3005,7 +3760,13 @@
           "type": "curve",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "8073a420-6bec-49e3-9b18-367f6fd76ac3"
+      }
     },
     {
       "id": "807b86e3-be8d-4970-92b5-f8cdcb45b06b",
@@ -3013,21 +3774,23 @@
       "nickname": "Cir",
       "description": "Create a circle defined by base plane and radius.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Plane",
           "nickname": "P",
           "description": "Base plane of circle",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
         },
         {
           "name": "Radius",
           "nickname": "R",
           "description": "Radius of circle",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1.0"
         }
       ],
       "outputs": [
@@ -3035,10 +3798,16 @@
           "name": "Circle",
           "nickname": "C",
           "description": "Resulting circle",
-          "type": "generic",
+          "type": "circle",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "807b86e3-be8d-4970-92b5-f8cdcb45b06b"
+      }
     },
     {
       "id": "80e55fc2-933b-4bfb-a353-12358786dba8",
@@ -3046,7 +3815,7 @@
       "nickname": "Offset (L)",
       "description": "Offset the control-points of a curve with a specified distance.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -3060,14 +3829,16 @@
           "nickname": "D",
           "description": "Offset distance",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1.0"
         },
         {
           "name": "Plane",
           "nickname": "P",
           "description": "Optional Plane for offset operation",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "optional": true
         }
       ],
       "outputs": [
@@ -3078,7 +3849,13 @@
           "type": "curve",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "80e55fc2-933b-4bfb-a353-12358786dba8"
+      }
     },
     {
       "id": "8248da39-0729-4e04-8395-267b3259bc2f",
@@ -3086,7 +3863,7 @@
       "nickname": "EdgesCvx",
       "description": "Select concave or convex brep edges.",
       "category": "FilletEdge",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Brep",
@@ -3118,7 +3895,13 @@
           "type": "integer",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "8248da39-0729-4e04-8395-267b3259bc2f"
+      }
     },
     {
       "id": "845527a6-5cea-4ae9-a667-96ae1667a4e8",
@@ -3126,35 +3909,39 @@
       "nickname": "Polygon",
       "description": "Create a polygon with optional round edges.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Plane",
           "nickname": "P",
           "description": "Polygon base plane",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
         },
         {
           "name": "Radius",
           "nickname": "R",
           "description": "Radius of polygon (distance from center to tip).",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "3.0"
         },
         {
           "name": "Segments",
           "nickname": "S",
           "description": "Number of segments",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "6"
         },
         {
           "name": "Fillet Radius",
           "nickname": "Rf",
           "description": "Polygon corner fillet radius",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "0.0"
         }
       ],
       "outputs": [
@@ -3172,7 +3959,66 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "845527a6-5cea-4ae9-a667-96ae1667a4e8"
+      }
+    },
+    {
+      "id": "84627490-0fb2-4498-8138-ad134ee4cb36",
+      "name": "Curve | Curve",
+      "nickname": "CCX",
+      "description": "Solve intersection events for two curves.",
+      "category": "Curve",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Curve A",
+          "nickname": "A",
+          "description": "First curve",
+          "type": "curve",
+          "access": "item"
+        },
+        {
+          "name": "Curve B",
+          "nickname": "B",
+          "description": "Second curve",
+          "type": "curve",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Points",
+          "nickname": "P",
+          "description": "Intersection events",
+          "type": "point",
+          "access": "list"
+        },
+        {
+          "name": "Params A",
+          "nickname": "tA",
+          "description": "Parameters on first curve",
+          "type": "number",
+          "access": "list"
+        },
+        {
+          "name": "Params B",
+          "nickname": "tB",
+          "description": "Parameters on second curve",
+          "type": "number",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "84627490-0fb2-4498-8138-ad134ee4cb36"
+      }
     },
     {
       "id": "846470bd-4918-4d00-9388-7e022b2cba73",
@@ -3180,7 +4026,7 @@
       "nickname": "Knots",
       "description": "Construct a nurbs curve knot vector.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Count",
@@ -3194,14 +4040,16 @@
           "nickname": "D",
           "description": "Curve Degree.",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "3"
         },
         {
           "name": "Periodic",
           "nickname": "P",
           "description": "Curve periodicity",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "false"
         }
       ],
       "outputs": [
@@ -3212,7 +4060,13 @@
           "type": "number",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "846470bd-4918-4d00-9388-7e022b2cba73"
+      }
     },
     {
       "id": "884646c3-0e70-4ad1-90c5-42601ee26450",
@@ -3220,7 +4074,7 @@
       "nickname": "RedPLine",
       "description": "Reduce a polyline by removing least significant vertices.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Polyline",
@@ -3234,7 +4088,8 @@
           "nickname": "T",
           "description": "Tolerance (allowed deviation between original and reduction)",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1.0"
         }
       ],
       "outputs": [
@@ -3252,7 +4107,59 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "884646c3-0e70-4ad1-90c5-42601ee26450"
+      }
+    },
+    {
+      "id": "916e7ebc-524c-47ce-8936-e50a09a7b43c",
+      "name": "Trim with Breps",
+      "nickname": "Trim",
+      "description": "Trim a curve with multiple Breps.",
+      "category": "Curve",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Curve",
+          "nickname": "C",
+          "description": "Curve to trim",
+          "type": "curve",
+          "access": "item"
+        },
+        {
+          "name": "Brep",
+          "nickname": "B",
+          "description": "Breps to trim against",
+          "type": "brep",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Inside",
+          "nickname": "Ci",
+          "description": "Split curves inside the Brep",
+          "type": "curve",
+          "access": "list"
+        },
+        {
+          "name": "Outside",
+          "nickname": "Co",
+          "description": "Split curves outside the Brep",
+          "type": "curve",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "916e7ebc-524c-47ce-8936-e50a09a7b43c"
+      }
     },
     {
       "id": "922dc7e5-0f0e-4c21-ae4b-f6a8654e63f6",
@@ -3260,7 +4167,7 @@
       "nickname": "Simplify",
       "description": "Simplify a curve.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -3274,14 +4181,16 @@
           "nickname": "t",
           "description": "Optional deviation tolerance (if omitted, the current document tolerance is used)",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "optional": true
         },
         {
           "name": "Angle Tolerance",
           "nickname": "a",
           "description": "Optional angle tolerance (if omitted, the current document tolerance is used)",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "optional": true
         }
       ],
       "outputs": [
@@ -3299,7 +4208,73 @@
           "type": "boolean",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "922dc7e5-0f0e-4c21-ae4b-f6a8654e63f6"
+      }
+    },
+    {
+      "id": "931e6030-ccb3-4a7b-a89a-99dcce8770cd",
+      "name": "Multiple Curves",
+      "nickname": "MCX",
+      "description": "Solve intersection events for multiple curves.",
+      "category": "Curve",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Curves",
+          "nickname": "C",
+          "description": "Curves to intersect",
+          "type": "curve",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Points",
+          "nickname": "P",
+          "description": "Intersection events",
+          "type": "point",
+          "access": "list"
+        },
+        {
+          "name": "Index A",
+          "nickname": "iA",
+          "description": "Index of first intersection curve",
+          "type": "integer",
+          "access": "list"
+        },
+        {
+          "name": "Index B",
+          "nickname": "iB",
+          "description": "Index of second intersection curve",
+          "type": "integer",
+          "access": "list"
+        },
+        {
+          "name": "Param A",
+          "nickname": "tA",
+          "description": "Parameter on first curve",
+          "type": "number",
+          "access": "list"
+        },
+        {
+          "name": "Param B",
+          "nickname": "tB",
+          "description": "Parameter on second curve",
+          "type": "number",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "931e6030-ccb3-4a7b-a89a-99dcce8770cd"
+      }
     },
     {
       "id": "9333c5b3-11f9-423c-bbb5-7e5156430219",
@@ -3307,7 +4282,7 @@
       "nickname": "ReB",
       "description": "Rebuild a curve with a specific number of control-points.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -3321,21 +4296,24 @@
           "nickname": "D",
           "description": "Optional degree of curve (if omitted, input degree is used)",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "optional": true
         },
         {
           "name": "Count",
           "nickname": "N",
           "description": "Number of control points",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "10"
         },
         {
           "name": "Tangents",
           "nickname": "T",
           "description": "Preserve curve end tangents",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "false"
         }
       ],
       "outputs": [
@@ -3346,7 +4324,157 @@
           "type": "curve",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "9333c5b3-11f9-423c-bbb5-7e5156430219"
+      }
+    },
+    {
+      "id": "95866bbe-648e-4e2b-a97c-7d04679e94e0",
+      "name": "Dash Pattern",
+      "nickname": "Dash",
+      "description": "Convert a curve to a dash pattern.",
+      "category": "Curve",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Curve",
+          "nickname": "C",
+          "description": "Curve to dash",
+          "type": "curve",
+          "access": "item"
+        },
+        {
+          "name": "Pattern",
+          "nickname": "Pt",
+          "description": "An collection of dash and gap lengths.",
+          "type": "number",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Dashes",
+          "nickname": "D",
+          "description": "Dash segments",
+          "type": "curve",
+          "access": "list"
+        },
+        {
+          "name": "Gaps",
+          "nickname": "G",
+          "description": "Gap segments",
+          "type": "curve",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "95866bbe-648e-4e2b-a97c-7d04679e94e0"
+      }
+    },
+    {
+      "id": "96e40f6b-ba46-4102-bf15-ebf90471f4a0",
+      "name": "Make2D",
+      "nickname": "Make2D",
+      "description": "Create a hidden line drawing from geometry",
+      "category": "Curve",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Geometry",
+          "nickname": "G",
+          "description": "Geometry to include (Breps, Meshes and Curves only).",
+          "type": "generic",
+          "access": "list"
+        },
+        {
+          "name": "Clipping Planes",
+          "nickname": "C",
+          "description": "Optional clipping planes.",
+          "type": "plane",
+          "access": "list",
+          "optional": true
+        },
+        {
+          "name": "View",
+          "nickname": "V",
+          "description": "Make2D projection details",
+          "type": "make2dview",
+          "access": "item"
+        },
+        {
+          "name": "Tangent Edges",
+          "nickname": "Te",
+          "description": "Whether or not to compute tangent edges.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        },
+        {
+          "name": "Tangent Seams",
+          "nickname": "Ts",
+          "description": "Whether or not to compute tangent seams.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Visible curves",
+          "nickname": "V",
+          "description": "List of visible curves",
+          "type": "curve",
+          "access": "list"
+        },
+        {
+          "name": "Visible index",
+          "nickname": "Vi",
+          "description": "For each visible curve, index of source object",
+          "type": "integer",
+          "access": "list"
+        },
+        {
+          "name": "Visible type",
+          "nickname": "Vt",
+          "description": "For each visible curve, type description",
+          "type": "string",
+          "access": "list"
+        },
+        {
+          "name": "Hidden curves",
+          "nickname": "H",
+          "description": "List of hidden curves",
+          "type": "curve",
+          "access": "list"
+        },
+        {
+          "name": "Hidden index",
+          "nickname": "Hi",
+          "description": "For each hidden curve, index of source object",
+          "type": "integer",
+          "access": "list"
+        },
+        {
+          "name": "Hidden type",
+          "nickname": "Ht",
+          "description": "For each hidden curve, type description",
+          "type": "string",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "96e40f6b-ba46-4102-bf15-ebf90471f4a0"
+      }
     },
     {
       "id": "9bc98a1d-2ecc-407e-948a-09a09ed3e69d",
@@ -3354,7 +4482,7 @@
       "nickname": "Rec 3Pt",
       "description": "Create a rectangle from three points",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Point A",
@@ -3393,7 +4521,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "9bc98a1d-2ecc-407e-948a-09a09ed3e69d"
+      }
     },
     {
       "id": "9d2583dd-6cf5-497c-8c40-c9a290598396",
@@ -3401,7 +4535,7 @@
       "nickname": "Arc",
       "description": "Create an arc defined by start point, end point and a tangent vector.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Start",
@@ -3447,7 +4581,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "9d2583dd-6cf5-497c-8c40-c9a290598396"
+      }
     },
     {
       "id": "9d8dec9c-3fd1-481c-9c3d-75ea5e15eb1a",
@@ -3455,7 +4595,7 @@
       "nickname": "ModArc",
       "description": "Create an arc based on another arc.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Arc",
@@ -3469,14 +4609,16 @@
           "nickname": "R",
           "description": "Optional new radius",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "optional": true
         },
         {
           "name": "Angle",
           "nickname": "A",
           "description": "Optional new angle domain",
           "type": "generic",
-          "access": "item"
+          "access": "item",
+          "optional": true
         }
       ],
       "outputs": [
@@ -3487,7 +4629,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "9d8dec9c-3fd1-481c-9c3d-75ea5e15eb1a"
+      }
     },
     {
       "id": "9fa1b081-b1c7-4a12-a163-0aa8da9ff6c4",
@@ -3495,7 +4643,7 @@
       "nickname": "Arc",
       "description": "Create an arc through three points.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Point A",
@@ -3541,7 +4689,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "9fa1b081-b1c7-4a12-a163-0aa8da9ff6c4"
+      }
     },
     {
       "id": "a1c16251-74f0-400f-9e7c-5e379d739963",
@@ -3549,7 +4703,7 @@
       "nickname": "LenP",
       "description": "Measure the length of a curve to and from a parameter.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -3581,7 +4735,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "a1c16251-74f0-400f-9e7c-5e379d739963"
+      }
     },
     {
       "id": "a3f9f19e-3e6c-4ac7-97c3-946de32c3e8e",
@@ -3589,7 +4749,7 @@
       "nickname": "Fit",
       "description": "Fit a curve along another curve.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -3603,14 +4763,16 @@
           "nickname": "D",
           "description": "Optional degree of curve (if omitted, input degree is used)",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "optional": true
         },
         {
           "name": "Tolerance",
           "nickname": "Ft",
           "description": "Tolerance for fitting (if omitted, document tolerance is used)",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "optional": true
         }
       ],
       "outputs": [
@@ -3621,7 +4783,13 @@
           "type": "curve",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "a3f9f19e-3e6c-4ac7-97c3-946de32c3e8e"
+      }
     },
     {
       "id": "a583f722-240a-4fc9-aa1d-021720a4516a",
@@ -3629,7 +4797,7 @@
       "nickname": "Depth",
       "description": "Measure the depth of a curve.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -3682,7 +4850,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "a583f722-240a-4fc9-aa1d-021720a4516a"
+      }
     },
     {
       "id": "a5e4f966-417e-465d-afa9-f6607afea056",
@@ -3690,7 +4864,8 @@
       "nickname": "PArc",
       "description": "Create a polycurve consisting of arc and line segments.",
       "category": "Curve",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeCurveC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Vertices",
@@ -3716,7 +4891,7 @@
       "nickname": "InCurve",
       "description": "Test a point for closed curve containment.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Point",
@@ -3748,7 +4923,13 @@
           "type": "point",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "a72b0bd3-c7a7-458e-875d-09ae1624638c"
+      }
     },
     {
       "id": "aaa665bd-fd6e-4ccb-8d2c-c5b33072125d",
@@ -3756,7 +4937,7 @@
       "nickname": "Curvature",
       "description": "Evaluate the curvature of a curve at a specified parameter.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -3795,7 +4976,13 @@
           "type": "curve",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "aaa665bd-fd6e-4ccb-8d2c-c5b33072125d"
+      }
     },
     {
       "id": "ab14760f-87a6-462e-b481-4a2c26a9a0d7",
@@ -3803,7 +4990,7 @@
       "nickname": "CDiv",
       "description": "Evaluate the derivatives of a curve at a specified parameter.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -3829,13 +5016,19 @@
           "access": "item"
         },
         {
-          "name": "",
-          "nickname": "",
-          "description": "",
+          "name": "First derivative",
+          "nickname": "1",
+          "description": "First curve derivative at t (Velocity)",
           "type": "vector",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "ab14760f-87a6-462e-b481-4a2c26a9a0d7"
+      }
     },
     {
       "id": "ae57e09b-a1e4-4d05-8491-abd232213bc9",
@@ -3843,7 +5036,7 @@
       "nickname": "ExtrAng",
       "description": "Extrude a planar polyline at angles",
       "category": "FilletEdge",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Polyline",
@@ -3857,14 +5050,16 @@
           "nickname": "Hb",
           "description": "Height of vertical portion.",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1.0"
         },
         {
           "name": "Top height",
           "nickname": "Ht",
           "description": "Height of top surface.",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "2.0"
         },
         {
           "name": "Angles",
@@ -3882,7 +5077,13 @@
           "type": "brep",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "ae57e09b-a1e4-4d05-8491-abd232213bc9"
+      }
     },
     {
       "id": "afb96615-c59a-45c9-9cac-e27acb1c7ca0",
@@ -3890,7 +5091,7 @@
       "nickname": "Explode",
       "description": "Explode a curve into smaller segments.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -3904,7 +5105,8 @@
           "nickname": "R",
           "description": "Recursive decomposition until all segments are atomic",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "true"
         }
       ],
       "outputs": [
@@ -3922,7 +5124,13 @@
           "type": "point",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "afb96615-c59a-45c9-9cac-e27acb1c7ca0"
+      }
     },
     {
       "id": "afff17ed-5975-460b-9883-525ae0677088",
@@ -3930,7 +5138,7 @@
       "nickname": "Cen",
       "description": "Find the center point and radius of arcs and circles.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Arc",
@@ -3955,7 +5163,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "afff17ed-5975-460b-9883-525ae0677088"
+      }
     },
     {
       "id": "b6f5cb51-f260-4c74-bf73-deb47de1bf91",
@@ -3963,7 +5177,7 @@
       "nickname": "OffsetS",
       "description": "Offset a curve on a surface with a specified distance.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -3977,7 +5191,8 @@
           "nickname": "D",
           "description": "Offset distance",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1.0"
         },
         {
           "name": "Surface",
@@ -3995,7 +5210,66 @@
           "type": "curve",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "b6f5cb51-f260-4c74-bf73-deb47de1bf91"
+      }
+    },
+    {
+      "id": "b7c12ed1-b09a-4e15-996f-3fa9f3f16b1c",
+      "name": "Curve | Plane",
+      "nickname": "PCX",
+      "description": "Solve intersection events for a curve and a plane.",
+      "category": "Curve",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Curve",
+          "nickname": "C",
+          "description": "Base curve",
+          "type": "curve",
+          "access": "item"
+        },
+        {
+          "name": "Plane",
+          "nickname": "P",
+          "description": "Intersection plane",
+          "type": "plane",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Points",
+          "nickname": "P",
+          "description": "Intersection events",
+          "type": "point",
+          "access": "list"
+        },
+        {
+          "name": "Params C",
+          "nickname": "t",
+          "description": "Parameters {t} on curve",
+          "type": "number",
+          "access": "list"
+        },
+        {
+          "name": "Params P",
+          "nickname": "uv",
+          "description": "Parameters {uv} on plane",
+          "type": "point",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "b7c12ed1-b09a-4e15-996f-3fa9f3f16b1c"
+      }
     },
     {
       "id": "b9fde5fa-d654-4306-8ee1-6b69e6757604",
@@ -4003,7 +5277,7 @@
       "nickname": "Ln4Pt",
       "description": "Create a line from four points.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Line",
@@ -4035,7 +5309,13 @@
           "type": "line",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "b9fde5fa-d654-4306-8ee1-6b69e6757604"
+      }
     },
     {
       "id": "bb2e13da-09ca-43fd-bef8-8d71f3653af9",
@@ -4043,7 +5323,7 @@
       "nickname": "Side",
       "description": "Find on which side of a curve a point exists",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -4064,7 +5344,8 @@
           "nickname": "Pl",
           "description": "Optional plane to measure in. If omitted, the curve plane will be used.",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "optional": true
         }
       ],
       "outputs": [
@@ -4089,7 +5370,13 @@
           "type": "boolean",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "bb2e13da-09ca-43fd-bef8-8d71f3653af9"
+      }
     },
     {
       "id": "bb59bffc-f54c-4682-9778-f6c3fe74fce3",
@@ -4097,28 +5384,31 @@
       "nickname": "Arc",
       "description": "Create an arc defined by base plane, radius and angle domain.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Plane",
           "nickname": "P",
           "description": "Base plane of arc",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
         },
         {
           "name": "Radius",
           "nickname": "R",
           "description": "Radius of arc",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1.0"
         },
         {
           "name": "Angle",
           "nickname": "A",
           "description": "Angle domain in radians",
-          "type": "generic",
-          "access": "item"
+          "type": "interval",
+          "access": "item",
+          "defaultExpression": "Node_Interval(ON_Interval(0.0, ON_PI))"
         }
       ],
       "outputs": [
@@ -4136,7 +5426,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "bb59bffc-f54c-4682-9778-f6c3fe74fce3"
+      }
     },
     {
       "id": "be298882-28c9-45b1-980d-7192a531c9a9",
@@ -4144,7 +5440,7 @@
       "nickname": "PCol",
       "description": "Collapse short segments in a polyline curve.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Polyline",
@@ -4158,7 +5454,8 @@
           "nickname": "t",
           "description": "Segment length tolerance",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1.0"
         }
       ],
       "outputs": [
@@ -4176,7 +5473,13 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "be298882-28c9-45b1-980d-7192a531c9a9"
+      }
     },
     {
       "id": "be52336f-a2e1-43b1-b5f5-178ba489508a",
@@ -4184,7 +5487,7 @@
       "nickname": "FCircle",
       "description": "Fit a circle to a collection of points.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Points",
@@ -4216,7 +5519,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "be52336f-a2e1-43b1-b5f5-178ba489508a"
+      }
     },
     {
       "id": "c21e7bd5-b1f2-4448-ac56-206f98f90aa7",
@@ -4224,7 +5533,7 @@
       "nickname": "2x4 Jam",
       "description": "Jam a two-by-four into a crooked room",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Room",
@@ -4238,14 +5547,16 @@
           "nickname": "W",
           "description": "Width of fitting rectangle",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1.0"
         },
         {
           "name": "Samples",
           "nickname": "S",
           "description": "Number of samples to take (more samples = better solution)",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1000"
         }
       ],
       "outputs": [
@@ -4256,7 +5567,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "c21e7bd5-b1f2-4448-ac56-206f98f90aa7"
+      }
     },
     {
       "id": "c6fe61e7-25e2-4333-9172-f4e2a123fcfe",
@@ -4264,7 +5581,7 @@
       "nickname": "Offset (3D)",
       "description": "Offset the control-points of a curve with a specified distance in 3D.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -4278,7 +5595,8 @@
           "nickname": "D",
           "description": "Offset distance",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1.0"
         }
       ],
       "outputs": [
@@ -4289,7 +5607,13 @@
           "type": "curve",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "c6fe61e7-25e2-4333-9172-f4e2a123fcfe"
+      }
     },
     {
       "id": "c75b62fa-0a33-4da7-a5bd-03fd0068fd93",
@@ -4297,7 +5621,7 @@
       "nickname": "Len",
       "description": "Measure the length of a curve.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -4315,7 +5639,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "c75b62fa-0a33-4da7-a5bd-03fd0068fd93"
+      }
     },
     {
       "id": "c92cdfc8-3df8-4c4e-abc1-ede092a0aa8a",
@@ -4323,7 +5653,7 @@
       "nickname": "Fillet",
       "description": "Fillet a curve at a parameter.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -4362,7 +5692,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "c92cdfc8-3df8-4c4e-abc1-ede092a0aa8a"
+      }
     },
     {
       "id": "ccc7b468-e743-4049-891f-299432545898",
@@ -4370,7 +5706,7 @@
       "nickname": "MidPt",
       "description": "Get the point in the middle of a curve",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -4388,7 +5724,13 @@
           "type": "point",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "ccc7b468-e743-4049-891f-299432545898"
+      }
     },
     {
       "id": "ce5963b4-1cea-4f71-acd2-a3c28ab85662",
@@ -4396,7 +5738,7 @@
       "nickname": "Geodesic",
       "description": "Construct a surface geodesic between two points.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Surface",
@@ -4428,7 +5770,13 @@
           "type": "curve",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "ce5963b4-1cea-4f71-acd2-a3c28ab85662"
+      }
     },
     {
       "id": "d0a1b843-873d-4d1d-965c-b5423b35f327",
@@ -4436,7 +5784,7 @@
       "nickname": "Connect",
       "description": "Connect a sequence of curves.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curves",
@@ -4450,21 +5798,24 @@
           "nickname": "G",
           "description": "Continuity of blends (0=position, 1=tangency, 2=curvature)",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "2"
         },
         {
           "name": "Close",
           "nickname": "L",
           "description": "Create a closed loop from all curves",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "true"
         },
         {
           "name": "Bulge",
           "nickname": "B",
           "description": "Bulge factor for connecting segments",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1.0"
         }
       ],
       "outputs": [
@@ -4475,7 +5826,13 @@
           "type": "curve",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d0a1b843-873d-4d1d-965c-b5423b35f327"
+      }
     },
     {
       "id": "d114323a-e6ee-4164-946b-e4ca0ce15efa",
@@ -4483,7 +5840,7 @@
       "nickname": "Circle",
       "description": "Create a circle defined by center, normal and radius.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Center",
@@ -4497,14 +5854,16 @@
           "nickname": "N",
           "description": "Normal vector of circle plane",
           "type": "vector",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Vector(ON_3dVector::ZAxis)"
         },
         {
           "name": "Radius",
           "nickname": "R",
           "description": "Radius of circle",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1.0"
         }
       ],
       "outputs": [
@@ -4515,7 +5874,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d114323a-e6ee-4164-946b-e4ca0ce15efa"
+      }
     },
     {
       "id": "d1d57181-d594-41e8-8efb-041e29f8a5ca",
@@ -4523,7 +5888,7 @@
       "nickname": "Iso",
       "description": "Construct {uv} isocurves on a surface.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Surface",
@@ -4555,7 +5920,13 @@
           "type": "curve",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d1d57181-d594-41e8-8efb-041e29f8a5ca"
+      }
     },
     {
       "id": "d6d68c93-d00f-4cd5-ba89-903c7f6be64c",
@@ -4563,7 +5934,7 @@
       "nickname": "TanEx",
       "description": "Create external tangent lines between circles",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Circle A",
@@ -4595,7 +5966,60 @@
           "type": "line",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d6d68c93-d00f-4cd5-ba89-903c7f6be64c"
+      }
+    },
+    {
+      "id": "d7ee52ff-89b8-4d1a-8662-3e0dd391d0af",
+      "name": "Project",
+      "nickname": "Project",
+      "description": "Project a curve onto a Brep.",
+      "category": "Curve",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Curve",
+          "nickname": "C",
+          "description": "Curve to project",
+          "type": "curve",
+          "access": "item"
+        },
+        {
+          "name": "Brep",
+          "nickname": "B",
+          "description": "Brep to project onto",
+          "type": "brep",
+          "access": "item"
+        },
+        {
+          "name": "Direction",
+          "nickname": "D",
+          "description": "Projection direction",
+          "type": "vector",
+          "access": "item",
+          "defaultExpression": "Node_Vector(ON_3dVector::ZAxis)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Curve",
+          "nickname": "C",
+          "description": "Projected curves",
+          "type": "curve",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d7ee52ff-89b8-4d1a-8662-3e0dd391d0af"
+      }
     },
     {
       "id": "d93100b6-d50b-40b2-831a-814659dc38e3",
@@ -4603,35 +6027,39 @@
       "nickname": "Rectangle",
       "description": "Create a rectangle on a plane",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Plane",
           "nickname": "P",
           "description": "Rectangle base plane",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
         },
         {
           "name": "X Size",
           "nickname": "X",
           "description": "Dimensions of rectangle in plane X direction.",
-          "type": "generic",
-          "access": "item"
+          "type": "interval",
+          "access": "item",
+          "defaultExpression": "Node_Interval(ON_Interval(-1.0, 1.0))"
         },
         {
           "name": "Y Size",
           "nickname": "Y",
           "description": "Dimensions of rectangle in plane Y direction.",
-          "type": "generic",
-          "access": "item"
+          "type": "interval",
+          "access": "item",
+          "defaultExpression": "Node_Interval(ON_Interval(-2.0, 2.0))"
         },
         {
           "name": "Radius",
           "nickname": "R",
           "description": "Rectangle corner fillet radius",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "0.0"
         }
       ],
       "outputs": [
@@ -4649,7 +6077,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d93100b6-d50b-40b2-831a-814659dc38e3"
+      }
     },
     {
       "id": "dbe9fce4-b6b3-465f-9615-34833c4763bd",
@@ -4657,7 +6091,7 @@
       "nickname": "Torsion",
       "description": "Evaluate the torsion of a curve at a specified parameter.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -4689,7 +6123,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "dbe9fce4-b6b3-465f-9615-34833c4763bd"
+      }
     },
     {
       "id": "dcaa922d-5491-4826-9a22-5adefa139f43",
@@ -4697,7 +6137,7 @@
       "nickname": "CircleTTT",
       "description": "Create a circle tangent to three curves.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve A",
@@ -4736,7 +6176,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "dcaa922d-5491-4826-9a22-5adefa139f43"
+      }
     },
     {
       "id": "dde71aef-d6ed-40a6-af98-6b0673983c82",
@@ -4744,7 +6190,7 @@
       "nickname": "Nurbs",
       "description": "Construct a nurbs curve from control points.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Vertices",
@@ -4758,14 +6204,16 @@
           "nickname": "D",
           "description": "Curve degree",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "3"
         },
         {
           "name": "Periodic",
           "nickname": "P",
           "description": "Periodic curve",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "false"
         }
       ],
       "outputs": [
@@ -4790,7 +6238,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "dde71aef-d6ed-40a6-af98-6b0673983c82"
+      }
     },
     {
       "id": "e0168047-c46a-48c6-8595-2fb3d8574f23",
@@ -4798,7 +6252,7 @@
       "nickname": "TanIn",
       "description": "Create internal tangent lines between circles",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Circle A",
@@ -4830,7 +6284,13 @@
           "type": "line",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "e0168047-c46a-48c6-8595-2fb3d8574f23"
+      }
     },
     {
       "id": "e2c6cab3-91ea-4c01-900c-646642d3e436",
@@ -4838,7 +6298,7 @@
       "nickname": "OP",
       "description": "Offset a 2D polyline",
       "category": "Offset",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Polyline",
@@ -4852,7 +6312,8 @@
           "nickname": "D",
           "description": "Offset distance",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1.0"
         }
       ],
       "outputs": [
@@ -4870,7 +6331,13 @@
           "type": "boolean",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "e2c6cab3-91ea-4c01-900c-646642d3e436"
+      }
     },
     {
       "id": "e4ff8101-73c9-4802-8c5d-704d8721b909",
@@ -4878,7 +6345,7 @@
       "nickname": "EdgesLin",
       "description": "Select brep edges based on linearity",
       "category": "FilletEdge",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Brep",
@@ -4892,14 +6359,16 @@
           "nickname": "L-",
           "description": "Minimum linearity deviation for edge inclusion.",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "0.0"
         },
         {
           "name": "Maximum",
           "nickname": "L+",
           "description": "Maximum linearity deviation for edge inclusion.",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1.0"
         }
       ],
       "outputs": [
@@ -4917,7 +6386,13 @@
           "type": "integer",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "e4ff8101-73c9-4802-8c5d-704d8721b909"
+      }
     },
     {
       "id": "e5c33a79-53d5-4f2b-9a97-d3d45c780edc",
@@ -4925,7 +6400,7 @@
       "nickname": "DRec",
       "description": "Retrieve the base plane and side intervals of a rectangle.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Rectangle",
@@ -4957,7 +6432,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "e5c33a79-53d5-4f2b-9a97-d3d45c780edc"
+      }
     },
     {
       "id": "ea0f0996-af7a-481d-8099-09c041e6c2d5",
@@ -4965,7 +6446,7 @@
       "nickname": "Tan",
       "description": "Create tangent lines between a point and a circle",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Point",
@@ -4997,7 +6478,13 @@
           "type": "line",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "ea0f0996-af7a-481d-8099-09c041e6c2d5"
+      }
     },
     {
       "id": "ebd6c758-19ae-4d74-aed7-b8a0392ff743",
@@ -5005,7 +6492,7 @@
       "nickname": "X-tremez",
       "description": "Find the extremes (highest and lowest points) on a curve.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -5019,7 +6506,8 @@
           "nickname": "P",
           "description": "Plane for extreme direction.",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
         }
       ],
       "outputs": [
@@ -5037,7 +6525,13 @@
           "type": "point",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "ebd6c758-19ae-4d74-aed7-b8a0392ff743"
+      }
     },
     {
       "id": "f1c0783b-60e9-42a7-8081-925bc755494c",
@@ -5045,7 +6539,7 @@
       "nickname": "TArc",
       "description": "Create tangent arcs between circles",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Circle A",
@@ -5084,7 +6578,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "f1c0783b-60e9-42a7-8081-925bc755494c"
+      }
     },
     {
       "id": "f4568ce6-aade-4511-8f32-f27d8a6bf9e9",
@@ -5092,7 +6592,7 @@
       "nickname": "PolEdge",
       "description": "Create a polygon from a single edge.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Edge Start",
@@ -5120,7 +6620,8 @@
           "nickname": "S",
           "description": "Number of segments",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "6"
         }
       ],
       "outputs": [
@@ -5152,7 +6653,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "f4568ce6-aade-4511-8f32-f27d8a6bf9e9"
+      }
     },
     {
       "id": "f73498c5-178b-4e09-ad61-73d172fa6e56",
@@ -5160,7 +6667,7 @@
       "nickname": "TanCurve",
       "description": "Create a curve through a set of points with tangents.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Vertices",
@@ -5181,14 +6688,16 @@
           "nickname": "B",
           "description": "Blend factor",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "0.5"
         },
         {
           "name": "Degree",
           "nickname": "D",
           "description": "Curve degree (only odd degrees are supported)",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "3"
         }
       ],
       "outputs": [
@@ -5213,7 +6722,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "f73498c5-178b-4e09-ad61-73d172fa6e56"
+      }
     },
     {
       "id": "f88a6cd9-1035-4361-b896-4f2dfe79272d",
@@ -5221,7 +6736,7 @@
       "nickname": "LenSeg",
       "description": "Finds the shortest and longest segments of a curve.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -5260,7 +6775,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "f88a6cd9-1035-4361-b896-4f2dfe79272d"
+      }
     },
     {
       "id": "fc6979e4-7e91-4508-8e05-37c680779751",
@@ -5268,7 +6789,7 @@
       "nickname": "Eval",
       "description": "Evaluate a curve at the specified parameter.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -5307,7 +6828,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "fc6979e4-7e91-4508-8e05-37c680779751"
+      }
     },
     {
       "id": "fdf09135-fae5-4e5f-b427-b1f384ca3009",
@@ -5315,7 +6842,7 @@
       "nickname": "Eval",
       "description": "Evaluate a curve at the specified parameter.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "unavailable",
       "inputs": [
         {
           "name": "Curve",
@@ -5354,7 +6881,8 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "unavailableReason": "Removed from the current NodeCurveC registry; retained for saved-graph compatibility."
     },
     {
       "id": "ff187e6a-84bc-4bb9-a572-b39006a0576d",
@@ -5362,7 +6890,7 @@
       "nickname": "EdgesLen",
       "description": "Select brep edges based on length",
       "category": "FilletEdge",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Brep",
@@ -5376,14 +6904,16 @@
           "nickname": "L-",
           "description": "Minimum edge length for inclusion.",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "0.0"
         },
         {
           "name": "Maximum",
           "nickname": "L+",
           "description": "Maximum edge length for inclusion.",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "100.0"
         }
       ],
       "outputs": [
@@ -5401,7 +6931,13 @@
           "type": "integer",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "ff187e6a-84bc-4bb9-a572-b39006a0576d"
+      }
     },
     {
       "id": "ffe2dbed-9b5d-4f91-8fe3-10c8961ac2f8",
@@ -5409,7 +6945,7 @@
       "nickname": "CrvSrf",
       "description": "Create an interpolated curve through a set of points on a surface.",
       "category": "Curve",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Surface",
@@ -5430,7 +6966,8 @@
           "nickname": "C",
           "description": "Closed curve",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "false"
         }
       ],
       "outputs": [
@@ -5455,7 +6992,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "ffe2dbed-9b5d-4f91-8fe3-10c8961ac2f8"
+      }
     }
   ]
 }

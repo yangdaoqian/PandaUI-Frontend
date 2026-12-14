@@ -1,15 +1,16 @@
-/* global importScripts, createNodeC, PandaUILocalNodeExecution, PandaUIBrepMeshing, PandaUIControlPoints */
+﻿/* global importScripts, createNodeC, PandaUILocalNodeExecution, PandaUIBrepMeshing, PandaUIControlPoints */
 importScripts('NodeC.js')
 importScripts('GeometryControlPoints.js')
 importScripts('GraphControlPointExecution.js')
 importScripts('GraphPointExecution.js')
 importScripts('GraphLocalExecution.js')
 importScripts('BrepMeshing.js')
+importScripts('NodePackageExecution.js')
 
 const runtime = createNodeC({ locateFile: name => new URL(name, self.location.href).href })
 // Preserve the rejection for requests arriving after a failed initialization.
 runtime.catch(() => {})
-const operations = ['capabilities', 'curve.preview', 'curve.evaluate', 'mesh.preview', 'brep.mesh', 'geometry.transform', 'geometry.controlPoints', 'geometry.setControlPoints', 'document.inspect', 'node.execute']
+const operations = ['capabilities', 'curve.preview', 'curve.evaluate', 'mesh.preview', 'brep.mesh', 'geometry.transform', 'geometry.controlPoints', 'geometry.setControlPoints', 'document.inspect', 'node.execute', 'node.package']
 
 function fail (code, message) { throw Object.assign(new Error(message), { code }) }
 
@@ -35,6 +36,7 @@ function execute (module, operation, payload) {
   }
   if (!operations.includes(operation)) fail('UNSUPPORTED_OPERATION', 'This operation requires another execution backend: ' + operation)
   if (operation === 'node.execute') return PandaUILocalNodeExecution.executePlan(module, payload)
+  if (operation === 'node.package') return self.PandaUIPackageExecution.executeAsync(module, payload)
   if (operation === 'document.inspect') {
     const bytes = payload.bytes
     if (!(bytes instanceof ArrayBuffer) && !(bytes instanceof Uint8Array)) fail('INVALID_DOCUMENT', 'Expected 3DM bytes.')
@@ -53,7 +55,7 @@ function execute (module, operation, payload) {
   }
   const geometry = decode(module, payload.geometry)
   try {
-    if (operation === 'geometry.controlPoints') return PandaUIControlPoints.read(module, geometry)
+    if (operation === 'geometry.controlPoints') return PandaUIControlPoints.read(module, geometry, payload.includeFaces, payload.includeEdges, payload.includeGripKeys, payload.editMode)
     if (operation === 'geometry.setControlPoints') return PandaUIControlPoints.set(module, geometry, payload)
     if (operation === 'brep.mesh') {
       if (!(geometry instanceof module.Brep)) fail('INVALID_GEOMETRY_TYPE', 'Expected a Brep.')
@@ -114,7 +116,7 @@ self.onmessage = ({ data }) => {
     if (typeof taskId !== 'string' || !Number.isSafeInteger(generation)) return
     try {
       const module = await runtime
-      const result = execute(module, operation, payload)
+      const result = await execute(module, operation, payload)
       self.postMessage({ taskId, generation, ok: true, result }, transferables(result))
     } catch (error) {
       self.postMessage({ taskId, generation, ok: false, error: { code: error?.code || 'NODEC_FAILED', message: error?.message || String(error) } })

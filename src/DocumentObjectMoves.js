@@ -24,17 +24,21 @@ export function releaseDocumentResource (document, resource) {
 }
 
 export function removeDocumentDisplay (document, root) {
-  document.invalidateRenderObject?.(root)
+  const roots = Array.isArray(root) ? root : [root]
   const removed = new Set()
   const geometries = new Set()
   const materials = new Set()
-  root.traverse(object => {
+  const collect = object => {
     document.disposableResources?.untrack?.(object)
     removed.add(object)
     if (object.geometry) geometries.add(object.geometry)
     ;[object.material, ...Object.values(object.userData.displayMaterials || {})].flat().filter(Boolean).forEach(material => materials.add(material))
-  })
-  root.parent?.remove(root)
+  }
+  for (const target of roots) {
+    document.invalidateRenderObject?.(target)
+    target.traverse(collect)
+    target.parent?.remove(target)
+  }
   if (document.objects) document.objects = document.objects.filter(object => !removed.has(object))
   document.objectsByGeometryId?.forEach((object, id) => { if (removed.has(object)) document.objectsByGeometryId.delete(id) })
   document.stepHierarchyNodes?.forEach((object, id) => { if (removed.has(object)) document.stepHierarchyNodes.delete(id) })
@@ -47,6 +51,7 @@ export function removeDocumentDisplay (document, root) {
   document.sharedInstanceGeometries?.forEach(entry => geometries.delete(entry.geometry))
   document.displayMaterialPool?.forEach(material => materials.delete(material))
   document.renderMaterialLibrary?.forEach(entry => materials.delete(entry.material))
+  document.pandaMaterialLibrary?.forEach(material => materials.delete(material))
   geometries.forEach(geometry => {
     document.disposableResources?.delete?.(geometry)
     document.ownedGeometries?.delete(geometry)

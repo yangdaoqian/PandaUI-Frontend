@@ -1,7 +1,7 @@
 <template>
   <div class="document-manager" @keydown.stop @contextmenu.prevent>
     <div class="document-manager__toolbar">
-      <q-icon name="account_tree" size="18px" /><strong>Document tree</strong>
+      <q-icon name="account_tree" size="18px" /><strong>Document</strong>
       <span class="document-manager__count">{{ documentCount }}</span>
       <q-btn v-if="isolationActive" flat round dense icon="filter_center_focus" aria-label="End isolation" @click="treeAction(null, 'end-isolation')"><q-tooltip>End isolation</q-tooltip></q-btn>
       <q-btn flat round dense icon="refresh" aria-label="Refresh documents" :loading="refreshing" @click="refresh(true)"><q-tooltip>Refresh</q-tooltip></q-btn>
@@ -422,10 +422,10 @@ export default {
 </script>
 
 <style scoped>
-.document-manager { display: flex; flex-direction: column; height: 100%; min-height: 160px; color: #29475a; font: 12px/1.4 Arial, sans-serif; letter-spacing: 0; }
+.document-manager { display: flex; flex-direction: column; height: 100%; min-height: 160px; color: var(--panel-ink, #29475a); font: 12px/1.4 Arial, sans-serif; letter-spacing: 0; }
 .document-manager__toolbar { display: flex; align-items: center; gap: 8px; padding: 6px 8px; flex: none; }
 .document-manager__toolbar strong { flex: 1; font-size: 14px; }
-.document-manager__count { flex: none; font-size: 11px; color: #496779; font-variant-numeric: tabular-nums; }
+.document-manager__count { flex: none; font-size: 11px; color: var(--panel-ink, #496779); font-variant-numeric: tabular-nums; }
 .document-manager__search { margin: 0 8px 8px; flex: none; }
 .document-manager__search :deep(.q-field__control) { background: rgba(238, 243, 245, 0.25); border-radius: 4px; }
 .document-manager__tree { flex: 1; min-height: 70px; overflow: auto; }
@@ -434,20 +434,20 @@ export default {
 .document-manager__row.is-drop-target { outline: 1px solid #328c9b; outline-offset: -1px; background: rgba(80, 154, 168, .25); }
 .document-manager__row:focus-visible { outline: 1px solid #267c87; outline-offset: -1px; }
 .document-manager__row.is-selected { background: rgba(38, 124, 135, 0.25); }
-.document-manager__row.is-selected .document-manager__count { color: #e3f2f3; }
+.document-manager__row.is-selected .document-manager__count { color: var(--panel-ink, #e3f2f3); }
 .document-manager__row.is-hidden .document-manager__label { opacity: 0.65; }
 .document-manager__expand, .document-manager__visibility { padding: 0; width: 20px; height: 26px; flex: none; background: none; border: 0; color: inherit; cursor: pointer; }
 .document-manager__expand:disabled { cursor: default; }
 .document-manager__visibility-space { width: 20px; flex: none; }
 .document-manager__type { flex: none; }
 .document-manager__label { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.document-manager__owner { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex-shrink: 1; font-size: 10px; color: #496779; }
-.document-manager__more { background: rgba(238, 243, 245, 0.25); color: #29475a; border: 1px solid #94a9b4; border-radius: 4px; font: inherit; padding: 2px 8px; }
+.document-manager__owner { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex-shrink: 1; font-size: 10px; color: var(--panel-ink, #496779); }
+.document-manager__more { background: rgba(238, 243, 245, 0.25); color: var(--panel-ink, #29475a); border: 1px solid #94a9b4; border-radius: 4px; font: inherit; padding: 2px 8px; }
 .document-manager__details { border-top: 1px solid #8396a5; padding: 6px 10px; flex: none; background: rgba(238, 243, 245, 0.25); }
 .document-manager__detail-title { display: flex; align-items: center; gap: 4px; min-width: 0; }
 .document-manager__detail-title strong { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .document-manager__identifier { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; }
-.document-manager__muted { color: #617782; margin-left: 8px; }
+.document-manager__muted { color: var(--panel-ink, #617782); margin-left: 8px; }
 .document-manager__message, .document-manager__empty { padding: 8px 10px; overflow-wrap: anywhere; }
 .document-manager__message { background: rgba(226, 237, 241, 0.25); flex: none; }
 .document-manager__message.is-error { background: rgba(245, 222, 221, 0.25); color: #822e30; }

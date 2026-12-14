@@ -1,9 +1,12 @@
+import DocumentRenderMaterials from './render/DocumentRenderMaterials'
+import { brepWireVisible } from './display/BrepWireDisplay'
 import * as THREE from 'three'
 import { applyLocalDocumentVisibility } from './GeometryDocumentViewState'
 import { BufferGeometryUtils } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import FileObj from './FileObj'
 import FileDraco from './FileDraco'
 import FilePly from './FilePly'
+import { encodeImportedMesh } from './import/ThreeMeshBridge'
 import FileStl from './FileStl'
 import SceneUtilities from './SceneUtilities'
 import releaseTable from './import/releaseTable'
@@ -13,6 +16,7 @@ import ImportWorkBudget from './import/ImportWorkBudget'
 import { decodeDisplayRecord } from './import/DisplayRecord'
 import { replaceImportedBrep } from './import/replaceImportedBrep'
 import MeshTriangleEdges from './display/MeshTriangleEdges'
+import MeshFeatureEdges, { EDGE_LAYER_UNWELDED, EDGE_LAYER_CREASE, EDGE_LAYER_NAKED, meshEdgeLayerVisible, usesMeshFeatureEdges } from './display/MeshFeatureEdges'
 import { CSS2DObject } from 'three/examples/jsm/renderers/CSS2DRenderer.js'
 import { createDisplayLighting } from './DisplayLighting'
 import { configureRenderShadows } from './RenderShadows'
@@ -58,7 +62,7 @@ function createNodes (dictionary) {
   return nodes
 }
 
-export default class PandaUIDoc {
+export default class PandaUIDoc extends DocumentRenderMaterials {
   documentId = THREE.MathUtils.generateUUID()
   rhinoDoc = null
   subdSources = new Map()
@@ -74,15 +78,27 @@ export default class PandaUIDoc {
   #threeObjectsByRootLayer = null
   name = ''
   disposableResources = new DisplayResources()
-  rhinoMaterials = new RhinoMaterials(this.disposableResources, () => this.onImportDisplay?.())
+  rhinoMaterials = new RhinoMaterials(this.disposableResources, () => this.onImportDisplay?.(), null, (id, material) => {
+    const canonical = material.userData.rhinoMaterialId || material.uuid
+    this.registerMaterialInstance(canonical, material, 'Rhino')
+    if (id !== canonical) this.renderMaterialAliases.set(id, canonical)
+  })
   #importWork = new ImportWorkBudget()
+  #stlMeshes = []
   #retainedRenderMaterials = new WeakSet()
   #configuredRenderMaterials = new WeakSet()
   #configuredShadingMaterials = new WeakSet()
   skippedObjectCount = 0
   edgesVisible = true
   nonSharpEdgesVisible = true
-  meshEdgesVisible = false
+  // On by default: a mesh shows its feature edges the way an imported SketchUp object
+  // does. The two mechanisms differ in name only - edgeLines for an imported SKP body,
+  // meshGeometryEdges for a tessellated mesh - so their defaults have to agree.
+  meshNakedEdgesVisible = true
+  meshEdgesVisible = true
+  // Crease edges are a separate layer with its own switch, off by default: they describe where
+  // the surface bends, which is a different question from where it is unwelded.
+  meshCreaseEdgesVisible = false
   disposed = false
   sourceFile = null
   remeshStream = null
@@ -96,11 +112,13 @@ export default class PandaUIDoc {
   #meshDisplayDiagnostics = new Map()
   #layerVisibility = new Map()
   #triangleEdges = new MeshTriangleEdges()
+  #featureEdges = new MeshFeatureEdges()
   #renderBatcher = null
   #batchUpdateDepth = 0
   #batchRebuildPending = false
 
   constructor (rhinoDoc, name) {
+    super()
     this.name = name
     this.three.middleground = new THREE.Scene()
     this.three.foreground = new THREE.Scene()
@@ -219,7 +237,24 @@ export default class PandaUIDoc {
           layer = layerTable.get(layerIndex)
           if (layer == null) throw new Error(`Missing layer ${layerIndex}`)
           const previousDiagnostics = ['missingMeshObjects', 'missingMeshFaces', 'meshingFailures'].map(key => conversionBudget?.[key] || 0)
+          const isMesh = options.module && geometry instanceof options.module.Mesh
+          const weldedPatch = isMesh && geometry.getUserString('PandaUI.PNurbs.Cage') === 'corner-weld-v1'
+          const isAnnotation = options.module && (geometry instanceof options.module.AnnotationBase || geometry instanceof options.module.TextDot)
+          if (isAnnotation || (isMesh && (weldedPatch || !/\.3dm$/i.test(this.name)))) {
+            this.importedGeometryHeader ||= options.module.nodecDocumentHeader(doc)
+            this.importedGeometrySources.set(attr.id, { id: attr.id, geometry: geometry.encode(), attributes: options.module.nodecEncodeAttributes(attr) })
+          }
           const objectsToAdd = SceneUtilities.createThreeGeometryOnLayer([[geometry, attr, options.brepPreviews?.get(objectKey), options.edgePreviews?.get(objectKey)]], doc, this.disposableResources, renderWires, conversionBudget, options.edgesOnly)
+          // Attach the reader-computed feature-edge indices to every mesh this object
+          // produced. Keyed by the same objectKey the previews use, so it lands on exactly
+          // this object and never on a sibling.
+          const providedFeatureEdges = options.featureEdgePreviews?.get(objectKey)
+          if (providedFeatureEdges) {
+            objectsToAdd.forEach(([part]) => part?.traverse?.(child => {
+              if (!child.isMesh || !child.geometry?.userData) return
+              Object.assign(child.geometry.userData, providedFeatureEdges)
+            }))
+          }
           if (conversionBudget === this.#importBudget) {
             this.#initialMeshDiagnostics.set(attr.id || String(objectKey), {
               missingMeshObjects: (conversionBudget.missingMeshObjects || 0) - previousDiagnostics[0],
@@ -250,13 +285,17 @@ export default class PandaUIDoc {
           if (isSubD && !this.subdSourceHeader) this.subdSourceHeader = SceneUtilities.subdSourceHeader(doc)
           const isBrep = !isSubD && typeof geometry.faces === 'function' && typeof geometry.edges === 'function'
           const isCurve = typeof geometry.pointAt === 'function' && typeof geometry.tangentAt === 'function'
-          if ((isBrep || isCurve || isSubD) && (roots.length || options.edgesOnly)) {
+          const surfaceType = options.module && (geometry.objectType === options.module.ObjectType.Extrusion ? 'Extrusion' :
+            geometry.objectType === options.module.ObjectType.Surface ? 'Surface' : null)
+          if ((isBrep || isCurve || isSubD || surfaceType || weldedPatch) && (roots.length || options.edgesOnly)) {
             // One model object, one transform: surface meshes and edge wires
             // must never become independent gumball targets.
             const root = new THREE.Group()
             root.name = attr.name || `Object ${i + 1}`
             root.userData.importedModelObject = true
-            root.userData.geometryType = isSubD ? 'SubD' : isBrep ? 'Brep' : 'Curve'
+            root.userData.geometryType = surfaceType || (isSubD ? 'PNurbs' : isBrep ? 'Brep' : 'Curve')
+            if (weldedPatch || (surfaceType === 'Surface' && geometry.getUserString?.('PandaUI.PNurbs.Cage'))) root.userData.geometryType = 'PNurbs'
+            if (weldedPatch) root.userData.subdDisplayMode = 'mesh'
             if (isBrep) {
               const faces = geometry.faces()
               try { root.userData.sourceFaceCount = faces.count } finally { faces.delete() }
@@ -267,6 +306,10 @@ export default class PandaUIDoc {
             roots.forEach(part => { if (part.isObject3D) root.add(part) })
             this.tagImportedObject(root, `object:${objectKey}`, layer.fullPath, root.name)
             roots = [root]
+          }
+          if (attr.userStringCount) {
+            const userText = Object.fromEntries(attr.getUserStrings())
+            roots.forEach(root => { if (root.isObject3D) root.userData.objectUserText = userText })
           }
           if (options.onObjects) options.onObjects(roots.filter(root => root.isObject3D))
           else {
@@ -312,8 +355,32 @@ export default class PandaUIDoc {
 
   finishStepInstances (options = {}) { return this.#stepInstances?.finish(options) }
 
+  retainImportedMesh (module, archive, name) {
+    const attributes = new module.ObjectAttributes()
+    try {
+      const id = THREE.MathUtils.generateUUID().toLowerCase()
+      attributes.name = name || this.name
+      attributes.layerIndex = 0
+      this.importedGeometryHeader ||= module.nodecDocumentHeader(this.rhinoDoc)
+      this.importedGeometrySources.set(id, { id, geometry: archive, attributes: module.nodecEncodeAttributes(attributes) })
+      return id
+    } finally { attributes.delete() }
+  }
+
   async appendImportRecord (record, module) {
     if (this.disposed) throw Object.assign(new Error('Import cancelled.'), { name: 'AbortError' })
+    if (record.stlEdgeLayers) {
+      record.stlEdgeLayers.forEach((layers, i) => {
+        const mesh = this.#stlMeshes[i]
+        Object.assign(mesh.geometry.userData, layers, { featureEdgeRule: 'unwelded', creaseEdgeRule: 'crease', nakedEdgeRule: 'naked' })
+        delete mesh.userData.stlEdgesPending
+        if (this.meshEdgesVisible) this.#queueFeatureEdges(mesh, EDGE_LAYER_UNWELDED)
+        if (this.meshNakedEdgesVisible) this.#queueFeatureEdges(mesh, EDGE_LAYER_NAKED)
+        if (this.meshCreaseEdgesVisible) this.#queueFeatureEdges(mesh, EDGE_LAYER_CREASE)
+      })
+      this.#stlMeshes.length = 0
+      return
+    }
     if (record.stepInstances) this.setStepInstances(record.stepInstances)
     if (record.stepInstanceFailure) this.#stepInstances?.fail(record.stepInstanceFailure)
     const stepInstanceId = record.stepInstanceId
@@ -338,7 +405,8 @@ export default class PandaUIDoc {
     if (record.displayObject) {
       const target = stepInstanceId == null ? this : this.#stepInstances.displayDocument(stepInstanceId)
       if (record.displayObject.sourceMaterial) await prepareDisplayMaterials(target, record.displayObject)
-      const mounted = mountDisplayObject(target, record.displayObject, record.exactSource)
+      const archiveMesh = record.exactSource || !module ? null : packet => this.retainImportedMesh(module, packet.meshArchive || encodeImportedMesh(module, packet), packet.name)
+      const mounted = mountDisplayObject(target, record.displayObject, record.exactSource, archiveMesh)
       if (mounted.newObject) this.importedObjectCount++
       this.#importBudget.vertices += mounted.vertices
       this.onImportDisplay?.(record.byteLength ?? mounted.byteLength)
@@ -349,11 +417,16 @@ export default class PandaUIDoc {
     const importBytes = (record.objectRecord?.byteLength || record.instanceRecord?.byteLength || record.byteLength || record.positions?.byteLength || 0) + (record.edgePreview?.positions?.byteLength || 0)
     if (record.positions) {
       // Binary STL uses bounded triangle chunks, without a full File3dm copy.
-      if (!record.positions.every(Number.isFinite)) throw new Error('STL contains invalid coordinates.')
+      if (record.stlChunk == null && !record.positions.every(Number.isFinite)) throw new Error('STL contains invalid coordinates.')
       const count = record.positions.length / 3
-      const mesh = SceneUtilities.meshToThreejs({ toThreejsBuffers: () => ({ position: record.positions }) }, { r: 180, g: 180, b: 180 }, 0)
-      mesh.geometry.computeVertexNormals()
+      const mesh = SceneUtilities.meshToThreejs({ toThreejsBuffers: () => ({ position: record.positions, normal: record.normals }) }, { r: 180, g: 180, b: 180 }, 0)
+      if (record.stlChunk != null) {
+        this.#stlMeshes[record.stlChunk] = mesh
+        mesh.userData.stlEdgesPending = true
+      }
       mesh.name = this.name
+      mesh.userData.sourceGeometryId = this.retainImportedMesh(module, record.meshArchive || encodeImportedMesh(module, record), mesh.name)
+      mesh.userData.geometryType = 'Mesh'
       mesh.fullLayerPath = 'Default'
       mesh.userData.localDocumentId = this.documentId
       mesh.userData.pandauiObjectId = `${this.documentId}:stl:${this.importedObjectCount}`
@@ -361,7 +434,7 @@ export default class PandaUIDoc {
       this.three.middleground.add(mesh)
       this.configureImportedObject(mesh, 'Default')
       this.countImportedParts(mesh)
-      this.onImportDisplay?.(importBytes)
+      this.onImportDisplay?.(importBytes, record.stlChunk === 0)
       return
     }
     let decoded
@@ -369,6 +442,21 @@ export default class PandaUIDoc {
     const id = decoded ? decoded.attributes.id : module.nodecAppendObject(this.rhinoDoc, record.instanceRecord || record.objectRecord || record)
     const brepPreviews = record.brepPreview ? new Map([[id, record.brepPreview]]) : undefined
     const edgePreviews = record.edgePreview ? new Map([[id, record.edgePreview]]) : undefined
+    // Feature edges computed in C++ (ON_Mesh_UnweldedEdgeIndices / ON_MeshTopology) while the
+    // reader still had the mesh open. Carried on the same id-keyed map as edgePreview, because
+    // that map is what the geometry builder already reads for this object.
+    //
+    // The RULE travels with the array. An older NodeC.wasm fills featureEdgeIndices with the
+    // naked set; without the tag the display would treat it as the unwelded set and draw the
+    // wrong edges. MeshFeatureEdges only accepts an array whose tag matches the layer.
+    const featureEdgePreviews = record.featureEdgeIndices || record.creaseEdgeIndices
+      ? new Map([[id, {
+          featureEdgeIndices: record.featureEdgeIndices,
+          featureEdgeRule: record.featureEdgeRule,
+          creaseEdgeIndices: record.creaseEdgeIndices,
+          creaseEdgeRule: record.creaseEdgeRule
+        }]])
+      : undefined
     const table = this.rhinoDoc.objects()
     let object, attr, geometry, definition, instance, reference
     try {
@@ -384,7 +472,7 @@ export default class PandaUIDoc {
         const layers = this.rhinoDoc.layers()
         const layer = layers.get(attr.layerIndex)
         try {
-          reference = { id, definition, definitionId: geometry.parentIdefId, matrix: transform.toFloatArray(false), name: attr.name, visible: attr.visible, layerPath: layer?.fullPath || '' }
+          reference = { id, definition, userText: attr.userStringCount ? Object.fromEntries(attr.getUserStrings()) : undefined, definitionId: geometry.parentIdefId, matrix: transform.toFloatArray(false), name: attr.name, visible: attr.visible, layerPath: layer?.fullPath || '' }
         } finally { transform.delete(); layer?.delete(); releaseTable(layers) }
       }
     } finally { geometry?.delete(); attr?.delete(); object?.delete(); releaseTable(table) }
@@ -396,7 +484,7 @@ export default class PandaUIDoc {
         try { objects.delete(id) } finally { releaseTable(objects) }
         this.onImportDisplay?.(importBytes)
       } else if (blocks.needsGeometry(id)) {
-        await this.buildSceneIncrementally(32, true, { ids: [id], importBytes, release: true, definition: true, budget: this.#importBudget, brepPreviews, edgePreviews, edgesOnly: record.edgesOnly, displayInfo: record.displayInfo, module, onObjects: roots => blocks.addGeometry(id, roots) })
+        await this.buildSceneIncrementally(32, true, { ids: [id], importBytes, release: true, definition: true, budget: this.#importBudget, brepPreviews, edgePreviews, featureEdgePreviews, edgesOnly: record.edgesOnly, displayInfo: record.displayInfo, module, onObjects: roots => blocks.addGeometry(id, roots) })
       } else {
         const objects = this.rhinoDoc.objects()
         try { objects.delete(id) } finally { releaseTable(objects) }
@@ -412,7 +500,7 @@ export default class PandaUIDoc {
         this.onImportedRoot?.(root)
       })
     }
-    await this.buildSceneIncrementally(32, true, { ids: [id], importBytes, release: true, definition: true, budget: this.#importBudget, brepPreviews, edgePreviews, edgesOnly: record.edgesOnly, displayInfo: record.displayInfo, module, onObjects })
+    await this.buildSceneIncrementally(32, true, { ids: [id], importBytes, release: true, definition: true, budget: this.#importBudget, brepPreviews, edgePreviews, featureEdgePreviews, edgesOnly: record.edgesOnly, displayInfo: record.displayInfo, module, onObjects })
     return id
   }
 
@@ -433,9 +521,11 @@ export default class PandaUIDoc {
     clearDisplayObjectImport(this)
   }
 
-  replaceBrepDisplay (roots, parts, resources) {
+  invalidateLayerObjectIndex () { this.#threeObjectsByRootLayer = null }
+
+  replaceBrepDisplay (roots, parts, resources, appearanceSource) {
     roots.forEach(root => this.#renderBatcher?.invalidate(root))
-    const replaced = replaceImportedBrep(this, roots, parts, resources, this.#importBudget)
+    const replaced = replaceImportedBrep(this, roots, parts, resources, this.#importBudget, appearanceSource)
     if (replaced) {
       let diagnostic
       parts.forEach(part => part.traverse(child => { diagnostic ||= child.userData.brepMeshing }))
@@ -488,7 +578,7 @@ export default class PandaUIDoc {
     try {
       for (let index = 0; index < table.count; index++) {
         const definition = table.get(index)
-        try { definitions.push({ id: definition.id, objects: definition.getObjectIds() }) } finally { definition.delete() }
+        try { definitions.push({ id: definition.id, name: definition.name, objects: definition.getObjectIds() }) } finally { definition.delete() }
       }
     } finally { releaseTable(table) }
     this.#blocks = new StreamingBlocks({
@@ -500,6 +590,7 @@ export default class PandaUIDoc {
         this.configureImportedObject(group, reference.layerPath)
       },
       onPart: (part, reference, key) => {
+        if (part.userData.blockTextField) SceneUtilities.updateBlockText(part, this.disposableResources, true)
         this.tagImportedObject(part, 'instance:' + key, reference.layerPath)
         this.configureImportedObject(part, reference.layerPath, false)
         this.countImportedParts(part)
@@ -581,18 +672,114 @@ export default class PandaUIDoc {
     root.traverse(child => { if (child.geometry && (child.geometry.attributes?.position?.count || child.geometry.vertices?.length)) this.displayedPartCount++ })
   }
 
+  // Feature edges are built OFF the import critical path.
+  //
+  // Building them inline made an all-mesh model import slower than a NURBS one, which is
+  // backwards: a mesh needs no tessellation at all. Measured cost is about 100 ms per
+  // 100k triangles, so a multi-million-triangle model paid seconds before it could appear -
+  // work a NURBS model never does, because its edges come straight out of the file. The
+  // edges are a display nicety, so they are queued and built in idle slices once the
+  // geometry is already on screen.
+  //
+  // Two independent layers are queued: unwelded edges (the featureEdgeIndices layer, on by
+  // default) and creases (off by default). Each has its own switch, so each is queued only
+  // while its own switch is on, and each gets its own child object.
+  #pendingFeatureEdges = []
+  #featureEdgeCancel = null
+
+  // Which switch governs each layer, and the value it starts from.
+  meshesEdgeLayerVisible (layerId) {
+    return meshEdgeLayerVisible(this, layerId)
+  }
+
+  #queueFeatureEdges (mesh, layerId = EDGE_LAYER_UNWELDED) {
+    if (!usesMeshFeatureEdges(mesh) || mesh.userData.renderBatch || mesh.userData.stlEdgesPending) return
+    if (mesh.userData?.meshGeometryEdges) return
+    // Layer-tagged so the same mesh can hold one pending entry per layer; a shared flag would
+    // make whichever layer was requested first suppress the other.
+    const queued = mesh.userData.featureEdgeQueued
+    if (queued === true) return
+    if (Array.isArray(queued) && queued.includes(layerId)) return
+    if (mesh.children.some(child => child.userData?.edgeLayer === layerId)) return
+    // The flag is the queue membership test: an array scan here would be quadratic over a
+    // model with thousands of meshes.
+    if (Array.isArray(queued)) queued.push(layerId)
+    else mesh.userData.featureEdgeQueued = [layerId]
+    this.#pendingFeatureEdges.push({ mesh, layerId })
+    this.#scheduleFeatureEdges()
+  }
+
+  #scheduleFeatureEdges () {
+    if (this.#featureEdgeCancel != null || !this.#pendingFeatureEdges.length) return
+    const run = () => {
+      this.#featureEdgeCancel = null
+      if (this.disposed) { this.#pendingFeatureEdges.length = 0; return }
+      // A slice stops well inside a frame so scrolling and orbiting stay responsive.
+      const deadline = performance.now() + 6
+      let built = 0
+      while (this.#pendingFeatureEdges.length && performance.now() < deadline) {
+        const entry = this.#pendingFeatureEdges.shift()
+        const { mesh, layerId } = entry
+        const queued = mesh?.userData?.featureEdgeQueued
+        if (Array.isArray(queued)) {
+          const at = queued.indexOf(layerId)
+          if (at >= 0) queued.splice(at, 1)
+          if (!queued.length) delete mesh.userData.featureEdgeQueued
+        }
+        if (!mesh) continue
+        // The switch may have been turned off while this entry waited in the queue.
+        if (!this.meshesEdgeLayerVisible(layerId)) continue
+        const lines = this.#featureEdges.ensure(mesh, this.disposableResources, layerId)
+        if (!lines) continue
+        lines.visible = true
+        this.#renderBatcher?.invalidate(mesh)
+        built++
+      }
+      if (built && !this.disposed) this.onImportDisplay?.(0)
+      this.#scheduleFeatureEdges()
+    }
+    if (typeof globalThis.requestIdleCallback === 'function') {
+      const handle = globalThis.requestIdleCallback(run, { timeout: 400 })
+      this.#featureEdgeCancel = () => globalThis.cancelIdleCallback?.(handle)
+    } else {
+      const handle = globalThis.setTimeout(run, 16)
+      this.#featureEdgeCancel = () => globalThis.clearTimeout(handle)
+    }
+  }
+
+  #discardPendingFeatureEdges () {
+    this.#pendingFeatureEdges.forEach(entry => { if (entry?.mesh?.userData) delete entry.mesh.userData.featureEdgeQueued })
+    this.#pendingFeatureEdges.length = 0
+    if (this.#featureEdgeCancel != null) { this.#featureEdgeCancel(); this.#featureEdgeCancel = null }
+  }
+
   configureImportedObject (root, layerPath, indexLayer = true, parentOwnsLayer = false) {
     root.fullLayerPath = layerPath
     if (indexLayer && this.#threeObjectsByRootLayer) (this.#threeObjectsByRootLayer[layerPath] ||= []).push(root)
     root.traverse(object => {
-      if (object.isMesh && this.meshFaceEdgesVisible) this.#triangleEdges.ensure(object, this.disposableResources)
+      // Feature edges are what make a mesh read like an imported SKP body, so they are
+      // built whenever the mesh-edge setting is on. The builder caches per geometry, so a
+      // re-import does not pay for it twice.
+      // One queue entry per layer whose switch is on. Both are queued on import so turning a
+      // switch on later shows edges immediately without a re-import.
+      if (object.isMesh) {
+        if (this.meshFaceEdgesVisible) this.#triangleEdges.ensure(object, this.disposableResources)
+        if (this.meshEdgesVisible) this.#queueFeatureEdges(object, EDGE_LAYER_UNWELDED)
+        if (this.meshNakedEdgesVisible) this.#queueFeatureEdges(object, EDGE_LAYER_NAKED)
+        if (this.meshCreaseEdgesVisible) this.#queueFeatureEdges(object, EDGE_LAYER_CREASE)
+      }
       if (object.userData.meshFaceEdges) object.visible = this.meshFaceEdgesVisible === true
-      if (object.isMesh) object.visible = this.surfaceMeshesVisible !== false
-      if (object.userData.edgeLines) object.visible = this.edgesVisible && (object.userData.sharpEdge === true || this.nonSharpEdgesVisible)
-      if (object.userData.surfaceWires && !object.userData.edgeLines) object.visible = this.surfaceMeshesVisible === false
-      if (object.userData.meshGeometryEdges && !object.userData.surfaceWires) object.visible = this.meshEdgesVisible === true
+      if (object.isMesh) object.visible = object.userData.cadText || this.surfaceMeshesVisible !== false
+      if (object.userData.edgeLines) object.visible = brepWireVisible(object.userData, this)
+      // Order matters. The triangle-wireframe overlay (surfaceWires) belongs to the "wires"
+      // display mode; feature edges are a mesh-edge setting. They used to share one object,
+      // so whichever rule ran last won and the mesh-edge toggle did nothing. They are now
+      // separate objects with separate flags, and each rule excludes the other's flag.
+      if (object.userData.meshGeometryEdges && !object.userData.surfaceWires) object.visible = this.meshesEdgeLayerVisible(object.userData.edgeLayer || EDGE_LAYER_UNWELDED)
+      else if (object.userData.surfaceWires && !object.userData.edgeLines) object.visible = this.surfaceMeshesVisible === false
       const materials = object.userData.displayMaterials
       if (materials) {
+        if (object.userData.renderMaterialId === undefined && materials.render?.userData.pandauiMaterialId) object.userData.renderMaterialId = materials.render.userData.pandauiMaterialId
         this.configureImportedMaterials(materials)
         object.material = this.renderModeEnabled ? materials.render : materials.shading
       }
@@ -806,6 +993,7 @@ export default class PandaUIDoc {
     this.sourceFile = null
     if (this.disposed) return
     this.disposed = true
+    this.#stlMeshes.length = 0
     releaseLocalArchive(this)
     this.geometryEdits?.clear()
     this.subdSources.clear()
@@ -857,6 +1045,9 @@ export default class PandaUIDoc {
       clearObjectChildren(scene)
     }
 
+    this.renderMaterialLibrary.forEach(entry => disposeMaterial(entry.material))
+    this.renderMaterialLibrary.clear()
+    this.renderMaterialAliases.clear()
     disposeScene(this.three.middleground)
     disposeScene(this.three.foreground)
     if (this.rhinoDoc != null) this.rhinoDoc.delete()
@@ -874,6 +1065,8 @@ export default class PandaUIDoc {
     this.#initialMeshDiagnostics.clear()
     this.#meshDisplayDiagnostics.clear()
     this.#triangleEdges = null
+    this.#discardPendingFeatureEdges()
+    this.#featureEdges = null
     this.displayLighting = null
     this.renderEnvironment = null
     this.shadingEnvironment = null
@@ -902,7 +1095,7 @@ export default class PandaUIDoc {
   setEdgeVisibility (visible) {
     this.edgesVisible = visible !== false
     this.three.middleground.traverse((object) => {
-      if (object.userData?.edgeLines) object.visible = this.edgesVisible && (object.userData?.sharpEdge === true || this.nonSharpEdgesVisible)
+      if (object.userData?.edgeLines) object.visible = brepWireVisible(object.userData, this)
     })
   }
 
@@ -910,21 +1103,52 @@ export default class PandaUIDoc {
     this.nonSharpEdgesVisible = visible !== false
     this.three.middleground.traverse((object) => {
       if (!object.userData?.edgeLines || object.userData?.meshGeometryEdges) return
-      object.visible = this.edgesVisible && (object.userData?.sharpEdge === true || this.nonSharpEdgesVisible)
+      object.visible = brepWireVisible(object.userData, this)
     })
   }
 
   setMeshEdgeVisibility (visible) {
     this.meshEdgesVisible = visible === true
+    this.#applyEdgeLayerVisibility(EDGE_LAYER_UNWELDED)
+  }
+
+  setMeshNakedEdgeVisibility (visible) {
+    this.meshNakedEdgesVisible = visible === true
+    this.#applyEdgeLayerVisibility(EDGE_LAYER_NAKED)
+  }
+
+  setMeshCreaseEdgeVisibility (visible) {
+    this.meshCreaseEdgesVisible = visible === true
+    this.#applyEdgeLayerVisibility(EDGE_LAYER_CREASE)
+  }
+
+  // One implementation for both layer switches: only objects tagged with that layer are touched,
+  // so toggling creases cannot change what the naked layer shows or vice versa.
+  //
+  // A single pass handles both kinds of node: meshes (which may need the overlay created) and
+  // the overlay LineSegments themselves (which only need their visibility set).
+  #applyEdgeLayerVisibility (layerId) {
+    const wanted = this.meshesEdgeLayerVisible(layerId)
     this.three.middleground.traverse((object) => {
-      if (object.userData?.meshGeometryEdges) object.visible = this.meshEdgesVisible
+      if (object.userData?.edgeLayer === layerId) {
+        object.visible = wanted
+        return
+      }
+      // Turning the setting on has to create the edges: an imported mesh may have been brought
+      // in while the setting was off. Queue rather than build here, because this traverses
+      // every mesh in the document.
+      if (!wanted || !object.isMesh) return
+      if (object.children.some(child => child.userData?.edgeLayer === layerId)) return
+      this.#queueFeatureEdges(object, layerId)
     })
+    // Anything just queued has to be flushed; #scheduleFeatureEdges is a no-op when idle.
+    if (wanted) this.#scheduleFeatureEdges()
   }
 
   setMeshFaceEdgeVisibility (visible) {
     this.meshFaceEdgesVisible = visible === true
     this.three.middleground.traverse(object => {
-      if (object.isMesh && this.meshFaceEdgesVisible) this.#triangleEdges.ensure(object, this.disposableResources)
+      if (object.isMesh && !object.userData.renderBatch && this.meshFaceEdgesVisible) this.#triangleEdges.ensure(object, this.disposableResources)
       if (object.userData.meshFaceEdges) object.visible = this.meshFaceEdgesVisible
       if (object.userData.surfaceWires && !object.userData.edgeLines) {
         object.visible = this.surfaceMeshesVisible === false
@@ -939,10 +1163,9 @@ export default class PandaUIDoc {
   setLayerVisibility (name, visible) {
     this.#layerVisibility.set(name, visible !== false)
     for (const object of this.getSceneObjectsOnLayer(name) || []) {
-      object.visible = visible !== false && object.userData.pandauiHidden !== true
-      if (object.isMesh) object.visible &&= this.surfaceMeshesVisible !== false
-      if (object.userData.edgeLines) object.visible &&= this.edgesVisible && (object.userData.sharpEdge === true || this.nonSharpEdgesVisible)
-      if (object.userData.surfaceWires && !object.userData.edgeLines) object.visible &&= this.surfaceMeshesVisible === false
+      object.traverse(child => {
+        if (child === object || child.fullLayerPath === name) applyLocalDocumentVisibility(child, this, visible !== false && child.userData.pandauiHidden !== true)
+      })
     }
   }
 
@@ -976,7 +1199,7 @@ export default class PandaUIDoc {
 
   getSceneObjectDictionary () {
     if (this.#threeObjectsByRootLayer == null) {
-      let dict = {}
+      const dict = Object.create(null)
       this.three.foreground.children.forEach((item) => {
         if (typeof item.fullLayerPath !== 'string') return
         const layerPath = item.fullLayerPath

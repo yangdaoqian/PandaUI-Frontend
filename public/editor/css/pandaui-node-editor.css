@@ -96,6 +96,32 @@ body,
   letter-spacing: 0.04em;
 }
 
+.pandaui-node-menu__section {
+  padding: 8px 9px 2px;
+  color: rgba(160, 205, 236, 0.88);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pandaui-node-menu__note {
+  padding: 4px 9px 6px;
+  color: rgba(226, 235, 242, 0.62);
+  font-size: 11px;
+  line-height: 1.45;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.pandaui-node-menu__separator {
+  height: 1px;
+  margin: 3px 4px;
+  flex-shrink: 0;
+  background: rgba(160, 185, 205, 0.22);
+}
+
 .pandaui-node-menu button:hover {
   background: rgba(80, 160, 220, 0.32);
 }
@@ -126,6 +152,36 @@ body,
   letter-spacing: normal;
 }
 
+/* Search field at the top of the wire-drag add-node menu.
+   It sits between the title and the row list, so it is styled as another full-width bar rather
+   than as a rounded form control: the compact --add menu has 2px padding and square rows, and a
+   pill-shaped input would be the only rounded thing in it. */
+.pandaui-node-menu--add .pandaui-node-menu__search {
+  min-height: 24px;
+  padding: 4px 8px;
+  color: #ddd;
+  border: 0;
+  border-bottom: 1px solid #333;
+  border-radius: 0;
+  background: var(--pandaui-node-panel-strong-bg);
+  font: 12px Arial, sans-serif;
+  outline: none;
+}
+
+.pandaui-node-menu--add .pandaui-node-menu__search::placeholder {
+  color: #888;
+}
+
+.pandaui-node-menu--add .pandaui-node-menu__search:focus {
+  outline: 1px solid rgba(120, 190, 240, 0.45);
+  outline-offset: -1px;
+}
+
+/* Chromium draws a native clear button on type=search; hide it so the field keeps the flat look. */
+.pandaui-node-menu--add .pandaui-node-menu__search::-webkit-search-cancel-button {
+  appearance: none;
+}
+
 .pandaui-node-menu--add .pandaui-node-menu__list {
   gap: 0;
 }
@@ -151,4 +207,181 @@ body,
 
 .pandaui-node-menu--search {
   min-width: 300px;
+}
+
+/* Grasshopper-style parameter value dialog (single value, list, tree). */
+.pandaui-param-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(8, 12, 16, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.pandaui-param-dialog__panel {
+  display: flex;
+  box-sizing: border-box;
+  width: min(460px, 100%);
+  max-height: min(80vh, 620px);
+  padding: 16px;
+  flex-direction: column;
+  gap: 10px;
+  overflow: auto;
+  color: #eef3f7;
+  border: 1px solid rgba(150, 175, 196, 0.34);
+  border-radius: 10px;
+  background: rgba(22, 28, 35, 0.96);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.5);
+}
+
+.pandaui-param-dialog__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pandaui-param-dialog__icon {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+}
+
+.pandaui-param-dialog__title {
+  margin: 0;
+  flex: 1 1 auto;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.pandaui-param-dialog__close {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  padding: 0;
+  color: inherit;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pandaui-param-dialog__close:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.pandaui-param-dialog__hint {
+  margin: 0;
+  color: rgba(226, 235, 242, 0.62);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.pandaui-param-dialog__field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pandaui-param-dialog__field-label {
+  color: rgba(160, 205, 236, 0.9);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pandaui-param-dialog__input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 32px;
+  padding: 7px 9px;
+  color: #f2f6fa;
+  border: 1px solid rgba(120, 150, 175, 0.45);
+  border-radius: 6px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.06);
+  font: 12px/1.5 'Cascadia Mono', Consolas, monospace;
+  resize: vertical;
+}
+
+.pandaui-param-dialog__input:focus {
+  border-color: rgba(120, 190, 240, 0.85);
+  box-shadow: 0 0 0 2px rgba(120, 190, 240, 0.2);
+}
+
+.pandaui-param-dialog__input[aria-invalid='true'] {
+  border-color: #e5695f;
+}
+
+.pandaui-param-dialog__error {
+  color: #ffb3ae;
+  font-size: 11px;
+  line-height: 1.45;
+  white-space: pre-line;
+}
+
+.pandaui-param-dialog__error:empty {
+  display: none;
+}
+
+.pandaui-param-dialog__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pandaui-param-dialog__spacer {
+  flex: 1 1 auto;
+}
+
+.pandaui-param-dialog__button {
+  min-height: 30px;
+  padding: 6px 14px;
+  color: inherit;
+  border: 1px solid rgba(150, 175, 196, 0.32);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.pandaui-param-dialog__button:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.pandaui-param-dialog__button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.pandaui-param-dialog__button--primary {
+  color: #06121b;
+  border-color: transparent;
+  background: #7fc4ef;
+  font-weight: 600;
+}
+
+.pandaui-param-dialog__button--primary:hover {
+  background: #9ad3f5;
+}
+
+.pandaui-node-toast {
+  position: fixed;
+  z-index: 10060;
+  padding: 7px 12px;
+  color: #ffe9e6;
+  border: 1px solid rgba(229, 105, 95, 0.7);
+  border-radius: 6px;
+  background: rgba(80, 26, 24, 0.94);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+  font-size: 12px;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
 }

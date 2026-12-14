@@ -94,7 +94,10 @@
     NumberControl.title = title
     NumberControl.prototype.normalizeWidget = function () { normalizeRange(this) }
     NumberControl.prototype.onConfigure = function () { this.normalizeWidget(); this.computeSize() }
-    NumberControl.prototype.onExecute = function () { this.normalizeWidget(); this.setOutputData(0, this.properties.value) }
+    NumberControl.prototype.onExecute = function () {
+      if (this._queuedSliderValue !== undefined) { this.setOutputData(0, this._queuedSliderValue); return }
+      this.normalizeWidget(); this.setOutputData(0, this.properties.value)
+    }
     layout(NumberControl, kind, height)
     PandaUI.registerNode(type, NumberControl)
   }

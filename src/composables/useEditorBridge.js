@@ -1,9 +1,11 @@
+import { sampleArchivedPreviewCurve } from '../RhinoGeometryConverter'
+import { annotationPacket, writeAnnotation } from '../modeling/ModelAnnotation'
 import PandaUIApp from '../PandaUIApp'
 import { onMounted, onUnmounted, ref, watch } from 'vue'
 import { createEditorMessageRouter } from '../editor/EditorMessageRouter'
 
 function decodeDisplayPreview (buffer, descriptor) {
-  if (!(buffer instanceof ArrayBuffer) || descriptor == null) return null
+  if (Object.prototype.toString.call(buffer) !== '[object ArrayBuffer]' || descriptor == null) return null
   const positionCount = Number(descriptor.positionCount) || 0
   if (positionCount < 3) return null
   const positions = new Float32Array(new Float32Array(buffer, Number(descriptor.positionByteOffset) || 0, positionCount))
@@ -14,18 +16,27 @@ function decodeDisplayPreview (buffer, descriptor) {
   const normals = descriptor.normalCount === positionCount
     ? new Float32Array(new Float32Array(buffer, Number(descriptor.normalByteOffset) || 0, positionCount))
     : null
-  return { type: descriptor.type || 'polyline', positions, normals, indices }
+  const texts = descriptor.type === 'textDots' && Array.isArray(descriptor.texts) && descriptor.texts.length === positionCount / 3 ? descriptor.texts.map(String) : undefined
+  return { type: descriptor.type || 'polyline', positions, normals, indices, texts, dotHeight: descriptor.dotHeight, curveSnaps: descriptor.curveSnaps }
+}
+
+function annotationPreviewStyle (item) {
+  if (item.annotationColor != null) return { annotationPreview: true, color: item.annotationColor, edgesColor: item.annotationColor }
+  return item.annotationPreview ? { annotationPreview: true } : {}
 }
 
 function decodePortDisplayBuffer (displayBuffer) {
-  if (displayBuffer?.version !== 1 || !(displayBuffer.data instanceof ArrayBuffer) || !Array.isArray(displayBuffer.items)) return []
-  return displayBuffer.items.map(item => ({
-    ...item,
-    preview: decodeDisplayPreview(displayBuffer.data, item.preview),
-    renderParts: Array.isArray(item.renderParts)
-      ? item.renderParts.map(part => ({ role: part.role || 'surface', preview: decodeDisplayPreview(displayBuffer.data, part.preview) })).filter(part => part.preview != null)
-      : []
-  }))
+  if (displayBuffer?.version !== 1 || Object.prototype.toString.call(displayBuffer.data) !== '[object ArrayBuffer]' || !Array.isArray(displayBuffer.items)) return []
+  return displayBuffer.items.map(item => {
+    const data = displayBuffer.packs?.[item.packIndex]?.data || displayBuffer.data
+    return {
+      ...item,
+      preview: decodeDisplayPreview(data, item.preview),
+      renderParts: Array.isArray(item.renderParts)
+        ? item.renderParts.map(part => ({ role: part.role || 'surface', preview: decodeDisplayPreview(data, part.preview) })).filter(part => part.preview != null)
+        : []
+    }
+  })
 }
 
 export default function useEditorBridge ({ closeAllPopupPanels, saveEditorGraphToFile, loadEditorGraphFromFile, requestNodeDocumentCommand, onPluginCatalog, onPluginInstalled }) {
@@ -39,6 +50,23 @@ export default function useEditorBridge ({ closeAllPopupPanels, saveEditorGraphT
   let stopMaterialSelection
   let lastMaterialObject
   const previewRequests = new Map()
+  const packageRequests = new Map()
+  let make2DViewTimer
+  let make2DSceneTimer, make2DSceneStamp
+  const syncMake2DView = () => {
+    clearTimeout(make2DViewTimer)
+    make2DViewTimer = setTimeout(() => postToEditor({ type: 'pandaui-make2d-view-changed' }), 150)
+  }
+  const syncMake2DScene = () => {
+    clearTimeout(make2DSceneTimer)
+    make2DSceneTimer = setTimeout(() => {
+      const stamp = PandaUIApp.getDisplayPipeline()?.make2DSceneStamp()
+      if (stamp !== make2DSceneStamp) {
+        make2DSceneStamp = stamp
+        postToEditor({ type: 'pandaui-make2d-scene-changed' })
+      }
+    }, 150)
+  }
 
   function runEditorCommand (command, value = null) {
     const editorFrame = document.getElementById('editorFrame')
@@ -93,7 +121,115 @@ export default function useEditorBridge ({ closeAllPopupPanels, saveEditorGraphT
     }, window.location.origin)
   }
 
+  let previewFrame = null
+  const schedulePreviews = generation => {
+    const frame = document.getElementById('editorFrame')
+    const scheduler = frame?.contentWindow?.graph?.scheduler
+    if (!scheduler || scheduler.previewGeneration !== generation || !scheduler.previewsReady) return
+    if (previewFrame !== null) cancelAnimationFrame(previewFrame)
+    let inFlight = 0
+    let drained = false
+    // Each port owns its replacement, including across frame boundaries.
+    const replacements = new WeakMap()
+    const acknowledge = () => {
+      if (drained && inFlight === 0 && frame.contentWindow?.graph?.scheduler === scheduler) scheduler.finishPreviews(generation)
+    }
+    const drain = () => {
+      previewFrame = null
+      if (frame.contentWindow?.graph?.scheduler !== scheduler || scheduler.previewGeneration !== generation) return
+      let remaining = scheduler.previewByteLimit
+      while (remaining > 0) {
+        const message = scheduler.nextPreview(generation, remaining)
+        if (message == null) break
+        remaining -= scheduler.lastPreviewBytes
+        const job = scheduler.lastPreviewJob
+        let replacement = replacements.get(job)
+        if (!replacement) {
+          replacement = { keep: new Set(), clears: new Map(), failed: false, pending: 0 }
+          replacements.set(job, replacement)
+        }
+        const handler = message && handlers[message.type]
+        if (handler) {
+          const param = message.type === 'pandaui-draw-param-preview'
+          const clear = message.type === 'pandaui-clear-param-preview'
+          if (clear || (param && !message.previewContinuation)) {
+            const key = JSON.stringify([message.marker?.portIndex, message.role])
+            replacement.clears.set(key, message)
+          }
+          if (!clear) {
+            try {
+              const pending = handler(param ? { ...message, previewContinuation: true } : message)
+              if (pending?.then) {
+                inFlight++
+                replacement.pending++
+                Promise.resolve(pending).catch(error => {
+                  replacement.failed = true
+                  if (error.name !== 'AbortError') editorSaveMessage.value = error.message || String(error)
+                }).finally(() => {
+                  replacement.pending--
+                  if (job.complete && !replacement.failed && !replacement.pending && scheduler.previewGeneration === generation) {
+                    for (const { marker, role } of replacement.clears.values()) PandaUIApp.clearGraphPreview(marker, role, replacement.keep)
+                  }
+                  inFlight--
+                  acknowledge()
+                })
+              }
+              if (message.buffer?.items) {
+                for (const item of message.buffer.items) replacement.keep.add(param ? `${item.id}:preview:${message.role}` : item.id)
+              } else if (message.id != null) replacement.keep.add(message.id)
+            } catch (error) {
+              replacement.failed = true
+              editorSaveMessage.value = error.message || String(error)
+            }
+          }
+        }
+        if (job.complete && !replacement.failed && !replacement.pending) {
+          for (const { marker, role } of replacement.clears.values()) PandaUIApp.clearGraphPreview(marker, role, replacement.keep)
+        }
+      }
+      if (scheduler.pendingPreviews.size) previewFrame = requestAnimationFrame(drain)
+      else { drained = true; acknowledge() }
+    }
+    previewFrame = requestAnimationFrame(drain)
+  }
+
   const handlers = {
+    'pandaui-solution-previews-ready': async message => schedulePreviews(message.generation),
+    'pandaui-make2d-scene-cancel': message => { packageRequests.get(message.requestId)?.abort() },
+    'pandaui-make2d-scene': async message => {
+      const controller = new AbortController()
+      packageRequests.set(message.requestId, controller)
+      try {
+        const result = await PandaUIApp.getDisplayPipeline().make2DSceneContext(message.options, controller.signal)
+        if (!controller.signal.aborted) postToEditor({ type: 'pandaui-make2d-scene-result', requestId: message.requestId, result })
+      } catch (error) {
+        if (!controller.signal.aborted) postToEditor({ type: 'pandaui-make2d-scene-result', requestId: message.requestId, error: error.message })
+      } finally { packageRequests.delete(message.requestId) }
+    },
+    'pandaui-package-curves-cancel': message => { packageRequests.get(message.requestId)?.abort() },
+    'pandaui-package-curves': async message => {
+      const controller = new AbortController()
+      packageRequests.set(message.requestId, controller)
+      try {
+        const inputs = []
+        for (const tree of message.inputs) {
+            if (tree === null) { inputs.push(null); continue }
+          const result = {}
+          for (const [key, tuple] of Object.entries(tree)) {
+            const values = []
+            for (const value of tuple[1]) {
+              const pipeline = PandaUIApp.getDisplayPipeline()
+              values.push(await (message.allowSceneDisplay === true ? pipeline.resolveMake2DGeometry(value, controller.signal) : pipeline.resolvePackageCurve(value, controller.signal, message.allowMesh === true)))
+            }
+            result[key] = [tuple[0], values]
+          }
+          inputs.push(result)
+        }
+        if (!controller.signal.aborted) postToEditor({ type: 'pandaui-package-curves-result', requestId: message.requestId, inputs })
+      } catch (error) {
+        if (!controller.signal.aborted) postToEditor({ type: 'pandaui-package-curves-result', requestId: message.requestId, error: error.message })
+      } finally { packageRequests.delete(message.requestId) }
+    },
     'pandaui-scene-material-reference': async message => {
       try {
         const keys = PandaUIApp.getDisplayPipeline().importedMaterialReference(message.reference)
@@ -131,9 +267,115 @@ export default function useEditorBridge ({ closeAllPopupPanels, saveEditorGraphT
       try {
         const pipeline = PandaUIApp.getDisplayPipeline()
         let status
-        if (message.command === 'display') status = `${await pipeline.setSubDDisplay(message.mode, message.scope === 'all')} SubD object(s) updated`
-        else if (message.command === 'points-on') {
-          if (!await pipeline.showControlPoints()) throw new Error('Unable to open control points. Select an editable curve, surface or SubD; see viewport status.')
+        if (message.command === 'display') status = `${await pipeline.setPNurbsDisplay(message.mode, message.scope === 'all')} PNurbs object(s) updated`
+        else if (message.command === 'object-set') status = await pipeline.pnurbsObjectSet(message)
+        else if (message.command === 'remove-symmetry') status = (await pipeline.removeSelectedPNurbsSymmetry()) + ' PNurbs object(s) released from symmetry'
+        else if (message.command === 'flip') status = (await pipeline.flipSelectedPNurbs()) + ' PNurbs object(s) flipped'
+        else if (message.command === 'thicken') {
+          await pipeline.thickenSelectedPNurbs(message.thickness, message.treatment)
+          status = 'PNurbs thickened'
+        }
+        else if (message.command === 'convert-nurbs') status = (await pipeline.convertSelectedPNurbs(message.copy !== false)) + ' PNurbs object(s) converted'
+        else if (message.command === 'mesh-pnurbs') status = (await pipeline.meshSelectedPNurbs(message)) + ' mesh object(s) created'
+        else if (message.command === 'from-lines') status = (await pipeline.pnurbsFromSelectedLines(message.maxSides)) + ' PNurbs object(s) created'
+        else if (message.command === 'skin-curves') status = (await pipeline.skinSelectedCurves(message.maxSides)) + ' PNurbs skin(s) created'
+        else if (message.command === 'loft-curves') status = (await pipeline.loftSelectedCurves()) + ' PNurbs loft created'
+        else if (message.command === 'pipe-curves') status = (await pipeline.pipeSelectedCurves(message.radius)) + ' PNurbs pipe created'
+        else if (message.command === 'extrude-lines') {
+          const count = await pipeline.extrudeSelectedCurves(message.plane)
+          status = count ? count + ' curves grouped' : 'Extrusion cancelled'
+        }
+        else if (message.command === 'extract-control-polygon') {
+          const result = await pipeline.extractSelectedControlPolygon()
+          status = result.count + ' control edges extracted' + (result.collapsed ? ', ' + result.collapsed + ' collapsed' : '')
+        }
+        else if (message.command === 'weld-on') {
+          if (!await pipeline.pickWeldVertices()) throw new Error('Select an editable polygonal PNurbs object.')
+          status = 'Pick control vertices or apply Coincident'
+        } else if (message.command === 'weld-vertices') {
+          status = (await pipeline.weldSelectedVertices(message)) + ' welded PNurbs piece(s)'
+        } else if (message.command === 'merge-on') {
+          await pipeline.pickMergeEdges()
+          status = 'Pick first boundary edges. Shift-click to add edges.'
+        } else if (message.command === 'merge-first') {
+          await pipeline.setFirstMergeChain()
+          status = 'Pick second boundary edges, then click Merge.'
+        } else if (message.command === 'merge-apply') {
+          await pipeline.mergeSelectedEdges(message)
+          status = 'Boundary chains merged'
+        } else if (message.command === 'insert-vertices-on') {
+          if (!await pipeline.pickInsertVertices()) throw new Error('Select an editable PNurbs control net.')
+          status = 'Pick two control vertices with Shift'
+        } else if (message.command === 'insert-point-simple') {
+          status = await pipeline.connectInsertVertices() ? 'Control vertices connected' : 'The vertices already share an edge path'
+        } else if (message.command === 'edges-on') {
+          if (!await pipeline.showPNurbsEdges()) throw new Error('Select an editable PNurbs object to pick its edges.')
+          status = 'Pick edges in the viewport'
+        } else if (message.command === 'loop' || message.command === 'ring') {
+          status = `${await pipeline.expandPNurbsEdges(message.command === 'ring')} edge(s) selected`
+        } else if (message.command === 'surface-layout' || message.command === 'curvature-graph-edges') {
+          const count = await pipeline.editPNurbsLayout(message.action, message.command)
+          status = count + (message.command === 'surface-layout' ? ' layout' : ' curvature graph') + ' edge(s) selected'
+        } else if (message.command === 'unweld') {
+          status = (await pipeline.unweldPNurbsEdges()) + ' editable PNurbs piece(s)'
+        } else if (message.command === 'bevel') {
+          status = (await pipeline.bevelPNurbsEdges(message.distance, message.segments)) + ' edge(s) beveled'
+        } else if (message.command === 'bridge-first' || message.command === 'bridge-apply') {
+          const first = message.command === 'bridge-first'
+          await pipeline.bridgeSelectedPNurbs(message.selection, first, message.segments)
+          status = first ? 'Pick the second bridge group' : 'PNurbs groups bridged'
+        } else if (message.command === 'discover-axial') {
+          await pipeline.discoverPNurbsAxialSymmetry()
+          status = 'Axial symmetry applied'
+        } else if (message.command === 'fill-hole') {
+          const count = await pipeline.fillPNurbsHole()
+          status = 'Filled hole with ' + count + ' boundary edges'
+        } else if (message.command === 'slide') {
+          status = (await pipeline.slidePNurbsEdges(message)) + ' edge(s) slid'
+        } else if (message.command === 'insert-point-exact') {
+          status = (await pipeline.insertPNurbsPointsExact(message.position)) + ' point(s) inserted'
+        } else if (message.command === 'insert-edge-exact' || message.command === 'insert-edge-simple') {
+          await pipeline.insertPNurbsEdges(message.position ?? 0.5, message.selection === 'faces', message.command === 'insert-edge-exact')
+          status = 'Control edges inserted'
+        } else if (message.command === 'crease' || message.command === 'uncrease') {
+          const crease = message.command === 'crease'
+          const count = await pipeline.setPNurbsEdgeCreases(crease)
+          status = `${count} edge(s) ${crease ? 'creased' : 'smoothed'}`
+        } else if (message.command === 'faces-on') {
+          if (!await pipeline.showPNurbsFaces()) throw new Error('Select an editable PNurbs control net to pick faces.')
+          status = 'Pick faces in the viewport'
+        } else if (message.command === 'delete-edges') {
+          status = (await pipeline.deletePNurbsEdges()) + ' edge(s) deleted'
+        } else if (message.command === 'delete-faces') {
+          status = (await pipeline.deletePNurbsFaces()) + ' face(s) deleted'
+        } else if (message.command === 'duplicate-faces') {
+          status = (await pipeline.duplicatePNurbsFaces()) + ' PNurbs object(s) copied'
+        } else if (message.command === 'extrude' || message.command === 'extrude-along-curve') {
+          const count = await pipeline.extrudeSelectedPNurbs(message.selection, message.segments, message.plane, message.command === 'extrude-along-curve')
+          status = count ? count + ' component(s) extruded' : 'Extrusion cancelled'
+        } else if (message.command === 'subdivide-simple' || message.command === 'subdivide-exact') {
+          status = (await pipeline.subdividePNurbsFaces(message.command === 'subdivide-exact')) + ' face(s) subdivided'
+        } else if (message.command === 'pull-on') {
+          await pipeline.pickPullGrips()
+          status = 'Pick grips in the viewport'
+        } else if (message.command === 'pull-targets') {
+          pipeline.pickPullTargets()
+          status = 'Pick targets in the viewport'
+        } else if (message.command === 'pull') {
+          status = (await pipeline.pullSelectedGrips(message.surfacePoints === true)) + ' grip(s) pulled'
+        } else if (message.command === 'flatten-on') {
+          await pipeline.pickFlattenGrips()
+          status = 'Pick grips in the viewport'
+        } else if (message.command === 'flatten') {
+          status = (await pipeline.flattenSelectedGrips(message.plane)) + ' grip(s) flattened'
+        } else if (message.command === 'weights-on') {
+          if (!await pipeline.showWeightGrips()) throw new Error('Select an editable NURBS curve, surface or PNurbs ring cage. See viewport status.')
+          status = 'Pick grips in the viewport'
+        } else if (message.command === 'set-weight') {
+          const count = await pipeline.setSelectedGripWeight(message.weight)
+          status = count ? count + ' grip weight(s) changed' : 'Selected grips already have this weight'
+        } else if (message.command === 'points-on') {
+          if (!await pipeline.showControlPoints()) throw new Error('Unable to open control points. Select an editable curve, surface or PNurbs; see viewport status.')
           status = 'Control points on'
         } else if (message.command === 'points-off') {
           if (!pipeline.hideControlPoints()) throw new Error('Wait for the control point operation to finish.')
@@ -181,6 +423,10 @@ export default function useEditorBridge ({ closeAllPopupPanels, saveEditorGraphT
       const frame = document.getElementById('editorFrame')
       const nodeId = String(message.nodeId || '')
       const robotName = String(message.robotName || 'Kuka 2700')
+      const graph = frame?.contentWindow?.graph
+      const node = graph?.getNodeById(nodeId)
+      if (!node) return
+      const done = graph.scheduler.trackPreviewTask(node, () => PandaUIApp.cancelKukaRobotPreview(nodeId))
       if (frame?.contentWindow != null) frame.contentWindow.postMessage({ type: 'pandaui-kuka-robot-status', nodeId, revision: message.revision, status: `Loading ${robotName}...` }, window.location.origin)
       try {
         if (!await PandaUIApp.setKukaRobotPreview(nodeId, message)) return
@@ -189,12 +435,12 @@ export default function useEditorBridge ({ closeAllPopupPanels, saveEditorGraphT
       } catch (error) {
         console.error('Unable to load Kuka 2700 preview:', error)
         if (frame?.contentWindow != null) frame.contentWindow.postMessage({ type: 'pandaui-kuka-robot-status', nodeId, revision: message.revision, status: error.message || String(error), loaded: false }, window.location.origin)
-      }
+      } finally { done() }
     },
     'pandaui-kuka-robot-clear': async message => {
       PandaUIApp.clearKukaRobotPreview(message.nodeId)
     },
-    'pandaui-draw-point': async message => {
+    'pandaui-draw-point': message => {
       PandaUIApp.setGraphPoint(message.id, message)
     },
     'pandaui-parameter-pick': async message => {
@@ -291,12 +537,16 @@ export default function useEditorBridge ({ closeAllPopupPanels, saveEditorGraphT
         lastAction: typeof message.lastAction === 'string' ? message.lastAction : ''
       }
     },
-    'pandaui-draw-point-cloud': async message => {
+    'pandaui-draw-point-cloud': message => {
       PandaUIApp.setGraphPointCloud(message.id, message)
     },
-    'pandaui-set-geometry-buffer': async message => {
+    'pandaui-set-geometry-buffer': message => {
       decodePortDisplayBuffer(message.buffer).forEach(item => {
-        if (item.geometryRef == null && item.preview?.type === 'points' && item.preview.positions.length >= 3 && item.renderParts.length === 0) {
+        if (item.pointBatch && item.preview?.positions.length > 3) {
+          PandaUIApp.setGraphPointCloud(item.id, { ...message.display, positions: item.preview.positions })
+          return
+        }
+        if (item.geometryRef == null && item.preview?.type === 'points' && item.preview.positions.length === 3 && item.renderParts.length === 0 && !item.sceneGeometry?.length) {
           PandaUIApp.setGraphPoint(item.id, {
             id: item.id,
             x: item.preview.positions[0],
@@ -314,15 +564,21 @@ export default function useEditorBridge ({ closeAllPopupPanels, saveEditorGraphT
         }
         const payload = item.geometryRef != null
           ? { geometryRef: item.geometryRef, preview: item.preview, renderParts: item.renderParts }
-          : { __geo: item.geometryType, preview: item.preview, renderParts: item.renderParts, pickValues: item.pickValues }
-        PandaUIApp.setGraphGeometry(item.id, { ...payload, sceneGeometry: item.sceneGeometry, pickAmbiguous: item.pickAmbiguous }, { ...message.display, type: item.geometryType })
+          : { __geo: item.geometryType, preview: item.preview, renderParts: item.renderParts, pickValues: item.pickValues, segmentPick: item.segmentPick }
+        const style = annotationPreviewStyle(item)
+        PandaUIApp.setGraphGeometry(item.id, { ...payload, sceneGeometry: item.sceneGeometry, pickAmbiguous: item.pickAmbiguous }, { ...message.display, ...style, type: item.geometryType })
       })
     },
-    'pandaui-draw-param-preview': async message => {
-      PandaUIApp.clearGraphPreview(message.marker, message.role)
+    'pandaui-draw-param-preview': message => {
+      const keep = new Set()
       decodePortDisplayBuffer(message.buffer).forEach(item => {
         const previewId = `${item.id}:preview:${message.role}`
-        if (item.geometryRef == null && item.preview?.type === 'points' && item.preview.positions.length >= 3 && item.renderParts.length === 0) {
+        keep.add(previewId)
+        if (item.pointBatch && item.preview?.positions.length > 3) {
+          PandaUIApp.setGraphPointCloud(previewId, { ...message.display, positions: item.preview.positions, previewRole: message.role })
+          return
+        }
+        if (item.geometryRef == null && item.preview?.type === 'points' && item.preview.positions.length === 3 && item.renderParts.length === 0 && !item.sceneGeometry?.length) {
           PandaUIApp.setGraphPoint(previewId, {
             id: previewId,
             x: item.preview.positions[0],
@@ -341,15 +597,17 @@ export default function useEditorBridge ({ closeAllPopupPanels, saveEditorGraphT
         }
         const payload = item.geometryRef != null
           ? { geometryRef: item.geometryRef, preview: item.preview, renderParts: item.renderParts }
-          : { __geo: item.geometryType, preview: item.preview, renderParts: item.renderParts, pickValues: item.pickValues }
-        PandaUIApp.setGraphGeometry(previewId, { ...payload, sceneGeometry: item.sceneGeometry, pickAmbiguous: item.pickAmbiguous }, { ...message.display, type: item.geometryType, previewRole: message.role })
+          : { __geo: item.geometryType, preview: item.preview, renderParts: item.renderParts, pickValues: item.pickValues, segmentPick: item.segmentPick }
+        const style = annotationPreviewStyle(item)
+        PandaUIApp.setGraphGeometry(previewId, { ...payload, sceneGeometry: item.sceneGeometry, pickAmbiguous: item.pickAmbiguous }, { ...message.display, ...style, type: item.geometryType, previewRole: message.role })
       })
+      if (!message.previewContinuation) PandaUIApp.clearGraphPreview(message.marker, message.role, keep)
     },
-    'pandaui-set-geometry': async message => {
+    'pandaui-set-geometry': message => {
       const payload = message.geometryRef != null
         ? { geometryRef: message.geometryRef, preview: message.preview, renderParts: message.renderParts }
         : (message.preview ? { ...message.raw, preview: message.preview } : message.raw)
-      PandaUIApp.setGraphGeometry(message.id, payload, message.display)
+      return PandaUIApp.setGraphGeometry(message.id, payload, message.display)
     },
     'pandaui-set-param-preview-visibility': async message => {
       PandaUIApp.setGraphPreviewVisibility(message.marker, message.role, message.visible, message.attributes)
@@ -364,8 +622,18 @@ export default function useEditorBridge ({ closeAllPopupPanels, saveEditorGraphT
       PandaUIApp.clearGraphPreview(message.marker, message.role)
     },
     'pandaui-bake-param-preview': async message => {
-      const count = PandaUIApp.bakeGraphPreview(message.marker)
-      if (!count) throw new Error('No output preview is available to bake.')
+      if (message.annotations?.length) {
+        const doc = PandaUIApp.getActiveModel() || await PandaUIApp.createLocalPrivateDocument()
+        if (doc.renderOnly) throw new Error('Open an editable model document to add annotations.')
+        const module = await PandaUIApp.getNodeRuntime()
+        for (const spec of message.annotations) writeAnnotation(doc, module, spec)
+        PandaUIApp.clearGraphPreview(message.marker)
+        PandaUIApp.getDisplayPipeline().setDirtyFlag()
+        window.PandaUISceneWorkspace?.notify()
+        return
+      }
+      const count = await PandaUIApp.bakeGraphPreview(message.marker, message.archives, message.values)
+      if (!count) throw new Error('This parameter has no geometry to add to the scene.')
     },
     'pandaui-zoom-param-preview': async message => {
       PandaUIApp.zoomGraphPreview(message.marker, message.bounds, message.sources)
@@ -398,7 +666,16 @@ export default function useEditorBridge ({ closeAllPopupPanels, saveEditorGraphT
     else if (editorFrameLoaded.value) postToEditor({ type: 'pandaui-editor-mode', active })
   }, { flush: 'sync' })
   onMounted(() => {
+    window.PandaUIBuildAnnotation = async spec => annotationPacket(await PandaUIApp.getNodeRuntime(), spec)
+    window.PandaUIClearNodePreview = marker => {
+      PandaUIApp.clearKukaRobotPreview(marker.nodeId)
+      PandaUIApp.clearGraphPreview(marker)
+    }
+    window.PandaUISampleArchiveCurve = sampleArchivedPreviewCurve
+    window.PandaUIReadSurfaceDomain = archive => PandaUIApp.getNodeC()?.nodecSurfaceDomain2D(archive)
+    window.PandaUIGetNodeRuntime = () => PandaUIApp.getNodeRuntime()
     stopMaterialSelection = PandaUIApp.onSelectionChanged((_selection, detail = {}) => {
+      syncMake2DScene()
       const object = PandaUIApp.getDisplayPipeline()?.getSelectedObjectRoot()
       if (object === lastMaterialObject && detail.reason !== 'object-selection') return
       lastMaterialObject = object
@@ -406,10 +683,24 @@ export default function useEditorBridge ({ closeAllPopupPanels, saveEditorGraphT
       postToEditor({ type: 'pandaui-scene-material-selection', keys })
     })
     window.addEventListener('message', syncEditorEvent)
+    window.addEventListener('pandaui-scene-view-changed', syncMake2DView)
+    window.addEventListener('pandaui-scene-content-changed', syncMake2DScene)
     window.addEventListener('pandaui-switch-editor-mode', switchEditorMode)
     window.addEventListener('pandaui-operation-error', showOperationError)
   })
   onUnmounted(() => {
+    delete window.PandaUIBuildAnnotation
+    delete window.PandaUIClearNodePreview
+    delete window.PandaUISampleArchiveCurve
+    delete window.PandaUIReadSurfaceDomain
+    delete window.PandaUIGetNodeRuntime
+    if (previewFrame !== null) cancelAnimationFrame(previewFrame)
+    clearTimeout(make2DViewTimer)
+    clearTimeout(make2DSceneTimer)
+    window.removeEventListener('pandaui-scene-view-changed', syncMake2DView)
+    window.removeEventListener('pandaui-scene-content-changed', syncMake2DScene)
+    for (const controller of packageRequests.values()) controller.abort()
+    packageRequests.clear()
     stopMaterialSelection?.(); previewRequests.forEach(clearTimeout); previewRequests.clear()
     PandaUIApp.getDisplayPipeline()?.clearRenderNodes()
     window.removeEventListener('message', syncEditorEvent)

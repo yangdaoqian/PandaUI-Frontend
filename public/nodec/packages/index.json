@@ -1,12 +1,14 @@
 {
-  "schemaVersion": 1,
-  "packages": [
-    "./nodecurvec/manifest.json",
-    "./nodepointc/manifest.json",
-    "./nodemeshc/manifest.json",
-    "./nodesurfacec/manifest.json",
-    "./nodemathc/manifest.json",
-    "./nodexformc/manifest.json",
-    "./nodetrianglec/manifest.json"
-  ]
+    "schemaVersion":  1,
+    "packages":  [
+                     "./nodecurvec/manifest.json",
+                     "./nodepointc/manifest.json",
+                     "./nodemeshc/manifest.json",
+                     "./nodesurfacec/manifest.json",
+                     "./nodemathc/manifest.json",
+                     "./nodexformc/manifest.json",
+                     "./nodetrianglec/manifest.json",
+                     "./kukanodec/manifest.json",
+                     "./nodesurfacesubc/manifest.json"
+                 ]
 }

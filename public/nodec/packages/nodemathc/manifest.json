@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "abiVersion": 1,
+  "abiVersion": 2,
   "id": "nodemathc",
   "name": "NodeMathC",
-  "version": "0.1.0",
-  "stage": "registration-only",
+  "version": "0.3.0",
+  "stage": "hybrid",
   "module": "NodeMathC.wasm",
   "nodes": [
     {
@@ -13,7 +13,7 @@
       "nickname": "Cull",
       "description": "Cull (remove) elements in a list using a repeating bit mask.",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "List",
@@ -38,7 +38,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "008e9a6f-478a-4813-8c8a-546273bc3a6b"
+      }
     },
     {
       "id": "01640871-69ea-40ac-9380-4660d6d28bd2",
@@ -46,7 +52,7 @@
       "nickname": "CharSeq",
       "description": "Create a sequence of textual characters.",
       "category": "Function",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Count",
@@ -78,7 +84,13 @@
           "type": "string",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "01640871-69ea-40ac-9380-4660d6d28bd2"
+      }
     },
     {
       "id": "01cbd6e3-ccbe-4c24-baeb-46e10553e18b",
@@ -86,7 +98,8 @@
       "nickname": "Concat",
       "description": "Concatenate two fragments of text",
       "category": "String",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Start",
@@ -119,7 +132,8 @@
       "nickname": "Mul",
       "description": "Perform colour multiplication.",
       "category": "Colour",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Colour A",
@@ -152,7 +166,7 @@
       "nickname": "P'n'C",
       "description": "Pick and choose from a set of input data.",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Pattern",
@@ -184,7 +198,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "03b801eb-87cd-476a-a591-257fe5d5bf0f"
+      }
     },
     {
       "id": "040f195d-0b4e-4fe0-901f-fedb2fd3db15",
@@ -192,7 +212,7 @@
       "nickname": "And",
       "description": "Perform boolean conjunction (AND gate).",
       "category": "BooleanOperators",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "A",
@@ -217,7 +237,13 @@
           "type": "boolean",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "040f195d-0b4e-4fe0-901f-fedb2fd3db15"
+      }
     },
     {
       "id": "04887d01-504c-480e-b2a2-01ea19cc5922",
@@ -225,7 +251,7 @@
       "nickname": "Split",
       "description": "Split some text into fragments using separators",
       "category": "String",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Text",
@@ -250,7 +276,13 @@
           "type": "string",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "04887d01-504c-480e-b2a2-01ea19cc5922"
+      }
     },
     {
       "id": "07e0811f-034a-4504-bca0-2d03b2c46217",
@@ -258,7 +290,7 @@
       "nickname": "Fragment",
       "description": "Extract a fragment (subset) of some text",
       "category": "String",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Text",
@@ -290,7 +322,13 @@
           "type": "string",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "07e0811f-034a-4504-bca0-2d03b2c46217"
+      }
     },
     {
       "id": "0a1331c8-c58d-4b3f-a886-47051532e35e",
@@ -298,7 +336,7 @@
       "nickname": "AHSL",
       "description": "Split a colour into floating point {AHSL} channels",
       "category": "Colour",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Colour",
@@ -337,7 +375,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "0a1331c8-c58d-4b3f-a886-47051532e35e"
+      }
     },
     {
       "id": "0b5c7fad-0473-41aa-bf52-d7a861dcaa29",
@@ -345,7 +389,7 @@
       "nickname": "FDom",
       "description": "Find the first domain that contains a specific value",
       "category": "Domain",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Domains",
@@ -384,7 +428,13 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "0b5c7fad-0473-41aa-bf52-d7a861dcaa29"
+      }
     },
     {
       "id": "0b6c5dac-6c93-4158-b8d1-ca3187d45f25",
@@ -392,7 +442,7 @@
       "nickname": "Merge",
       "description": "Merge multiple input streams into one",
       "category": "Merge",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Stream 0",
@@ -417,7 +467,13 @@
           "type": "generic",
           "access": "tree"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "0b6c5dac-6c93-4158-b8d1-ca3187d45f25"
+      }
     },
     {
       "id": "0bb7682f-333c-4bb7-b6fe-91ed2c886100",
@@ -425,7 +481,8 @@
       "nickname": "Mean",
       "description": "Solves statistical means and averages for a set of numbers",
       "category": "Operator",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Input",
@@ -465,7 +522,7 @@
       "nickname": "Date",
       "description": "Construct a date and time instance.",
       "category": "Time",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Year",
@@ -518,7 +575,13 @@
           "type": "time",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "0c2f0932-5ddc-4ece-bd84-a3a059d3df7a"
+      }
     },
     {
       "id": "0c80d9c0-d8b3-4817-b8e1-6214d443704b",
@@ -526,7 +589,8 @@
       "nickname": "Sub",
       "description": "Perform colour subtraction.",
       "category": "Colour",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Colour A",
@@ -559,7 +623,7 @@
       "nickname": "Deg",
       "description": "Convert an angle specified in radians to degrees",
       "category": "Function",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Radians",
@@ -577,7 +641,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "0d77c51e-584f-44e8-aed2-c2ddf4803888"
+      }
     },
     {
       "id": "0e90b1f3-b870-4e09-8711-4bf819675d90",
@@ -585,7 +655,7 @@
       "nickname": "Transpose",
       "description": "Transpose a matrix (swap rows and columns)",
       "category": "Matrix",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Matrix",
@@ -603,7 +673,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "0e90b1f3-b870-4e09-8711-4bf819675d90"
+      }
     },
     {
       "id": "0f3a13d4-5bb7-499e-9b57-56bb6dce93fd",
@@ -611,7 +687,8 @@
       "nickname": "F(a,b,c,d)",
       "description": "A function of four variables a, b, c and d",
       "category": "ExpressionComponentsObsolete",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Function",
@@ -665,7 +742,7 @@
       "nickname": "Join",
       "description": "Join a collection of text fragments into one",
       "category": "String",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Text",
@@ -690,7 +767,13 @@
           "type": "string",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "1274d51a-81e6-4ccf-ad1f-0edf4c769cac"
+      }
     },
     {
       "id": "17af01a5-a846-4769-9478-de1df65a0afa",
@@ -698,7 +781,7 @@
       "nickname": "CMYK",
       "description": "Create a colour from floating point {CMYK} channels.",
       "category": "Colour",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Cyan",
@@ -737,7 +820,13 @@
           "type": "colour",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "17af01a5-a846-4769-9478-de1df65a0afa"
+      }
     },
     {
       "id": "1817fd29-20ae-4503-b542-f0fb651e67d7",
@@ -745,7 +834,7 @@
       "nickname": "Lng",
       "description": "Measure the length of a list.",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "List",
@@ -763,7 +852,13 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "1817fd29-20ae-4503-b542-f0fb651e67d7"
+      }
     },
     {
       "id": "190d042c-2270-4bc1-81c0-4f90c170c9c9",
@@ -771,7 +866,7 @@
       "nickname": "DCon",
       "description": "Delete consecutive similar members in a set.",
       "category": "Set",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Set",
@@ -803,7 +898,13 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "190d042c-2270-4bc1-81c0-4f90c170c9c9"
+      }
     },
     {
       "id": "1edcc3cf-cf84-41d4-8204-561162cfe510",
@@ -811,7 +912,7 @@
       "nickname": "KeySearch",
       "description": "Extract an item from a collection using a key-value match",
       "category": "Set",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Keys",
@@ -843,15 +944,21 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "1edcc3cf-cf84-41d4-8204-561162cfe510"
+      }
     },
     {
       "id": "1f384257-b26b-4160-a6d3-1dcd89b64acd",
-      "name": "Complex Components",
+      "name": "Complex Nodes",
       "nickname": "Complex",
       "description": "Extract the Real and Imaginary components from a complex number",
       "category": "Complex",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Complex",
@@ -876,7 +983,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "1f384257-b26b-4160-a6d3-1dcd89b64acd"
+      }
     },
     {
       "id": "1ff80a00-1b1d-4fb3-926a-0c246261fc55",
@@ -884,7 +997,8 @@
       "nickname": "TSort",
       "description": "Sort a collection of text fragments",
       "category": "String",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Keys",
@@ -924,7 +1038,7 @@
       "nickname": "Concat",
       "description": "Concatenate some fragments of text",
       "category": "String",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Fragment A",
@@ -949,7 +1063,13 @@
           "type": "string",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "2013e425-8713-42e2-a661-b57e78840337"
+      }
     },
     {
       "id": "2653b135-4df1-4a6b-820c-55e2ad3bc1e0",
@@ -957,7 +1077,7 @@
       "nickname": "RelItem2",
       "description": "Retrieve a relative item combo from two data trees",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Tree A",
@@ -1010,7 +1130,13 @@
           "type": "generic",
           "access": "tree"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "2653b135-4df1-4a6b-820c-55e2ad3bc1e0"
+      }
     },
     {
       "id": "28f35e12-cd50-4bce-b036-695c2a3d04da",
@@ -1018,7 +1144,8 @@
       "nickname": "And",
       "description": "Perform boolean conjunction (AND gate).",
       "category": "BooleanOperators",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "A",
@@ -1051,7 +1178,7 @@
       "nickname": "Random",
       "description": "Generate a list of pseudo random numbers.",
       "category": "Function",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Range",
@@ -1083,7 +1210,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "2ab17f9a-d852-4405-80e1-938c5e57e78d"
+      }
     },
     {
       "id": "2cb4bf85-a282-464c-b42c-8e735d2a0a74",
@@ -1091,7 +1224,8 @@
       "nickname": "CSet",
       "description": "Creates the valid set from a list of items (a valid set only contains distinct elements).",
       "category": "Set",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "List",
@@ -1117,7 +1251,7 @@
       "nickname": "ReMap",
       "description": "Remap numbers into a new numeric domain",
       "category": "Domain",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Value",
@@ -1156,7 +1290,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "2fcc2743-8339-4cdf-a046-a1f17439191d"
+      }
     },
     {
       "id": "30d58600-1aab-42db-80a3-f1ea6c4269a0",
@@ -1164,7 +1304,7 @@
       "nickname": "Larger",
       "description": "Larger than (or equal to)",
       "category": "Operator",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "First Number",
@@ -1196,7 +1336,13 @@
           "type": "boolean",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "30d58600-1aab-42db-80a3-f1ea6c4269a0"
+      }
     },
     {
       "id": "31534405-6573-4be6-8bf8-262e55847a3a",
@@ -1204,7 +1350,7 @@
       "nickname": "CDate",
       "description": "Combine a pure date and a pure time into a single date",
       "category": "Time",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Date",
@@ -1229,7 +1375,13 @@
           "type": "time",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "31534405-6573-4be6-8bf8-262e55847a3a"
+      }
     },
     {
       "id": "3249222f-f536-467a-89f4-f0353fba455a",
@@ -1237,7 +1389,7 @@
       "nickname": "Sift",
       "description": "Sift elements in a list using a repeating index pattern.",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "List",
@@ -1269,7 +1421,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "3249222f-f536-467a-89f4-f0353fba455a"
+      }
     },
     {
       "id": "338666eb-14c5-4d9b-82e2-2b5be60655df",
@@ -1277,7 +1435,7 @@
       "nickname": "Wav",
       "description": "Solve the arithmetic weighted average for a set of items",
       "category": "Operator",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Input",
@@ -1302,7 +1460,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "338666eb-14c5-4d9b-82e2-2b5be60655df"
+      }
     },
     {
       "id": "350f7d03-a48f-4121-bcee-328cfe1ed9ef",
@@ -1310,7 +1474,7 @@
       "nickname": "ARGB",
       "description": "Split a colour into floating point {ARGB} channels.",
       "category": "Colour",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Colour",
@@ -1349,7 +1513,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "350f7d03-a48f-4121-bcee-328cfe1ed9ef"
+      }
     },
     {
       "id": "37084b3f-2b66-4f3a-9737-80d0b0b7f0cb",
@@ -1357,7 +1527,7 @@
       "nickname": "Extrz",
       "description": "Find the extremes in a list of values",
       "category": "Operator",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "A",
@@ -1389,7 +1559,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "37084b3f-2b66-4f3a-9737-80d0b0b7f0cb"
+      }
     },
     {
       "id": "3756c55f-95c3-442c-a027-6b3ab0455a94",
@@ -1397,7 +1573,7 @@
       "nickname": "TMatch",
       "description": "Match a text against a pattern",
       "category": "String",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Text",
@@ -1436,7 +1612,13 @@
           "type": "boolean",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "3756c55f-95c3-442c-a027-6b3ab0455a94"
+      }
     },
     {
       "id": "38a4e722-ad5a-4229-a170-e27ae1345538",
@@ -1444,7 +1626,7 @@
       "nickname": "RDate",
       "description": "Create a range of successive dates or times",
       "category": "Time",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Time A",
@@ -1476,7 +1658,13 @@
           "type": "time",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "38a4e722-ad5a-4229-a170-e27ae1345538"
+      }
     },
     {
       "id": "3a710c1e-1809-4e19-8c15-82adce31cd62",
@@ -1484,7 +1672,7 @@
       "nickname": "Branch",
       "description": "Retrieve a specific branch from a data tree.",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Tree",
@@ -1509,7 +1697,13 @@
           "type": "generic",
           "access": "tree"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "3a710c1e-1809-4e19-8c15-82adce31cd62"
+      }
     },
     {
       "id": "3aa2a080-e322-4be3-8c6e-baf6c8000cf1",
@@ -1517,7 +1711,7 @@
       "nickname": "DeMatrix",
       "description": "Deconstruct a matrix into its component parts",
       "category": "Matrix",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Matrix",
@@ -1549,7 +1743,13 @@
           "type": "number",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "3aa2a080-e322-4be3-8c6e-baf6c8000cf1"
+      }
     },
     {
       "id": "3cadddef-1e2b-4c09-9390-0e8f78f7609f",
@@ -1557,7 +1757,7 @@
       "nickname": "Merge",
       "description": "Merge a bunch of data streams",
       "category": "Merge",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [],
       "outputs": [
         {
@@ -1567,7 +1767,13 @@
           "type": "generic",
           "access": "tree"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "3cadddef-1e2b-4c09-9390-0e8f78f7609f"
+      }
     },
     {
       "id": "3ff27857-b988-417a-b495-b24c733dbd00",
@@ -1575,7 +1781,7 @@
       "nickname": "MIndex",
       "description": "Find the occurences of a specific member in a set.",
       "category": "Set",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Set",
@@ -1607,7 +1813,13 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "3ff27857-b988-417a-b495-b24c733dbd00"
+      }
     },
     {
       "id": "40177d8a-a35c-4622-bca7-d150031fe427",
@@ -1615,7 +1827,7 @@
       "nickname": "Similar",
       "description": "Test for similarity of two numbers",
       "category": "Operator",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "First Number",
@@ -1654,7 +1866,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "40177d8a-a35c-4622-bca7-d150031fe427"
+      }
     },
     {
       "id": "4083802b-3dd9-4b13-9756-bf5441213e70",
@@ -1662,7 +1880,7 @@
       "nickname": "IntDate",
       "description": "Interpolate between two dates or times.",
       "category": "Time",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Date A",
@@ -1694,7 +1912,13 @@
           "type": "time",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "4083802b-3dd9-4b13-9756-bf5441213e70"
+      }
     },
     {
       "id": "455925fd-23ff-4e57-a0e7-913a4165e659",
@@ -1702,7 +1926,7 @@
       "nickname": "Reduce",
       "description": "Randomly remove N items from a list",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "List",
@@ -1734,7 +1958,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "455925fd-23ff-4e57-a0e7-913a4165e659"
+      }
     },
     {
       "id": "47c30f9d-b685-4d4d-9b20-5b60e48d5af8",
@@ -1742,7 +1972,7 @@
       "nickname": "DeDom2Num",
       "description": "Deconstruct a two-dimensional domain into four numbers",
       "category": "Domain",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Domain",
@@ -1781,7 +2011,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "47c30f9d-b685-4d4d-9b20-5b60e48d5af8"
+      }
     },
     {
       "id": "49d2e200-b34e-4e1c-82a3-07feb4cb9378",
@@ -1789,7 +2025,7 @@
       "nickname": "RGB",
       "description": "Create a colour from {RGB} channels.",
       "category": "Colour",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Alpha",
@@ -1828,7 +2064,13 @@
           "type": "colour",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "49d2e200-b34e-4e1c-82a3-07feb4cb9378"
+      }
     },
     {
       "id": "4cebcaf7-9a6a-435b-8f8f-95a62bacb0f2",
@@ -1836,7 +2078,7 @@
       "nickname": "SwapC",
       "description": "Swap two columns in a matrix",
       "category": "Matrix",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Matrix",
@@ -1868,7 +2110,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "4cebcaf7-9a6a-435b-8f8f-95a62bacb0f2"
+      }
     },
     {
       "id": "4cfc0bb0-0745-4772-a520-39f9bf3d99bc",
@@ -1876,7 +2124,7 @@
       "nickname": "SubSet",
       "description": "Test two sets for inclusion.",
       "category": "Set",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Set A",
@@ -1901,7 +2149,13 @@
           "type": "boolean",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "4cfc0bb0-0745-4772-a520-39f9bf3d99bc"
+      }
     },
     {
       "id": "4df8df00-3635-45bd-95e6-f9206296c110",
@@ -1909,7 +2163,7 @@
       "nickname": "Rep",
       "description": "Replace all occurences of a specific text fragment with another",
       "category": "String",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Text",
@@ -1941,7 +2195,13 @@
           "type": "string",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "4df8df00-3635-45bd-95e6-f9206296c110"
+      }
     },
     {
       "id": "4fdfe351-6c07-47ce-9fb9-be027fb62186",
@@ -1949,7 +2209,7 @@
       "nickname": "Shift",
       "description": "Offset all items in a list.",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "List",
@@ -1981,7 +2241,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "4fdfe351-6c07-47ce-9fb9-be027fb62186"
+      }
     },
     {
       "id": "501aecbb-c191-4d13-83d6-7ee32445ac50",
@@ -1989,7 +2255,7 @@
       "nickname": "Cull i",
       "description": "Cull (remove) indexed elements from a list.",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "List",
@@ -2021,7 +2287,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "501aecbb-c191-4d13-83d6-7ee32445ac50"
+      }
     },
     {
       "id": "50faccbd-9c92-4175-a5fa-d65e36013db6",
@@ -2029,7 +2301,7 @@
       "nickname": "Weave",
       "description": "Weave a set of input data using a custom pattern.",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Pattern",
@@ -2061,7 +2333,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "50faccbd-9c92-4175-a5fa-d65e36013db6"
+      }
     },
     {
       "id": "548177c2-d1db-4172-b667-bec979e2d38b",
@@ -2069,7 +2347,7 @@
       "nickname": "Nor",
       "description": "Perform boolean joint denial (NOR gate).",
       "category": "BooleanOperators",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "A",
@@ -2094,7 +2372,13 @@
           "type": "boolean",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "548177c2-d1db-4172-b667-bec979e2d38b"
+      }
     },
     {
       "id": "54ac80cf-74f3-43f7-834c-0e3fe94632c6",
@@ -2102,7 +2386,7 @@
       "nickname": "Matrix",
       "description": "Construct a matrix from initial values",
       "category": "Matrix",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Rows",
@@ -2134,7 +2418,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "54ac80cf-74f3-43f7-834c-0e3fe94632c6"
+      }
     },
     {
       "id": "54db2568-3441-4ae2-bcef-92c4cc608e11",
@@ -2142,7 +2432,7 @@
       "nickname": "A\\\\B",
       "description": "Mathematical integer division",
       "category": "Operator",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "A",
@@ -2167,7 +2457,13 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "54db2568-3441-4ae2-bcef-92c4cc608e11"
+      }
     },
     {
       "id": "55104772-8096-4ffc-a78a-30e36191ace2",
@@ -2175,7 +2471,8 @@
       "nickname": "Or",
       "description": "Perform ternary boolean disjunction (Or gate).",
       "category": "BooleanOperators",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "A",
@@ -2215,7 +2512,8 @@
       "nickname": "Eval",
       "description": "Evaluate an expression",
       "category": "ExpressionComponentsObsolete",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Expression",
@@ -2241,7 +2539,7 @@
       "nickname": "NBlur",
       "description": "Blur a list of numbers by averaging neighbours",
       "category": "Operator",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Numbers",
@@ -2287,7 +2585,13 @@
           "type": "number",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "57e1d392-e3fb-4de9-be98-982854a92351"
+      }
     },
     {
       "id": "586706a8-109b-43ec-b581-743e920c951a",
@@ -2295,7 +2599,7 @@
       "nickname": "SA",
       "description": "Perform serial addition until a goal has been reached",
       "category": "Operator",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Numbers",
@@ -2334,7 +2638,13 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "586706a8-109b-43ec-b581-743e920c951a"
+      }
     },
     {
       "id": "5958a658-20c2-4a2b-86ba-4d1b81bf5348",
@@ -2342,7 +2652,7 @@
       "nickname": "HSV",
       "description": "Create a colour from floating point {HSV} channels.",
       "category": "Colour",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Alpha",
@@ -2381,7 +2691,13 @@
           "type": "colour",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "5958a658-20c2-4a2b-86ba-4d1b81bf5348"
+      }
     },
     {
       "id": "595aded2-8916-402d-87a3-a825244bbe3d",
@@ -2389,7 +2705,7 @@
       "nickname": "Time",
       "description": "Construct a time instance",
       "category": "Time",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Hour",
@@ -2421,7 +2737,13 @@
           "type": "time",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "595aded2-8916-402d-87a3-a825244bbe3d"
+      }
     },
     {
       "id": "59daf374-bc21-4a5e-8282-5504fb7ae9ae",
@@ -2429,7 +2751,7 @@
       "nickname": "Item",
       "description": "Retrieve a specific item from a list.",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "List",
@@ -2461,7 +2783,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "59daf374-bc21-4a5e-8282-5504fb7ae9ae"
+      }
     },
     {
       "id": "5a93246d-2595-4c28-bc2d-90657634f92a",
@@ -2469,7 +2797,7 @@
       "nickname": "Partition",
       "description": "Partition a list into sub-lists",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "List",
@@ -2494,7 +2822,13 @@
           "type": "generic",
           "access": "tree"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "5a93246d-2595-4c28-bc2d-90657634f92a"
+      }
     },
     {
       "id": "5b850221-b527-4bd6-8c62-e94168cd6efa",
@@ -2502,7 +2836,7 @@
       "nickname": "MA",
       "description": "Perform mass addition of a list of items",
       "category": "Operator",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Input",
@@ -2527,7 +2861,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "5b850221-b527-4bd6-8c62-e94168cd6efa"
+      }
     },
     {
       "id": "5ca5de6b-bc71-46c4-a8f7-7f30d7040acb",
@@ -2535,7 +2875,7 @@
       "nickname": "Nand",
       "description": "Perform boolean alternative denial (NAND gate).",
       "category": "BooleanOperators",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "A",
@@ -2560,7 +2900,13 @@
           "type": "boolean",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "5ca5de6b-bc71-46c4-a8f7-7f30d7040acb"
+      }
     },
     {
       "id": "5cad70f9-5a53-4c5c-a782-54a479b4abe3",
@@ -2568,7 +2914,7 @@
       "nickname": "Or",
       "description": "Perform boolean disjunction (OR gate).",
       "category": "BooleanOperators",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "A",
@@ -2593,7 +2939,13 @@
           "type": "boolean",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "5cad70f9-5a53-4c5c-a782-54a479b4abe3"
+      }
     },
     {
       "id": "5db0fb89-4f22-4f09-a777-fa5e55aed7ec",
@@ -2601,7 +2953,7 @@
       "nickname": "Equals",
       "description": "Test for (in)equality of two numbers",
       "category": "Operator",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "First Number",
@@ -2633,7 +2985,13 @@
           "type": "boolean",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "5db0fb89-4f22-4f09-a777-fa5e55aed7ec"
+      }
     },
     {
       "id": "5fa4e736-0d82-4af0-97fb-30a79f4cbf41",
@@ -2641,7 +2999,7 @@
       "nickname": "Stack",
       "description": "Duplicate individual items in a list of data",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Data",
@@ -2666,7 +3024,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "5fa4e736-0d82-4af0-97fb-30a79f4cbf41"
+      }
     },
     {
       "id": "60327ca4-c548-40e6-a11f-3c6759582f13",
@@ -2674,7 +3038,8 @@
       "nickname": "Add",
       "description": "Perform colour addition.",
       "category": "Colour",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Colour A",
@@ -2707,7 +3072,7 @@
       "nickname": "Complex",
       "description": "Create a complex number from a Real and an Imaginary component",
       "category": "Complex",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Real",
@@ -2732,7 +3097,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "63d12974-2915-4ccf-ac26-5d566c3bac92"
+      }
     },
     {
       "id": "655c5f2f-1e40-42b8-a93a-f05032794449",
@@ -2740,7 +3111,8 @@
       "nickname": "Eval",
       "description": "Evaluate an expression",
       "category": "ExpressionComponentsObsolete",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Expression",
@@ -2808,7 +3180,8 @@
       "nickname": "Cull i",
       "description": "Cull (remove) indexed elements from a list.",
       "category": "Array",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "List",
@@ -2841,7 +3214,7 @@
       "nickname": "Rev",
       "description": "Reverse the order of a list.",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "List",
@@ -2859,7 +3232,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "6ec97ea8-c559-47a2-8d0f-ce80c794d1f4"
+      }
     },
     {
       "id": "6f93d366-919f-4dda-a35e-ba03dd62799b",
@@ -2867,7 +3246,7 @@
       "nickname": "Sort",
       "description": "Sort a list of numeric keys.",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Keys",
@@ -2899,7 +3278,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "6f93d366-919f-4dda-a35e-ba03dd62799b"
+      }
     },
     {
       "id": "74d95062-0bec-4a4e-9026-5141fca954a6",
@@ -2907,7 +3292,8 @@
       "nickname": "MA",
       "description": "Perform mass addition of a list of numbers",
       "category": "Operator",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Input",
@@ -2940,7 +3326,7 @@
       "nickname": "Format",
       "description": "Format some data using placeholders and formatting tags",
       "category": "String",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Format",
@@ -2979,7 +3365,13 @@
           "type": "string",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "758d91a0-4aec-47f8-9671-16739a8a2c5d"
+      }
     },
     {
       "id": "75a07554-8a2c-4d87-81b9-d854f498509d",
@@ -2987,7 +3379,7 @@
       "nickname": "LCH",
       "description": "Create a colour from floating point {CIE LCH} channels.",
       "category": "Colour",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Alpha",
@@ -3026,7 +3418,13 @@
           "type": "colour",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "75a07554-8a2c-4d87-81b9-d854f498509d"
+      }
     },
     {
       "id": "75ac008b-1bc2-4edd-b967-667d628b9d24",
@@ -3034,7 +3432,7 @@
       "nickname": "Divide",
       "description": "Divides a two-dimensional domain into equal segments.",
       "category": "Domain",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Domain",
@@ -3066,7 +3464,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "75ac008b-1bc2-4edd-b967-667d628b9d24"
+      }
     },
     {
       "id": "75ef4190-91a2-42d9-a245-32a7162b0384",
@@ -3074,7 +3478,7 @@
       "nickname": "Div",
       "description": "Divide a domain into equal segments.",
       "category": "Domain",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Domain",
@@ -3099,7 +3503,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "75ef4190-91a2-42d9-a245-32a7162b0384"
+      }
     },
     {
       "id": "76975309-75a6-446a-afed-f8653720a9f2",
@@ -3107,7 +3517,7 @@
       "nickname": "Material",
       "description": "Create an OpenGL material.",
       "category": "Colour",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Diffuse",
@@ -3145,7 +3555,13 @@
           "access": "item"
         }
       ],
-      "outputs": []
+      "outputs": [],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "76975309-75a6-446a-afed-f8653720a9f2"
+      }
     },
     {
       "id": "77185dc2-2f18-469d-9686-00f5b6049195",
@@ -3153,7 +3569,7 @@
       "nickname": "XYZ",
       "description": "Create a colour from floating point {XYZ} channels (CIE 1931 spec).",
       "category": "Colour",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Alpha",
@@ -3192,7 +3608,13 @@
           "type": "colour",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "77185dc2-2f18-469d-9686-00f5b6049195"
+      }
     },
     {
       "id": "78669f9c-4fea-44fd-ab12-2a69eeec58de",
@@ -3200,7 +3622,7 @@
       "nickname": "Vote",
       "description": "Calculates the majority vote among three booleans.",
       "category": "BooleanOperators",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "A",
@@ -3232,7 +3654,13 @@
           "type": "boolean",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "78669f9c-4fea-44fd-ab12-2a69eeec58de"
+      }
     },
     {
       "id": "7986486c-621a-48fb-8f27-a28a22c91cc9",
@@ -3240,7 +3668,7 @@
       "nickname": "Avr",
       "description": "Solve the arithmetic average for a set of items",
       "category": "Operator",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Input",
@@ -3258,7 +3686,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "7986486c-621a-48fb-8f27-a28a22c91cc9"
+      }
     },
     {
       "id": "7a218bfb-b93d-4c1f-83d3-5a0b909dd60b",
@@ -3266,7 +3700,7 @@
       "nickname": "Replace",
       "description": "Replace certain items in a list.",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "List",
@@ -3305,7 +3739,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "7a218bfb-b93d-4c1f-83d3-5a0b909dd60b"
+      }
     },
     {
       "id": "7d2a6064-51f0-45b2-adc4-f417b30dcd15",
@@ -3313,7 +3753,7 @@
       "nickname": "z*",
       "description": "Create the conjugate of a Complex number",
       "category": "Complex",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Complex",
@@ -3331,7 +3771,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "7d2a6064-51f0-45b2-adc4-f417b30dcd15"
+      }
     },
     {
       "id": "80da90e3-3ea9-4cfe-b7cc-2b6019f850e3",
@@ -3339,7 +3785,8 @@
       "nickname": "Fac",
       "description": "Returns the factorial of an integer.",
       "category": "Function",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Number",
@@ -3365,7 +3812,7 @@
       "nickname": "Disjoint",
       "description": "Test whether two sets are disjoint.",
       "category": "Set",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Set A",
@@ -3390,7 +3837,13 @@
           "type": "boolean",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "81800098-1060-4e2b-80d4-17f835cc825f"
+      }
     },
     {
       "id": "825ea536-aebb-41e9-af32-8baeb2ecb590",
@@ -3398,7 +3851,7 @@
       "nickname": "DeDomain",
       "description": "Deconstruct a numeric domain into its component parts.",
       "category": "Domain",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Domain",
@@ -3423,7 +3876,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "825ea536-aebb-41e9-af32-8baeb2ecb590"
+      }
     },
     {
       "id": "82f19c48-9e73-43a4-ae6c-3a8368099b08",
@@ -3431,7 +3890,7 @@
       "nickname": "Intersection",
       "description": "Creates the intersection of two sets (the collection of unique objects present in both sets).",
       "category": "Set",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Set A",
@@ -3456,7 +3915,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "82f19c48-9e73-43a4-ae6c-3a8368099b08"
+      }
     },
     {
       "id": "8555a743-36c1-42b8-abcc-06d9cb94519f",
@@ -3464,7 +3929,7 @@
       "nickname": "Dom²",
       "description": "Create a two-dimensional domain from two simple domains.",
       "category": "Domain",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Domain U",
@@ -3489,7 +3954,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "8555a743-36c1-42b8-abcc-06d9cb94519f"
+      }
     },
     {
       "id": "8600a3fc-30f0-4df6-b126-aaa79ece5bfe",
@@ -3497,7 +3968,7 @@
       "nickname": "SwapR",
       "description": "Swap two rows in a matrix",
       "category": "Matrix",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Matrix",
@@ -3529,7 +4000,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "8600a3fc-30f0-4df6-b126-aaa79ece5bfe"
+      }
     },
     {
       "id": "86503240-d884-43f9-9323-efe30488a6e1",
@@ -3537,7 +4014,7 @@
       "nickname": "Chars",
       "description": "Break text into individual characters",
       "category": "String",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Text",
@@ -3562,7 +4039,13 @@
           "type": "integer",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "86503240-d884-43f9-9323-efe30488a6e1"
+      }
     },
     {
       "id": "88fb33f9-f467-452b-a0e3-44bdb78a9b06",
@@ -3570,7 +4053,7 @@
       "nickname": "CMod",
       "description": "Get the modulus of a Complex number",
       "category": "Complex",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Complex",
@@ -3588,7 +4071,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "88fb33f9-f467-452b-a0e3-44bdb78a9b06"
+      }
     },
     {
       "id": "8a55f680-cf53-4634-a486-b828de92b71d",
@@ -3596,7 +4085,8 @@
       "nickname": "Intersection",
       "description": "Creates the intersection of two sets (the collection of unique objects present in both sets).",
       "category": "Set",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Set A",
@@ -3629,7 +4119,7 @@
       "nickname": "BlendCol",
       "description": "Interpolate (blend) between two colours.",
       "category": "Colour",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Colour A",
@@ -3661,7 +4151,13 @@
           "type": "colour",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "8b4da37d-1124-436a-9de2-952e4224a220"
+      }
     },
     {
       "id": "8eed5d78-7810-4ba1-968e-8a1f1db98e39",
@@ -3669,7 +4165,7 @@
       "nickname": "SUnion",
       "description": "Creates the union of two sets (the collection of unique objects present in either set).",
       "category": "Set",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Set A",
@@ -3694,7 +4190,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "8eed5d78-7810-4ba1-968e-8a1f1db98e39"
+      }
     },
     {
       "id": "9083b87f-a98c-4e41-9591-077ae4220b19",
@@ -3702,7 +4204,7 @@
       "nickname": "Dom²Num",
       "description": "Create a two-dimensinal domain from four numbers.",
       "category": "Domain",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "U min",
@@ -3741,7 +4243,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "9083b87f-a98c-4e41-9591-077ae4220b19"
+      }
     },
     {
       "id": "921775f7-bf22-4cfc-a4db-c415a56069c4",
@@ -3749,7 +4257,8 @@
       "nickname": "MM",
       "description": "Perform mass multiplication of a list of numbers",
       "category": "Operator",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Input",
@@ -3782,7 +4291,7 @@
       "nickname": "CullN",
       "description": "Cull (remove) every Nth element in a list.",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "List",
@@ -3807,7 +4316,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "932b9817-fcc6-4ac3-b5fd-c0e8eeadc53f"
+      }
     },
     {
       "id": "9445ca40-cc73-4861-a455-146308676855",
@@ -3815,7 +4330,7 @@
       "nickname": "Range",
       "description": "Create a range of numbers.",
       "category": "Function",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Domain",
@@ -3840,7 +4355,13 @@
           "type": "number",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "9445ca40-cc73-4861-a455-146308676855"
+      }
     },
     {
       "id": "946cb61e-18d2-45e3-8840-67b0efa26528",
@@ -3848,7 +4369,7 @@
       "nickname": "Path",
       "description": "Construct a data tree branch path.",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Indices",
@@ -3866,7 +4387,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "946cb61e-18d2-45e3-8840-67b0efa26528"
+      }
     },
     {
       "id": "95992b33-89e1-4d36-bd35-2754a11af21e",
@@ -3874,7 +4401,7 @@
       "nickname": "Consec",
       "description": "Create consecutive domains from a list of numbers",
       "category": "Domain",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Numbers",
@@ -3899,7 +4426,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "95992b33-89e1-4d36-bd35-2754a11af21e"
+      }
     },
     {
       "id": "9624aeeb-f2a1-49da-b1c7-8789db217177",
@@ -3907,7 +4440,8 @@
       "nickname": "ReMap",
       "description": "Remap numbers into a new numeric domain",
       "category": "Domain",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Values",
@@ -3947,7 +4481,7 @@
       "nickname": "CSet",
       "description": "Creates the valid set from a list of items (a valid set only contains distinct elements).",
       "category": "Set",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "List",
@@ -3972,7 +4506,13 @@
           "type": "integer",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "98c3c63a-e78a-43ea-a111-514fcf312c95"
+      }
     },
     {
       "id": "99bee19d-588c-41a0-b9b9-1d00fb03ea1a",
@@ -3980,7 +4520,7 @@
       "nickname": "TStat",
       "description": "Get some statistics regarding a data tree.",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Tree",
@@ -4012,7 +4552,13 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "99bee19d-588c-41a0-b9b9-1d00fb03ea1a"
+      }
     },
     {
       "id": "9ab93e1a-ebdf-4090-9296-b000cff7b202",
@@ -4020,7 +4566,7 @@
       "nickname": "Split",
       "description": "Split a list into separate parts.",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "List",
@@ -4052,7 +4598,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "9ab93e1a-ebdf-4090-9296-b000cff7b202"
+      }
     },
     {
       "id": "9c007a04-d0d9-48e4-9da3-9ba142bc4d46",
@@ -4060,7 +4612,7 @@
       "nickname": "A-B",
       "description": "Mathematical subtraction",
       "category": "Operator",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [],
       "outputs": [
         {
@@ -4070,7 +4622,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "9c007a04-d0d9-48e4-9da3-9ba142bc4d46"
+      }
     },
     {
       "id": "9df5e896-552d-4c8c-b9ca-4fc147ffa022",
@@ -4078,7 +4636,7 @@
       "nickname": "Expression",
       "description": "Evaluate an expression",
       "category": "Expression",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [],
       "outputs": [
         {
@@ -4088,7 +4646,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "9df5e896-552d-4c8c-b9ca-4fc147ffa022"
+      }
     },
     {
       "id": "a0a38131-c5fc-4984-b05d-34cf57f0c018",
@@ -4096,7 +4660,7 @@
       "nickname": "Fac",
       "description": "Returns the factorial of an integer.",
       "category": "Function",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Number",
@@ -4114,7 +4678,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "a0a38131-c5fc-4984-b05d-34cf57f0c018"
+      }
     },
     {
       "id": "a0d62394-a118-422d-abb3-6af115c75b25",
@@ -4122,7 +4692,7 @@
       "nickname": "A+B",
       "description": "Mathematical addition",
       "category": "Operator",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [],
       "outputs": [
         {
@@ -4132,7 +4702,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "a0d62394-a118-422d-abb3-6af115c75b25"
+      }
     },
     {
       "id": "a45d68b3-c299-4b17-bdae-7975f216cec6",
@@ -4140,7 +4716,7 @@
       "nickname": "HSL",
       "description": "Create a colour from floating point {HSL} channels.",
       "category": "Colour",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Alpha",
@@ -4179,7 +4755,13 @@
           "type": "colour",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "a45d68b3-c299-4b17-bdae-7975f216cec6"
+      }
     },
     {
       "id": "a4cd2751-414d-42ec-8916-476ebf62d7fe",
@@ -4187,7 +4769,7 @@
       "nickname": "Rad",
       "description": "Convert an angle specified in degrees to radians",
       "category": "Function",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Degrees",
@@ -4205,7 +4787,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "a4cd2751-414d-42ec-8916-476ebf62d7fe"
+      }
     },
     {
       "id": "a50c4a3b-0177-4c91-8556-db95de6c56c8",
@@ -4213,7 +4801,7 @@
       "nickname": "Round",
       "description": "Round a floating point value.",
       "category": "Operator",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Number",
@@ -4245,7 +4833,13 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "a50c4a3b-0177-4c91-8556-db95de6c56c8"
+      }
     },
     {
       "id": "a759fd55-e6be-4673-8365-c28d5b52c6c0",
@@ -4253,7 +4847,7 @@
       "nickname": "Index",
       "description": "Retrieve the index of a certain item in a list.",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "List",
@@ -4278,7 +4872,13 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "a759fd55-e6be-4673-8365-c28d5b52c6c0"
+      }
     },
     {
       "id": "a8de2000-073d-412d-a0b2-3a4894ba71f8",
@@ -4286,7 +4886,8 @@
       "nickname": "Trunc",
       "description": "Perform truncation of numerical extremes",
       "category": "Operator",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Input",
@@ -4319,7 +4920,8 @@
       "nickname": "SUnion",
       "description": "Creates the union of two sets (the collection of unique objects present in either set).",
       "category": "Set",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Set A",
@@ -4352,7 +4954,7 @@
       "nickname": "Smaller",
       "description": "Smaller than (or equal to)",
       "category": "Operator",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "First Number",
@@ -4384,7 +4986,13 @@
           "type": "boolean",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "ae840986-cade-4e5a-96b0-570f007d4fc0"
+      }
     },
     {
       "id": "b1991128-8bf1-4dea-8497-4b7188a64e9d",
@@ -4392,7 +5000,7 @@
       "nickname": "Case",
       "description": "Change the CaSiNg of a piece of text",
       "category": "String",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Text",
@@ -4424,7 +5032,13 @@
           "type": "string",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "b1991128-8bf1-4dea-8497-4b7188a64e9d"
+      }
     },
     {
       "id": "b333ff42-93bd-406b-8e17-15780719b6ec",
@@ -4432,7 +5046,7 @@
       "nickname": "SubSet",
       "description": "Extract a subset from a list.",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "List",
@@ -4471,7 +5085,13 @@
           "type": "integer",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "b333ff42-93bd-406b-8e17-15780719b6ec"
+      }
     },
     {
       "id": "b4d4235f-14ff-4d4e-a29a-b358dcd2baf4",
@@ -4479,7 +5099,7 @@
       "nickname": "FSim",
       "description": "Find the most similar member in a set.",
       "category": "Set",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Data",
@@ -4511,7 +5131,13 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "b4d4235f-14ff-4d4e-a29a-b358dcd2baf4"
+      }
     },
     {
       "id": "b6aedcac-bf43-42d4-899e-d763612f834d",
@@ -4519,7 +5145,7 @@
       "nickname": "Xnor",
       "description": "Perform boolean biconditional (XNOR gate).",
       "category": "BooleanOperators",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "A",
@@ -4544,7 +5170,13 @@
           "type": "boolean",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "b6aedcac-bf43-42d4-899e-d763612f834d"
+      }
     },
     {
       "id": "b7e4e0ef-a01d-48c4-93be-2a12d4417e22",
@@ -4552,7 +5184,8 @@
       "nickname": "Random",
       "description": "Generate a list of pseudo random numbers.",
       "category": "Function",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Range",
@@ -4599,7 +5232,7 @@
       "nickname": "Replace",
       "description": "Replace members in a set.",
       "category": "Set",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Set",
@@ -4631,7 +5264,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "bafac914-ede4-4a59-a7b2-cc41bc3de961"
+      }
     },
     {
       "id": "bb64b2fb-f87a-432f-86f8-393f4ee21310",
@@ -4639,7 +5278,8 @@
       "nickname": "MA",
       "description": "Perform mass addition of a list of numbers",
       "category": "Operator",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Input",
@@ -4665,7 +5305,7 @@
       "nickname": "Trunc",
       "description": "Perform truncation of numerical extremes",
       "category": "Operator",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Input",
@@ -4690,7 +5330,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "bd96f893-d57b-4f04-90d0-dca0d72ff2f9"
+      }
     },
     {
       "id": "bdd2a14a-1302-4152-a484-7198716d1a11",
@@ -4698,7 +5344,8 @@
       "nickname": "Case",
       "description": "Change the CaSiNg of a piece of text",
       "category": "String",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Text",
@@ -4731,7 +5378,7 @@
       "nickname": "Arg",
       "description": "Get the argument of a Complex number",
       "category": "Complex",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Complex",
@@ -4749,7 +5396,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "be715e4c-d6d8-447b-a9c3-6fea700d0b83"
+      }
     },
     {
       "id": "c1364962-87dd-4a6d-901a-e5b170e5ef9e",
@@ -4757,7 +5410,8 @@
       "nickname": "And",
       "description": "Perform ternary boolean conjunction (AND gate).",
       "category": "BooleanOperators",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "A",
@@ -4797,7 +5451,7 @@
       "nickname": "Item",
       "description": "Retrieve a specific item from a data tree.",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Tree",
@@ -4836,7 +5490,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "c1ec65a3-bda4-4fad-87d0-edf86ed9d81c"
+      }
     },
     {
       "id": "c40dc145-9e36-4a69-ac1a-6d825c654993",
@@ -4844,7 +5504,7 @@
       "nickname": "Repeat",
       "description": "Repeat a pattern until it reaches a certain length.",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Data",
@@ -4869,7 +5529,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "c40dc145-9e36-4a69-ac1a-6d825c654993"
+      }
     },
     {
       "id": "c74efd0e-7fe3-4c2d-8c9d-295c5672fb13",
@@ -4877,7 +5543,7 @@
       "nickname": "Null",
       "description": "Test a data item for null or invalidity",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Item",
@@ -4909,7 +5575,13 @@
           "type": "string",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "c74efd0e-7fe3-4c2d-8c9d-295c5672fb13"
+      }
     },
     {
       "id": "c8203c3c-6bcd-4f8c-a906-befd92ebf0cb",
@@ -4917,7 +5589,8 @@
       "nickname": "Format",
       "description": "Format some text using placeholders and formatting tags",
       "category": "String",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Format",
@@ -4957,7 +5630,7 @@
       "nickname": "Entwine",
       "description": "Flatten and combine a collection of data streams",
       "category": "Merge",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [],
       "outputs": [
         {
@@ -4967,7 +5640,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "c9785b8e-2f30-4f90-8ee3-cca710f82402"
+      }
     },
     {
       "id": "cb2c7d3c-41b4-4c6d-a6bd-9235bd2851bb",
@@ -4975,7 +5654,7 @@
       "nickname": "Not",
       "description": "Perform boolean negation (NOT gate).",
       "category": "BooleanOperators",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "A",
@@ -4993,7 +5672,13 @@
           "type": "boolean",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "cb2c7d3c-41b4-4c6d-a6bd-9235bd2851bb"
+      }
     },
     {
       "id": "cc2b626f-6eff-4d08-9829-2877560693f4",
@@ -5001,7 +5686,7 @@
       "nickname": "Eval",
       "description": "Evaluate an expression with a flexible number of variables.",
       "category": "Expression",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [],
       "outputs": [
         {
@@ -5011,7 +5696,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "cc2b626f-6eff-4d08-9829-2877560693f4"
+      }
     },
     {
       "id": "ce46b74e-00c9-43c4-805a-193b69ea4a11",
@@ -5019,7 +5710,7 @@
       "nickname": "A×B",
       "description": "Mathematical multiplication",
       "category": "Operator",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [],
       "outputs": [
         {
@@ -5029,7 +5720,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "ce46b74e-00c9-43c4-805a-193b69ea4a11"
+      }
     },
     {
       "id": "cec16c67-7b8b-41f7-a5a5-f675177e524b",
@@ -5037,7 +5734,7 @@
       "nickname": "TSort",
       "description": "Sort a collection of text fragments",
       "category": "String",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Keys",
@@ -5076,7 +5773,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "cec16c67-7b8b-41f7-a5a5-f675177e524b"
+      }
     },
     {
       "id": "d1a28e95-cf96-4936-bf34-8bf142d731bf",
@@ -5084,7 +5787,7 @@
       "nickname": "Dom",
       "description": "Create a numeric domain from two numeric extremes.",
       "category": "Domain",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Domain start",
@@ -5109,7 +5812,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d1a28e95-cf96-4936-bf34-8bf142d731bf"
+      }
     },
     {
       "id": "d2461702-3164-4894-8c10-ed1fc4b52965",
@@ -5117,7 +5826,7 @@
       "nickname": "ExDiff",
       "description": "Create the symmetric difference of two sets (the collection of objects present in A or B but not both).",
       "category": "Set",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Set A",
@@ -5142,7 +5851,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d2461702-3164-4894-8c10-ed1fc4b52965"
+      }
     },
     {
       "id": "d2b10b82-f612-4763-91ca-0cbdbe276171",
@@ -5150,7 +5865,8 @@
       "nickname": "F(x,y)",
       "description": "A function of two variables x and y",
       "category": "ExpressionComponentsObsolete",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Function",
@@ -5190,7 +5906,8 @@
       "nickname": "F(x)",
       "description": "A function of a single variable x (OBSOLETE)",
       "category": "ExpressionComponentsObsolete",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Function",
@@ -5223,7 +5940,7 @@
       "nickname": "Majority",
       "description": "Determine majority member presence amongst three sets.",
       "category": "Set",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Set A",
@@ -5255,7 +5972,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d4136a7b-7422-4660-9404-640474bd2725"
+      }
     },
     {
       "id": "d5e28df8-495b-4892-bca8-60748743d955",
@@ -5263,7 +5986,7 @@
       "nickname": "DDate",
       "description": "Deconstruct a date into years, months, days, hours, minutes and seconds",
       "category": "Time",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Date",
@@ -5316,7 +6039,13 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d5e28df8-495b-4892-bca8-60748743d955"
+      }
     },
     {
       "id": "d8332545-21b2-4716-96e3-8559a9876e17",
@@ -5324,7 +6053,7 @@
       "nickname": "Dispatch",
       "description": "Dispatch the items in a list into two target lists.",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "List",
@@ -5356,7 +6085,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d8332545-21b2-4716-96e3-8559a9876e17"
+      }
     },
     {
       "id": "d84d2c2a-2813-4667-afb4-46642581e5f9",
@@ -5364,7 +6099,7 @@
       "nickname": "AHSV",
       "description": "Split a colour into floating point {AHSV} channels",
       "category": "Colour",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Colour",
@@ -5403,7 +6138,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d84d2c2a-2813-4667-afb4-46642581e5f9"
+      }
     },
     {
       "id": "dca05f6f-e3d9-42e3-b3bb-eb20363fb335",
@@ -5411,7 +6152,7 @@
       "nickname": "Len",
       "description": "Get the length (character count) of some text",
       "category": "String",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Text",
@@ -5429,7 +6170,13 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "dca05f6f-e3d9-42e3-b3bb-eb20363fb335"
+      }
     },
     {
       "id": "dd17d442-3776-40b3-ad5b-5e188b56bd4c",
@@ -5437,7 +6184,7 @@
       "nickname": "RelDif",
       "description": "Compute relative differences for a list of data",
       "category": "Operator",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Values",
@@ -5455,7 +6202,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "dd17d442-3776-40b3-ad5b-5e188b56bd4c"
+      }
     },
     {
       "id": "dd53b24c-003a-4a04-b185-a44d91633cbe",
@@ -5463,7 +6216,7 @@
       "nickname": "Bnd",
       "description": "Create a numeric two-dimensional domain which encompasses a list of coordinates.",
       "category": "Domain",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Coordinates",
@@ -5481,7 +6234,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "dd53b24c-003a-4a04-b185-a44d91633cbe"
+      }
     },
     {
       "id": "dd8134c0-109b-4012-92be-51d843edfff7",
@@ -5489,7 +6248,7 @@
       "nickname": "Dup",
       "description": "Duplicate data a predefined number of times.",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Data",
@@ -5521,7 +6280,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "dd8134c0-109b-4012-92be-51d843edfff7"
+      }
     },
     {
       "id": "de4a0d86-2709-4564-935a-88bf4d40af89",
@@ -5529,7 +6294,7 @@
       "nickname": "Xor",
       "description": "Perform boolean exclusive disjunction (XOR gate).",
       "category": "BooleanOperators",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "A",
@@ -5554,7 +6319,13 @@
           "type": "boolean",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "de4a0d86-2709-4564-935a-88bf4d40af89"
+      }
     },
     {
       "id": "deffaf1e-270a-4c15-a693-9216b68afd4a",
@@ -5562,7 +6333,7 @@
       "nickname": "CProd",
       "description": "Create the Carthesian product for two sets of identical cardinality.",
       "category": "Set",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Set A",
@@ -5587,7 +6358,13 @@
           "type": "generic",
           "access": "tree"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "deffaf1e-270a-4c15-a693-9216b68afd4a"
+      }
     },
     {
       "id": "df6d9197-9a6e-41a2-9c9d-d2221accb49e",
@@ -5595,7 +6372,7 @@
       "nickname": "DPath",
       "description": "Deconstruct a data tree path into individual integers.",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Branch",
@@ -5613,7 +6390,13 @@
           "type": "integer",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "df6d9197-9a6e-41a2-9c9d-d2221accb49e"
+      }
     },
     {
       "id": "e168ff6b-e5c0-48f1-b831-f6996bf3b459",
@@ -5621,7 +6404,7 @@
       "nickname": "Interp",
       "description": "Interpolate a collection of data.",
       "category": "Set",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Data",
@@ -5646,7 +6429,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "e168ff6b-e5c0-48f1-b831-f6996bf3b459"
+      }
     },
     {
       "id": "e1c4bccc-4ecf-4f18-885d-dfd8983e572a",
@@ -5654,7 +6443,8 @@
       "nickname": "F(x,y,z)",
       "description": "A function of three variables x, y and z",
       "category": "ExpressionComponentsObsolete",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Function",
@@ -5701,7 +6491,7 @@
       "nickname": "Ins",
       "description": "Insert a collection of items into a list.",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "List",
@@ -5740,7 +6530,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "e2039b07-d3f3-40f8-af88-d74fed238727"
+      }
     },
     {
       "id": "e3b1a10c-4d49-4140-b8e6-0b5732a26c31",
@@ -5748,7 +6544,7 @@
       "nickname": "Difference",
       "description": "Create the difference of two sets (the collection of objects present in A but not in B).",
       "category": "Set",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Set A",
@@ -5773,7 +6569,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "e3b1a10c-4d49-4140-b8e6-0b5732a26c31"
+      }
     },
     {
       "id": "e44c1bd7-72cc-4697-80c9-02787baf7bb4",
@@ -5781,7 +6583,7 @@
       "nickname": "MM",
       "description": "Perform mass multiplication of a list of items",
       "category": "Operator",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Input",
@@ -5806,7 +6608,13 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "e44c1bd7-72cc-4697-80c9-02787baf7bb4"
+      }
     },
     {
       "id": "e4cb7168-5e32-4c54-b425-5a31c6fd685a",
@@ -5814,7 +6622,7 @@
       "nickname": "Trim",
       "description": "Remove whitespace characters from the start and end of some text.",
       "category": "String",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Text",
@@ -5846,7 +6654,13 @@
           "type": "string",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "e4cb7168-5e32-4c54-b425-5a31c6fd685a"
+      }
     },
     {
       "id": "e5ff52c5-40df-4f43-ac3b-d2418d05ae32",
@@ -5854,7 +6668,7 @@
       "nickname": "DateEx",
       "description": "Construct a date using a specific calendar",
       "category": "Time",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Year",
@@ -5886,7 +6700,13 @@
           "type": "time",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "e5ff52c5-40df-4f43-ac3b-d2418d05ae32"
+      }
     },
     {
       "id": "e64c5fb1-845c-4ab1-8911-5f338516ba67",
@@ -5894,7 +6714,7 @@
       "nickname": "Series",
       "description": "Create a series of numbers.",
       "category": "Function",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Start",
@@ -5926,7 +6746,13 @@
           "type": "number",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "e64c5fb1-845c-4ab1-8911-5f338516ba67"
+      }
     },
     {
       "id": "e7c80ff6-0299-4303-be36-3080977c14a1",
@@ -5934,7 +6760,7 @@
       "nickname": "Combine",
       "description": "Combine non-null items out of several inputs",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "",
@@ -5966,7 +6792,13 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "e7c80ff6-0299-4303-be36-3080977c14a1"
+      }
     },
     {
       "id": "e9b2d2a6-0377-4c1c-a89e-b3f219a95b4d",
@@ -5974,7 +6806,7 @@
       "nickname": "Seq",
       "description": "Generate a sequence of numbers",
       "category": "Function",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Notation",
@@ -6006,7 +6838,13 @@
           "type": "number",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "e9b2d2a6-0377-4c1c-a89e-b3f219a95b4d"
+      }
     },
     {
       "id": "eb3c8610-85b9-4593-a366-52550e8305b7",
@@ -6014,7 +6852,8 @@
       "nickname": "Or",
       "description": "Perform boolean disjunction (OR gate).",
       "category": "BooleanOperators",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "A",
@@ -6047,7 +6886,8 @@
       "nickname": "Exp",
       "description": "Expression component with a variable amount of input parameters.",
       "category": "ExpressionComponentsObsolete",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [],
       "outputs": [
         {
@@ -6065,7 +6905,7 @@
       "nickname": "Jitter",
       "description": "Randomly shuffles a list of values.",
       "category": "Function",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "List",
@@ -6104,7 +6944,13 @@
           "type": "integer",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "f02a20f6-bb49-4e3d-b155-8ed5d3c6b000"
+      }
     },
     {
       "id": "f0adfc96-b175-46a6-80c7-2b0ee17395c4",
@@ -6112,7 +6958,7 @@
       "nickname": "DeDom2",
       "description": "Deconstruct a two-dimensional domain into its component parts",
       "category": "Domain",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Domain",
@@ -6137,7 +6983,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "f0adfc96-b175-46a6-80c7-2b0ee17395c4"
+      }
     },
     {
       "id": "f151b0b9-cef8-4809-96fc-9b14f1c3a7b9",
@@ -6145,7 +6997,7 @@
       "nickname": "SmTime",
       "description": "Construct a time instance from smooth components",
       "category": "Time",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Days",
@@ -6184,7 +7036,13 @@
           "type": "time",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "f151b0b9-cef8-4809-96fc-9b14f1c3a7b9"
+      }
     },
     {
       "id": "f217f873-92f1-47ae-ad71-ca3c5a45c3f8",
@@ -6192,7 +7050,7 @@
       "nickname": "Inc",
       "description": "Test a numeric value to see if it is included in the domain",
       "category": "Domain",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Value",
@@ -6224,7 +7082,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "f217f873-92f1-47ae-ad71-ca3c5a45c3f8"
+      }
     },
     {
       "id": "f3230ecb-3631-4d6f-86f2-ef4b2ed37f45",
@@ -6232,7 +7096,7 @@
       "nickname": "NullRep",
       "description": "Replace nulls or invalid data with other data",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Items",
@@ -6264,7 +7128,13 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "f3230ecb-3631-4d6f-86f2-ef4b2ed37f45"
+      }
     },
     {
       "id": "f35132c0-c298-4b9c-b446-42e960f52677",
@@ -6272,7 +7142,7 @@
       "nickname": "fRGB",
       "description": "Create a colour from floating point {RGB} channels.",
       "category": "Colour",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Alpha",
@@ -6311,7 +7181,13 @@
           "type": "colour",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "f35132c0-c298-4b9c-b446-42e960f52677"
+      }
     },
     {
       "id": "f44b92b0-3b5b-493a-86f4-fd7408c3daf3",
@@ -6319,7 +7195,7 @@
       "nickname": "Bnd",
       "description": "Create a numeric domain which encompasses a list of numbers.",
       "category": "Domain",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Numbers",
@@ -6337,7 +7213,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "f44b92b0-3b5b-493a-86f4-fd7408c3daf3"
+      }
     },
     {
       "id": "f7608c4d-836c-4adf-9d1f-3b04e6a2647d",
@@ -6345,7 +7227,7 @@
       "nickname": "TDist",
       "description": "Compute the Levenshtein distance between two fragments of text.",
       "category": "String",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Text A",
@@ -6377,7 +7259,13 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "f7608c4d-836c-4adf-9d1f-3b04e6a2647d"
+      }
     },
     {
       "id": "f922ed44-6e4a-44a0-8b4b-4b4a46bdfe29",
@@ -6385,7 +7273,7 @@
       "nickname": "L*AB",
       "description": "Create a colour from floating point {CIE L*ab} channels.",
       "category": "Colour",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Alpha",
@@ -6424,7 +7312,13 @@
           "type": "colour",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "f922ed44-6e4a-44a0-8b4b-4b4a46bdfe29"
+      }
     },
     {
       "id": "f986e79a-1215-4822-a1e7-3311dbdeb851",
@@ -6432,7 +7326,7 @@
       "nickname": "MInvert",
       "description": "Invert a matrix",
       "category": "Matrix",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Matrix",
@@ -6464,7 +7358,13 @@
           "type": "boolean",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "f986e79a-1215-4822-a1e7-3311dbdeb851"
+      }
     },
     {
       "id": "fa314286-867b-41fa-a7f6-3f474197bb81",
@@ -6472,7 +7372,8 @@
       "nickname": "ReMap",
       "description": "Remap numbers into a new numeric domain",
       "category": "Domain",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeMathC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Value",
@@ -6512,7 +7413,7 @@
       "nickname": "RelItem",
       "description": "Retrieve a relative item combo from a data tree",
       "category": "Array",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Tree",
@@ -6558,7 +7459,13 @@
           "type": "generic",
           "access": "tree"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "fac0d5be-e3ff-4bbb-9742-ec9a54900d41"
+      }
     },
     {
       "id": "fe99f302-3d0d-4389-8494-bd53f7935a02",
@@ -6566,7 +7473,7 @@
       "nickname": "Fib",
       "description": "Creates a Fibonacci sequence.",
       "category": "Function",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Seed A",
@@ -6598,7 +7505,13 @@
           "type": "number",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "fe99f302-3d0d-4389-8494-bd53f7935a02"
+      }
     }
   ]
 }

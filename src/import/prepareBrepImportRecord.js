@@ -13,12 +13,15 @@ export default function prepareBrepImportRecord (module, objectRecord, options, 
     table = document.objects()
     object = table.findId(id)
     geometry = object.geometry()
-    if (module.SubD && geometry instanceof module.SubD && displayOnly) {
+    const PNurbs = module.PNurbs || module.SubD
+    const displayMesh = module.nodecPNurbsDisplayMesh || module.nodecSubDDisplayMesh
+    if (PNurbs && geometry instanceof PNurbs && displayOnly) {
       attributes = module.nodecDecodeAttributes(objectRecord); bounds = geometry.getBoundingBox()
-      const mesh = module.nodecSubDDisplayMesh(geometry, true, 3)
+      const mesh = displayMesh(geometry, true, 3)
       try {
-        return { objectId: id,
-          displayInfo: { type: 'SubD',
+        const settings = { ...meshQualityOptions(), ...options }
+        return { objectId: id, edgePreview: module.nodecEdgePreview(geometry, settings.tolerance, settings.angleTolerance),
+          displayInfo: { type: 'PNurbs',
             attributes: module.nodecEncodeAttributes(attributes),
             min: bounds.min,
             max: bounds.max,

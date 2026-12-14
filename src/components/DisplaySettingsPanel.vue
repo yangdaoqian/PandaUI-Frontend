@@ -4,6 +4,14 @@
     <q-btn-toggle v-model="settings.model1.displayMode" spread no-caps unelevated toggle-color="primary"
       :options="modes" @update:model-value="$emit('visibility')" />
 
+    <div v-if="mode !== 'render'" class="display-settings__section display-settings__actions">
+      <label>{{ mode === 'wires' ? 'Wire' : 'Shade' }} background
+        <input type="color" :value="settings.shadingSettings[backgroundKey] || '#f8f5ef'"
+          @input="setBackground($event.target.value)" />
+      </label>
+      <q-btn flat dense no-caps label="Default" :disable="!settings.shadingSettings[backgroundKey]" @click="setBackground(null)" />
+    </div>
+
     <section v-if="mode !== 'wires'" class="display-settings__section">
       <div class="display-settings__heading">{{ mode === 'render' ? 'Render lighting' : 'Shading environment' }}</div>
       <div v-for="control in lighting" :key="control.key" class="display-settings__control">
@@ -27,10 +35,13 @@
 
     <section class="display-settings__section">
       <div class="display-settings__heading">Edges</div>
-      <q-toggle v-model="settings.model1.edgesVisible" label="Surface edges" @update:model-value="$emit('visibility')" />
-      <q-toggle v-model="settings.model1.nonSharpEdgesVisible" :disable="!settings.model1.edgesVisible"
-        label="Smooth manifold edges" @update:model-value="$emit('visibility')" />
-      <q-toggle v-model="settings.model1.meshEdgesVisible" label="Mesh geometry edges" @update:model-value="$emit('visibility')" />
+      <q-toggle v-model="settings.model1.edgesVisible" label="Surface Edges" @update:model-value="$emit('visibility')" />
+      <q-toggle v-model="settings.model1.nonSharpEdgesVisible" label="Tangent Edges" @update:model-value="$emit('visibility')" />
+      <q-toggle v-model="settings.model1.tangentSeamsVisible" label="Tangent Seams" @update:model-value="$emit('visibility')" />
+      <q-toggle v-model="settings.model1.surfaceIsocurvesVisible" label="Surface Isocurves" @update:model-value="$emit('visibility')" />
+      <q-toggle v-model="settings.model1.meshNakedEdgesVisible" label="Mesh naked edges" @update:model-value="$emit('visibility')" />
+      <q-toggle v-model="settings.model1.meshEdgesVisible" label="Mesh unwelded edges" @update:model-value="$emit('visibility')" />
+      <q-toggle v-model="settings.model1.meshCreaseEdgesVisible" label="Mesh crease edges" @update:model-value="$emit('visibility')" />
       <q-toggle v-model="settings.model1.meshFaceEdgesVisible" label="Mesh triangle edges" @update:model-value="$emit('visibility')" />
       <div class="display-settings__control">
         <label>Edge width<span>{{ settings.edgeWidth }} px</span></label>
@@ -109,12 +120,18 @@ export default {
   setup (props, { emit }) {
     const settings = computed(() => props.viewmodel)
     const mode = computed(() => settings.value.model1.displayMode)
+    const backgroundKey = computed(() => mode.value === 'wires' ? 'wireBackgroundColor' : 'shadeBackgroundColor')
     const quality = shallowRef({})
     const updateQuality = event => { quality.value = event.detail }
     onMounted(() => window.addEventListener('pandaui-viewport-quality', updateQuality))
     onUnmounted(() => window.removeEventListener('pandaui-viewport-quality', updateQuality))
     return {
       settings,
+      backgroundKey,
+      setBackground (color) {
+        settings.value.shadingSettings[backgroundKey.value] = color
+        emit('viewport')
+      },
       meshQualities: MESH_QUALITY_OPTIONS,
       mode,
       quality,
@@ -130,15 +147,15 @@ export default {
 </script>
 
 <style scoped>
-.display-settings { padding: 12px; font-size: 12px; color: #e2ecf4; }
-.display-settings__heading { font-size: 12px; font-weight: 600; letter-spacing: 0.03em; color: #a9d3eb; margin-bottom: 10px; }
+.display-settings { padding: 12px; font-size: 12px; color: var(--panel-ink, #e2ecf4); }
+.display-settings__heading { font-size: 12px; font-weight: 600; letter-spacing: 0.03em; color: var(--panel-ink, #a9d3eb); margin-bottom: 10px; }
 .display-settings__section { border-top: 1px solid rgba(158, 195, 222, 0.25); margin-top: 14px; padding-top: 12px; }
 .display-settings__control { margin: 10px 4px 0; }
 .display-settings__control label { display: flex; justify-content: space-between; gap: 8px; }
-.display-settings__control label span { color: #a9d3eb; font-variant-numeric: tabular-nums; }
+.display-settings__control label span { color: var(--panel-ink, #a9d3eb); font-variant-numeric: tabular-nums; }
 .display-settings__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-.display-settings__hint { color: #b7c8d6; line-height: 1.5; margin: 6px 0 10px; }
-.display-settings__metrics { margin-top: 10px; font-variant-numeric: tabular-nums; color: #a9d3eb; }
+.display-settings__hint { color: var(--panel-ink, #b7c8d6); line-height: 1.5; margin: 6px 0 10px; }
+.display-settings__metrics { margin-top: 10px; font-variant-numeric: tabular-nums; color: var(--panel-ink, #a9d3eb); }
 .display-settings__metrics span { display: block; margin-top: 4px; }
 .display-settings :deep(.q-toggle) { display: flex; }
 .display-settings :deep(.q-field) { margin: 8px 0; }

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "abiVersion": 1,
+  "abiVersion": 2,
   "id": "nodexformc",
   "name": "NodeXformC",
-  "version": "0.1.0",
-  "stage": "registration-only",
+  "version": "0.3.0",
+  "stage": "hybrid",
   "module": "NodeXformC.wasm",
   "nodes": [
     {
@@ -13,7 +13,7 @@
       "nickname": "MWHAHAHA!!",
       "description": "Apply a sanity transformation to f a r - a w a y, tiny or HUGE geometry",
       "category": "Xform",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -38,20 +38,26 @@
           "type": "generic",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "03b3db66-d7e8-4d2d-bc0c-122913317254"
+      }
     },
     {
       "id": "048b219e-284a-49f2-ae40-a60465b08447",
-      "name": "SubD Edge Tags",
-      "nickname": "SubDTags",
-      "description": "Set the edge tags of a SubD shape.",
-      "category": "SubD",
-      "status": "pending",
+      "name": "PNurbs Edge Tags",
+      "nickname": "PNurbsTags",
+      "description": "Set the edge tags of a PNurbs shape.",
+      "category": "PNurbs",
+      "status": "implemented",
       "inputs": [
         {
-          "name": "SubD",
+          "name": "PNurbs",
           "nickname": "S",
-          "description": "SubD to modify.",
+          "description": "PNurbs to modify.",
           "type": "generic",
           "access": "item"
         },
@@ -72,13 +78,19 @@
       ],
       "outputs": [
         {
-          "name": "SubD",
+          "name": "PNurbs",
           "nickname": "S",
-          "description": "Modified SuD shape.",
+          "description": "Modified PNurbs shape.",
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "048b219e-284a-49f2-ae40-a60465b08447"
+      }
     },
     {
       "id": "06d7bc4a-ba3e-4445-8ab5-079613b52f28",
@@ -86,7 +98,7 @@
       "nickname": "ProjectA",
       "description": "Project an object onto a plane along a direction.",
       "category": "LinearXForms",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -125,15 +137,60 @@
           "type": "transform",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "06d7bc4a-ba3e-4445-8ab5-079613b52f28"
+      }
+    },
+    {
+      "id": "101cb5b2-014f-5313-85ac-299cc10bddd5",
+      "name": "PNurbs Subdivide Face Exact",
+      "nickname": "PSubExact",
+      "description": "Refine selected faces of a bicubic PNurbs patch while preserving its shape.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable PNurbs geometry.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Face IDs",
+          "nickname": "F",
+          "description": "One-based face IDs. Initial faces run along U first.",
+          "type": "integer",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Edited PNurbs geometry.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "101cb5b2-014f-5313-85ac-299cc10bddd5"
+      }
     },
     {
       "id": "10487e4e-a405-48b5-b188-5a8a6328418b",
-      "name": "SubD Box",
-      "nickname": "SubDBox",
+      "name": "PNurbs Box",
+      "nickname": "PNurbsBox",
       "description": "Create a subdivision box",
-      "category": "SubD",
-      "status": "pending",
+      "category": "PNurbs",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Box",
@@ -159,13 +216,74 @@
       ],
       "outputs": [
         {
-          "name": "SubD",
+          "name": "PNurbs",
           "nickname": "S",
-          "description": "SubD",
+          "description": "PNurbs",
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "10487e4e-a405-48b5-b188-5a8a6328418b"
+      }
+    },
+    {
+      "id": "122905f5-b1d9-58dc-958f-7afe1d2e03a9",
+      "name": "PNurbs Insert Edge Simple",
+      "nickname": "PEdgeSimple",
+      "description": "Insert a row of coincident editable grips on the starting side of a control strip.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Rectangular PNurbs cage or fitted Skin.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Component IDs",
+          "nickname": "E",
+          "description": "Control edge or face identifiers.",
+          "type": "integer",
+          "access": "list"
+        },
+        {
+          "name": "Position",
+          "nickname": "T",
+          "description": "Knot fraction for Exact mode. Simple uses the midpoint interval.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(0.5)"
+        },
+        {
+          "name": "Faces",
+          "nickname": "F",
+          "description": "Interpret component IDs as a strip of adjacent faces.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(false)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Edited PNurbs control net.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "122905f5-b1d9-58dc-958f-7afe1d2e03a9"
+      }
     },
     {
       "id": "124de0f5-65f8-4ae0-8f61-8fb066e2ba02",
@@ -173,7 +291,7 @@
       "nickname": "TBox",
       "description": "Create a twisted box from corner points.",
       "category": "SquishyXMorphs",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Corner A",
@@ -232,7 +350,13 @@
           "access": "item"
         }
       ],
-      "outputs": []
+      "outputs": [],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "124de0f5-65f8-4ae0-8f61-8fb066e2ba02"
+      }
     },
     {
       "id": "1602b2cc-007c-4b79-8926-0067c6184e44",
@@ -240,7 +364,7 @@
       "nickname": "Orient",
       "description": "Orient an object using directional constraints only.",
       "category": "LinearXForms",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -293,7 +417,13 @@
           "type": "transform",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "1602b2cc-007c-4b79-8926-0067c6184e44"
+      }
     },
     {
       "id": "17d40004-489e-42d9-ad10-857f7b436801",
@@ -301,7 +431,7 @@
       "nickname": "RecMap",
       "description": "Transform geometry from one rectangle into another.",
       "category": "LinearXForms",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -340,7 +470,13 @@
           "type": "transform",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "17d40004-489e-42d9-ad10-857f7b436801"
+      }
     },
     {
       "id": "1a17d3f0-c8f8-4ee9-8dab-ea1c29db6a49",
@@ -348,7 +484,7 @@
       "nickname": "QRMesh",
       "description": "Perform quad-remeshing on a shape.",
       "category": "QuadRemesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -373,20 +509,26 @@
           "type": "mesh",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "1a17d3f0-c8f8-4ee9-8dab-ea1c29db6a49"
+      }
     },
     {
       "id": "2183c4c6-b5b3-45d2-9261-2096c9357f92",
-      "name": "SubD Edges",
-      "nickname": "SubDEdges",
-      "description": "Extract all edge data from a SubD.",
-      "category": "SubD",
-      "status": "pending",
+      "name": "PNurbs Edges",
+      "nickname": "PNurbsEdges",
+      "description": "Extract all edge data from a PNurbs.",
+      "category": "PNurbs",
+      "status": "implemented",
       "inputs": [
         {
-          "name": "SubD",
+          "name": "PNurbs",
           "nickname": "S",
-          "description": "SubD",
+          "description": "PNurbs",
           "type": "generic",
           "access": "item"
         }
@@ -420,7 +562,13 @@
           "type": "string",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "2183c4c6-b5b3-45d2-9261-2096c9357f92"
+      }
     },
     {
       "id": "23285717-156c-468f-a691-b242488c06a6",
@@ -428,7 +576,7 @@
       "nickname": "Project",
       "description": "Project an object onto a plane.",
       "category": "LinearXForms",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -460,7 +608,67 @@
           "type": "transform",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "23285717-156c-468f-a691-b242488c06a6"
+      }
+    },
+    {
+      "id": "23654e35-7a25-4b34-b296-9947efc50d6c",
+      "name": "PNurbs Pull",
+      "nickname": "PPull",
+      "description": "Move selected control vertices to their closest target geometry.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable PNurbs object.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Grip indices",
+          "nickname": "I",
+          "description": "Zero-based grip indices in scene order.",
+          "type": "integer",
+          "access": "list"
+        },
+        {
+          "name": "Targets",
+          "nickname": "T",
+          "description": "Points, curves, surfaces, Breps or meshes.",
+          "type": "generic",
+          "access": "list"
+        },
+        {
+          "name": "Surface points",
+          "nickname": "S",
+          "description": "Pull interpolated surface vertices.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(false)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Pulled PNurbs object.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "23654e35-7a25-4b34-b296-9947efc50d6c"
+      }
     },
     {
       "id": "290f418a-65ee-406a-a9d0-35699815b512",
@@ -468,7 +676,7 @@
       "nickname": "Scale NU",
       "description": "Scale an object with non-uniform factors.",
       "category": "LinearXForms",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -521,7 +729,123 @@
           "type": "transform",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "290f418a-65ee-406a-a9d0-35699815b512"
+      }
+    },
+    {
+      "id": "2a3e414c-1ee0-49e1-b204-295b2ed8230a",
+      "name": "PNurbs Extract Control Polygon",
+      "nickname": "PCage",
+      "description": "Extract the logical control edges as individual line curves.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable PNurbs geometry.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Edges",
+          "nickname": "E",
+          "description": "Individual control polygon line curves.",
+          "type": "curve",
+          "access": "list"
+        },
+        {
+          "name": "Collapsed",
+          "nickname": "C",
+          "description": "Number of skipped control edges with coincident endpoints.",
+          "type": "integer",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "2a3e414c-1ee0-49e1-b204-295b2ed8230a"
+      }
+    },
+    {
+      "id": "2df55761-38ef-4e16-b0db-419fcbab7052",
+      "name": "PNurbs Remove Symmetry",
+      "nickname": "PSymOff",
+      "description": "Release symmetry constraints on editable PNurbs geometry.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable PNurbs geometry.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "PNurbs pieces with independent grips.",
+          "type": "generic",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "2df55761-38ef-4e16-b0db-419fcbab7052"
+      }
+    },
+    {
+      "id": "3276171f-cb58-4f7d-8e0d-e35d66cb3595",
+      "name": "PNurbs Delete Faces",
+      "nickname": "PDelFaces",
+      "description": "Remove selected faces from a polygonal PNurbs control net.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable polygonal PNurbs.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Face IDs",
+          "nickname": "F",
+          "description": "Control-net face identifiers.",
+          "type": "integer",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Remaining geometry. Selecting every face produces an empty list.",
+          "type": "generic",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "3276171f-cb58-4f7d-8e0d-e35d66cb3595"
+      }
     },
     {
       "id": "331b74f1-1f1f-4f37-b253-24fcdada29e3",
@@ -529,7 +853,7 @@
       "nickname": "Deform",
       "description": "Perform spatial deformation based on custom space syntax.",
       "category": "SquishyXMorphs",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -568,7 +892,60 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "331b74f1-1f1f-4f37-b253-24fcdada29e3"
+      }
+    },
+    {
+      "id": "354b20e6-7d3e-4d78-a520-0648380cf719",
+      "name": "PNurbs Weight",
+      "nickname": "PWeight",
+      "description": "Set rational weights on selected PNurbs control points.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "PNurbs surface with tensor, ring or locally refined grips.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Grip indices",
+          "nickname": "I",
+          "description": "Zero-based control-point indices.",
+          "type": "integer",
+          "access": "list"
+        },
+        {
+          "name": "Weight",
+          "nickname": "W",
+          "description": "Positive rational weight.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(1.0)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Weighted PNurbs surface.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "354b20e6-7d3e-4d78-a520-0648380cf719"
+      }
     },
     {
       "id": "378d0690-9da0-4dd1-ab16-1d15246e7c22",
@@ -576,7 +953,7 @@
       "nickname": "Orient",
       "description": "Orient an object. Orientation is sometimes called a 'ChangeBasis tranformation'. It allows for remapping of geometry from one axis-system to another.",
       "category": "LinearXForms",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -615,7 +992,13 @@
           "type": "transform",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "378d0690-9da0-4dd1-ab16-1d15246e7c22"
+      }
     },
     {
       "id": "3ac8e589-37f5-477d-aa61-6699702c5728",
@@ -623,7 +1006,7 @@
       "nickname": "RotAx",
       "description": "Rotate an object around an axis.",
       "category": "LinearXForms",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -662,7 +1045,13 @@
           "type": "transform",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "3ac8e589-37f5-477d-aa61-6699702c5728"
+      }
     },
     {
       "id": "3dfb9a77-6e05-4016-9f20-94f78607d672",
@@ -670,7 +1059,7 @@
       "nickname": "Rot3D",
       "description": "Rotate an object around a center point and an axis vector.",
       "category": "LinearXForms",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -716,7 +1105,13 @@
           "type": "transform",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "3dfb9a77-6e05-4016-9f20-94f78607d672"
+      }
     },
     {
       "id": "407e35c6-7c40-4652-bd80-fde1eb7ec034",
@@ -724,7 +1119,7 @@
       "nickname": "CO",
       "description": "Camera Obscura (point mirror) transformation.",
       "category": "LinearXForms",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -763,7 +1158,45 @@
           "type": "transform",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "407e35c6-7c40-4652-bd80-fde1eb7ec034"
+      }
+    },
+    {
+      "id": "42a7ae80-61f1-413b-ba31-382638a15ec7",
+      "name": "PNurbs Loft",
+      "nickname": "PLoft",
+      "description": "Loft through an ordered list of section curves.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Sections",
+          "nickname": "C",
+          "description": "Two or more section curves in loft order.",
+          "type": "curve",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable bicubic loft.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "42a7ae80-61f1-413b-ba31-382638a15ec7"
+      }
     },
     {
       "id": "4439a51b-8d24-4924-b8e2-f77e7f8f5bec",
@@ -771,7 +1204,7 @@
       "nickname": "Clash",
       "description": "Perform clash analysis on a set of shapes.",
       "category": "Clash",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "First Set",
@@ -838,7 +1271,75 @@
           "type": "integer",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "4439a51b-8d24-4924-b8e2-f77e7f8f5bec"
+      }
+    },
+    {
+      "id": "471b4747-6432-4c6b-8774-51359e91efa7",
+      "name": "PNurbs Bridge",
+      "nickname": "PBridge",
+      "description": "Connect two boundary chains or two face regions on one control net.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable polygonal control net.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "First IDs",
+          "nickname": "A",
+          "description": "First chain of boundary edges or face region.",
+          "type": "integer",
+          "access": "list"
+        },
+        {
+          "name": "Second IDs",
+          "nickname": "B",
+          "description": "Second chain of boundary edges or face region.",
+          "type": "integer",
+          "access": "list"
+        },
+        {
+          "name": "Segments",
+          "nickname": "N",
+          "description": "Bridge segment count from 1 to 1024.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(1)"
+        },
+        {
+          "name": "Faces",
+          "nickname": "F",
+          "description": "Use face regions instead of boundary edges.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(false)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Bridged editable control net.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "471b4747-6432-4c6b-8774-51359e91efa7"
+      }
     },
     {
       "id": "4d2a06bd-4b0f-4c65-9ee0-4220e4c01703",
@@ -846,7 +1347,7 @@
       "nickname": "Scale",
       "description": "Scale an object uniformly in all directions.",
       "category": "LinearXForms",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -885,7 +1386,13 @@
           "type": "transform",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "4d2a06bd-4b0f-4c65-9ee0-4220e4c01703"
+      }
     },
     {
       "id": "4dbd15c7-ebcb-4af6-b3bd-32e80502520c",
@@ -893,7 +1400,7 @@
       "nickname": "PDeform",
       "description": "Deform a shape by moving control-points individually",
       "category": "SquishyXMorphs",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -925,7 +1432,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "4dbd15c7-ebcb-4af6-b3bd-32e80502520c"
+      }
     },
     {
       "id": "4f65c681-9331-4818-9d54-6290cae686c3",
@@ -933,7 +1446,7 @@
       "nickname": "SBox",
       "description": "Create a twisted box on a surface patch.",
       "category": "SquishyXMorphs",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Surface",
@@ -957,7 +1470,13 @@
           "access": "item"
         }
       ],
-      "outputs": []
+      "outputs": [],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "4f65c681-9331-4818-9d54-6290cae686c3"
+      }
     },
     {
       "id": "4fe87ef8-49e4-4605-9859-87940d62e1de",
@@ -965,7 +1484,7 @@
       "nickname": "MoveToPlane",
       "description": "Translate (move) an object onto a plane.",
       "category": "LinearXForms",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -1011,7 +1530,13 @@
           "type": "transform",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "4fe87ef8-49e4-4605-9859-87940d62e1de"
+      }
     },
     {
       "id": "51f61166-7202-45aa-9126-3d83055b269e",
@@ -1019,7 +1544,7 @@
       "nickname": "Inverse",
       "description": "Invert a transformation.",
       "category": "LinearXForms",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Transform",
@@ -1037,7 +1562,178 @@
           "type": "transform",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "51f61166-7202-45aa-9126-3d83055b269e"
+      }
+    },
+    {
+      "id": "5499b531-c954-4d1d-9ab2-c8e4e54c8832",
+      "name": "PNurbs Slide",
+      "nickname": "PSlide",
+      "description": "Slide selected control edges and their boundary tangent grips on a PNurbs patch or ring cage.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Open tensor patch, locally refined patch, or periodic PNurbs ring cage.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Edge IDs",
+          "nickname": "E",
+          "description": "Control polygon edge IDs.",
+          "type": "integer",
+          "access": "list"
+        },
+        {
+          "name": "Amount",
+          "nickname": "A",
+          "description": "Signed fraction or model-unit distance.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(0.0)"
+        },
+        {
+          "name": "Percentage",
+          "nickname": "F",
+          "description": "Interpret the amount as a fraction of the adjacent edge length.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(true)"
+        },
+        {
+          "name": "Roundness",
+          "nickname": "R",
+          "description": "Blend between straight and rounded motion (0 to 1).",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(0.0)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Edited PNurbs geometry.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "5499b531-c954-4d1d-9ab2-c8e4e54c8832"
+      }
+    },
+    {
+      "id": "555176d7-8baf-564f-a34b-b31268d9a5ef",
+      "name": "PNurbs Insert Point",
+      "nickname": "PInsertPt",
+      "description": "Insert points on edges in Exact mode or connect two vertices in Simple mode.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable PNurbs control net.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Component IDs",
+          "nickname": "I",
+          "description": "Edge IDs in Exact mode or two vertex IDs in Simple mode.",
+          "type": "integer",
+          "access": "list"
+        },
+        {
+          "name": "Position",
+          "nickname": "T",
+          "description": "Exact mode fraction from the first vertex of each edge.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(0.5)"
+        },
+        {
+          "name": "Exact",
+          "nickname": "X",
+          "description": "Use shape-preserving edge insertion.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(true)"
+        },
+        {
+          "name": "Screen to local",
+          "nickname": "V",
+          "description": "Simple mode view projection inverse in object coordinates. Identity uses local XY.",
+          "type": "transform",
+          "access": "item",
+          "defaultExpression": "Node_Transform(ON_Xform::IdentityTransformation)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Edited PNurbs control net.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "555176d7-8baf-564f-a34b-b31268d9a5ef"
+      }
+    },
+    {
+      "id": "55fc8484-726b-5515-add2-e1266232ce47",
+      "name": "PNurbs Unweld",
+      "nickname": "PUnweld",
+      "description": "Separate the control net along selected edges.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Polygonal PNurbs control net.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Edge IDs",
+          "nickname": "E",
+          "description": "Control-net edges to separate.",
+          "type": "integer",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "One editable PNurbs per connected piece.",
+          "type": "generic",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "55fc8484-726b-5515-add2-e1266232ce47"
+      }
     },
     {
       "id": "5889b68f-fd88-4032-860f-869fb69654dd",
@@ -1045,7 +1741,7 @@
       "nickname": "SrfMorph",
       "description": "Morph geometry into surface UVW coordinates",
       "category": "SquishyXMorphs",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -1098,7 +1794,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "5889b68f-fd88-4032-860f-869fb69654dd"
+      }
     },
     {
       "id": "5a27203a-e05f-4eea-b80f-a5f29a00fdf2",
@@ -1106,7 +1808,7 @@
       "nickname": "Shear",
       "description": "Shear an object based on a shearing vector.",
       "category": "LinearXForms",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -1152,7 +1854,13 @@
           "type": "transform",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "5a27203a-e05f-4eea-b80f-a5f29a00fdf2"
+      }
     },
     {
       "id": "5edaea74-32cb-4586-bd72-66694eb73160",
@@ -1160,7 +1868,7 @@
       "nickname": "Rotate",
       "description": "Rotate an object from one direction to another.",
       "category": "LinearXForms",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -1206,7 +1914,13 @@
           "type": "transform",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "5edaea74-32cb-4586-bd72-66694eb73160"
+      }
     },
     {
       "id": "610e689b-5adc-47b3-af8f-e3a32b7ea341",
@@ -1214,7 +1928,7 @@
       "nickname": "Transform",
       "description": "Transform an object.",
       "category": "LinearXForms",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -1239,7 +1953,13 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "610e689b-5adc-47b3-af8f-e3a32b7ea341"
+      }
     },
     {
       "id": "61d81100-c4d3-462d-8b51-d951c0ae32db",
@@ -1247,7 +1967,7 @@
       "nickname": "TriMap",
       "description": "Transform geometry from one triangle into another.",
       "category": "LinearXForms",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -1286,7 +2006,13 @@
           "type": "transform",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "61d81100-c4d3-462d-8b51-d951c0ae32db"
+      }
     },
     {
       "id": "6283fb37-e273-4eb2-8d2a-e347881e3928",
@@ -1294,7 +2020,7 @@
       "nickname": "BlendBox",
       "description": "Create a twisted box between two surfaces.",
       "category": "SquishyXMorphs",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Surface A",
@@ -1325,7 +2051,171 @@
           "access": "item"
         }
       ],
-      "outputs": []
+      "outputs": [],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "6283fb37-e273-4eb2-8d2a-e347881e3928"
+      }
+    },
+    {
+      "id": "64ff5361-2b36-4d5c-b281-6857ee4296ca",
+      "name": "PNurbs Thicken",
+      "nickname": "PThick",
+      "description": "Thicken an editable control surface along its vertex normals.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable PNurbs geometry.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Thickness",
+          "nickname": "D",
+          "description": "Signed nonzero thickness.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(1.0)"
+        },
+        {
+          "name": "Edges",
+          "nickname": "E",
+          "description": "0 smooth walls, 1 creased walls, 2 separate sheets.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(1)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Thickened PNurbs control net.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "64ff5361-2b36-4d5c-b281-6857ee4296ca"
+      }
+    },
+    {
+      "id": "65f9a063-b4bf-461c-9aa4-d2118b52a005",
+      "name": "PNurbs Set Surface Layout",
+      "nickname": "PLayout",
+      "description": "Store surface layout extension edges on a PNurbs object.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable PNurbs geometry.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Edge IDs",
+          "nickname": "E",
+          "description": "Layout extension edges for Replace.",
+          "type": "integer",
+          "access": "list",
+          "optional": true
+        },
+        {
+          "name": "Action",
+          "nickname": "A",
+          "description": "0 Keep, 1 Replace, 2 Clear, 3 Default Extension.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(0)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "PNurbs geometry with the resulting layout.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Layout edges",
+          "nickname": "E",
+          "description": "Sorted unique edge IDs in this layout.",
+          "type": "integer",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "65f9a063-b4bf-461c-9aa4-d2118b52a005"
+      }
+    },
+    {
+      "id": "65f9a063-b4bf-461c-9aa4-d2118b52a010",
+      "name": "PNurbs Set Curvature Graph Edges",
+      "nickname": "PCurvatureEdges",
+      "description": "Choose the PNurbs edges used for curvature graph display.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable PNurbs geometry.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Edge IDs",
+          "nickname": "E",
+          "description": "Control edge IDs for Replace.",
+          "type": "integer",
+          "access": "list",
+          "optional": true
+        },
+        {
+          "name": "Action",
+          "nickname": "A",
+          "description": "0 Keep, 1 Replace, 2 Clear.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(0)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "PNurbs geometry with the saved curvature graph edges.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Graph edges",
+          "nickname": "E",
+          "description": "Sorted unique curvature graph edge IDs.",
+          "type": "integer",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "65f9a063-b4bf-461c-9aa4-d2118b52a010"
+      }
     },
     {
       "id": "66e6596f-6c8f-4ac3-99e0-0c4b7a59a7f7",
@@ -1333,7 +2223,7 @@
       "nickname": "Deform",
       "description": "Perform spatial deformation based on custom space syntax.",
       "category": "SquishyXMorphs",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -1365,7 +2255,45 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "66e6596f-6c8f-4ac3-99e0-0c4b7a59a7f7"
+      }
+    },
+    {
+      "id": "6b8b4891-5ae9-4bba-a0b6-f0d2bea3a807",
+      "name": "Convert to PNurbs",
+      "nickname": "tsConvert",
+      "description": "Convert a control mesh, an untrimmed surface or the untrimmed faces of a Brep to editable PNurbs.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Geometry",
+          "nickname": "G",
+          "description": "Mesh, surface or Brep with untrimmed faces.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "One PNurbs per mesh or surface, or one per Brep face in face order.",
+          "type": "generic",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "6b8b4891-5ae9-4bba-a0b6-f0d2bea3a807"
+      }
     },
     {
       "id": "6ce1aa3c-626b-4db7-8b5b-bf74c78f8c5e",
@@ -1373,7 +2301,7 @@
       "nickname": "Mirror",
       "description": "Mirror geometry in a freeform surface.",
       "category": "SquishyXMorphs",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -1405,20 +2333,168 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "6ce1aa3c-626b-4db7-8b5b-bf74c78f8c5e"
+      }
+    },
+    {
+      "id": "6de1fddb-8fb1-5108-ad77-42e844f2e594",
+      "name": "PNurbs Insert Edge",
+      "nickname": "PInsertEdge",
+      "description": "Insert control edges in Exact or Simple mode.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Rectangular PNurbs cage or fitted Skin.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Component IDs",
+          "nickname": "E",
+          "description": "Control edge or face identifiers.",
+          "type": "integer",
+          "access": "list"
+        },
+        {
+          "name": "Position",
+          "nickname": "T",
+          "description": "Knot fraction for Exact mode. Simple uses the midpoint interval.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(0.5)"
+        },
+        {
+          "name": "Faces",
+          "nickname": "F",
+          "description": "Interpret component IDs as a strip of adjacent faces.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(false)"
+        },
+        {
+          "name": "Exact",
+          "nickname": "X",
+          "description": "Preserve the smooth surface during insertion.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(true)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Edited PNurbs control net.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "6de1fddb-8fb1-5108-ad77-42e844f2e594"
+      }
+    },
+    {
+      "id": "6e48d85c-c938-40fb-a98b-a47065431621",
+      "name": "PNurbs Flip",
+      "nickname": "PFlip",
+      "description": "Reverse the orientation of the entire PNurbs object.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable PNurbs geometry.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "PNurbs with reversed face orientation.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "6e48d85c-c938-40fb-a98b-a47065431621"
+      }
+    },
+    {
+      "id": "82952dbc-45d8-41d8-82af-b7093d4b6f03",
+      "name": "PNurbs Duplicate Symmetry",
+      "nickname": "PDupSym",
+      "description": "Repeat a polygonal PNurbs cage using another object's mirror or radial symmetry.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Source",
+          "nickname": "S",
+          "description": "Polygonal PNurbs to repeat.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Target",
+          "nickname": "T",
+          "description": "PNurbs supplying mirror planes or radial sectors.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Root face",
+          "nickname": "F",
+          "description": "Target face ID selecting the sector that receives the source in its original position. Use -1 for the default sector.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(-1)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Repeated source with linked symmetry grips.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "82952dbc-45d8-41d8-82af-b7093d4b6f03"
+      }
     },
     {
       "id": "83c81431-17bc-4bff-bb85-be0a846bd044",
-      "name": "SubD Faces",
-      "nickname": "SubDFaces",
-      "description": "Extract all face data from a SubD.",
-      "category": "SubD",
-      "status": "pending",
+      "name": "PNurbs Faces",
+      "nickname": "PNurbsFaces",
+      "description": "Extract all face data from a PNurbs.",
+      "category": "PNurbs",
+      "status": "implemented",
       "inputs": [
         {
-          "name": "SubD",
+          "name": "PNurbs",
           "nickname": "S",
-          "description": "SubD",
+          "description": "PNurbs",
           "type": "generic",
           "access": "item"
         }
@@ -1452,7 +2528,13 @@
           "type": "string",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "83c81431-17bc-4bff-bb85-be0a846bd044"
+      }
     },
     {
       "id": "8465bcce-9e0a-4cf4-bbda-1a7ce5681e10",
@@ -1460,7 +2542,7 @@
       "nickname": "BoxMap",
       "description": "Transform geometry from one box into another.",
       "category": "LinearXForms",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -1499,15 +2581,21 @@
           "type": "transform",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "8465bcce-9e0a-4cf4-bbda-1a7ce5681e10"
+      }
     },
     {
       "id": "855a2c73-31c0-41d2-b061-57d54229d11b",
-      "name": "SubD from Mesh",
-      "nickname": "SubDMesh",
-      "description": "Create a SubD from a control mesh",
-      "category": "SubD",
-      "status": "pending",
+      "name": "PNurbs from Mesh",
+      "nickname": "PNurbsMesh",
+      "description": "Create a PNurbs from a control mesh",
+      "category": "PNurbs",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -1540,13 +2628,320 @@
       ],
       "outputs": [
         {
-          "name": "SubD",
+          "name": "PNurbs",
           "nickname": "S",
-          "description": "SubD",
+          "description": "PNurbs",
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "855a2c73-31c0-41d2-b061-57d54229d11b"
+      }
+    },
+    {
+      "id": "889f268e-d32f-43c3-a12e-b92f9c5341a7",
+      "name": "PNurbs Discover Axial Symmetry",
+      "nickname": "PDiscover",
+      "description": "Discover mirror symmetry from an edge or rotational symmetry from two corresponding polygonal faces.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Polygonal PNurbs cage or open cubic tensor patch.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Edge ID",
+          "nickname": "E",
+          "description": "Centerline edge ID for discovery. Leave empty to reflect about a plane.",
+          "type": "integer",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Mirror plane",
+          "nickname": "M",
+          "description": "Reflect the polygonal control net across this plane.",
+          "type": "plane",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Weld",
+          "nickname": "W",
+          "description": "Join coincident mirrored grips.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(true)"
+        },
+        {
+          "name": "Tolerance",
+          "nickname": "T",
+          "description": "Maximum distance between grips for welding.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(0.001)"
+        },
+        {
+          "name": "Radial sectors",
+          "nickname": "N",
+          "description": "Number of sectors including the original (2 to 360). Zero selects axial reflection.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(0)"
+        },
+        {
+          "name": "Step angle",
+          "nickname": "A",
+          "description": "Degrees between adjacent sectors about the plane normal.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(90.0)"
+        },
+        {
+          "name": "First face",
+          "nickname": "F1",
+          "description": "Starting polygonal face ID for radial discovery.",
+          "type": "integer",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Second face",
+          "nickname": "F2",
+          "description": "Corresponding face ID one rotational step away.",
+          "type": "integer",
+          "access": "item",
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "PNurbs with linked mirror grips.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "889f268e-d32f-43c3-a12e-b92f9c5341a7"
+      }
+    },
+    {
+      "id": "88c2d562-eed8-58f4-9d64-c5f4b3ca1fd2",
+      "name": "PNurbs Insert Point Simple",
+      "nickname": "PInsert",
+      "description": "Connect two control vertices along a straight line in the selected view.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable polygonal control net.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Start vertex",
+          "nickname": "A",
+          "description": "First control vertex ID.",
+          "type": "integer",
+          "access": "item"
+        },
+        {
+          "name": "End vertex",
+          "nickname": "B",
+          "description": "Last control vertex ID.",
+          "type": "integer",
+          "access": "item"
+        },
+        {
+          "name": "Screen to local",
+          "nickname": "V",
+          "description": "Inverse view projection in object coordinates. Identity uses the local XY plane.",
+          "type": "transform",
+          "access": "item",
+          "defaultExpression": "Node_Transform(ON_Xform::IdentityTransformation)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Edited control net.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "88c2d562-eed8-58f4-9d64-c5f4b3ca1fd2"
+      }
+    },
+    {
+      "id": "8d8f6a31-5fb0-4f04-9f54-6c2f3f4d7a11",
+      "name": "PNurbs Weld",
+      "nickname": "PWeld",
+      "description": "Weld polygonal control vertices or join two bicubic PNurbs patches along a complete edge.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Polygonal cages or two open bicubic PNurbs patches in source order.",
+          "type": "generic",
+          "access": "list"
+        },
+        {
+          "name": "Vertex IDs",
+          "nickname": "V",
+          "description": "Polygonal vertex IDs or zero-based bicubic grip indices for manual welding.",
+          "type": "integer",
+          "access": "list",
+          "optional": true
+        },
+        {
+          "name": "Source indices",
+          "nickname": "S",
+          "description": "Zero-based source index for each selected vertex. Defaults to the first cage.",
+          "type": "integer",
+          "access": "list",
+          "optional": true
+        },
+        {
+          "name": "Coincident",
+          "nickname": "C",
+          "description": "Find coincident vertices across all input cages.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(false)"
+        },
+        {
+          "name": "Tolerance",
+          "nickname": "T",
+          "description": "Clustering distance in model units.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(0.001)"
+        },
+        {
+          "name": "Target",
+          "nickname": "X",
+          "description": "Optional target for a manually selected pair. Defaults to its midpoint.",
+          "type": "point",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Keep creases",
+          "nickname": "K",
+          "description": "Retain corner grips at welded vertices.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(false)"
+        },
+        {
+          "name": "Remove lamina faces",
+          "nickname": "L",
+          "description": "Remove internal walls produced by welding coincident faces.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(true)"
+        },
+        {
+          "name": "Keep subdivision creases",
+          "nickname": "SC",
+          "description": "Preserve explicit subdivision creases on merged edges.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(false)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable welded cages by connected component.",
+          "type": "generic",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "8d8f6a31-5fb0-4f04-9f54-6c2f3f4d7a11"
+      }
+    },
+    {
+      "id": "8fd1b153-d0bf-5a15-9e80-9a6e8cdf1996",
+      "name": "PNurbs Insert Edge Exact",
+      "nickname": "PEdgeExact",
+      "description": "Insert control edges along a loop or across a face strip while preserving the smooth surface.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Rectangular PNurbs cage or fitted Skin.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Component IDs",
+          "nickname": "E",
+          "description": "Control edge or face identifiers.",
+          "type": "integer",
+          "access": "list"
+        },
+        {
+          "name": "Position",
+          "nickname": "T",
+          "description": "Position within the adjacent knot interval.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(0.5)"
+        },
+        {
+          "name": "Faces",
+          "nickname": "F",
+          "description": "Interpret component IDs as a strip of adjacent faces.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(false)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Edited PNurbs control net.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "8fd1b153-d0bf-5a15-9e80-9a6e8cdf1996"
+      }
     },
     {
       "id": "915f8f93-f5d1-4a7b-aecb-c327bab88ffb",
@@ -1554,7 +2949,7 @@
       "nickname": "Split",
       "description": "Split a compound transformation into fragments.",
       "category": "LinearXForms",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Transform",
@@ -1572,7 +2967,13 @@
           "type": "transform",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "915f8f93-f5d1-4a7b-aecb-c327bab88ffb"
+      }
     },
     {
       "id": "92af1a02-9b87-43a0-8c45-0ce1b81555ec",
@@ -1580,7 +2981,7 @@
       "nickname": "Trig",
       "description": "Generic triangle trigonometry",
       "category": "Xform",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Alpha",
@@ -1668,20 +3069,26 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "92af1a02-9b87-43a0-8c45-0ce1b81555ec"
+      }
     },
     {
       "id": "954a8963-bb2c-4847-9012-69ff34acddd5",
-      "name": "SubD Vertex Tags",
-      "nickname": "SubDVTags",
-      "description": "Set the vertex tags of a SubD shape.",
-      "category": "SubD",
-      "status": "pending",
+      "name": "PNurbs Vertex Tags",
+      "nickname": "PNurbsVTags",
+      "description": "Set the vertex tags of a PNurbs shape.",
+      "category": "PNurbs",
+      "status": "implemented",
       "inputs": [
         {
-          "name": "SubD",
+          "name": "PNurbs",
           "nickname": "S",
-          "description": "SubD to modify.",
+          "description": "PNurbs to modify.",
           "type": "generic",
           "access": "item"
         },
@@ -1702,13 +3109,59 @@
       ],
       "outputs": [
         {
-          "name": "SubD",
+          "name": "PNurbs",
           "nickname": "S",
-          "description": "Modified SuD shape.",
+          "description": "Modified PNurbs shape.",
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "954a8963-bb2c-4847-9012-69ff34acddd5"
+      }
+    },
+    {
+      "id": "9650ff7c-1d76-429b-824b-8f10d26964f9",
+      "name": "PNurbs Interpolate",
+      "nickname": "PInterp",
+      "description": "Interpolate the logical control vertices of a cubic PNurbs chart.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable cubic PNurbs chart.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Backwards",
+          "nickname": "B",
+          "description": "Move the control vertices to the evaluated surface points.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(false)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Interpolated PNurbs with its original grip weights.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "9650ff7c-1d76-429b-824b-8f10d26964f9"
+      }
     },
     {
       "id": "9c9f8219-ae88-4d29-ba1b-3433ed713639",
@@ -1716,7 +3169,7 @@
       "nickname": "Mirror",
       "description": "Mirror a shape in a freeform curve.",
       "category": "SquishyXMorphs",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -1748,7 +3201,52 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "9c9f8219-ae88-4d29-ba1b-3433ed713639"
+      }
+    },
+    {
+      "id": "9caeb26c-e738-5b00-8c41-b2a7c7c0c5c6",
+      "name": "PNurbs Subdivide Face Simple",
+      "nickname": "PSubFace",
+      "description": "Divide each selected control quad into four faces.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable PNurbs geometry.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Face IDs",
+          "nickname": "F",
+          "description": "Control-net face identifiers.",
+          "type": "integer",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Edited PNurbs geometry.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "9caeb26c-e738-5b00-8c41-b2a7c7c0c5c6"
+      }
     },
     {
       "id": "9f6f954c-ba7b-4428-bf1e-1768cdff666c",
@@ -1756,7 +3254,7 @@
       "nickname": "ArrBox",
       "description": "Create a box array of geometry.",
       "category": "MassXForms",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -1809,7 +3307,61 @@
           "type": "transform",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "9f6f954c-ba7b-4428-bf1e-1768cdff666c"
+      }
+    },
+    {
+      "id": "9fdcc5f2-a6e2-4a7c-b8f7-8e8aefc5916a",
+      "name": "PNurbs Pipe",
+      "nickname": "PPipe",
+      "description": "Build an editable quad pipe network along curves.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Rails",
+          "nickname": "C",
+          "description": "Pipe centerlines. Coincident ends share a joint.",
+          "type": "curve",
+          "access": "list"
+        },
+        {
+          "name": "Radius",
+          "nickname": "R",
+          "description": "Positive pipe radius.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(1.0)"
+        },
+        {
+          "name": "Tolerance",
+          "nickname": "T",
+          "description": "Endpoint joining tolerance in model units.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(0.001)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable pipe network.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "9fdcc5f2-a6e2-4a7c-b8f7-8e8aefc5916a"
+      }
     },
     {
       "id": "a12dddbf-bb49-4ef4-aeb8-5653bc882cbd",
@@ -1817,7 +3369,7 @@
       "nickname": "RndEx",
       "description": "Generate random data between extremes.",
       "category": "Xform",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Min",
@@ -1856,7 +3408,592 @@
           "type": "integer",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "a12dddbf-bb49-4ef4-aeb8-5653bc882cbd"
+      }
+    },
+    {
+      "id": "a574d42f-b2c6-5190-888b-db6ced4e5ee2",
+      "name": "PNurbs Knife",
+      "nickname": "Knife",
+      "description": "Cut an editable PNurbs control cage with a projected line segment.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable polygonal control cage.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Stroke",
+          "nickname": "L",
+          "description": "Finite line in screen XY coordinates.",
+          "type": "line",
+          "access": "item"
+        },
+        {
+          "name": "Screen to local",
+          "nickname": "V",
+          "description": "Map screen coordinates into object space.",
+          "type": "transform",
+          "access": "item",
+          "defaultExpression": "Node_Transform(ON_Xform::IdentityTransformation)"
+        },
+        {
+          "name": "Tolerance",
+          "nickname": "T",
+          "description": "Vertex snap tolerance in screen units.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(1.0)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Edited control cage.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "a574d42f-b2c6-5190-888b-db6ced4e5ee2"
+      }
+    },
+    {
+      "id": "ad4b24a8-df2d-4fe1-9cc1-e478e97bcc35",
+      "name": "PNurbs Extrude",
+      "nickname": "PExtrude",
+      "description": "Extrude selected control faces or boundary edges along a vector.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable PNurbs control net.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Component IDs",
+          "nickname": "I",
+          "description": "Face IDs or boundary edge IDs.",
+          "type": "integer",
+          "access": "list"
+        },
+        {
+          "name": "Direction",
+          "nickname": "D",
+          "description": "Total displacement of the extrusion.",
+          "type": "vector",
+          "access": "item"
+        },
+        {
+          "name": "Segments",
+          "nickname": "N",
+          "description": "Number of equal steps from 1 to 1024.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(1)"
+        },
+        {
+          "name": "Faces",
+          "nickname": "F",
+          "description": "Select faces when true or boundary edges when false.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(true)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Extruded editable PNurbs control net.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "ad4b24a8-df2d-4fe1-9cc1-e478e97bcc35"
+      }
+    },
+    {
+      "id": "af9b1204-9e43-414a-af5c-75357e61fee0",
+      "name": "PNurbs From Lines",
+      "nickname": "PFromLines",
+      "description": "Construct editable control faces from a network of straight segments.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Lines",
+          "nickname": "L",
+          "description": "Straight segments of the control net.",
+          "type": "curve",
+          "access": "list"
+        },
+        {
+          "name": "Tolerance",
+          "nickname": "T",
+          "description": "Endpoint joining tolerance in model units.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(0.001)"
+        },
+        {
+          "name": "Maximum sides",
+          "nickname": "N",
+          "description": "Maximum face sides from 3 to 64.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(4)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable surfaces grouped by connected faces.",
+          "type": "generic",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "af9b1204-9e43-414a-af5c-75357e61fee0"
+      }
+    },
+    {
+      "id": "b149e91b-eb10-45a9-9335-f04f65d715ea",
+      "name": "PNurbs Skin",
+      "nickname": "PSkin",
+      "description": "Fit a two-span PNurbs control net to endpoint-connected curves.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Curves",
+          "nickname": "C",
+          "description": "Endpoint-connected curves of degree one through three.",
+          "type": "curve",
+          "access": "list"
+        },
+        {
+          "name": "Tolerance",
+          "nickname": "T",
+          "description": "Endpoint joining tolerance in model units.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(0.001)"
+        },
+        {
+          "name": "Maximum sides",
+          "nickname": "N",
+          "description": "Maximum face sides from 3 to 64.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(4)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable surfaces grouped by connected faces.",
+          "type": "generic",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "b149e91b-eb10-45a9-9335-f04f65d715ea"
+      }
+    },
+    {
+      "id": "b1b26a5c-719b-4337-8780-d7baafa4ad01",
+      "name": "PNurbs Box by Spans",
+      "nickname": "PBox",
+      "description": "Construct a smooth PNurbs box around a local frame.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Plane",
+          "nickname": "P",
+          "description": "Box center and orientation.",
+          "type": "plane",
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
+        },
+        {
+          "name": "Half size",
+          "nickname": "S",
+          "description": "Distance from the center to each side of the cage.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(1.0)"
+        },
+        {
+          "name": "X spans",
+          "nickname": "X",
+          "description": "Control faces along local X (1 to 64).",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(1)"
+        },
+        {
+          "name": "Y spans",
+          "nickname": "Y",
+          "description": "Control faces along local Y (1 to 64).",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(1)"
+        },
+        {
+          "name": "Z spans",
+          "nickname": "Z",
+          "description": "Control faces along local Z (1 to 64).",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(1)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Closed editable control net.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "b1b26a5c-719b-4337-8780-d7baafa4ad01"
+      }
+    },
+    {
+      "id": "b1b26a5c-719b-4337-8780-d7baafa4ad02",
+      "name": "PNurbs Cylinder",
+      "nickname": "PCyl",
+      "description": "Create an open cylinder along the normal of its base plane.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Base plane",
+          "nickname": "P",
+          "description": "Base center and orientation.",
+          "type": "plane",
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
+        },
+        {
+          "name": "Radius",
+          "nickname": "R",
+          "description": "Base radius on the smooth surface.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(1.0)"
+        },
+        {
+          "name": "Height",
+          "nickname": "H",
+          "description": "Axial length. Defaults to twice the radius.",
+          "type": "number",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Around spans",
+          "nickname": "A",
+          "description": "Faces around the circumference (4 to 64).",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(4)"
+        },
+        {
+          "name": "Height spans",
+          "nickname": "V",
+          "description": "Faces along the axis (1 to 64).",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(4)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable cylinder control net.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "b1b26a5c-719b-4337-8780-d7baafa4ad02"
+      }
+    },
+    {
+      "id": "b1b26a5c-719b-4337-8780-d7baafa4ad03",
+      "name": "PNurbs Cone",
+      "nickname": "PCone",
+      "description": "Create an open cone along the normal of its base plane.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Base plane",
+          "nickname": "P",
+          "description": "Base center and orientation.",
+          "type": "plane",
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
+        },
+        {
+          "name": "Radius",
+          "nickname": "R",
+          "description": "Base radius on the smooth surface.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(1.0)"
+        },
+        {
+          "name": "Height",
+          "nickname": "H",
+          "description": "Axial length. Defaults to twice the radius.",
+          "type": "number",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Around spans",
+          "nickname": "A",
+          "description": "Faces around the circumference (4 to 64).",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(4)"
+        },
+        {
+          "name": "Height spans",
+          "nickname": "V",
+          "description": "Faces along the axis (1 to 64).",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(4)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable cone control net.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "b1b26a5c-719b-4337-8780-d7baafa4ad03"
+      }
+    },
+    {
+      "id": "b1b26a5c-719b-4337-8780-d7baafa4ad04",
+      "name": "PNurbs Sphere",
+      "nickname": "PSphere",
+      "description": "Create a degree-three approximate sphere with independent pole grips.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Center plane",
+          "nickname": "P",
+          "description": "Center and orientation.",
+          "type": "plane",
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
+        },
+        {
+          "name": "Radius",
+          "nickname": "R",
+          "description": "Approximate sphere radius.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(1.0)"
+        },
+        {
+          "name": "Around spans",
+          "nickname": "A",
+          "description": "Control faces around the sphere (4 to 64).",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(4)"
+        },
+        {
+          "name": "Height spans",
+          "nickname": "V",
+          "description": "Control faces from pole to pole (4 to 64).",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(4)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable approximate sphere PNurbs surface.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "b1b26a5c-719b-4337-8780-d7baafa4ad04"
+      }
+    },
+    {
+      "id": "b1b26a5c-719b-4337-8780-d7baafa4ad05",
+      "name": "PNurbs Torus",
+      "nickname": "PTorus",
+      "description": "Create an editable bicubic torus in the center plane.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Center plane",
+          "nickname": "P",
+          "description": "Center and orientation.",
+          "type": "plane",
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
+        },
+        {
+          "name": "Major radius",
+          "nickname": "R",
+          "description": "Distance from the center to the tube centerline.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(2.0)"
+        },
+        {
+          "name": "Tube radius",
+          "nickname": "r",
+          "description": "Cross-section radius. Defaults to half the major radius.",
+          "type": "number",
+          "access": "item",
+          "optional": true
+        },
+        {
+          "name": "Around spans",
+          "nickname": "A",
+          "description": "Faces around the circumference (4 to 64).",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(4)"
+        },
+        {
+          "name": "Tube spans",
+          "nickname": "V",
+          "description": "Faces around the tube (4 to 64).",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(4)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Doubly periodic PNurbs surface.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "b1b26a5c-719b-4337-8780-d7baafa4ad05"
+      }
+    },
+    {
+      "id": "b1b26a5c-719b-4337-8780-d7baafa4ad06",
+      "name": "PNurbs Quadball",
+      "nickname": "PQuadball",
+      "description": "Create a closed six-sided spherical control cage.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Center plane",
+          "nickname": "P",
+          "description": "Center and orientation.",
+          "type": "plane",
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
+        },
+        {
+          "name": "Radius",
+          "nickname": "R",
+          "description": "Sphere radius.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(1.0)"
+        },
+        {
+          "name": "Spans",
+          "nickname": "S",
+          "description": "Control faces per side in each direction (1 to 64).",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(1)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Closed editable quadrilateral cage.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "b1b26a5c-719b-4337-8780-d7baafa4ad06"
+      }
     },
     {
       "id": "b7798b74-037e-4f0c-8ac7-dc1043d093e0",
@@ -1864,7 +4001,7 @@
       "nickname": "Rotate",
       "description": "Rotate an object in a plane.",
       "category": "LinearXForms",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -1903,7 +4040,13 @@
           "type": "transform",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "b7798b74-037e-4f0c-8ac7-dc1043d093e0"
+      }
     },
     {
       "id": "b90eaa92-6e38-4054-a915-afcf486224b3",
@@ -1911,7 +4054,7 @@
       "nickname": "KScope",
       "description": "Apply a kaleidoscope transformation to an object.",
       "category": "MassXForms",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -1950,20 +4093,168 @@
           "type": "transform",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "b90eaa92-6e38-4054-a915-afcf486224b3"
+      }
+    },
+    {
+      "id": "b9a2dcf8-9edb-42d2-b0f9-fd4ffb87ae85",
+      "name": "PNurbs Remove Creases",
+      "nickname": "Uncrease",
+      "description": "Smooth selected control-net edges or interior tube or tensor vertices.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable PNurbs geometry.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Edge IDs",
+          "nickname": "E",
+          "description": "Control-net edge identifiers.",
+          "type": "integer",
+          "access": "list",
+          "optional": true
+        },
+        {
+          "name": "Vertex grips",
+          "nickname": "V",
+          "description": "Interior tube vertex IDs or original interior tensor grip indices (U times the original V count plus V).",
+          "type": "integer",
+          "access": "list",
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Edited PNurbs geometry.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "b9a2dcf8-9edb-42d2-b0f9-fd4ffb87ae85"
+      }
+    },
+    {
+      "id": "b9f3ffb1-088b-5e7c-a524-b427e6060a42",
+      "name": "PNurbs Append",
+      "nickname": "PAppend",
+      "description": "Append a polygon to a PNurbs control net and snap its corners to existing vertices.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable PNurbs control net.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Corners",
+          "nickname": "C",
+          "description": "Ordered vertices of the face.",
+          "type": "point",
+          "access": "list"
+        },
+        {
+          "name": "Tolerance",
+          "nickname": "T",
+          "description": "Vertex snap distance. Defaults to document tolerance.",
+          "type": "number",
+          "access": "item",
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "PNurbs control net with the appended face.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "b9f3ffb1-088b-5e7c-a524-b427e6060a42"
+      }
+    },
+    {
+      "id": "be2247a9-3dfc-54a5-a3d1-88a7587efdbd",
+      "name": "PNurbs Subdivide Face",
+      "nickname": "PSubdivide",
+      "description": "Subdivide the selected PNurbs faces in Exact or Simple mode.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable PNurbs geometry.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Face IDs",
+          "nickname": "F",
+          "description": "One-based face IDs. Select one or more faces.",
+          "type": "integer",
+          "access": "list"
+        },
+        {
+          "name": "Exact",
+          "nickname": "X",
+          "description": "Preserve the smooth surface during subdivision.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(true)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Edited PNurbs geometry.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "be2247a9-3dfc-54a5-a3d1-88a7587efdbd"
+      }
     },
     {
       "id": "c0b3c6e9-d05d-4c51-a0df-1ce2678c7a33",
-      "name": "Mesh from SubD",
-      "nickname": "MeshSubD",
-      "description": "Get the approximation mesh of a SubD.",
-      "category": "SubD",
-      "status": "pending",
+      "name": "Mesh from PNurbs",
+      "nickname": "MeshPNurbs",
+      "description": "Get the approximation mesh of a PNurbs.",
+      "category": "PNurbs",
+      "status": "implemented",
       "inputs": [
         {
-          "name": "SubD",
+          "name": "PNurbs",
           "nickname": "S",
-          "description": "SubD",
+          "description": "PNurbs",
           "type": "generic",
           "access": "item"
         },
@@ -1983,20 +4274,26 @@
           "type": "mesh",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "c0b3c6e9-d05d-4c51-a0df-1ce2678c7a33"
+      }
     },
     {
       "id": "c1a57c2a-11c5-4f77-851e-0a7dffef848e",
-      "name": "SubD Control Polygon",
-      "nickname": "SubDPoly",
-      "description": "Extract the control polygon from a SubD.",
-      "category": "SubD",
-      "status": "pending",
+      "name": "PNurbs Control Polygon",
+      "nickname": "PNurbsPoly",
+      "description": "Extract the control polygon from a PNurbs.",
+      "category": "PNurbs",
+      "status": "implemented",
       "inputs": [
         {
-          "name": "SubD",
+          "name": "PNurbs",
           "nickname": "S",
-          "description": "SubD",
+          "description": "PNurbs",
           "type": "generic",
           "access": "item"
         }
@@ -2009,7 +4306,13 @@
           "type": "mesh",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "c1a57c2a-11c5-4f77-851e-0a7dffef848e"
+      }
     },
     {
       "id": "c6f23658-617f-4ac8-916d-d0d9e7241b25",
@@ -2017,7 +4320,7 @@
       "nickname": "ArrCurve",
       "description": "Create an array of geometry along a curve.",
       "category": "MassXForms",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -2056,7 +4359,45 @@
           "type": "transform",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "c6f23658-617f-4ac8-916d-d0d9e7241b25"
+      }
+    },
+    {
+      "id": "c7184519-873d-4d18-8b07-53a772f8d142",
+      "name": "PNurbs To NURBS",
+      "nickname": "ToNURBS",
+      "description": "Extract a smooth NURBS Brep from a PNurbs object.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "PNurbs geometry to convert.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Brep",
+          "nickname": "B",
+          "description": "Independent smooth NURBS Brep.",
+          "type": "brep",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "c7184519-873d-4d18-8b07-53a772f8d142"
+      }
     },
     {
       "id": "ca80054a-cde0-4f69-a132-10502b24866d",
@@ -2064,7 +4405,7 @@
       "nickname": "Comp",
       "description": "Compound two transformations.",
       "category": "LinearXForms",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Transforms",
@@ -2082,20 +4423,27 @@
           "type": "transform",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "ca80054a-cde0-4f69-a132-10502b24866d"
+      }
     },
     {
       "id": "cd9efa8f-0084-4d52-ab13-ad88ff22dc46",
-      "name": "SubD Vertices",
-      "nickname": "SubDVerts",
-      "description": "Extract all vertex data from a SubD.",
-      "category": "SubD",
-      "status": "pending",
+      "name": "PNurbs Vertices",
+      "nickname": "PNurbsVerts",
+      "description": "Extract all vertex data from a PNurbs.",
+      "category": "PNurbs",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeXformC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
-          "name": "SubD",
+          "name": "PNurbs",
           "nickname": "S",
-          "description": "SubD",
+          "description": "PNurbs",
           "type": "generic",
           "access": "item"
         }
@@ -2118,12 +4466,325 @@
       ]
     },
     {
+      "id": "d07971b1-1f56-514a-a449-e97fdbc8e7d6",
+      "name": "PNurbs Duplicate Faces",
+      "nickname": "PDupFaces",
+      "description": "Copy selected control faces. Faces sharing a vertex belong to the same PNurbs object.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable PNurbs geometry.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Face IDs",
+          "nickname": "F",
+          "description": "Control-net face identifiers.",
+          "type": "integer",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "One editable copy per connected set of faces.",
+          "type": "generic",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d07971b1-1f56-514a-a449-e97fdbc8e7d6"
+      }
+    },
+    {
+      "id": "d135b7f4-b6c6-4e74-924e-1dd8ecdf24aa",
+      "name": "PNurbs Bevel",
+      "nickname": "PBevel",
+      "description": "Bevel selected interior control edges.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable polygonal control net.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Edge IDs",
+          "nickname": "E",
+          "description": "Interior control edge IDs.",
+          "type": "integer",
+          "access": "list"
+        },
+        {
+          "name": "Distance",
+          "nickname": "D",
+          "description": "Positive setback along adjacent control edges.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(1.0)"
+        },
+        {
+          "name": "Segments",
+          "nickname": "N",
+          "description": "Number of faces across the bevel, from 1 to 1024.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(1)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Beveled editable control net.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d135b7f4-b6c6-4e74-924e-1dd8ecdf24aa"
+      }
+    },
+    {
+      "id": "d2201c20-a93a-4f4c-91d1-0175ffd22de2",
+      "name": "PNurbs Delete Edges",
+      "nickname": "PDelEdges",
+      "description": "Dissolve internal control edges and remove the faces on selected boundary edges.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable polygonal PNurbs.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Edge IDs",
+          "nickname": "F",
+          "description": "Control-net edge identifiers.",
+          "type": "integer",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Remaining geometry. Selecting every edge produces an empty list.",
+          "type": "generic",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d2201c20-a93a-4f4c-91d1-0175ffd22de2"
+      }
+    },
+    {
+      "id": "d45ed0ad-a095-58a0-8cb9-1ff0c1e34333",
+      "name": "PNurbs Merge",
+      "nickname": "PMerge",
+      "description": "Join two boundary chains of polygonal PNurbs cages.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "One cage containing both chains, or two cages in chain order.",
+          "type": "generic",
+          "access": "list"
+        },
+        {
+          "name": "First edges",
+          "nickname": "A",
+          "description": "Boundary edge IDs on the first cage.",
+          "type": "integer",
+          "access": "list"
+        },
+        {
+          "name": "Second edges",
+          "nickname": "B",
+          "description": "Boundary edge IDs on the last cage.",
+          "type": "integer",
+          "access": "list"
+        },
+        {
+          "name": "Move to midpoint",
+          "nickname": "M",
+          "description": "Join at the midpoint. Disable to join at the second chain.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(true)"
+        },
+        {
+          "name": "Insert creases",
+          "nickname": "C",
+          "description": "Crease the joined edges.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(true)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Merged editable control net.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d45ed0ad-a095-58a0-8cb9-1ff0c1e34333"
+      }
+    },
+    {
+      "id": "d7863bd9-cbfe-42e2-9173-1f41cd198308",
+      "name": "PNurbs Mesh",
+      "nickname": "PMesh",
+      "description": "Mesh the evaluated PNurbs surface with fixed divisions or a model-space tolerance.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable PNurbs geometry.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Divisions per face",
+          "nickname": "D",
+          "description": "Uniform divisions per patch span, 1 to 64.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(4)"
+        },
+        {
+          "name": "Use tolerance",
+          "nickname": "U",
+          "description": "Mesh by model-space tolerance.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(false)"
+        },
+        {
+          "name": "Tolerance",
+          "nickname": "T",
+          "description": "Chord tolerance in model units.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(0.001)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Mesh",
+          "nickname": "M",
+          "description": "Independent mesh of the evaluated surface.",
+          "type": "mesh",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d7863bd9-cbfe-42e2-9173-1f41cd198308"
+      }
+    },
+    {
+      "id": "d796b138-7e18-445e-8906-c51517b7f611",
+      "name": "PNurbs Extrude Along Curve",
+      "nickname": "PAlong",
+      "description": "Extrude selected control faces or boundary edges along a curve.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable PNurbs control net.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Component IDs",
+          "nickname": "I",
+          "description": "Face IDs or boundary edge IDs.",
+          "type": "integer",
+          "access": "list"
+        },
+        {
+          "name": "Path",
+          "nickname": "C",
+          "description": "Path for the extrusion.",
+          "type": "curve",
+          "access": "item"
+        },
+        {
+          "name": "Segments",
+          "nickname": "N",
+          "description": "Number of equal steps from 1 to 1024.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(4)"
+        },
+        {
+          "name": "Faces",
+          "nickname": "F",
+          "description": "Select faces when true or boundary edges when false.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(true)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Extruded editable PNurbs control net.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d796b138-7e18-445e-8906-c51517b7f611"
+      }
+    },
+    {
       "id": "d8940ff0-dd4a-4e74-9361-54df537b50db",
       "name": "Box Morph",
       "nickname": "Morph",
       "description": "Morph an object into a twisted box.",
       "category": "SquishyXMorphs",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -2148,7 +4809,91 @@
           "type": "generic",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d8940ff0-dd4a-4e74-9361-54df537b50db"
+      }
+    },
+    {
+      "id": "d8cfb062-227a-4ee7-b284-467ccb2ab9e0",
+      "name": "PNurbs Extrude Lines",
+      "nickname": "PExtLines",
+      "description": "Extract the unique edge curves from straight profile extrusions.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Profiles",
+          "nickname": "C",
+          "description": "Curves to extrude.",
+          "type": "curve",
+          "access": "list"
+        },
+        {
+          "name": "Direction",
+          "nickname": "D",
+          "description": "Total displacement.",
+          "type": "vector",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Edges",
+          "nickname": "E",
+          "description": "Unique edge curves of the extrusions.",
+          "type": "curve",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d8cfb062-227a-4ee7-b284-467ccb2ab9e0"
+      }
+    },
+    {
+      "id": "dca3b051-a917-579b-b569-c47374df66ee",
+      "name": "PNurbs Fill Hole",
+      "nickname": "PFillHole",
+      "description": "Fill one closed loop of boundary edges on a PNurbs control net.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable PNurbs geometry.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Edge IDs",
+          "nickname": "E",
+          "description": "Control-net edge identifiers.",
+          "type": "integer",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Edited PNurbs geometry.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "dca3b051-a917-579b-b569-c47374df66ee"
+      }
     },
     {
       "id": "dd9f597a-4db0-42b1-9cb2-5607ec97db09",
@@ -2156,7 +4901,7 @@
       "nickname": "MoveAway",
       "description": "Translate (move) an object away from another object.",
       "category": "LinearXForms",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -2195,7 +4940,92 @@
           "type": "transform",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "dd9f597a-4db0-42b1-9cb2-5607ec97db09"
+      }
+    },
+    {
+      "id": "e0cfb650-4f80-52f5-aa6c-b3678a23dde2",
+      "name": "PNurbs Insert Point Exact",
+      "nickname": "PInsertExact",
+      "description": "Insert a control vertex on each selected edge while preserving the smooth surface.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Rectangular PNurbs cage or fitted Skin.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Edge IDs",
+          "nickname": "E",
+          "description": "Control-net edge identifiers.",
+          "type": "integer",
+          "access": "list"
+        },
+        {
+          "name": "Position",
+          "nickname": "T",
+          "description": "Knot fraction from the first vertex of each edge.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(0.5)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Edited PNurbs control net.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "e0cfb650-4f80-52f5-aa6c-b3678a23dde2"
+      }
+    },
+    {
+      "id": "e3b34a19-76db-4c46-815d-0d46bc32d855",
+      "name": "PNurbs Make Uniform",
+      "nickname": "MakeUniform",
+      "description": "Fit PNurbs knot intervals to one while preserving junctions.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable PNurbs geometry.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "PNurbs with repaired knot intervals.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "e3b34a19-76db-4c46-815d-0d46bc32d855"
+      }
     },
     {
       "id": "e521f7c8-92f4-481c-888b-eea109e3d6e9",
@@ -2203,7 +5033,7 @@
       "nickname": "ArrRec",
       "description": "Create a rectangular array of geometry.",
       "category": "MassXForms",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -2249,7 +5079,13 @@
           "type": "transform",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "e521f7c8-92f4-481c-888b-eea109e3d6e9"
+      }
     },
     {
       "id": "e75d4624-8ee2-4067-ac8d-c56bdc901d83",
@@ -2257,7 +5093,7 @@
       "nickname": "RTrig",
       "description": "Right triangle trigonometry",
       "category": "Xform",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Alpha",
@@ -2331,7 +5167,52 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "e75d4624-8ee2-4067-ac8d-c56bdc901d83"
+      }
+    },
+    {
+      "id": "e773b2ef-ee8b-4fc1-8b18-0e4e952d54f7",
+      "name": "PNurbs Select Ring",
+      "nickname": "Ring",
+      "description": "Follow opposite control edges across quadrilateral faces.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable PNurbs control net.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Edge IDs",
+          "nickname": "E",
+          "description": "Seed control-net edge identifiers.",
+          "type": "integer",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Edge IDs",
+          "nickname": "E",
+          "description": "Sorted unique identifiers including seed edges.",
+          "type": "integer",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "e773b2ef-ee8b-4fc1-8b18-0e4e952d54f7"
+      }
     },
     {
       "id": "e87db220-a0a0-4d67-a405-f97fd14b2d7a",
@@ -2339,7 +5220,7 @@
       "nickname": "ArrLinear",
       "description": "Create a linear array of geometry.",
       "category": "MassXForms",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -2378,7 +5259,13 @@
           "type": "transform",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "e87db220-a0a0-4d67-a405-f97fd14b2d7a"
+      }
     },
     {
       "id": "e9eb1dcf-92f6-4d4d-84ae-96222d60f56b",
@@ -2386,7 +5273,7 @@
       "nickname": "Move",
       "description": "Translate (move) an object along a vector.",
       "category": "LinearXForms",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -2418,7 +5305,68 @@
           "type": "transform",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "e9eb1dcf-92f6-4d4d-84ae-96222d60f56b"
+      }
+    },
+    {
+      "id": "ef18e7f3-fba8-4b32-9043-5559b7f91a35",
+      "name": "PNurbs Flatten Points",
+      "nickname": "PFlatten",
+      "description": "Project selected Cartesian control points onto a common plane.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable PNurbs object.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Grip indices",
+          "nickname": "I",
+          "description": "Zero-based control-point indices in scene order.",
+          "type": "integer",
+          "access": "list"
+        },
+        {
+          "name": "Fit plane",
+          "nickname": "F",
+          "description": "Fit a common plane through the selection.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(true)"
+        },
+        {
+          "name": "Plane",
+          "nickname": "B",
+          "description": "Projection plane when Fit plane is off.",
+          "type": "plane",
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Edited PNurbs object with the original grip weights.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "ef18e7f3-fba8-4b32-9043-5559b7f91a35"
+      }
     },
     {
       "id": "f12daa2f-4fd5-48c1-8ac3-5dea476912ca",
@@ -2426,7 +5374,7 @@
       "nickname": "Mirror",
       "description": "Mirror an object.",
       "category": "LinearXForms",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -2458,7 +5406,13 @@
           "type": "transform",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "f12daa2f-4fd5-48c1-8ac3-5dea476912ca"
+      }
     },
     {
       "id": "f19ee36c-f21f-4e25-be4c-4ca4b30eda0d",
@@ -2466,7 +5420,7 @@
       "nickname": "Shear",
       "description": "Shear an object based on tilt angles.",
       "category": "LinearXForms",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -2512,7 +5466,133 @@
           "type": "transform",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "f19ee36c-f21f-4e25-be4c-4ca4b30eda0d"
+      }
+    },
+    {
+      "id": "f2bdcaf0-13f5-4f3c-a0df-1d8dc9b7e042",
+      "name": "PNurbs Plane",
+      "nickname": "PPlane",
+      "description": "Create a square PNurbs control net centered on a plane.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Plane",
+          "nickname": "P",
+          "description": "Center and orientation.",
+          "type": "plane",
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
+        },
+        {
+          "name": "Size",
+          "nickname": "S",
+          "description": "Side length.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(1.0)"
+        },
+        {
+          "name": "U spans",
+          "nickname": "U",
+          "description": "Faces along the plane X axis (1 to 64).",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(1)"
+        },
+        {
+          "name": "V spans",
+          "nickname": "V",
+          "description": "Faces along the plane Y axis (1 to 64).",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(1)"
+        },
+        {
+          "name": "Tangent grips",
+          "nickname": "T",
+          "description": "Use an exact bicubic patch with independent boundary grips.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(false)"
+        },
+        {
+          "name": "X symmetry",
+          "nickname": "X",
+          "description": "Mirror the bicubic plane grips across local X=0. Requires at least two U spans.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(false)"
+        },
+        {
+          "name": "Y symmetry",
+          "nickname": "Y",
+          "description": "Mirror the bicubic plane grips across local Y=0. Requires at least two V spans.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(false)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable plane control net.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "f2bdcaf0-13f5-4f3c-a0df-1d8dc9b7e042"
+      }
+    },
+    {
+      "id": "f45ad217-61eb-4358-9cac-292f09b32d85",
+      "name": "PNurbs Select Loop",
+      "nickname": "Loop",
+      "description": "Follow control edges through opposite sides of regular vertices.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable PNurbs control net.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Edge IDs",
+          "nickname": "E",
+          "description": "Seed control-net edge identifiers.",
+          "type": "integer",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Edge IDs",
+          "nickname": "E",
+          "description": "Sorted unique identifiers including seed edges.",
+          "type": "integer",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "f45ad217-61eb-4358-9cac-292f09b32d85"
+      }
     },
     {
       "id": "f562505b-4c49-49d1-932d-c8804b3fcec6",
@@ -2520,7 +5600,7 @@
       "nickname": "QRSettings",
       "description": "Create setting for Quad-remeshing.",
       "category": "QuadRemesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Target Count",
@@ -2572,20 +5652,74 @@
           "access": "item"
         }
       ],
-      "outputs": []
+      "outputs": [],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "f562505b-4c49-49d1-932d-c8804b3fcec6"
+      }
+    },
+    {
+      "id": "fb6bc9e0-96f4-458f-940f-016c33b9be08",
+      "name": "PNurbs Crease",
+      "nickname": "Crease",
+      "description": "Crease selected control-net edges or interior tube or tensor vertices.",
+      "category": "PNurbs",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Editable PNurbs geometry.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Edge IDs",
+          "nickname": "E",
+          "description": "Control-net edge identifiers.",
+          "type": "integer",
+          "access": "list",
+          "optional": true
+        },
+        {
+          "name": "Vertex grips",
+          "nickname": "V",
+          "description": "Interior tube vertex IDs or original interior tensor grip indices (U times the original V count plus V).",
+          "type": "integer",
+          "access": "list",
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "PNurbs",
+          "nickname": "P",
+          "description": "Edited PNurbs geometry.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "fb6bc9e0-96f4-458f-940f-016c33b9be08"
+      }
     },
     {
       "id": "fc8ad805-2cbf-4447-b41b-50c0be591fcd",
-      "name": "SubD Vertices",
-      "nickname": "SubDVerts",
-      "description": "Extract all vertex data from a SubD.",
-      "category": "SubD",
-      "status": "pending",
+      "name": "PNurbs Vertices",
+      "nickname": "PNurbsVerts",
+      "description": "Extract all vertex data from a PNurbs.",
+      "category": "PNurbs",
+      "status": "implemented",
       "inputs": [
         {
-          "name": "SubD",
+          "name": "PNurbs",
           "nickname": "S",
-          "description": "SubD",
+          "description": "PNurbs",
           "type": "generic",
           "access": "item"
         }
@@ -2612,7 +5746,13 @@
           "type": "string",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "fc8ad805-2cbf-4447-b41b-50c0be591fcd"
+      }
     },
     {
       "id": "fca5ad7e-ecac-401d-a357-edda0a251cbc",
@@ -2620,7 +5760,7 @@
       "nickname": "ArrPolar",
       "description": "Create a polar array of geometry.",
       "category": "MassXForms",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -2666,7 +5806,13 @@
           "type": "transform",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "fca5ad7e-ecac-401d-a357-edda0a251cbc"
+      }
     }
   ]
 }

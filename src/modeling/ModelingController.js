@@ -13,7 +13,6 @@ class ModelingController {
     this.constructionPlane = 'XY'
     this.gridSnap = true
     this.gridSize = 1
-    this.endpointSnap = true
   }
 
   toggleLineTool (modeState = null) {
@@ -44,8 +43,7 @@ class ModelingController {
   getSnapSettings () {
     return {
       gridSnap: this.gridSnap,
-      gridSize: this.gridSize,
-      endpointSnap: this.endpointSnap
+      gridSize: this.gridSize
     }
   }
 
@@ -65,7 +63,7 @@ class ModelingController {
   }
 
   setEndpointSnap (value) {
-    this.endpointSnap = value === true
+    PandaUIApp.getViewportUi().state.snaps.End = value === true
   }
 
   submitCoordinates (values) {

@@ -15,6 +15,31 @@ window.PandaUIEditorReady = (async function (global) {
   global.PandaUIGraphDocumentId = initialDocumentId
   global._pandauiGraphDocumentEpoch = 0
 
+  function cancelSolutionOnEscape (event) {
+    if (event.key !== 'Escape' || event.isComposing || event.repeat) return
+    var scheduler = graph.scheduler
+    if (!graph._isSolving && !graph._solutionRequested &&
+        !scheduler.pendingPreviews.size && !scheduler.previewTasks.size) return
+    graphcanvas.cancelPointerInteraction()
+    graph.abortSolution()
+    event.preventDefault()
+    event.stopImmediatePropagation()
+    reportExecutionState('cancelled')
+  }
+  global.addEventListener('keydown', cancelSolutionOnEscape, true)
+  // Keyboard events stay inside the focused document. The 3D viewport
+  // belongs to the host window while the graph canvas belongs to this frame.
+  if (global.parent !== global && global.frameElement) {
+    function listenForViewportEscape () {
+      global.parent.addEventListener('keydown', cancelSolutionOnEscape, true)
+    }
+    listenForViewportEscape()
+    global.addEventListener('pageshow', listenForViewportEscape)
+    global.addEventListener('pagehide', function () {
+      global.parent.removeEventListener('keydown', cancelSolutionOnEscape, true)
+    })
+  }
+
   graph.setStepMode(true)
   graph.onBeforeNodeSolution = function (node) { setNativeNodeState(node, 'running') }
   graph.onAfterNodeSolution = function (node) { setNativeNodeState(node, 'success') }
@@ -56,9 +81,29 @@ window.PandaUIEditorReady = (async function (global) {
   }
 
   function restoreAvailableMissingNodes () {
-    var missing = graph._nodes.filter(function (node) { return node._isMissingNode && global.PandaUI.nodeTypes[node.type] })
-    if (!missing.length) return 0
     var snapshot = graph.serialize()
+    var migrated = 0
+    var wasmTypes = Object.keys(global.PandaUI.nodeTypes).filter(function (type) {
+      return type.indexOf('WASM/KukaNodeC/') === 0
+    })
+    ;(snapshot.nodes || []).forEach(function (saved) {
+      var type = String(saved && saved.type || '')
+      if (!/^(?:RoboArm|KUKA\|?prc)\//i.test(type)) return
+      var match = type.match(/([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$/i)
+      if (!match) return
+      var replacement = wasmTypes.find(function (candidate) {
+        return candidate.toLowerCase().endsWith('/' + match[1].toLowerCase())
+      })
+      if (replacement && replacement !== saved.type) {
+        saved.type = replacement
+        migrated++
+      }
+    })
+    var missing = graph._nodes.filter(function (node) { return node._isMissingNode && global.PandaUI.nodeTypes[node.type] })
+    if (!missing.length && !migrated) return 0
+    // Reapply the migrated snapshot after package registration. The WASM
+    // constructor recreates the correct ports, so old backend nodes stop
+    // displaying "Plugin unavailable" and become executable locally.
     var selectedIds = Object.keys(graphcanvas.selected_nodes)
     graphcanvas.cancelPointerInteraction()
     graph.configure(snapshot, { skipHistory: true })
@@ -155,7 +200,7 @@ window.PandaUIEditorReady = (async function (global) {
     sendPluginCatalog()
   })
 
-  global.PandaUIWasmPackagesReady = import('/editor/src/pandaui-wasm-packages.js?v=20261116-1')
+  global.PandaUIWasmPackagesReady = import('/editor/src/pandaui-wasm-packages.js?v=20261120-kuka-migrate-1')
     .then(function () { return global.PandaUIWasmPackages.ready })
     .catch(function (error) { console.error('Unable to initialize WASM node packages:', error) })
 

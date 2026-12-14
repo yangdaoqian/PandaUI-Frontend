@@ -17,6 +17,7 @@ export function captureGeometry (object) {
   return {
     resourceId: geometryReference(geometry),
     type: object.isMesh ? 'mesh' : object.isLineSegments ? 'lineSegments' : 'line',
+    cadText: object.userData.cadText === true,
     attributes,
     index: geometry.index?.array || null,
     groups: geometry.groups.map(group => ({ ...group })),
@@ -44,10 +45,12 @@ export function restoreGeometryPreview (snapshots, role, displayInfo = {}) {
     }
     const release = retainGeometry(geometry)
     if (geometry.uuid !== snapshot.resourceId) geometry.dispose()
-    const opacity = displayInfo.opacity ?? 0.75
+    const annotationFill = mesh && (snapshot.cadText || displayInfo.annotationPreview)
+    const opacity = mesh && !annotationFill ? (displayInfo.opacity ?? 0.75) : 1
     const color = mesh ? displayInfo.color : (displayInfo.edgesColor ?? displayInfo.color)
     const options = { color: color ?? 0xff69b4, opacity, transparent: opacity < 1, depthWrite: opacity >= 1 }
-    const object = mesh ? createPreviewMesh(geometry, options.color)
+    const object = annotationFill ? new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ ...options, side: THREE.DoubleSide, toneMapped: false }))
+      : mesh ? createPreviewMesh(geometry, options.color)
       : snapshot.type === 'lineSegments' ? new THREE.LineSegments(geometry, new THREE.LineBasicMaterial(options)) : new THREE.Line(geometry, new THREE.LineBasicMaterial(options))
     const materials = new Set([object.material, ...Object.values(object.userData.displayMaterials || {})])
     materials.forEach(material => { material.opacity = options.opacity; material.transparent = options.transparent; material.depthWrite = options.depthWrite })
@@ -56,6 +59,7 @@ export function restoreGeometryPreview (snapshots, role, displayInfo = {}) {
     object.matrix.fromArray(snapshot.matrix)
     object.matrix.decompose(object.position, object.quaternion, object.scale)
     object.userData.nodePreview = true
+    if (annotationFill) object.userData.cadText = true
     object.userData.nonselectable = true
     object.raycast = () => {}
     object.userData.selectionRole = mesh ? 'surface' : 'edge'

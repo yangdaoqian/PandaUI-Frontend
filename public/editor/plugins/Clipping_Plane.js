@@ -60,7 +60,7 @@
     var key = JSON.stringify(descriptor)
     if (key !== this._lastKey) {
       this._lastKey = key
-      send({ type: 'pandaui-clipping-plane', nodeId: String(this.id), descriptor: descriptor })
+      global.PandaUIPostNodePreview(this, { type: 'pandaui-clipping-plane', nodeId: String(this.id), descriptor: descriptor })
     }
   }
   ClippingPlane.prototype.onAdded = function () { this._lastKey = null; this.onExecute() }

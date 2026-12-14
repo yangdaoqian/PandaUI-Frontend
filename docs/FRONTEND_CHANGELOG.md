@@ -1686,3 +1686,6022 @@ Message: Include layered-glass regression screenshot capture
 | File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
 | --- | --- | --- | --- | --- | --- |
 | scripts/test-render-raster-browser.js | bd37ea720e6c0238a1420dbb24beda75ad6802b89e692b31a6bdc0686f97634b | bd37ea720e6c0238a1420dbb24beda75ad6802b89e692b31a6bdc0686f97634b | 0b1b84eb7d0e7164d17e25538bd3732433cb1ee19d3c531f933d9c5fcab05cb0 | 0b1b84eb7d0e7164d17e25538bd3732433cb1ee19d3c531f933d9c5fcab05cb0 | no |
+
+## 8de06717aa1dde0937ea1e455280500e61c88366c2e72d3ae91d143a5740a440
+
+Message: Register KukaNodeC WASM nodes and verify NodeMeshC package with typed metadata and browser coverage
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 48ad7bdbc4ae53902bb6351ee861e8694e07b209f354189b311e06afda1f73c0 | 48ad7bdbc4ae53902bb6351ee861e8694e07b209f354189b311e06afda1f73c0 | 5b4178806aaa96bb56dd03f4b6ec1c93f420d3f95742d6a8438fda4cc97f0abb | 5b4178806aaa96bb56dd03f4b6ec1c93f420d3f95742d6a8438fda4cc97f0abb | no |
+| public/editor/src/PandaUI/GraphCanvas.js | 8e2660b1f00501754cee9e54e61c33d1968cd5fac6c02675c20ad57012075e13 | 8e2660b1f00501754cee9e54e61c33d1968cd5fac6c02675c20ad57012075e13 | b55ac940355f5c43abc5ec14c2456d71171aaf60b2d9ea335c9094b05fdca868 | b55ac940355f5c43abc5ec14c2456d71171aaf60b2d9ea335c9094b05fdca868 | no |
+| public/nodec/packages/index.json | c5b7e663fd2260430f769a40d1308d4ea966e53a93f143d48a394235afc0b4ae | c5b7e663fd2260430f769a40d1308d4ea966e53a93f143d48a394235afc0b4ae | 15c4658f968fdcfa823a24ac505bf21e9bd39c2f21635ca0e657091396869818 | 15c4658f968fdcfa823a24ac505bf21e9bd39c2f21635ca0e657091396869818 | no |
+| public/nodec/packages/kukanodec/KukaNodeC.wasm | absent | absent | 97c48e79fe629578230d9ec3f13069754d02288d16db092303151c253bb2e9c3 | 97c48e79fe629578230d9ec3f13069754d02288d16db092303151c253bb2e9c3 | no |
+| public/nodec/packages/kukanodec/manifest.json | absent | absent | ae711a443b78f826b9abfc2297b5cf97c0d602480c482e26d3048437b920a046 | ae711a443b78f826b9abfc2297b5cf97c0d602480c482e26d3048437b920a046 | no |
+| scripts/test-node-packages-browser.cjs | 5f5c7ad184855b740bff0cd113b3faf936d01e5605e52c3d4c975161c5a0540f | 5f5c7ad184855b740bff0cd113b3faf936d01e5605e52c3d4c975161c5a0540f | 297e4ac56c005ccd3efdd1c7bdf1d6beff8baaee44fdeb886bbf56085d9012b7 | 297e4ac56c005ccd3efdd1c7bdf1d6beff8baaee44fdeb886bbf56085d9012b7 | no |
+| scripts/test-node-packages.cjs | 16ea98ddef52972d12d87e15db14e72be732ee9d96402b9c1183d5b9d3aa4df5 | 16ea98ddef52972d12d87e15db14e72be732ee9d96402b9c1183d5b9d3aa4df5 | 16aeeb747698043651235ecd4fa237b4c6a523183d358827c2599282381d345f | 16aeeb747698043651235ecd4fa237b4c6a523183d358827c2599282381d345f | no |
+
+## 0c93c1bee9c5f07d3be2ab19e2d8ee0e9faf2259339358dacd84aa9c655fe722
+
+Message: Record KukaNodeC and NodeMeshC source/export build and browser validation
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 5b4178806aaa96bb56dd03f4b6ec1c93f420d3f95742d6a8438fda4cc97f0abb | 5b4178806aaa96bb56dd03f4b6ec1c93f420d3f95742d6a8438fda4cc97f0abb | b76d11108039c00082cd9e9bb22c2c97d35cfa32a582ea937080887ce5e2b2f6 | b76d11108039c00082cd9e9bb22c2c97d35cfa32a582ea937080887ce5e2b2f6 | no |
+
+## 0f5d9fe8b6c18e7f41543a8b59b5e17a1e51f80165ac3b0b84ddf1c6aad574fa
+
+Message: Execute NodeCurveC Length through shared C++ solver; preserve trees, resolve local curves and reject stale results
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | b76d11108039c00082cd9e9bb22c2c97d35cfa32a582ea937080887ce5e2b2f6 | b76d11108039c00082cd9e9bb22c2c97d35cfa32a582ea937080887ce5e2b2f6 | 992c555769bf64013112e68fea0edb94063beeec3e1e390f9c8c7f34041982a6 | 992c555769bf64013112e68fea0edb94063beeec3e1e390f9c8c7f34041982a6 | no |
+| public/editor/src/pandaui-wasm-packages.js | bea85ed247d8b3bca841a12d45b9c5069792ebb42ddea97a3b988a08e022e2f3 | bea85ed247d8b3bca841a12d45b9c5069792ebb42ddea97a3b988a08e022e2f3 | 8adbf3f9cdf72542e5cf4ceac65acd088acc92fbd7908002d038db1ede44f1dc | 8adbf3f9cdf72542e5cf4ceac65acd088acc92fbd7908002d038db1ede44f1dc | no |
+| public/nodec/NodeC.js | 7c8c997d71ef93badad490c740f2158023256087e43603199961437784e8f602 | 7c8c997d71ef93badad490c740f2158023256087e43603199961437784e8f602 | 826be3434f42296bef34fdac4cc91af490c7c0de84affc10ba2cebd331fe6d0f | 826be3434f42296bef34fdac4cc91af490c7c0de84affc10ba2cebd331fe6d0f | no |
+| public/nodec/NodeC.wasm | 1546892536492dcb23723be59146d82b8bcd7ece8cbc34ea36840c65dab67ac1 | 1546892536492dcb23723be59146d82b8bcd7ece8cbc34ea36840c65dab67ac1 | 4c25adadddd92f2a2cfb0154d4d15aba5c6c5a022c0e9ac42685bdfc250e937a | 4c25adadddd92f2a2cfb0154d4d15aba5c6c5a022c0e9ac42685bdfc250e937a | no |
+| public/nodec/NodeC.worker.js | 7c0cb523ab4138ab12ec34034453d77d190b50fa1f940e7bac54d6132def7f2b | 7c0cb523ab4138ab12ec34034453d77d190b50fa1f940e7bac54d6132def7f2b | d43c147637d11dfa29b90b085aba80f17d159af92699fc001322734f640dd9c7 | d43c147637d11dfa29b90b085aba80f17d159af92699fc001322734f640dd9c7 | no |
+| public/nodec/NodePackage.worker.mjs | 692627f6a047ca90eaf1eb3fe83f19c59037c8d3723c0e9df174e348ede3dcab | 692627f6a047ca90eaf1eb3fe83f19c59037c8d3723c0e9df174e348ede3dcab | cd6c32878863507b92515f60cda7f920cd8af3dee655ab3c054b4886e99399ae | cd6c32878863507b92515f60cda7f920cd8af3dee655ab3c054b4886e99399ae | no |
+| public/nodec/NodePackageExecution.js | absent | absent | 8eb8cddf8ab3773f5ec007a0b13dc46c481e9420f2a347e078d462abbbb8f418 | 8eb8cddf8ab3773f5ec007a0b13dc46c481e9420f2a347e078d462abbbb8f418 | no |
+| public/nodec/NodePackageLoader.mjs | 07e4861c3c91832feae2c0433a9ae004170bbb8ab1657479ebfecaf1be0af8f4 | 07e4861c3c91832feae2c0433a9ae004170bbb8ab1657479ebfecaf1be0af8f4 | 98d68ca19fa980d0d5bc328e952c52fe188472e1a2d631ea2f3ecb89c7997b22 | 98d68ca19fa980d0d5bc328e952c52fe188472e1a2d631ea2f3ecb89c7997b22 | no |
+| public/nodec/NodePackageProtocol.mjs | 1ca4d07a70ce3c9af5a9ec1b98a5340ed96264469596caf316d4ae63ebf74670 | 1ca4d07a70ce3c9af5a9ec1b98a5340ed96264469596caf316d4ae63ebf74670 | 8d2b011da9a332c4967db69da419bb242cc74411f73d6bbd723bbd1f682dc0fd | 8d2b011da9a332c4967db69da419bb242cc74411f73d6bbd723bbd1f682dc0fd | no |
+| public/nodec/packages/nodecurvec/NodeCurveC.wasm | c03df3edc6d47fed94b00479870cff35b929f2cdf73e5038c94651b3d6145354 | c03df3edc6d47fed94b00479870cff35b929f2cdf73e5038c94651b3d6145354 | c39321cee497db8f8cfc4b2d338e61264bdcc763528c60ba4dc3dacc491ce94c | c39321cee497db8f8cfc4b2d338e61264bdcc763528c60ba4dc3dacc491ce94c | no |
+| public/nodec/packages/nodecurvec/manifest.json | 70157aa78f9a31735e90dabc7ca38765d54ee39951715d83078cc7e28b9e7605 | 70157aa78f9a31735e90dabc7ca38765d54ee39951715d83078cc7e28b9e7605 | 40989118cc8abf841bdf35ac9bb86b7751871128f1725ebe2e00a30ba18ffc8c | 40989118cc8abf841bdf35ac9bb86b7751871128f1725ebe2e00a30ba18ffc8c | no |
+| scripts/test-node-packages-browser.cjs | 297e4ac56c005ccd3efdd1c7bdf1d6beff8baaee44fdeb886bbf56085d9012b7 | 297e4ac56c005ccd3efdd1c7bdf1d6beff8baaee44fdeb886bbf56085d9012b7 | def09604fd53101aad7e1fbd3bfeca6cd7f88d2ebc89789e8dfcaa24aeed65c1 | def09604fd53101aad7e1fbd3bfeca6cd7f88d2ebc89789e8dfcaa24aeed65c1 | no |
+| scripts/test-node-packages.cjs | 16aeeb747698043651235ecd4fa237b4c6a523183d358827c2599282381d345f | 16aeeb747698043651235ecd4fa237b4c6a523183d358827c2599282381d345f | a270783db111df962bcdd56729a05c81cefc1f83f550488dbc4b82cbe2ca1bd0 | a270783db111df962bcdd56729a05c81cefc1f83f550488dbc4b82cbe2ca1bd0 | no |
+| src/DisplayPipeline.js | 1e64e2bff22950f5768b4becaf29a33c3eaa6d07f87c84c40e767559c3cf3af0 | 1e64e2bff22950f5768b4becaf29a33c3eaa6d07f87c84c40e767559c3cf3af0 | 2940b6243ae0927af8dc934a64865d0e97c9e9ae31b2eaec237659bd65a96928 | 2940b6243ae0927af8dc934a64865d0e97c9e9ae31b2eaec237659bd65a96928 | no |
+| src/composables/useEditorBridge.js | c31bc77d7c9a89a9a0d23d2ce8a1af0f4fb9d17a585f3429b67cd35e1aedbd22 | c31bc77d7c9a89a9a0d23d2ce8a1af0f4fb9d17a585f3429b67cd35e1aedbd22 | 59c9a65c74dd720e9cc8c56ec89e6c3b2e89585f968d4a961618c37e2dfbeeed | 59c9a65c74dd720e9cc8c56ec89e6c3b2e89585f968d4a961618c37e2dfbeeed | no |
+
+## 7d5607b2e53064c08c92491fcf83a166616536d3fc034e453f56f9f4e4e0af73
+
+Message: Refresh remaining registration package binaries from the versioned catalog ABI; computation remains pending
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/packages/kukanodec/KukaNodeC.wasm | 97c48e79fe629578230d9ec3f13069754d02288d16db092303151c253bb2e9c3 | 97c48e79fe629578230d9ec3f13069754d02288d16db092303151c253bb2e9c3 | cb323e00285ad584f58cdb2a8b661131f216625573d4daebfff286cf69a3700c | cb323e00285ad584f58cdb2a8b661131f216625573d4daebfff286cf69a3700c | no |
+| public/nodec/packages/nodemathc/NodeMathC.wasm | b88c93a987e3f2215f9a250fa1a11b2a1a3a721d93b0010abc2b2f679154c399 | b88c93a987e3f2215f9a250fa1a11b2a1a3a721d93b0010abc2b2f679154c399 | a1df0ac5acc86132ba00c02601068d69fc7f3466d83864790282a1b205d6ddab | a1df0ac5acc86132ba00c02601068d69fc7f3466d83864790282a1b205d6ddab | no |
+| public/nodec/packages/nodemeshc/NodeMeshC.wasm | 09747870cd1fcde7fd3e0069c1e01a221d01c7a03236e03ce40795e36f7a3363 | 09747870cd1fcde7fd3e0069c1e01a221d01c7a03236e03ce40795e36f7a3363 | 0ca911bb011ef5179b606d474d8ff49a4651ae111643fc98de209ec2dbf145ed | 0ca911bb011ef5179b606d474d8ff49a4651ae111643fc98de209ec2dbf145ed | no |
+| public/nodec/packages/nodepointc/NodePointC.wasm | 6751de6332d77a317d6c0e0607c47c4e5c9692c395e4147789c570f94147743f | 6751de6332d77a317d6c0e0607c47c4e5c9692c395e4147789c570f94147743f | 3e757cacac0ba7b62ce83daec595371d1f07667d07ba8212c43314ef7a92ab8b | 3e757cacac0ba7b62ce83daec595371d1f07667d07ba8212c43314ef7a92ab8b | no |
+| public/nodec/packages/nodesurfacec/NodeSurfaceC.wasm | 94d0784dac5c249f24ab963b4b6daf1781ae8dd2dbfecdf4dd6f68b18088f738 | 94d0784dac5c249f24ab963b4b6daf1781ae8dd2dbfecdf4dd6f68b18088f738 | 3f345822b41d2c026d12a63c7c123c5b8d18e10baa28867ef3fe647c30cc4094 | 3f345822b41d2c026d12a63c7c123c5b8d18e10baa28867ef3fe647c30cc4094 | no |
+| public/nodec/packages/nodetrianglec/NodeTriangleC.wasm | 1a5b430778b10c741db90665f897a791901203355e59deaca6c54f87088c29f8 | 1a5b430778b10c741db90665f897a791901203355e59deaca6c54f87088c29f8 | e62df3d8e72faffe0132394cfa185ebe13ad7c1c581e1255c1c3c7e46c34d643 | e62df3d8e72faffe0132394cfa185ebe13ad7c1c581e1255c1c3c7e46c34d643 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 6f2bdee1772cdc3b37be8833dc80ac7b0a76dd76b90e4c6a045ac291f95a78dd | 6f2bdee1772cdc3b37be8833dc80ac7b0a76dd76b90e4c6a045ac291f95a78dd | 1fcb7073ffa7dfc4333289c533df1ec29996c1c191a8ba56ed6f05eab6ec1b98 | 1fcb7073ffa7dfc4333289c533df1ec29996c1c191a8ba56ed6f05eab6ec1b98 | no |
+
+## 4f4419e61d1e71a4c919c19f5294134d49cebd48a50051ab1b0a765b575fc155
+
+Message: Record Length native/WASM/browser verification and standalone release results
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 992c555769bf64013112e68fea0edb94063beeec3e1e390f9c8c7f34041982a6 | 992c555769bf64013112e68fea0edb94063beeec3e1e390f9c8c7f34041982a6 | f45fb24731c859a2382677caebd23750afadcfc3a5b1807467f13a5593a17036 | f45fb24731c859a2382677caebd23750afadcfc3a5b1807467f13a5593a17036 | no |
+
+## 9d7689f8c6343e67f46489c3e48ee3b7e7c3c7fcf6af970d48347ef6c7511002
+
+Message: Fix Watch wire-tree display and separate widget content from ports; preserve icon fonts and fit large text
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | f45fb24731c859a2382677caebd23750afadcfc3a5b1807467f13a5593a17036 | f45fb24731c859a2382677caebd23750afadcfc3a5b1807467f13a5593a17036 | 26ed43d878d6e54c8eb1c16d79e7162eec17dd174496f74e89ca3e2a095eb1cd | 26ed43d878d6e54c8eb1c16d79e7162eec17dd174496f74e89ca3e2a095eb1cd | no |
+| public/editor/css/widget-controls.css | 17005a000c34765c657ee02765935ae25693c1f528b751fa29b429ff5e90a511 | 17005a000c34765c657ee02765935ae25693c1f528b751fa29b429ff5e90a511 | 97e207a5114301f4445729e87bd56f6a9299aa6c35bec061c64f7325e6fea4ba | 97e207a5114301f4445729e87bd56f6a9299aa6c35bec061c64f7325e6fea4ba | no |
+| public/editor/plugins/Sketch_Widget.js | 098dd4e2856dea415d38f2fc2a82197527acae0b1a689fa5c53a75b832c35d3b | 098dd4e2856dea415d38f2fc2a82197527acae0b1a689fa5c53a75b832c35d3b | e871434fc1a248c8659913c1d8bce5a0ad4504402aa68f2d21de90731f6705d7 | e871434fc1a248c8659913c1d8bce5a0ad4504402aa68f2d21de90731f6705d7 | no |
+| public/editor/src/PandaUI/GraphCanvas.js | b55ac940355f5c43abc5ec14c2456d71171aaf60b2d9ea335c9094b05fdca868 | b55ac940355f5c43abc5ec14c2456d71171aaf60b2d9ea335c9094b05fdca868 | b0ad78d21718f0c78189793aa16262e31a64c4a0451308c511082a09764adc75 | b0ad78d21718f0c78189793aa16262e31a64c4a0451308c511082a09764adc75 | no |
+| public/editor/src/PandaUI/Nodes/BaseNodes.js | 5437c6520bce7a615a6f4172df0360853ec26bfefee1e81d6af6a7fe2e2660bc | 5437c6520bce7a615a6f4172df0360853ec26bfefee1e81d6af6a7fe2e2660bc | 0b385b70d126899c9054a87c0b0f76755d148443578299735869b90a8843ab69 | 0b385b70d126899c9054a87c0b0f76755d148443578299735869b90a8843ab69 | no |
+| public/editor/src/PandaUI/WidgetControls.js | d31fca658f2ef527d8636df9927e0f91a1425b84b293d6fcb36c130cef4bbe0a | d31fca658f2ef527d8636df9927e0f91a1425b84b293d6fcb36c130cef4bbe0a | 11cf614e560e96a272b4fad2a7dbb06dc1b58fb63b0fe7864163646f6f901932 | 11cf614e560e96a272b4fad2a7dbb06dc1b58fb63b0fe7864163646f6f901932 | no |
+| scripts/test-node-packages-browser.cjs | def09604fd53101aad7e1fbd3bfeca6cd7f88d2ebc89789e8dfcaa24aeed65c1 | def09604fd53101aad7e1fbd3bfeca6cd7f88d2ebc89789e8dfcaa24aeed65c1 | cc3f2724cbe0750bcd14582cdc65b9e4729c086816b22e229e935ad0f096c759 | cc3f2724cbe0750bcd14582cdc65b9e4729c086816b22e229e935ad0f096c759 | no |
+
+## 73d51866556700f3404754878b1734d981b30a9ede62b04a25a8c02a7f04e0f8
+
+Message: Redraw widget node bounds after typography-driven width expansion
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/PandaUI/WidgetControls.js | 11cf614e560e96a272b4fad2a7dbb06dc1b58fb63b0fe7864163646f6f901932 | 11cf614e560e96a272b4fad2a7dbb06dc1b58fb63b0fe7864163646f6f901932 | 9645718657f7fe6b66cb3d7495b6ef2d85e442957549f775e53bd9d2b1400996 | 9645718657f7fe6b66cb3d7495b6ef2d85e442957549f775e53bd9d2b1400996 | no |
+
+## 4f5ddfab966fbb665a9de3de38fc303484754ec92ae039902d4428b31b72ecfc
+
+Message: Record completed widget visual checks, standalone build and release validation
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 26ed43d878d6e54c8eb1c16d79e7162eec17dd174496f74e89ca3e2a095eb1cd | 26ed43d878d6e54c8eb1c16d79e7162eec17dd174496f74e89ca3e2a095eb1cd | e98a706e0fae1efd8ae56646c055fb3317c4b3896481aa5dcdb4777c6d7cd259 | e98a706e0fae1efd8ae56646c055fb3317c4b3896481aa5dcdb4777c6d7cd259 | no |
+
+## 67bb8daa5a14267c3ee32eeaf76416e2e21c62496ccc33fe7ac69051af6d91c8
+
+Message: Connect 93 original KUKA C++ solvers with native data trees, typed Worker transport, real tool previews and explicit resource limitations; source ABI, solver, Edge and geometry regressions passed
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/FRONTEND_SYNC.md | 85de3fab6044c5416162bbdb48bdb08617c135672dbeaece0306a7400eaa1a7d | 85de3fab6044c5416162bbdb48bdb08617c135672dbeaece0306a7400eaa1a7d | 243cf99255bf62e4ba1c49a3048464c60ae86629013f995db0019a883f62a5ae | 243cf99255bf62e4ba1c49a3048464c60ae86629013f995db0019a883f62a5ae | no |
+| docs/WASM_NODE_PACKAGES.md | e98a706e0fae1efd8ae56646c055fb3317c4b3896481aa5dcdb4777c6d7cd259 | e98a706e0fae1efd8ae56646c055fb3317c4b3896481aa5dcdb4777c6d7cd259 | dc0cf9ffa66cb957ad705a931d2a0548219da9006b8656cd7e6e3fb539bcc994 | dc0cf9ffa66cb957ad705a931d2a0548219da9006b8656cd7e6e3fb539bcc994 | no |
+| public/editor/src/PandaUI/Nodes/BaseNodes.js | 0b385b70d126899c9054a87c0b0f76755d148443578299735869b90a8843ab69 | 0b385b70d126899c9054a87c0b0f76755d148443578299735869b90a8843ab69 | cc6d04a9b400688e3fbd9c445ee4c25ce578bf48241db5fd316995f9fcb90e78 | cc6d04a9b400688e3fbd9c445ee4c25ce578bf48241db5fd316995f9fcb90e78 | no |
+| public/editor/src/pandaui-plugins.js | e01d109e5af865caed5b6592997d4faa8f754ed6e36a10ccf1faf60c99c2c176 | e01d109e5af865caed5b6592997d4faa8f754ed6e36a10ccf1faf60c99c2c176 | 86603b34e682a0918642aaa1bd7c28e4c8dfbe311366cba68bc183440f4880ec | 86603b34e682a0918642aaa1bd7c28e4c8dfbe311366cba68bc183440f4880ec | no |
+| public/editor/src/pandaui-wasm-packages.js | 8adbf3f9cdf72542e5cf4ceac65acd088acc92fbd7908002d038db1ede44f1dc | 8adbf3f9cdf72542e5cf4ceac65acd088acc92fbd7908002d038db1ede44f1dc | fc053eac44ff40b7070a90b5c0df076a1e0d2e92128f1319238cf3b0d3681e67 | fc053eac44ff40b7070a90b5c0df076a1e0d2e92128f1319238cf3b0d3681e67 | no |
+| public/nodec/NodeC.js | 826be3434f42296bef34fdac4cc91af490c7c0de84affc10ba2cebd331fe6d0f | 826be3434f42296bef34fdac4cc91af490c7c0de84affc10ba2cebd331fe6d0f | 462fa20d4d624fdbd88cb8e26e8df2a7329c163fccc1b16e096cb613bcde2c37 | 462fa20d4d624fdbd88cb8e26e8df2a7329c163fccc1b16e096cb613bcde2c37 | no |
+| public/nodec/NodeC.wasm | 4c25adadddd92f2a2cfb0154d4d15aba5c6c5a022c0e9ac42685bdfc250e937a | 4c25adadddd92f2a2cfb0154d4d15aba5c6c5a022c0e9ac42685bdfc250e937a | d392e41e9979d38bfd96d5c4b9a9436200a39b096072a481d495a1b2d5dd757c | d392e41e9979d38bfd96d5c4b9a9436200a39b096072a481d495a1b2d5dd757c | no |
+| public/nodec/NodePackage.worker.mjs | cd6c32878863507b92515f60cda7f920cd8af3dee655ab3c054b4886e99399ae | cd6c32878863507b92515f60cda7f920cd8af3dee655ab3c054b4886e99399ae | c7c02c8f272e44078220db05e9cf4b4069b8d0e6791870dd44e2956954ca8c3d | c7c02c8f272e44078220db05e9cf4b4069b8d0e6791870dd44e2956954ca8c3d | no |
+| public/nodec/NodePackageExecution.js | 8eb8cddf8ab3773f5ec007a0b13dc46c481e9420f2a347e078d462abbbb8f418 | 8eb8cddf8ab3773f5ec007a0b13dc46c481e9420f2a347e078d462abbbb8f418 | 4f8873701cf3ffe2ae5365d9e76053f4680038fbb3b54976507d1e48d63f20dd | 4f8873701cf3ffe2ae5365d9e76053f4680038fbb3b54976507d1e48d63f20dd | no |
+| public/nodec/NodePackageProtocol.mjs | 8d2b011da9a332c4967db69da419bb242cc74411f73d6bbd723bbd1f682dc0fd | 8d2b011da9a332c4967db69da419bb242cc74411f73d6bbd723bbd1f682dc0fd | 1b29838f65a6552fa97dea3200becab94374470eaabf1fd909e87fa1343460a6 | 1b29838f65a6552fa97dea3200becab94374470eaabf1fd909e87fa1343460a6 | no |
+| public/nodec/packages/kukanodec/KukaNodeC.wasm | cb323e00285ad584f58cdb2a8b661131f216625573d4daebfff286cf69a3700c | cb323e00285ad584f58cdb2a8b661131f216625573d4daebfff286cf69a3700c | 4ab9501757ef08db18cddfe5281d51c542426994c549a9b20613f066013080dd | 4ab9501757ef08db18cddfe5281d51c542426994c549a9b20613f066013080dd | no |
+| public/nodec/packages/kukanodec/manifest.json | ae711a443b78f826b9abfc2297b5cf97c0d602480c482e26d3048437b920a046 | ae711a443b78f826b9abfc2297b5cf97c0d602480c482e26d3048437b920a046 | b875c0d23ada5740955283278665593ff8b855a42b6e5a64074c5aff56ebdf61 | b875c0d23ada5740955283278665593ff8b855a42b6e5a64074c5aff56ebdf61 | no |
+| scripts/sync-frontend-export.cjs | d655a4ac879ad8cb5ae68b88fee65af2bdead5b2092d41450fff95ab18cb7a31 | d655a4ac879ad8cb5ae68b88fee65af2bdead5b2092d41450fff95ab18cb7a31 | 9c6e5c8bea6397c87d6fc7dd0e3f6f6c7dcec188734e8abe2c6be0a118b3bf71 | 9c6e5c8bea6397c87d6fc7dd0e3f6f6c7dcec188734e8abe2c6be0a118b3bf71 | no |
+| scripts/test-kuka-nodec.cjs | absent | absent | 7a0f0e5eadb3ffbe401e05627fd18d92eefaa56b77625afa7a3bb5601eeaf47f | 7a0f0e5eadb3ffbe401e05627fd18d92eefaa56b77625afa7a3bb5601eeaf47f | no |
+| scripts/test-node-packages-browser.cjs | cc3f2724cbe0750bcd14582cdc65b9e4729c086816b22e229e935ad0f096c759 | cc3f2724cbe0750bcd14582cdc65b9e4729c086816b22e229e935ad0f096c759 | b53cbe0df75b69f1795e4cfb9edc6599d6e162713ae9b1c05df4814a61a9e3d7 | b53cbe0df75b69f1795e4cfb9edc6599d6e162713ae9b1c05df4814a61a9e3d7 | no |
+| scripts/test-node-packages.cjs | a270783db111df962bcdd56729a05c81cefc1f83f550488dbc4b82cbe2ca1bd0 | a270783db111df962bcdd56729a05c81cefc1f83f550488dbc4b82cbe2ca1bd0 | 318da1d835aa33c091a4bd917dcd767ce22a6bbe124bfe137e9e2a81408d5a92 | 318da1d835aa33c091a4bd917dcd767ce22a6bbe124bfe137e9e2a81408d5a92 | no |
+| src/DisplayPipeline.js | 2940b6243ae0927af8dc934a64865d0e97c9e9ae31b2eaec237659bd65a96928 | 2940b6243ae0927af8dc934a64865d0e97c9e9ae31b2eaec237659bd65a96928 | fe6d8ebf2558a38b009d238cb703e862fb634cd94de3411167f810ababaf9060 | fe6d8ebf2558a38b009d238cb703e862fb634cd94de3411167f810ababaf9060 | no |
+| src/composables/useEditorBridge.js | 59c9a65c74dd720e9cc8c56ec89e6c3b2e89585f968d4a961618c37e2dfbeeed | 59c9a65c74dd720e9cc8c56ec89e6c3b2e89585f968d4a961618c37e2dfbeeed | e925eaef7746911596eb6b9b2a6b556a2f7bec63dd2515ae286bf6c7869937f7 | e925eaef7746911596eb6b9b2a6b556a2f7bec63dd2515ae286bf6c7869937f7 | no |
+
+## 9978a1c288d93bf49e1aba061a25d1db26e11914aab79464f71fc54da0a07e9a
+
+Message: Resolve original archives for small imported mesh display parts; production scene-to-KUKA test and control-point regressions passed; record standalone validation
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | dc0cf9ffa66cb957ad705a931d2a0548219da9006b8656cd7e6e3fb539bcc994 | dc0cf9ffa66cb957ad705a931d2a0548219da9006b8656cd7e6e3fb539bcc994 | d217cfba9b40d9fd269fc6c23ca39fdea83881e4fd210bfd4c2180b3c6cf6bdd | d217cfba9b40d9fd269fc6c23ca39fdea83881e4fd210bfd4c2180b3c6cf6bdd | no |
+| src/DisplayPipeline.js | fe6d8ebf2558a38b009d238cb703e862fb634cd94de3411167f810ababaf9060 | fe6d8ebf2558a38b009d238cb703e862fb634cd94de3411167f810ababaf9060 | 2552d2524939261bf4c43d2caf2d4bf0b1c17c20943a59da8877173fea5ded2a | 2552d2524939261bf4c43d2caf2d4bf0b1c17c20943a59da8877173fea5ded2a | no |
+| src/modeling/ControlPointGeometrySource.js | e80981d336addf109821ed30dc1e8cf21f552d7851d50d39e0e8f12f5f8112b1 | e80981d336addf109821ed30dc1e8cf21f552d7851d50d39e0e8f12f5f8112b1 | 5954a349ad63565183fcd914750fa8f8367676989b68a10e999ec11c8d683b7e | 5954a349ad63565183fcd914750fa8f8367676989b68a10e999ec11c8d683b7e | no |
+
+## 4366b1f065719865b40f60cb3542c3260914b8b52a22ed72a2e14fd89560635f
+
+Message: Preserve each slider input through sequential downstream solutions; async KUKA browser, runtime and history tests passed
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | d217cfba9b40d9fd269fc6c23ca39fdea83881e4fd210bfd4c2180b3c6cf6bdd | d217cfba9b40d9fd269fc6c23ca39fdea83881e4fd210bfd4c2180b3c6cf6bdd | a5563c0dea7c868cff3e8a5bffc23139d13596c41df0605732238f35a1da43e9 | a5563c0dea7c868cff3e8a5bffc23139d13596c41df0605732238f35a1da43e9 | no |
+| public/editor/src/Kernel/Document/GraphDocument.js | d8c8ce7f6a40c558f0abf6cadeb197c964d81e019b641553de1bc8a80222e3fb | d8c8ce7f6a40c558f0abf6cadeb197c964d81e019b641553de1bc8a80222e3fb | 12cb13b95258ba39b92447804721b755d6e68ec44d9243684b82ce1af9b2b9cc | 12cb13b95258ba39b92447804721b755d6e68ec44d9243684b82ce1af9b2b9cc | no |
+| public/editor/src/Kernel/Document/SolutionScheduler.js | 577011bfdc7b8304c4d10a831d12c2f9a68f48483aca1ddac6dedd038915f7cb | 577011bfdc7b8304c4d10a831d12c2f9a68f48483aca1ddac6dedd038915f7cb | 7d4edada7393015a22a70bc403ae7d025746170515e32fcfeeb0d03c7b40e0e0 | 7d4edada7393015a22a70bc403ae7d025746170515e32fcfeeb0d03c7b40e0e0 | no |
+| public/editor/src/PandaUI/GraphCanvas.js | b0ad78d21718f0c78189793aa16262e31a64c4a0451308c511082a09764adc75 | b0ad78d21718f0c78189793aa16262e31a64c4a0451308c511082a09764adc75 | e04fd5dcd83aca614cde64114030d36df37d9000e56ef0d24cfdb6bec83eb91e | e04fd5dcd83aca614cde64114030d36df37d9000e56ef0d24cfdb6bec83eb91e | no |
+| public/editor/src/PandaUI/NativeNodes.js | 0f8db9d0d940ad8829bc7b41203096034dda5594557b5bb786562325c62cf20f | 0f8db9d0d940ad8829bc7b41203096034dda5594557b5bb786562325c62cf20f | 795897f253464abbaae545c9520bedf431a5d373fac91ee5b7a3c3b6baf9788f | 795897f253464abbaae545c9520bedf431a5d373fac91ee5b7a3c3b6baf9788f | no |
+| public/editor/src/PandaUI/Nodes/InterfaceNodes.js | 8ebeb2fac3b0cf72dc80ec0462dd18d27274dcaad1f9196441f79fdc45a04cbe | 8ebeb2fac3b0cf72dc80ec0462dd18d27274dcaad1f9196441f79fdc45a04cbe | f05433ec2416286ea4ae1cfafa8174b0a881ae06d47b4954237d51f4b86d4925 | f05433ec2416286ea4ae1cfafa8174b0a881ae06d47b4954237d51f4b86d4925 | no |
+| public/editor/src/PandaUI/WidgetControls.js | 9645718657f7fe6b66cb3d7495b6ef2d85e442957549f775e53bd9d2b1400996 | 9645718657f7fe6b66cb3d7495b6ef2d85e442957549f775e53bd9d2b1400996 | 62433c728591dab75469ff2729861ac727a7824b84eb7a352798b89d13229def | 62433c728591dab75469ff2729861ac727a7824b84eb7a352798b89d13229def | no |
+| scripts/test-editor-pandaui-runtime.js | 12af5c068562218dc176203d9f842751e7f2c43c1661d7f4b8594eed3c991472 | 12af5c068562218dc176203d9f842751e7f2c43c1661d7f4b8594eed3c991472 | 4db78a23b1c39045513a40c753cb2b4191c711986e9071c5d575898be4da4c23 | 4db78a23b1c39045513a40c753cb2b4191c711986e9071c5d575898be4da4c23 | no |
+| scripts/test-node-packages-browser.cjs | b53cbe0df75b69f1795e4cfb9edc6599d6e162713ae9b1c05df4814a61a9e3d7 | b53cbe0df75b69f1795e4cfb9edc6599d6e162713ae9b1c05df4814a61a9e3d7 | a37395c8f4b9131f7cb84ac9857298652335b37292b3c82031db0afbfe1d7ff2 | a37395c8f4b9131f7cb84ac9857298652335b37292b3c82031db0afbfe1d7ff2 | no |
+
+## cae1e1f81d43d26c7d5d9fcd2cb2ca6391e651b349088c33550885df7136365d
+
+Message: Cache robot preview buffers locally; load 3DM entirely in browser only on cache misses, preserving part structure
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/FRONTEND_SYNC.md | 243cf99255bf62e4ba1c49a3048464c60ae86629013f995db0019a883f62a5ae | 243cf99255bf62e4ba1c49a3048464c60ae86629013f995db0019a883f62a5ae | 21c23856fd4b92d9171fb0f4882b2f89dfaeb0fc090e5eafb6bedafc623683de | 21c23856fd4b92d9171fb0f4882b2f89dfaeb0fc090e5eafb6bedafc623683de | no |
+| docs/ROBOT_RENDER_CACHE.md | absent | absent | 948bcba4c99452dd25eb35d51469fe3bd0f64381a4af3dd62fe4cfeca19c4d07 | 948bcba4c99452dd25eb35d51469fe3bd0f64381a4af3dd62fe4cfeca19c4d07 | no |
+| scripts/sync-frontend-export.cjs | 9c6e5c8bea6397c87d6fc7dd0e3f6f6c7dcec188734e8abe2c6be0a118b3bf71 | 9c6e5c8bea6397c87d6fc7dd0e3f6f6c7dcec188734e8abe2c6be0a118b3bf71 | 101168361b46be96c8eb1a70e6623732d2fe8264c9a2653eaee6df3e3878fc60 | 101168361b46be96c8eb1a70e6623732d2fe8264c9a2653eaee6df3e3878fc60 | no |
+| scripts/test-robot-render-cache.cjs | absent | absent | 341f07a567f19f133407141781eb518377fb1c5954185250ab5043f4d2102357 | 341f07a567f19f133407141781eb518377fb1c5954185250ab5043f4d2102357 | no |
+| src/plugins/KukaPreview.js | 5a37e109ebe1d226f7ddc1d55fc0003edfec90e8ee332469b54fbbc725c6a118 | 5a37e109ebe1d226f7ddc1d55fc0003edfec90e8ee332469b54fbbc725c6a118 | b19027859f9b3c4d97cc7e52eb0fbac35285fc4cbc480a6ddf95edf7cd5a96d7 | b19027859f9b3c4d97cc7e52eb0fbac35285fc4cbc480a6ddf95edf7cd5a96d7 | no |
+| src/plugins/RobotRenderCache.js | absent | absent | d60275ff78e9de75d03bf9acc6f6030eddc066d6e1a8c44940eccaba40ffcb33 | d60275ff78e9de75d03bf9acc6f6030eddc066d6e1a8c44940eccaba40ffcb33 | no |
+
+## 29af1582bf11493ae67df12b658fbe7824d11781bf76e44818fa190f59f21c4b
+
+Message: Record robot render-cache browser round-trip and production build validation
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/ROBOT_RENDER_CACHE.md | 948bcba4c99452dd25eb35d51469fe3bd0f64381a4af3dd62fe4cfeca19c4d07 | 948bcba4c99452dd25eb35d51469fe3bd0f64381a4af3dd62fe4cfeca19c4d07 | 23552dbe86102b9dd9d0ccf4d8912282e8b80adce03bd1c52acc2e0199ec3bcd | 23552dbe86102b9dd9d0ccf4d8912282e8b80adce03bd1c52acc2e0199ec3bcd | no |
+
+## e00d851e2f3a70c4778dbf86d362265abbac5df03175ab38b7c7775bc45a4bb7
+
+Message: Rebuild KukaNodeC native/browser solvers and validate calibrated versus unset auxiliary transforms
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | a5563c0dea7c868cff3e8a5bffc23139d13596c41df0605732238f35a1da43e9 | a5563c0dea7c868cff3e8a5bffc23139d13596c41df0605732238f35a1da43e9 | 967493faf3e12268c53d344c20558e2c3f3fa87a373f7ff990e4c2e7bcf0c9ee | 967493faf3e12268c53d344c20558e2c3f3fa87a373f7ff990e4c2e7bcf0c9ee | no |
+| public/nodec/NodeC.js | 462fa20d4d624fdbd88cb8e26e8df2a7329c163fccc1b16e096cb613bcde2c37 | 462fa20d4d624fdbd88cb8e26e8df2a7329c163fccc1b16e096cb613bcde2c37 | 056f72c9acc4feb48881fd90e9434a9e061376dc598bf9bf2360a1acdee38e98 | 056f72c9acc4feb48881fd90e9434a9e061376dc598bf9bf2360a1acdee38e98 | no |
+| public/nodec/NodeC.wasm | d392e41e9979d38bfd96d5c4b9a9436200a39b096072a481d495a1b2d5dd757c | d392e41e9979d38bfd96d5c4b9a9436200a39b096072a481d495a1b2d5dd757c | 35898151266c2066fb52a0f2e073dd1d0e765dd01719b9fd8ff63f44c09071e1 | 35898151266c2066fb52a0f2e073dd1d0e765dd01719b9fd8ff63f44c09071e1 | no |
+| scripts/test-kuka-nodec.cjs | 7a0f0e5eadb3ffbe401e05627fd18d92eefaa56b77625afa7a3bb5601eeaf47f | 7a0f0e5eadb3ffbe401e05627fd18d92eefaa56b77625afa7a3bb5601eeaf47f | 834ef94f7f4bda3d1aa1c702452233a22e5cc9f83081ae3ddb38a14bb72b886c | 834ef94f7f4bda3d1aa1c702452233a22e5cc9f83081ae3ddb38a14bb72b886c | no |
+
+## 16324ce344657184d76931c3e2f0dd8107a84dcbfd62feba0d1dbbf27a7e30c2
+
+Message: Load real KUKA meshes on demand; remove empty providers and preserve unavailable collision semantics
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 967493faf3e12268c53d344c20558e2c3f3fa87a373f7ff990e4c2e7bcf0c9ee | 967493faf3e12268c53d344c20558e2c3f3fa87a373f7ff990e4c2e7bcf0c9ee | d2352e6ddf5f3bd84e3af227c0e5731ae1984071562b4cb299660ed5032590c3 | d2352e6ddf5f3bd84e3af227c0e5731ae1984071562b4cb299660ed5032590c3 | no |
+| public/nodec/NodeC.js | 056f72c9acc4feb48881fd90e9434a9e061376dc598bf9bf2360a1acdee38e98 | 056f72c9acc4feb48881fd90e9434a9e061376dc598bf9bf2360a1acdee38e98 | a955ff4dc926a35e39f77869cf18c050973dd4530446e58fc881239263646541 | a955ff4dc926a35e39f77869cf18c050973dd4530446e58fc881239263646541 | no |
+| public/nodec/NodeC.wasm | 35898151266c2066fb52a0f2e073dd1d0e765dd01719b9fd8ff63f44c09071e1 | 35898151266c2066fb52a0f2e073dd1d0e765dd01719b9fd8ff63f44c09071e1 | 16cd4ed74648d8e44eac55acb9c307ab4e467c999530af22ebe71ccdcf37494e | 16cd4ed74648d8e44eac55acb9c307ab4e467c999530af22ebe71ccdcf37494e | no |
+| public/nodec/NodeC.worker.js | d43c147637d11dfa29b90b085aba80f17d159af92699fc001322734f640dd9c7 | d43c147637d11dfa29b90b085aba80f17d159af92699fc001322734f640dd9c7 | 60fda60966fcdfd85d47eb15cf4a7b180593001122eacf547299acc5265f7f88 | 60fda60966fcdfd85d47eb15cf4a7b180593001122eacf547299acc5265f7f88 | no |
+| public/nodec/NodePackageExecution.js | 4f8873701cf3ffe2ae5365d9e76053f4680038fbb3b54976507d1e48d63f20dd | 4f8873701cf3ffe2ae5365d9e76053f4680038fbb3b54976507d1e48d63f20dd | 255c741b87c0beddb21c056745b95394a58d0095df55481fc8a87dd5145ec163 | 255c741b87c0beddb21c056745b95394a58d0095df55481fc8a87dd5145ec163 | no |
+| scripts/test-kuka-nodec.cjs | 834ef94f7f4bda3d1aa1c702452233a22e5cc9f83081ae3ddb38a14bb72b886c | 834ef94f7f4bda3d1aa1c702452233a22e5cc9f83081ae3ddb38a14bb72b886c | dca4a282a29b2638d5dd945f19d783a28d95378df768d1bbd40079caa3ddf0f0 | dca4a282a29b2638d5dd945f19d783a28d95378df768d1bbd40079caa3ddf0f0 | no |
+| scripts/test-node-packages-browser.cjs | a37395c8f4b9131f7cb84ac9857298652335b37292b3c82031db0afbfe1d7ff2 | a37395c8f4b9131f7cb84ac9857298652335b37292b3c82031db0afbfe1d7ff2 | d1a52bc1bda31510741bef0bfd05d39b51ea2d12604915b67a7aec7c01a705a0 | d1a52bc1bda31510741bef0bfd05d39b51ea2d12604915b67a7aec7c01a705a0 | no |
+
+## 6882bd032ecca1346bc4d23d9194b5f5c3a46f7197cb5a056dcb8b7df53be676
+
+Message: Record real KUKA resource integration validation and deployment boundary
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | d2352e6ddf5f3bd84e3af227c0e5731ae1984071562b4cb299660ed5032590c3 | d2352e6ddf5f3bd84e3af227c0e5731ae1984071562b4cb299660ed5032590c3 | aacedc10551417e67c27a939cd3df2f3689c4aaa80e6bf33f7fb82e0dcfe9de1 | aacedc10551417e67c27a939cd3df2f3689c4aaa80e6bf33f7fb82e0dcfe9de1 | no |
+
+## d27ae72ecea731414606d4a1c68ec44a2454cd2acf634a78dd23fedfab10ac24
+
+Message: Rebuild browser NodeC and node packages for native geometry NodeBase
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | a955ff4dc926a35e39f77869cf18c050973dd4530446e58fc881239263646541 | a955ff4dc926a35e39f77869cf18c050973dd4530446e58fc881239263646541 | ac6fb316921e5ba2a55308f9a0fdedcdb6923c4c30d85576456caaa38b9e5946 | ac6fb316921e5ba2a55308f9a0fdedcdb6923c4c30d85576456caaa38b9e5946 | no |
+| public/nodec/NodeC.wasm | 16cd4ed74648d8e44eac55acb9c307ab4e467c999530af22ebe71ccdcf37494e | 16cd4ed74648d8e44eac55acb9c307ab4e467c999530af22ebe71ccdcf37494e | 2684e4fed4670f5067d4bf02254950b03cb70859ea7d579d7f82f18b1a796b65 | 2684e4fed4670f5067d4bf02254950b03cb70859ea7d579d7f82f18b1a796b65 | no |
+
+## addb498eaf89021ccde063f38404a865c4311843ac271975a0260d0e3a779e10
+
+Message: Record native geometry NodeBase frontend rebuild and validation
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | aacedc10551417e67c27a939cd3df2f3689c4aaa80e6bf33f7fb82e0dcfe9de1 | aacedc10551417e67c27a939cd3df2f3689c4aaa80e6bf33f7fb82e0dcfe9de1 | f6bdd81bc8b9af53f618fbb9c13d457ef446c841918ca57564ed3f01b45becba | f6bdd81bc8b9af53f618fbb9c13d457ef446c841918ca57564ed3f01b45becba | no |
+
+## 4867e94aa8044190a423a96ceda2e1b94423b92495469ae052d1267f3488bdff
+
+Message: Record production runtime and release verification
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | f6bdd81bc8b9af53f618fbb9c13d457ef446c841918ca57564ed3f01b45becba | f6bdd81bc8b9af53f618fbb9c13d457ef446c841918ca57564ed3f01b45becba | 7cc79181d772a43a33e6b8c0c958885e4fb95cfad3fabe6f2f13fcb0684db608 | 7cc79181d772a43a33e6b8c0c958885e4fb95cfad3fabe6f2f13fcb0684db608 | no |
+
+## 8d354bacc1d6429b1190c55e46055aa4e5b5d88a0d09f00c2dc6c5a6c7572286
+
+Message: Coalesce continuous slider and pointer input into 30 ms latest-value batches
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 7cc79181d772a43a33e6b8c0c958885e4fb95cfad3fabe6f2f13fcb0684db608 | 7cc79181d772a43a33e6b8c0c958885e4fb95cfad3fabe6f2f13fcb0684db608 | 81a80de3fc521984de283e56f9efb97ebcc903a7df78f8fea61c3380b2565ea5 | 81a80de3fc521984de283e56f9efb97ebcc903a7df78f8fea61c3380b2565ea5 | no |
+| public/editor/src/Kernel/Document/GraphDocument.js | 12cb13b95258ba39b92447804721b755d6e68ec44d9243684b82ce1af9b2b9cc | 12cb13b95258ba39b92447804721b755d6e68ec44d9243684b82ce1af9b2b9cc | c599d2ddecba714ceb625a7266546d296241ac0eb2aea85dc483843e9c3c3159 | c599d2ddecba714ceb625a7266546d296241ac0eb2aea85dc483843e9c3c3159 | no |
+| public/editor/src/Kernel/Document/SolutionScheduler.js | 7d4edada7393015a22a70bc403ae7d025746170515e32fcfeeb0d03c7b40e0e0 | 7d4edada7393015a22a70bc403ae7d025746170515e32fcfeeb0d03c7b40e0e0 | 50363ecab30f1a7b7e65be78192f8b446e50f1f3acf49de79e90ebfc6324e542 | 50363ecab30f1a7b7e65be78192f8b446e50f1f3acf49de79e90ebfc6324e542 | no |
+| public/editor/src/PandaUI/GraphCanvas.js | e04fd5dcd83aca614cde64114030d36df37d9000e56ef0d24cfdb6bec83eb91e | e04fd5dcd83aca614cde64114030d36df37d9000e56ef0d24cfdb6bec83eb91e | b454d148042375a823393ccaeaccb078a8e66fac71208f6839a2249532ec47ce | b454d148042375a823393ccaeaccb078a8e66fac71208f6839a2249532ec47ce | no |
+| public/editor/src/PandaUI/WidgetControls.js | 62433c728591dab75469ff2729861ac727a7824b84eb7a352798b89d13229def | 62433c728591dab75469ff2729861ac727a7824b84eb7a352798b89d13229def | 9b146c3c7f439981ff1241bf1e578258f723201228cb97d0097de4424447532c | 9b146c3c7f439981ff1241bf1e578258f723201228cb97d0097de4424447532c | no |
+| scripts/test-editor-pandaui-runtime.js | 4db78a23b1c39045513a40c753cb2b4191c711986e9071c5d575898be4da4c23 | 4db78a23b1c39045513a40c753cb2b4191c711986e9071c5d575898be4da4c23 | d681cd425fb22890ed7b7f36416f73113f399d80350083d387e93f64ec4f765b | d681cd425fb22890ed7b7f36416f73113f399d80350083d387e93f64ec4f765b | no |
+| scripts/test-node-packages-browser.cjs | d1a52bc1bda31510741bef0bfd05d39b51ea2d12604915b67a7aec7c01a705a0 | d1a52bc1bda31510741bef0bfd05d39b51ea2d12604915b67a7aec7c01a705a0 | f92a0ac6721c289312d930dc78f6fd8ef826d603d1b98648475366d20fe86ccf | f92a0ac6721c289312d930dc78f6fd8ef826d603d1b98648475366d20fe86ccf | no |
+
+## 2009c9b0b1818ee96e062bbf32846f46d2cf7845b3198405a6c4477ea496d7d3
+
+Message: Match Core L calibrated transform scaling to managed reference
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 81a80de3fc521984de283e56f9efb97ebcc903a7df78f8fea61c3380b2565ea5 | 81a80de3fc521984de283e56f9efb97ebcc903a7df78f8fea61c3380b2565ea5 | 5d63ff15964aebace5381593450ad5fd5470ed76e7107cbc56571e815ce2f43a | 5d63ff15964aebace5381593450ad5fd5470ed76e7107cbc56571e815ce2f43a | no |
+| public/nodec/NodeC.js | ac6fb316921e5ba2a55308f9a0fdedcdb6923c4c30d85576456caaa38b9e5946 | ac6fb316921e5ba2a55308f9a0fdedcdb6923c4c30d85576456caaa38b9e5946 | da57b965b22837da910238997fae87f424808447b4c276628a7869e43e381990 | da57b965b22837da910238997fae87f424808447b4c276628a7869e43e381990 | no |
+| public/nodec/NodeC.wasm | 2684e4fed4670f5067d4bf02254950b03cb70859ea7d579d7f82f18b1a796b65 | 2684e4fed4670f5067d4bf02254950b03cb70859ea7d579d7f82f18b1a796b65 | 6caf8b757e82789a5272118119cdc9b5fa74ffcce0c66442c3464e930dd7870e | 6caf8b757e82789a5272118119cdc9b5fa74ffcce0c66442c3464e930dd7870e | no |
+
+## 81c37ecacbe660c2fc294acb0265d1985d1a8f313b471be59f54c9ae6622b408
+
+Message: Restore Core L geometry and color outputs; guard invalid robot preview transforms
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/ROBOT_RENDER_CACHE.md | 23552dbe86102b9dd9d0ccf4d8912282e8b80adce03bd1c52acc2e0199ec3bcd | 23552dbe86102b9dd9d0ccf4d8912282e8b80adce03bd1c52acc2e0199ec3bcd | f21c04c8524e5587906f655ee117aeebf0d56cdeb198b76934a3a098de800f3d | f21c04c8524e5587906f655ee117aeebf0d56cdeb198b76934a3a098de800f3d | no |
+| docs/WASM_NODE_PACKAGES.md | 5d63ff15964aebace5381593450ad5fd5470ed76e7107cbc56571e815ce2f43a | 5d63ff15964aebace5381593450ad5fd5470ed76e7107cbc56571e815ce2f43a | 9a0f897f4aaac3467dbcc08dee782d495efec1733c16037e063c7f972fa0ba80 | 9a0f897f4aaac3467dbcc08dee782d495efec1733c16037e063c7f972fa0ba80 | no |
+| public/editor/plugins/Kuka_Robot.js | c9321a436ad96e4cd4e490639b33467803c0a0b100d71e4bf6d0b9b9d2587b2c | c9321a436ad96e4cd4e490639b33467803c0a0b100d71e4bf6d0b9b9d2587b2c | 37c9224f967ed1603941d7210b06aa977cc59bd44b6220a607b630ba9ccfe0e8 | 37c9224f967ed1603941d7210b06aa977cc59bd44b6220a607b630ba9ccfe0e8 | no |
+| public/nodec/NodeC.js | da57b965b22837da910238997fae87f424808447b4c276628a7869e43e381990 | da57b965b22837da910238997fae87f424808447b4c276628a7869e43e381990 | d4eb7290a6e42a85f0a5cb55bf5fd961e2d03d71929f646f146e53a31623e197 | d4eb7290a6e42a85f0a5cb55bf5fd961e2d03d71929f646f146e53a31623e197 | no |
+| public/nodec/NodeC.wasm | 6caf8b757e82789a5272118119cdc9b5fa74ffcce0c66442c3464e930dd7870e | 6caf8b757e82789a5272118119cdc9b5fa74ffcce0c66442c3464e930dd7870e | 98605c1b0321fdcdc28cd5be4e1388ca77bc821d30ed8e61c64159455291845c | 98605c1b0321fdcdc28cd5be4e1388ca77bc821d30ed8e61c64159455291845c | no |
+| scripts/test-editor-pandaui-runtime.js | d681cd425fb22890ed7b7f36416f73113f399d80350083d387e93f64ec4f765b | d681cd425fb22890ed7b7f36416f73113f399d80350083d387e93f64ec4f765b | 876837869989228a15a9f0f5eb7a7f0b2e9c5a2a0b59cd9094c4e48b1943af93 | 876837869989228a15a9f0f5eb7a7f0b2e9c5a2a0b59cd9094c4e48b1943af93 | no |
+| scripts/test-kuka-nodec.cjs | dca4a282a29b2638d5dd945f19d783a28d95378df768d1bbd40079caa3ddf0f0 | dca4a282a29b2638d5dd945f19d783a28d95378df768d1bbd40079caa3ddf0f0 | 6306b9b28d381845f7cdf138adafb2dd2cdb73c337a0c1a7c23d2a44f30bb9b1 | 6306b9b28d381845f7cdf138adafb2dd2cdb73c337a0c1a7c23d2a44f30bb9b1 | no |
+| scripts/test-robot-render-cache.cjs | 341f07a567f19f133407141781eb518377fb1c5954185250ab5043f4d2102357 | 341f07a567f19f133407141781eb518377fb1c5954185250ab5043f4d2102357 | efb691779ab78495ec1717058ebeefc892609816a6e67eafa9aa4f3cd707f2d6 | efb691779ab78495ec1717058ebeefc892609816a6e67eafa9aa4f3cd707f2d6 | no |
+| src/plugins/KukaPreview.js | b19027859f9b3c4d97cc7e52eb0fbac35285fc4cbc480a6ddf95edf7cd5a96d7 | b19027859f9b3c4d97cc7e52eb0fbac35285fc4cbc480a6ddf95edf7cd5a96d7 | dcdfc91bcbe114aa09dbe5f54020262b8303827b91ca0cd68514fcfa905ec5b1 | dcdfc91bcbe114aa09dbe5f54020262b8303827b91ca0cd68514fcfa905ec5b1 | no |
+
+## b655f39bba51dd580c36ec49de4219acc6625e47ef32c8655d85a00e8d4848ef
+
+Message: Implement shared MinimalRender and Core L native display with colored component previews
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 9a0f897f4aaac3467dbcc08dee782d495efec1733c16037e063c7f972fa0ba80 | 9a0f897f4aaac3467dbcc08dee782d495efec1733c16037e063c7f972fa0ba80 | e15d1fbedc133b985f3fa2bcd8e24069cfc4f10483fe30f916f21eec47184ce2 | e15d1fbedc133b985f3fa2bcd8e24069cfc4f10483fe30f916f21eec47184ce2 | no |
+| public/editor/src/pandaui-plugins.js | 86603b34e682a0918642aaa1bd7c28e4c8dfbe311366cba68bc183440f4880ec | 86603b34e682a0918642aaa1bd7c28e4c8dfbe311366cba68bc183440f4880ec | cf8bf4ee9fa76aa9c1df77ba3dbb6d1cc39fc9cd8859f92643e78f60df09c395 | cf8bf4ee9fa76aa9c1df77ba3dbb6d1cc39fc9cd8859f92643e78f60df09c395 | no |
+| public/editor/src/pandaui-wasm-packages.js | fc053eac44ff40b7070a90b5c0df076a1e0d2e92128f1319238cf3b0d3681e67 | fc053eac44ff40b7070a90b5c0df076a1e0d2e92128f1319238cf3b0d3681e67 | b308fd59bd666bbd4cbe6a1a13c4c9dcc60cae52bb592ed977ef21ca0844263a | b308fd59bd666bbd4cbe6a1a13c4c9dcc60cae52bb592ed977ef21ca0844263a | no |
+| public/nodec/NodeC.js | d4eb7290a6e42a85f0a5cb55bf5fd961e2d03d71929f646f146e53a31623e197 | d4eb7290a6e42a85f0a5cb55bf5fd961e2d03d71929f646f146e53a31623e197 | 663c4c094472674fbba0bd7568de29e9c31976babc5e72c8e80191b29364040b | 663c4c094472674fbba0bd7568de29e9c31976babc5e72c8e80191b29364040b | no |
+| public/nodec/NodeC.wasm | 98605c1b0321fdcdc28cd5be4e1388ca77bc821d30ed8e61c64159455291845c | 98605c1b0321fdcdc28cd5be4e1388ca77bc821d30ed8e61c64159455291845c | 00f05e61dde574052a8889661a68933a800674fc6e32115d9304f45ec038df63 | 00f05e61dde574052a8889661a68933a800674fc6e32115d9304f45ec038df63 | no |
+| public/nodec/packages/kukanodec/KukaNodeC.wasm | 4ab9501757ef08db18cddfe5281d51c542426994c549a9b20613f066013080dd | 4ab9501757ef08db18cddfe5281d51c542426994c549a9b20613f066013080dd | 66f38fb8470c370396859be612e5374d845172577bc64e3e8818150aafb517fe | 66f38fb8470c370396859be612e5374d845172577bc64e3e8818150aafb517fe | no |
+| public/nodec/packages/kukanodec/manifest.json | b875c0d23ada5740955283278665593ff8b855a42b6e5a64074c5aff56ebdf61 | b875c0d23ada5740955283278665593ff8b855a42b6e5a64074c5aff56ebdf61 | 375d8ad63a98897f64f324b1eaf149b90f257c3ab975c6069bc16f6ba840fec3 | 375d8ad63a98897f64f324b1eaf149b90f257c3ab975c6069bc16f6ba840fec3 | no |
+| scripts/test-kuka-nodec.cjs | 6306b9b28d381845f7cdf138adafb2dd2cdb73c337a0c1a7c23d2a44f30bb9b1 | 6306b9b28d381845f7cdf138adafb2dd2cdb73c337a0c1a7c23d2a44f30bb9b1 | bd7fcc531cbebc242f8d8c372b9bf7ec2b697ff2dfbcaab0ae14640f20217ac7 | bd7fcc531cbebc242f8d8c372b9bf7ec2b697ff2dfbcaab0ae14640f20217ac7 | no |
+| scripts/test-node-packages-browser.cjs | f92a0ac6721c289312d930dc78f6fd8ef826d603d1b98648475366d20fe86ccf | f92a0ac6721c289312d930dc78f6fd8ef826d603d1b98648475366d20fe86ccf | ddfbe4a2ab8d57af23f5728e542f989b590b4e72b7288c0f475c84894fe0efd8 | ddfbe4a2ab8d57af23f5728e542f989b590b4e72b7288c0f475c84894fe0efd8 | no |
+
+## d9ba44ef453b666d33b8d65df291b7545ba23919782bec18f8fae6c8d5b6cd4e
+
+Message: Restore Core L NativeDisplay implementation and rebuild runtime
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | e15d1fbedc133b985f3fa2bcd8e24069cfc4f10483fe30f916f21eec47184ce2 | e15d1fbedc133b985f3fa2bcd8e24069cfc4f10483fe30f916f21eec47184ce2 | 9cec1d00cec38187ae8ccb4018d56dfb8b984de0aa497b6b4936906d780e1547 | 9cec1d00cec38187ae8ccb4018d56dfb8b984de0aa497b6b4936906d780e1547 | no |
+
+## 05a9d9005310dbc47b67c49f5a24288eb52f9c6a2853944675b6b2b2743a560c
+
+Message: Route KUKA nodes exclusively through KukaNodeC WASM
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/composables/useNodePlugins.js | 82ab88f7cd1042b65046e36c99dfbc3079e51cbcfd18d3c973a2fee076188612 | c02b3c010ee84199e56da520fd65f9cba6a9ae3295edd15b926f2968fe3edd5c | 76359a467a0f57569f111a0bfb4a9d204d7dbed6c25164c38a09cd08449928dd | 76359a467a0f57569f111a0bfb4a9d204d7dbed6c25164c38a09cd08449928dd | yes |
+
+## 78eac5ab0728b64c51e4c396b9d3ef60d8de3ad0125ca0a6e3972d592b142a1b
+
+Message: Remove cached KUKA backend nodes and migrate graphs to WASM
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/js/code.js | 8ba981b02ed72aefbe8fe3580888cb3b84a53d3e42ac2bcb556d6547c9a575a1 | 8ba981b02ed72aefbe8fe3580888cb3b84a53d3e42ac2bcb556d6547c9a575a1 | f232d641ade260f48ad4766120e240f556c858e76ad22d7c9fbe6a890e1f8b14 | f232d641ade260f48ad4766120e240f556c858e76ad22d7c9fbe6a890e1f8b14 | no |
+| public/editor/src/pandaui-plugins.js | cf8bf4ee9fa76aa9c1df77ba3dbb6d1cc39fc9cd8859f92643e78f60df09c395 | cf8bf4ee9fa76aa9c1df77ba3dbb6d1cc39fc9cd8859f92643e78f60df09c395 | e90d52ec17b06dfba1163983325f3d8671e955ad54a1b97eca617facbed58b80 | e90d52ec17b06dfba1163983325f3d8671e955ad54a1b97eca617facbed58b80 | no |
+
+## 10dee5728373144d31fada611f603012f01590ddc64a3d214ef2a0e4a60a5cad
+
+Message: Preserve explicit KUKA collision colors in robot preview
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/Kuka_Robot.js | 37c9224f967ed1603941d7210b06aa977cc59bd44b6220a607b630ba9ccfe0e8 | 37c9224f967ed1603941d7210b06aa977cc59bd44b6220a607b630ba9ccfe0e8 | d66dcfedc44c9e62e89c2c42ed62e4f1aaf54574d13953ffb51e74f8637547e5 | d66dcfedc44c9e62e89c2c42ed62e4f1aaf54574d13953ffb51e74f8637547e5 | no |
+
+## a8a33401a2590143fd6c6e1239f94d447faddc725e9c18513805ebdcce83beac
+
+Message: Keep native previews stable during slider updates
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/pandaui-plugins.js | e90d52ec17b06dfba1163983325f3d8671e955ad54a1b97eca617facbed58b80 | e90d52ec17b06dfba1163983325f3d8671e955ad54a1b97eca617facbed58b80 | 74555cfde6b0004e029bde07d6a09bac17f0434c95e2fd57f21db22192ac5489 | 74555cfde6b0004e029bde07d6a09bac17f0434c95e2fd57f21db22192ac5489 | no |
+| public/editor/src/pandaui-wasm-packages.js | b308fd59bd666bbd4cbe6a1a13c4c9dcc60cae52bb592ed977ef21ca0844263a | b308fd59bd666bbd4cbe6a1a13c4c9dcc60cae52bb592ed977ef21ca0844263a | 17c47499b5861032e2cdaba177ef8b3b1f36c60905ebbb3c321c8c0948d26a2a | 17c47499b5861032e2cdaba177ef8b3b1f36c60905ebbb3c321c8c0948d26a2a | no |
+| public/nodec/NodeC.wasm | 00f05e61dde574052a8889661a68933a800674fc6e32115d9304f45ec038df63 | 00f05e61dde574052a8889661a68933a800674fc6e32115d9304f45ec038df63 | 7dd4e8b6ab246738b6a94493c3fdfbdf6279844331cae89d23ceb96b8cf2229a | 7dd4e8b6ab246738b6a94493c3fdfbdf6279844331cae89d23ceb96b8cf2229a | no |
+
+## cc5a6964d32083d7deb0079d8a734097e7371948c70bf5d5023e06d0a372e94a
+
+Message: Align KUKA preview test with display-only polylines
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| scripts/test-kuka-nodec.cjs | bd7fcc531cbebc242f8d8c372b9bf7ec2b697ff2dfbcaab0ae14640f20217ac7 | bd7fcc531cbebc242f8d8c372b9bf7ec2b697ff2dfbcaab0ae14640f20217ac7 | f5d9d540efc1c7669102bd11846a229ec352b5433576953252d76195ab3621ba | f5d9d540efc1c7669102bd11846a229ec352b5433576953252d76195ab3621ba | no |
+
+## b0438003e63ac4373a9df1c1452dda681206fc9a1c3df146a4e98bb8b3ef8b67
+
+Message: Connect compiled Divide By Deviation through native.solve; replace Pending with explicit unavailable status; validate numerical and browser Worker/editor tests, KUKA and NodeC regressions; source frontend build passed. Native DLL link blocked by existing duplicate SubD symbol.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 9cec1d00cec38187ae8ccb4018d56dfb8b984de0aa497b6b4936906d780e1547 | 9cec1d00cec38187ae8ccb4018d56dfb8b984de0aa497b6b4936906d780e1547 | 30ce54340f310b489fc664eec549c450a696ed476156572bdbbef64cae62abd1 | 30ce54340f310b489fc664eec549c450a696ed476156572bdbbef64cae62abd1 | no |
+| public/editor/src/PandaUI/GraphCanvas.js | b454d148042375a823393ccaeaccb078a8e66fac71208f6839a2249532ec47ce | b454d148042375a823393ccaeaccb078a8e66fac71208f6839a2249532ec47ce | e670f11294ccb81c190b2e2e889345e0bcec14e1cd95bf0f8ba476c152ba899c | e670f11294ccb81c190b2e2e889345e0bcec14e1cd95bf0f8ba476c152ba899c | no |
+| public/editor/src/pandaui-wasm-packages.js | 17c47499b5861032e2cdaba177ef8b3b1f36c60905ebbb3c321c8c0948d26a2a | 17c47499b5861032e2cdaba177ef8b3b1f36c60905ebbb3c321c8c0948d26a2a | 9fb24ffff070b5ab1e2bc08a9d79946954c6eae9307b6867547ff79b710ac47f | 9fb24ffff070b5ab1e2bc08a9d79946954c6eae9307b6867547ff79b710ac47f | no |
+| public/nodec/NodeC.js | 663c4c094472674fbba0bd7568de29e9c31976babc5e72c8e80191b29364040b | 663c4c094472674fbba0bd7568de29e9c31976babc5e72c8e80191b29364040b | 98f2f5a8964b6e06bf480fb4dd70b0aec83e5bac6662b63cfa1ebf73e9aecd87 | 98f2f5a8964b6e06bf480fb4dd70b0aec83e5bac6662b63cfa1ebf73e9aecd87 | no |
+| public/nodec/NodeC.wasm | 7dd4e8b6ab246738b6a94493c3fdfbdf6279844331cae89d23ceb96b8cf2229a | 7dd4e8b6ab246738b6a94493c3fdfbdf6279844331cae89d23ceb96b8cf2229a | 2c19b27c32cd38bd8cd801e8b8a9a1deba4257fd5c3140a296d6dfcc2daa2a55 | 2c19b27c32cd38bd8cd801e8b8a9a1deba4257fd5c3140a296d6dfcc2daa2a55 | no |
+| public/nodec/NodePackage.worker.mjs | c7c02c8f272e44078220db05e9cf4b4069b8d0e6791870dd44e2956954ca8c3d | c7c02c8f272e44078220db05e9cf4b4069b8d0e6791870dd44e2956954ca8c3d | 9f65b92a9766836b6217049a087d67609526713a23af3aaf869d22296b44b489 | 9f65b92a9766836b6217049a087d67609526713a23af3aaf869d22296b44b489 | no |
+| public/nodec/NodePackageExecution.js | 255c741b87c0beddb21c056745b95394a58d0095df55481fc8a87dd5145ec163 | 255c741b87c0beddb21c056745b95394a58d0095df55481fc8a87dd5145ec163 | eb52af6e85d5afaa500035adf20edacd6c3ddff8b0d2f2bd81155c120e52db7b | eb52af6e85d5afaa500035adf20edacd6c3ddff8b0d2f2bd81155c120e52db7b | no |
+| public/nodec/NodePackageProtocol.mjs | 1b29838f65a6552fa97dea3200becab94374470eaabf1fd909e87fa1343460a6 | 1b29838f65a6552fa97dea3200becab94374470eaabf1fd909e87fa1343460a6 | 7f6e257d878b42d9b4e3a0634785dc632fa65be8bd1d461850afdbfd91ab0575 | 7f6e257d878b42d9b4e3a0634785dc632fa65be8bd1d461850afdbfd91ab0575 | no |
+| public/nodec/packages/kukanodec/KukaNodeC.wasm | 66f38fb8470c370396859be612e5374d845172577bc64e3e8818150aafb517fe | 66f38fb8470c370396859be612e5374d845172577bc64e3e8818150aafb517fe | e6a17ab9ef40c4f716932dea4805fc5f7d99ef564a26a9be22150049c66af11d | e6a17ab9ef40c4f716932dea4805fc5f7d99ef564a26a9be22150049c66af11d | no |
+| public/nodec/packages/kukanodec/manifest.json | 375d8ad63a98897f64f324b1eaf149b90f257c3ab975c6069bc16f6ba840fec3 | 375d8ad63a98897f64f324b1eaf149b90f257c3ab975c6069bc16f6ba840fec3 | 3572d3e902a31264f2f1497861560de45e766317c852002e9086345d8d635cb5 | 3572d3e902a31264f2f1497861560de45e766317c852002e9086345d8d635cb5 | no |
+| public/nodec/packages/nodecurvec/NodeCurveC.wasm | c39321cee497db8f8cfc4b2d338e61264bdcc763528c60ba4dc3dacc491ce94c | c39321cee497db8f8cfc4b2d338e61264bdcc763528c60ba4dc3dacc491ce94c | f1383a1805bddff021a1ee16e5728273d3bccd901dc2dbb768bcf2e5680b92c0 | f1383a1805bddff021a1ee16e5728273d3bccd901dc2dbb768bcf2e5680b92c0 | no |
+| public/nodec/packages/nodecurvec/manifest.json | 40989118cc8abf841bdf35ac9bb86b7751871128f1725ebe2e00a30ba18ffc8c | 40989118cc8abf841bdf35ac9bb86b7751871128f1725ebe2e00a30ba18ffc8c | 9d0fd684cb38c93258a4ea4ba736cd8e21601f0d6867c0366a88311511591fad | 9d0fd684cb38c93258a4ea4ba736cd8e21601f0d6867c0366a88311511591fad | no |
+| public/nodec/packages/nodemathc/NodeMathC.wasm | a1df0ac5acc86132ba00c02601068d69fc7f3466d83864790282a1b205d6ddab | a1df0ac5acc86132ba00c02601068d69fc7f3466d83864790282a1b205d6ddab | 51aebe3bd2ec0c7542c92ea61d781b224f150908e3f53096fcb41c9b5e52d680 | 51aebe3bd2ec0c7542c92ea61d781b224f150908e3f53096fcb41c9b5e52d680 | no |
+| public/nodec/packages/nodemathc/manifest.json | 23a84189c3b0823700d26e4cb67da343ab44ee9c3e39e1a5c67e9c989d9927ef | 23a84189c3b0823700d26e4cb67da343ab44ee9c3e39e1a5c67e9c989d9927ef | 3ec02c71a717cc5b6e2c252794fbcc41573ae7503ea289e815c4d2e347b8acec | 3ec02c71a717cc5b6e2c252794fbcc41573ae7503ea289e815c4d2e347b8acec | no |
+| public/nodec/packages/nodemeshc/NodeMeshC.wasm | 0ca911bb011ef5179b606d474d8ff49a4651ae111643fc98de209ec2dbf145ed | 0ca911bb011ef5179b606d474d8ff49a4651ae111643fc98de209ec2dbf145ed | 5f601ecbae045849fdf03c4689075186a56af95a5b940c5c19e8c2b64d9a3404 | 5f601ecbae045849fdf03c4689075186a56af95a5b940c5c19e8c2b64d9a3404 | no |
+| public/nodec/packages/nodemeshc/manifest.json | 8a3cc36fbc71bce8367f62473af38413472ee26ee7533ab990db22967426f248 | 8a3cc36fbc71bce8367f62473af38413472ee26ee7533ab990db22967426f248 | 42adb2f16cc223cae2dc575bf86521392f10415f4a48f75388ae2bf32da4f0d0 | 42adb2f16cc223cae2dc575bf86521392f10415f4a48f75388ae2bf32da4f0d0 | no |
+| public/nodec/packages/nodepointc/NodePointC.wasm | 3e757cacac0ba7b62ce83daec595371d1f07667d07ba8212c43314ef7a92ab8b | 3e757cacac0ba7b62ce83daec595371d1f07667d07ba8212c43314ef7a92ab8b | 07fb5e8aa39c1c3e33107bf2f03484183d8f29d829f9babbc85fee902a4ef9da | 07fb5e8aa39c1c3e33107bf2f03484183d8f29d829f9babbc85fee902a4ef9da | no |
+| public/nodec/packages/nodepointc/manifest.json | 3795dc3b3a5c715966aa1363c655b63426d68ae625db999f9e05252a73800580 | 3795dc3b3a5c715966aa1363c655b63426d68ae625db999f9e05252a73800580 | 3ca7fe2c44ff9f14844bd6e79422b9b7a0cc6e66a5986cb2a9fd270ecf5b6f18 | 3ca7fe2c44ff9f14844bd6e79422b9b7a0cc6e66a5986cb2a9fd270ecf5b6f18 | no |
+| public/nodec/packages/nodesurfacec/NodeSurfaceC.wasm | 3f345822b41d2c026d12a63c7c123c5b8d18e10baa28867ef3fe647c30cc4094 | 3f345822b41d2c026d12a63c7c123c5b8d18e10baa28867ef3fe647c30cc4094 | 41ab27cdad6fd1f88b12ce7f8728e07a255c77d53756df63c327ec32ca2bb3e7 | 41ab27cdad6fd1f88b12ce7f8728e07a255c77d53756df63c327ec32ca2bb3e7 | no |
+| public/nodec/packages/nodesurfacec/manifest.json | 2b571d5e4b17a9457637a6781549ea30e94ff2d4b37526366b860fc4c625ccd7 | 2b571d5e4b17a9457637a6781549ea30e94ff2d4b37526366b860fc4c625ccd7 | 07658a4abe34cd0fdd10cf98d979231de67947f6f5407602c9f692263929b378 | 07658a4abe34cd0fdd10cf98d979231de67947f6f5407602c9f692263929b378 | no |
+| public/nodec/packages/nodetrianglec/NodeTriangleC.wasm | e62df3d8e72faffe0132394cfa185ebe13ad7c1c581e1255c1c3c7e46c34d643 | e62df3d8e72faffe0132394cfa185ebe13ad7c1c581e1255c1c3c7e46c34d643 | 98623ce36e6ffbdffc5404330b17e15660373903ddfc08cfbb4fc489ae86295e | 98623ce36e6ffbdffc5404330b17e15660373903ddfc08cfbb4fc489ae86295e | no |
+| public/nodec/packages/nodetrianglec/manifest.json | 4c6c3fc9b875c510e92e068c9aa2b65361ce0ae4747b97ca48ff9108df9dcb78 | 4c6c3fc9b875c510e92e068c9aa2b65361ce0ae4747b97ca48ff9108df9dcb78 | d9b57cdd81376f19b9e5a7d1a295ac1f88dc46001a7990bb2c2237d7c1bba38a | d9b57cdd81376f19b9e5a7d1a295ac1f88dc46001a7990bb2c2237d7c1bba38a | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 1fcb7073ffa7dfc4333289c533df1ec29996c1c191a8ba56ed6f05eab6ec1b98 | 1fcb7073ffa7dfc4333289c533df1ec29996c1c191a8ba56ed6f05eab6ec1b98 | fc5cfc82993b901cd4398485188c07aa083dec8ea86d86c8a9502ed585ca70b3 | fc5cfc82993b901cd4398485188c07aa083dec8ea86d86c8a9502ed585ca70b3 | no |
+| public/nodec/packages/nodexformc/manifest.json | c1df244de6adb69a3bf783466bf12331db88926fd75755351916006f18d720d3 | c1df244de6adb69a3bf783466bf12331db88926fd75755351916006f18d720d3 | 07fb1f90edb7aa40312a9b6a19628e77e5235e1d6ccccee95aa2f4175b97f79c | 07fb1f90edb7aa40312a9b6a19628e77e5235e1d6ccccee95aa2f4175b97f79c | no |
+| scripts/test-node-packages-browser.cjs | ddfbe4a2ab8d57af23f5728e542f989b590b4e72b7288c0f475c84894fe0efd8 | ddfbe4a2ab8d57af23f5728e542f989b590b4e72b7288c0f475c84894fe0efd8 | 4719291200718b36dd24411774fdb96e4b9ef20312adaea861615823f2efc61f | 4719291200718b36dd24411774fdb96e4b9ef20312adaea861615823f2efc61f | no |
+| scripts/test-node-packages.cjs | 318da1d835aa33c091a4bd917dcd767ce22a6bbe124bfe137e9e2a81408d5a92 | 318da1d835aa33c091a4bd917dcd767ce22a6bbe124bfe137e9e2a81408d5a92 | d796a67d663c1391ce3061d804c92a642bf1773951de49109317b9522bff296d | d796a67d663c1391ce3061d804c92a642bf1773951de49109317b9522bff296d | no |
+
+## 3b31a7daa83dfd33ab7876af1e76f218734791e6d63e3fd159aa7c83deca6cd0
+
+Message: Record completed production builds and standalone release validation (478 files); verify port 9000 serves the rebuilt Divide By Deviation runtime.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 30ce54340f310b489fc664eec549c450a696ed476156572bdbbef64cae62abd1 | 30ce54340f310b489fc664eec549c450a696ed476156572bdbbef64cae62abd1 | 871b79f982db813365b314260c6a3c615107de1c7a8600c1d8168969a6f50d88 | 871b79f982db813365b314260c6a3c615107de1c7a8600c1d8168969a6f50d88 | no |
+
+## 3993363f042a54819b84ab4e985c70e20884cbd85ae7cceafd4650b03de5b486
+
+Message: Compile and load all 80 registered NodePointC solvers; fix typed/generic geometry inputs and grid outputs. Native, package numerical and browser Worker tests pass; source frontend build passes.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 871b79f982db813365b314260c6a3c615107de1c7a8600c1d8168969a6f50d88 | 871b79f982db813365b314260c6a3c615107de1c7a8600c1d8168969a6f50d88 | 7643721b02bbde00e9c1f7bae37e2dff6c52804b98b9365a15a7089b6e3e58e7 | 7643721b02bbde00e9c1f7bae37e2dff6c52804b98b9365a15a7089b6e3e58e7 | no |
+| public/editor/src/pandaui-wasm-packages.js | 9fb24ffff070b5ab1e2bc08a9d79946954c6eae9307b6867547ff79b710ac47f | 9fb24ffff070b5ab1e2bc08a9d79946954c6eae9307b6867547ff79b710ac47f | 5129fd27e85de09a02352178d527f218f08918b8b44250d92b57f09dd4a7da7f | 5129fd27e85de09a02352178d527f218f08918b8b44250d92b57f09dd4a7da7f | no |
+| public/nodec/NodeC.js | 98f2f5a8964b6e06bf480fb4dd70b0aec83e5bac6662b63cfa1ebf73e9aecd87 | 98f2f5a8964b6e06bf480fb4dd70b0aec83e5bac6662b63cfa1ebf73e9aecd87 | 38978be9371f29360105035d40a1fb41410583b505ecb9de38450bb626c14238 | 38978be9371f29360105035d40a1fb41410583b505ecb9de38450bb626c14238 | no |
+| public/nodec/NodeC.wasm | 2c19b27c32cd38bd8cd801e8b8a9a1deba4257fd5c3140a296d6dfcc2daa2a55 | 2c19b27c32cd38bd8cd801e8b8a9a1deba4257fd5c3140a296d6dfcc2daa2a55 | d985332e5d65d9c0b211f49c1bf2bce86b8f241e3119e8b1f67f66bebb9288ac | d985332e5d65d9c0b211f49c1bf2bce86b8f241e3119e8b1f67f66bebb9288ac | no |
+| public/nodec/NodePackageExecution.js | eb52af6e85d5afaa500035adf20edacd6c3ddff8b0d2f2bd81155c120e52db7b | eb52af6e85d5afaa500035adf20edacd6c3ddff8b0d2f2bd81155c120e52db7b | 558699e2a81bb0caab2d769889f9e9b943c42b289c123878689f96464abc4769 | 558699e2a81bb0caab2d769889f9e9b943c42b289c123878689f96464abc4769 | no |
+| public/nodec/NodePackageProtocol.mjs | 7f6e257d878b42d9b4e3a0634785dc632fa65be8bd1d461850afdbfd91ab0575 | 7f6e257d878b42d9b4e3a0634785dc632fa65be8bd1d461850afdbfd91ab0575 | c08e4252ca296eae227e26be5d4d8d7fe1b86114aa0c223f33b948b6f5580111 | c08e4252ca296eae227e26be5d4d8d7fe1b86114aa0c223f33b948b6f5580111 | no |
+| public/nodec/packages/nodepointc/NodePointC.wasm | 07fb5e8aa39c1c3e33107bf2f03484183d8f29d829f9babbc85fee902a4ef9da | 07fb5e8aa39c1c3e33107bf2f03484183d8f29d829f9babbc85fee902a4ef9da | ae06af4d7eaf0dbecd0406400a9d34159d7ccbe159f2ef7d84a734f965b08ed6 | ae06af4d7eaf0dbecd0406400a9d34159d7ccbe159f2ef7d84a734f965b08ed6 | no |
+| public/nodec/packages/nodepointc/manifest.json | 3ca7fe2c44ff9f14844bd6e79422b9b7a0cc6e66a5986cb2a9fd270ecf5b6f18 | 3ca7fe2c44ff9f14844bd6e79422b9b7a0cc6e66a5986cb2a9fd270ecf5b6f18 | 1f181a3b02dbcfe5e0a4374f7d44a30db2d0ef1f89298512c842ed5f447b3ef0 | 1f181a3b02dbcfe5e0a4374f7d44a30db2d0ef1f89298512c842ed5f447b3ef0 | no |
+| scripts/test-node-packages-browser.cjs | 4719291200718b36dd24411774fdb96e4b9ef20312adaea861615823f2efc61f | 4719291200718b36dd24411774fdb96e4b9ef20312adaea861615823f2efc61f | df112a2f64c78815357360bdd864fe58a152420dddba0113bbf18595243c0281 | df112a2f64c78815357360bdd864fe58a152420dddba0113bbf18595243c0281 | no |
+| scripts/test-node-packages.cjs | d796a67d663c1391ce3061d804c92a642bf1773951de49109317b9522bff296d | d796a67d663c1391ce3061d804c92a642bf1773951de49109317b9522bff296d | 043bbb9262d0cea14b9f8cd585de3052752937adfd7de77f8a7adf946068e46d | 043bbb9262d0cea14b9f8cd585de3052752937adfd7de77f8a7adf946068e46d | no |
+
+## 2cdf132646c661eeb08a69c242aedb5f0c3c6e44bd35aea9fd783c5d96dae989
+
+Message: Record completed NodePointC validation, both frontend builds, release check and verified 9000 runtime hashes
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 7643721b02bbde00e9c1f7bae37e2dff6c52804b98b9365a15a7089b6e3e58e7 | 7643721b02bbde00e9c1f7bae37e2dff6c52804b98b9365a15a7089b6e3e58e7 | 4bdd05e58768c4cc83a032dd8c9072f9a89d3bfe331d724da9496a1043b1096b | 4bdd05e58768c4cc83a032dd8c9072f9a89d3bfe331d724da9496a1043b1096b | no |
+
+## 06995f2f74b1a516fb8ddd49ca901a67172503b0374d272d864559dc13784fe4
+
+Message: Rebuild eight WASM node packages with 662 compiled solvers; native DLL/WASM, package numerics, real Worker/editor and main 9000 Move validation passed; retain explicit Loft dependency limitation
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/FRONTEND_SYNC.md | 21c23856fd4b92d9171fb0f4882b2f89dfaeb0fc090e5eafb6bedafc623683de | 21c23856fd4b92d9171fb0f4882b2f89dfaeb0fc090e5eafb6bedafc623683de | dfb16f94a01da480851d28d935f3ee6d90e2495b8ab5f53dfcd2bc7cfcd61e1c | dfb16f94a01da480851d28d935f3ee6d90e2495b8ab5f53dfcd2bc7cfcd61e1c | no |
+| docs/WASM_NODE_PACKAGES.md | 4bdd05e58768c4cc83a032dd8c9072f9a89d3bfe331d724da9496a1043b1096b | 4bdd05e58768c4cc83a032dd8c9072f9a89d3bfe331d724da9496a1043b1096b | 0ac0a1ac080fc83fe7056a24cedcde62f1f48152b0e1f6fd903ad0a8c85f8b48 | 0ac0a1ac080fc83fe7056a24cedcde62f1f48152b0e1f6fd903ad0a8c85f8b48 | no |
+| public/nodec/NodeC.js | 38978be9371f29360105035d40a1fb41410583b505ecb9de38450bb626c14238 | 38978be9371f29360105035d40a1fb41410583b505ecb9de38450bb626c14238 | c96da107ab372593611aba20b02c81c57b2c7549312f74bbcbb06789e5ae3b86 | c96da107ab372593611aba20b02c81c57b2c7549312f74bbcbb06789e5ae3b86 | no |
+| public/nodec/NodeC.wasm | d985332e5d65d9c0b211f49c1bf2bce86b8f241e3119e8b1f67f66bebb9288ac | d985332e5d65d9c0b211f49c1bf2bce86b8f241e3119e8b1f67f66bebb9288ac | cb35e6f137574c22e5678579f077632f60c2c60547dcd456392bf96d6397e963 | cb35e6f137574c22e5678579f077632f60c2c60547dcd456392bf96d6397e963 | no |
+| public/nodec/NodePackageProtocol.mjs | c08e4252ca296eae227e26be5d4d8d7fe1b86114aa0c223f33b948b6f5580111 | c08e4252ca296eae227e26be5d4d8d7fe1b86114aa0c223f33b948b6f5580111 | 4b34ad90996c314a03ef1116ebeb4e958c6d0a5699b498ea702f5d23ac32f683 | 4b34ad90996c314a03ef1116ebeb4e958c6d0a5699b498ea702f5d23ac32f683 | no |
+| public/nodec/packages/NOTICE.txt | 20890620265bdbc531704107ee654e0bdf64ca694047e9bb0efb49931cb67a68 | 20890620265bdbc531704107ee654e0bdf64ca694047e9bb0efb49931cb67a68 | 54814053a7aa0f750013e15a35e63a5b54c380552e75dce9bd126288d4d9d362 | 54814053a7aa0f750013e15a35e63a5b54c380552e75dce9bd126288d4d9d362 | no |
+| public/nodec/packages/nodecurvec/NodeCurveC.wasm | f1383a1805bddff021a1ee16e5728273d3bccd901dc2dbb768bcf2e5680b92c0 | f1383a1805bddff021a1ee16e5728273d3bccd901dc2dbb768bcf2e5680b92c0 | 7783cae5f4c9a3b74329ae1ebf298553b5bd33f54ad0b509b346d1ff1178fd0e | 7783cae5f4c9a3b74329ae1ebf298553b5bd33f54ad0b509b346d1ff1178fd0e | no |
+| public/nodec/packages/nodecurvec/manifest.json | 9d0fd684cb38c93258a4ea4ba736cd8e21601f0d6867c0366a88311511591fad | 9d0fd684cb38c93258a4ea4ba736cd8e21601f0d6867c0366a88311511591fad | 124e5a78e8a3e5ceb6e123a275ee6a87b5263149ef5006c78225c3a9b14c9c4f | 124e5a78e8a3e5ceb6e123a275ee6a87b5263149ef5006c78225c3a9b14c9c4f | no |
+| public/nodec/packages/nodemathc/NodeMathC.wasm | 51aebe3bd2ec0c7542c92ea61d781b224f150908e3f53096fcb41c9b5e52d680 | 51aebe3bd2ec0c7542c92ea61d781b224f150908e3f53096fcb41c9b5e52d680 | d15b330dc6a0c7d386b2beae7b0ffb5ffc5ed85f109bd49a75a3c9e971edea9c | d15b330dc6a0c7d386b2beae7b0ffb5ffc5ed85f109bd49a75a3c9e971edea9c | no |
+| public/nodec/packages/nodemathc/manifest.json | 3ec02c71a717cc5b6e2c252794fbcc41573ae7503ea289e815c4d2e347b8acec | 3ec02c71a717cc5b6e2c252794fbcc41573ae7503ea289e815c4d2e347b8acec | 0024c826344df141c4cefb76a11a0b7b5ae0caf8c5e4f8817a2562e2965a01db | 0024c826344df141c4cefb76a11a0b7b5ae0caf8c5e4f8817a2562e2965a01db | no |
+| public/nodec/packages/nodemeshc/NodeMeshC.wasm | 5f601ecbae045849fdf03c4689075186a56af95a5b940c5c19e8c2b64d9a3404 | 5f601ecbae045849fdf03c4689075186a56af95a5b940c5c19e8c2b64d9a3404 | 5a38838a98dc3e30eccf94710b5a504172dc9dacbd0f4d8d60ba0483d374fe2c | 5a38838a98dc3e30eccf94710b5a504172dc9dacbd0f4d8d60ba0483d374fe2c | no |
+| public/nodec/packages/nodemeshc/manifest.json | 42adb2f16cc223cae2dc575bf86521392f10415f4a48f75388ae2bf32da4f0d0 | 42adb2f16cc223cae2dc575bf86521392f10415f4a48f75388ae2bf32da4f0d0 | e3ed16669403a08243cfa0d53b4a8f6f3c9608c862a370f102b7a2aa9be87172 | e3ed16669403a08243cfa0d53b4a8f6f3c9608c862a370f102b7a2aa9be87172 | no |
+| public/nodec/packages/nodesurfacec/NodeSurfaceC.wasm | 41ab27cdad6fd1f88b12ce7f8728e07a255c77d53756df63c327ec32ca2bb3e7 | 41ab27cdad6fd1f88b12ce7f8728e07a255c77d53756df63c327ec32ca2bb3e7 | f8db602e4a35de5c46597b0c35920720eac8b69450168d64879b28dd269159fd | f8db602e4a35de5c46597b0c35920720eac8b69450168d64879b28dd269159fd | no |
+| public/nodec/packages/nodesurfacec/manifest.json | 07658a4abe34cd0fdd10cf98d979231de67947f6f5407602c9f692263929b378 | 07658a4abe34cd0fdd10cf98d979231de67947f6f5407602c9f692263929b378 | 578892be90a26534115733e95fd3b09cdebf7b62611127d1349393d7a4e40b5d | 578892be90a26534115733e95fd3b09cdebf7b62611127d1349393d7a4e40b5d | no |
+| public/nodec/packages/nodetrianglec/NodeTriangleC.wasm | 98623ce36e6ffbdffc5404330b17e15660373903ddfc08cfbb4fc489ae86295e | 98623ce36e6ffbdffc5404330b17e15660373903ddfc08cfbb4fc489ae86295e | f1766235d4b6d3ad64621095f686305112048299d1beb0824acd61274b971681 | f1766235d4b6d3ad64621095f686305112048299d1beb0824acd61274b971681 | no |
+| public/nodec/packages/nodetrianglec/manifest.json | d9b57cdd81376f19b9e5a7d1a295ac1f88dc46001a7990bb2c2237d7c1bba38a | d9b57cdd81376f19b9e5a7d1a295ac1f88dc46001a7990bb2c2237d7c1bba38a | 5b2a805f0904693bca56645ec5c5a9102ebf30632b07cf8ab138a71a2717fc61 | 5b2a805f0904693bca56645ec5c5a9102ebf30632b07cf8ab138a71a2717fc61 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | fc5cfc82993b901cd4398485188c07aa083dec8ea86d86c8a9502ed585ca70b3 | fc5cfc82993b901cd4398485188c07aa083dec8ea86d86c8a9502ed585ca70b3 | f384617265d1fb31bfbeada5156b71f4ea2d462e51242dc4ff1b400e8f24c7c7 | f384617265d1fb31bfbeada5156b71f4ea2d462e51242dc4ff1b400e8f24c7c7 | no |
+| public/nodec/packages/nodexformc/manifest.json | 07fb1f90edb7aa40312a9b6a19628e77e5235e1d6ccccee95aa2f4175b97f79c | 07fb1f90edb7aa40312a9b6a19628e77e5235e1d6ccccee95aa2f4175b97f79c | 6b2fdc193d64bf6d6eb5e3fb458a1e6928cc7a8944af3109e96b79ce61172cf2 | 6b2fdc193d64bf6d6eb5e3fb458a1e6928cc7a8944af3109e96b79ce61172cf2 | no |
+| scripts/sync-frontend-export.cjs | 101168361b46be96c8eb1a70e6623732d2fe8264c9a2653eaee6df3e3878fc60 | 101168361b46be96c8eb1a70e6623732d2fe8264c9a2653eaee6df3e3878fc60 | 45628ec8ce61d03568fa90f5f47ebdae122323bc4752d5443635b777b4180922 | 45628ec8ce61d03568fa90f5f47ebdae122323bc4752d5443635b777b4180922 | no |
+| scripts/test-native-node-solvers.cjs | absent | absent | 0376efdbee98f8a4bba40b9bbf6284a71671e43858b41f199b6cab5612beadad | 0376efdbee98f8a4bba40b9bbf6284a71671e43858b41f199b6cab5612beadad | no |
+| scripts/test-node-packages-browser.cjs | df112a2f64c78815357360bdd864fe58a152420dddba0113bbf18595243c0281 | df112a2f64c78815357360bdd864fe58a152420dddba0113bbf18595243c0281 | 825db05647d9190ebf812c063c2125bc310ae9e41ef76ca710cd4ed22861541f | 825db05647d9190ebf812c063c2125bc310ae9e41ef76ca710cd4ed22861541f | no |
+| scripts/test-node-packages.cjs | 043bbb9262d0cea14b9f8cd585de3052752937adfd7de77f8a7adf946068e46d | 043bbb9262d0cea14b9f8cd585de3052752937adfd7de77f8a7adf946068e46d | f8c05c251c269cc28dd442d010b990c78dd11de467e7a5be1d9ae607b2a24ed3 | f8c05c251c269cc28dd442d010b990c78dd11de467e7a5be1d9ae607b2a24ed3 | no |
+
+## 3b357c7f8574000257c86e93c4857592eb75558d8b6829fb827f2caf1a84f109
+
+Message: Record successful native/WASM and both frontend builds, numerical/Worker regressions and standalone release validation
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 0ac0a1ac080fc83fe7056a24cedcde62f1f48152b0e1f6fd903ad0a8c85f8b48 | 0ac0a1ac080fc83fe7056a24cedcde62f1f48152b0e1f6fd903ad0a8c85f8b48 | fc30d2a460595a9b3ed86949f8a16f8ec7e2745900ca8ae7ef8e8a0706d9f87f | fc30d2a460595a9b3ed86949f8a16f8ec7e2745900ca8ae7ef8e8a0706d9f87f | no |
+
+## f8fc0073efd8fb4866f3ec8a449757ea210b66ecac679781beb854efbb7b56b1
+
+Message: Stop offline restoration of backend definitions and remove stale menu/search/execution registrations; startup, actual empty backend catalog and browser tests pass
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | fc30d2a460595a9b3ed86949f8a16f8ec7e2745900ca8ae7ef8e8a0706d9f87f | fc30d2a460595a9b3ed86949f8a16f8ec7e2745900ca8ae7ef8e8a0706d9f87f | b2efa5f1377c4e240df7f7fc7bfec9f82233cf1cc32d89fc6a1ab4cebda2651d | b2efa5f1377c4e240df7f7fc7bfec9f82233cf1cc32d89fc6a1ab4cebda2651d | no |
+| public/editor/src/pandaui-plugins.js | 74555cfde6b0004e029bde07d6a09bac17f0434c95e2fd57f21db22192ac5489 | 74555cfde6b0004e029bde07d6a09bac17f0434c95e2fd57f21db22192ac5489 | 093b9bd61e2f30bd56ab175d2ad8d5078e2b17b815dc942ebea9fd4d5dbd8719 | 093b9bd61e2f30bd56ab175d2ad8d5078e2b17b815dc942ebea9fd4d5dbd8719 | no |
+| scripts/test-node-packages-browser.cjs | 825db05647d9190ebf812c063c2125bc310ae9e41ef76ca710cd4ed22861541f | 825db05647d9190ebf812c063c2125bc310ae9e41ef76ca710cd4ed22861541f | f25fbc92284afdd5a1c1c839c0cea1292a231e3c75309ddb58752a68f365fb07 | f25fbc92284afdd5a1c1c839c0cea1292a231e3c75309ddb58752a68f365fb07 | no |
+| src/composables/useNodePlugins.js | 76359a467a0f57569f111a0bfb4a9d204d7dbed6c25164c38a09cd08449928dd | 76359a467a0f57569f111a0bfb4a9d204d7dbed6c25164c38a09cd08449928dd | aa651fb2da74f67f01d1653f63ae9fd22aeb3f5251498bd8d854fa52386c48c8 | aa651fb2da74f67f01d1653f63ae9fd22aeb3f5251498bd8d854fa52386c48c8 | yes |
+
+## 389abfe1e91925723b8d9b0130e02573213db3a526a0ab3a04b464455346c381
+
+Message: Add Grasshopper-style parameter types, casting, port glyphs, stored input values and parameter nodes
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/parameter-types.md | absent | absent | 5c33347ac747d23c7d6c9e1374f9cc9eba00382ced756deebd89333ac2233301 | 5c33347ac747d23c7d6c9e1374f9cc9eba00382ced756deebd89333ac2233301 | no |
+| public/editor/css/pandaui-node-editor.css | e8199cdc11b5dd281b18da2519dcd841b62c7db106d98515553eefaf3933d2cc | e8199cdc11b5dd281b18da2519dcd841b62c7db106d98515553eefaf3933d2cc | 4e6ec7a929b4f91a8887c6bd373515daecfbcdabd1ed7860b118a5c084f09c8d | 4e6ec7a929b4f91a8887c6bd373515daecfbcdabd1ed7860b118a5c084f09c8d | no |
+| public/editor/src/Kernel/Parameters/Param.js | bec47490f9c92bd9025127803e69d4b9e1c4f1a6b0e5b564075c71d17df543d3 | bec47490f9c92bd9025127803e69d4b9e1c4f1a6b0e5b564075c71d17df543d3 | 29a40ecafdbe0001db9950a7887c514eb78324adb632fcd2f74b90f20ce7384e | 29a40ecafdbe0001db9950a7887c514eb78324adb632fcd2f74b90f20ce7384e | no |
+| public/editor/src/Kernel/Parameters/ParamCast.js | absent | absent | 60fb3061de842a0c0efb6b0d45468346e2cba1ff6be9ff4312cb00a04dd6158a | 60fb3061de842a0c0efb6b0d45468346e2cba1ff6be9ff4312cb00a04dd6158a | no |
+| public/editor/src/PandaUI/GraphCanvas.js | e670f11294ccb81c190b2e2e889345e0bcec14e1cd95bf0f8ba476c152ba899c | e670f11294ccb81c190b2e2e889345e0bcec14e1cd95bf0f8ba476c152ba899c | 06ed9560fc8223be7d6369d2fbd25e7f4cdbec8a474acac8e2972f83168bf316 | 06ed9560fc8223be7d6369d2fbd25e7f4cdbec8a474acac8e2972f83168bf316 | no |
+| public/editor/src/PandaUI/NodeAppearance.js | ef6a139ff1cf8c42b4cd877cb86614e9760363b459bd4b1fc579d03ee5bd1bc7 | ef6a139ff1cf8c42b4cd877cb86614e9760363b459bd4b1fc579d03ee5bd1bc7 | 31aadee8e6ca6e6a3b1d6f3023630e4500f9ae7881b8036ec008c52df05039a5 | 31aadee8e6ca6e6a3b1d6f3023630e4500f9ae7881b8036ec008c52df05039a5 | no |
+| public/editor/src/PandaUI/NodeTooltip.js | ed9c22f4ef0f59d22f497d3def3deaa42dc6fc4aa79351068a0003db59cc74e1 | ed9c22f4ef0f59d22f497d3def3deaa42dc6fc4aa79351068a0003db59cc74e1 | 7127a8e3cc1aec04aab46df2d0f584add4dd78ed2cafc1ee1dc36ea1d2fb773c | 7127a8e3cc1aec04aab46df2d0f584add4dd78ed2cafc1ee1dc36ea1d2fb773c | no |
+| public/editor/src/PandaUI/Nodes/ParamNodes.js | absent | absent | 2d7de127f42a12a11796d6aedcfd43aeae4f90e779d0cfa3401eb2cbf57389f5 | 2d7de127f42a12a11796d6aedcfd43aeae4f90e779d0cfa3401eb2cbf57389f5 | no |
+| public/editor/src/PandaUI/ParamDataDialog.js | absent | absent | d818db8bb5a418d6b36643d525ff29ed16cba8bea06003e449d6b4c3e053023f | d818db8bb5a418d6b36643d525ff29ed16cba8bea06003e449d6b4c3e053023f | no |
+| public/editor/src/PandaUI/ParamIcons.js | absent | absent | e5a8367b6f45da29d4309addad6fdc4a2e93209b83445c8aa4edca75b9c98f69 | e5a8367b6f45da29d4309addad6fdc4a2e93209b83445c8aa4edca75b9c98f69 | no |
+| public/editor/src/PandaUI/Runtime.js | 0bc726db63ee6fd57c62445f70bb254c699b08216c770e7a5f1d9654b3966990 | 0bc726db63ee6fd57c62445f70bb254c699b08216c770e7a5f1d9654b3966990 | cd63c2ceaac6fc37a722eeda664bc8fae191e0cdb9fdfa164862573c9d2596cd | cd63c2ceaac6fc37a722eeda664bc8fae191e0cdb9fdfa164862573c9d2596cd | no |
+| scripts/editor-test-kernel.js | 6b37de62e6b14333785add5ccdbd98b052c40a300152cf29a3fd941863cd8bce | 6b37de62e6b14333785add5ccdbd98b052c40a300152cf29a3fd941863cd8bce | b276f329a97df3781977826edabe69ca545715bccaa7d3875daea85818c3888c | b276f329a97df3781977826edabe69ca545715bccaa7d3875daea85818c3888c | no |
+| scripts/test-param-cast.js | absent | absent | 474ccce88d78078d9637b7dedcf36da1c9210d72b26825fc0b26b026088924cd | 474ccce88d78078d9637b7dedcf36da1c9210d72b26825fc0b26b026088924cd | no |
+
+## 5336329cf17ac15aa07f00797a99245d25a5cd9ee88cff0629ebf7fed63d1ade
+
+Message: Add Grasshopper-style data-tree access, flatten/graft/simplify and parameter glyph coverage
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/parameter-types.md | 5c33347ac747d23c7d6c9e1374f9cc9eba00382ced756deebd89333ac2233301 | 5c33347ac747d23c7d6c9e1374f9cc9eba00382ced756deebd89333ac2233301 | d16136350fc90ce12bf33eeece58c25047c13008758d4e040e2d293dde4f699b | d16136350fc90ce12bf33eeece58c25047c13008758d4e040e2d293dde4f699b | no |
+| public/editor/src/Kernel/Parameters/Param.js | 29a40ecafdbe0001db9950a7887c514eb78324adb632fcd2f74b90f20ce7384e | 29a40ecafdbe0001db9950a7887c514eb78324adb632fcd2f74b90f20ce7384e | 887274b6868462c3dd77587408a2ae83abe0c60e65a38614c831616596262a32 | 887274b6868462c3dd77587408a2ae83abe0c60e65a38614c831616596262a32 | no |
+| public/editor/src/Kernel/Parameters/ParamTree.js | absent | absent | 7b346bfab619c0e7630d88c7aa062b58e750bea5b24299e0507a4fb1286ad1a8 | 7b346bfab619c0e7630d88c7aa062b58e750bea5b24299e0507a4fb1286ad1a8 | no |
+| public/editor/src/PandaUI/GraphCanvas.js | 06ed9560fc8223be7d6369d2fbd25e7f4cdbec8a474acac8e2972f83168bf316 | 06ed9560fc8223be7d6369d2fbd25e7f4cdbec8a474acac8e2972f83168bf316 | c213912f870c95cebf576b4cf0cff809bbc9b38e9e477f4f5be4b5b6cedac25f | c213912f870c95cebf576b4cf0cff809bbc9b38e9e477f4f5be4b5b6cedac25f | no |
+| public/editor/src/PandaUI/Runtime.js | cd63c2ceaac6fc37a722eeda664bc8fae191e0cdb9fdfa164862573c9d2596cd | cd63c2ceaac6fc37a722eeda664bc8fae191e0cdb9fdfa164862573c9d2596cd | 2d2f51d38d9361d1e9b389c8f87142a8a53a5a49e9d1b4adb0753636427a1e32 | 2d2f51d38d9361d1e9b389c8f87142a8a53a5a49e9d1b4adb0753636427a1e32 | no |
+| scripts/editor-test-kernel.js | b276f329a97df3781977826edabe69ca545715bccaa7d3875daea85818c3888c | b276f329a97df3781977826edabe69ca545715bccaa7d3875daea85818c3888c | 41393b75ea82f05bda985036e7755299862c62cbe829c0a909372d7819d27040 | 41393b75ea82f05bda985036e7755299862c62cbe829c0a909372d7819d27040 | no |
+| scripts/test-param-cast.js | 474ccce88d78078d9637b7dedcf36da1c9210d72b26825fc0b26b026088924cd | 474ccce88d78078d9637b7dedcf36da1c9210d72b26825fc0b26b026088924cd | ccc13e580103f4f586ffd605dcf134ae0ed3832d7d8970a23d0d875c1ba3c021 | ccc13e580103f4f586ffd605dcf134ae0ed3832d7d8970a23d0d875c1ba3c021 | no |
+
+## 06e505c488c6751f81a78c3529841a996dad7fafdbeb79c799351a7203753d05
+
+Message: Decode NodeC geometry packets for node display so surfaces are real meshes instead of a hardcoded square
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| scripts/test-rhino-geometry-converter.cjs | absent | absent | 587f36d9faa05d561f26c5afc63bb6520dfef7ba3ebdcb4198b190c3655c383e | 587f36d9faa05d561f26c5afc63bb6520dfef7ba3ebdcb4198b190c3655c383e | no |
+| src/PandaUIApp.js | a867334e4be4dd842b2dfbfbac3d972a0113c00df3bc9eabfe998070b106677f | a867334e4be4dd842b2dfbfbac3d972a0113c00df3bc9eabfe998070b106677f | 76c3dc277f02f8ff59f6d0dc9b507def6672d5facac8897b2d42439dd0471e1d | 76c3dc277f02f8ff59f6d0dc9b507def6672d5facac8897b2d42439dd0471e1d | no |
+| src/RhinoGeometryConverter.js | 197e60665ccf5e9ea95bb534277cf89a6f2726dbf41b4d1b69aec2029e06c0d3 | 197e60665ccf5e9ea95bb534277cf89a6f2726dbf41b4d1b69aec2029e06c0d3 | 0fb885e2ba6e23c9f38c3c3f6db9a4d888dedc21fc2291382bc651bb49294946 | 0fb885e2ba6e23c9f38c3c3f6db9a4d888dedc21fc2291382bc651bb49294946 | no |
+
+## 97ff0196701617f59ea9e5e73bba832d8dae26a9b4442f41e634266a51d9193f
+
+Message: Draw node geometry previews like imported Breps: coarse shaded surface plus structural wires, no triangulation edges
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/parameter-types.md | d16136350fc90ce12bf33eeece58c25047c13008758d4e040e2d293dde4f699b | d16136350fc90ce12bf33eeece58c25047c13008758d4e040e2d293dde4f699b | 21e1d96b82c3cd1652566084537f58ca8fcd92053510b6d39bdfb33bc0d6ceeb | 21e1d96b82c3cd1652566084537f58ca8fcd92053510b6d39bdfb33bc0d6ceeb | no |
+| scripts/test-rhino-geometry-converter.cjs | 587f36d9faa05d561f26c5afc63bb6520dfef7ba3ebdcb4198b190c3655c383e | 587f36d9faa05d561f26c5afc63bb6520dfef7ba3ebdcb4198b190c3655c383e | 270443ae593f833bdc95aeb21ab4296caee32bfe420d0cfc7b64e443ef3ef2ac | 270443ae593f833bdc95aeb21ab4296caee32bfe420d0cfc7b64e443ef3ef2ac | no |
+| src/RhinoGeometryConverter.js | 0fb885e2ba6e23c9f38c3c3f6db9a4d888dedc21fc2291382bc651bb49294946 | 0fb885e2ba6e23c9f38c3c3f6db9a4d888dedc21fc2291382bc651bb49294946 | 8b39d24ce5afa13f7f99cd02a8aba1d53fc6472f858b19dacabb8bd2011ca30b | 8b39d24ce5afa13f7f99cd02a8aba1d53fc6472f858b19dacabb8bd2011ca30b | no |
+
+## 114a32c009dd8158003772ba66693d46be0fc7a6faafdc79ba9b9e1bcc0eb98b
+
+Message: Honour the mesher's local origin so node preview surfaces stay where their structural wires are
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/parameter-types.md | 21e1d96b82c3cd1652566084537f58ca8fcd92053510b6d39bdfb33bc0d6ceeb | 21e1d96b82c3cd1652566084537f58ca8fcd92053510b6d39bdfb33bc0d6ceeb | 0c6ff366a721c48ee102bb6c73407bde215a1926ff5df15da68dcdf5276a122c | 0c6ff366a721c48ee102bb6c73407bde215a1926ff5df15da68dcdf5276a122c | no |
+| scripts/test-rhino-geometry-converter.cjs | 270443ae593f833bdc95aeb21ab4296caee32bfe420d0cfc7b64e443ef3ef2ac | 270443ae593f833bdc95aeb21ab4296caee32bfe420d0cfc7b64e443ef3ef2ac | 398209fbe902233bfd7c767176fd7043285db5dff12b9ebfb11b90ac5dc81167 | 398209fbe902233bfd7c767176fd7043285db5dff12b9ebfb11b90ac5dc81167 | no |
+| src/RhinoGeometryConverter.js | 8b39d24ce5afa13f7f99cd02a8aba1d53fc6472f858b19dacabb8bd2011ca30b | 8b39d24ce5afa13f7f99cd02a8aba1d53fc6472f858b19dacabb8bd2011ca30b | b8f71393613efb9951386e22b115af193d97097ef09672e341371e76f915566b | b8f71393613efb9951386e22b115af193d97097ef09672e341371e76f915566b | no |
+
+## f6b4d8a8d1fa47abdb9a5899411fb2061da7750f33c4c123aaf580c2ed20165b
+
+Message: Use a dedicated coarse preview precision so node previews mesh ~4x faster
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/parameter-types.md | 0c6ff366a721c48ee102bb6c73407bde215a1926ff5df15da68dcdf5276a122c | 0c6ff366a721c48ee102bb6c73407bde215a1926ff5df15da68dcdf5276a122c | 553fdab532e4fc796fed17b3a31e6b0131d4d9bdb2e28dcfef5dabd45199a2d4 | 553fdab532e4fc796fed17b3a31e6b0131d4d9bdb2e28dcfef5dabd45199a2d4 | no |
+| scripts/test-rhino-geometry-converter.cjs | 398209fbe902233bfd7c767176fd7043285db5dff12b9ebfb11b90ac5dc81167 | 398209fbe902233bfd7c767176fd7043285db5dff12b9ebfb11b90ac5dc81167 | 3d0473f5efeb786241f4cd116f26285b2c880272ed7cc76d3a6b5a1461836d9f | 3d0473f5efeb786241f4cd116f26285b2c880272ed7cc76d3a6b5a1461836d9f | no |
+| src/RhinoGeometryConverter.js | b8f71393613efb9951386e22b115af193d97097ef09672e341371e76f915566b | b8f71393613efb9951386e22b115af193d97097ef09672e341371e76f915566b | 12586b21b1d85db29973fcfffb8843f75521e37263d09f63a05f54625990c94e | 12586b21b1d85db29973fcfffb8843f75521e37263d09f63a05f54625990c94e | no |
+
+## 0d1a29c56b24190599f8acf4c539db5d097303b6023519bfd554cf1a5ebd5a46
+
+Message: Document the Offset Surface rational-CV fix and add its WASM regression test
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/FRONTEND_SYNC.md | dfb16f94a01da480851d28d935f3ee6d90e2495b8ab5f53dfcd2bc7cfcd61e1c | dfb16f94a01da480851d28d935f3ee6d90e2495b8ab5f53dfcd2bc7cfcd61e1c | eb3a232d0ee1d743b15b48433d35ffe1f8224d853514d7f240126235950ca21b | eb3a232d0ee1d743b15b48433d35ffe1f8224d853514d7f240126235950ca21b | no |
+| docs/offset-surface-fix.md | absent | absent | 1a5a6a823dca65a042960544e187917058997e6faa37201e4874aaac72039c7a | 1a5a6a823dca65a042960544e187917058997e6faa37201e4874aaac72039c7a | no |
+| scripts/sync-frontend-export.cjs | 45628ec8ce61d03568fa90f5f47ebdae122323bc4752d5443635b777b4180922 | 45628ec8ce61d03568fa90f5f47ebdae122323bc4752d5443635b777b4180922 | c10292b66cb5cd581052989fcc0f9812e659e29190d86fde8c186e402f9bfc44 | c10292b66cb5cd581052989fcc0f9812e659e29190d86fde8c186e402f9bfc44 | no |
+| scripts/test-offset-surface.cjs | absent | absent | f8a05500bfd05770ebc5d74633fe6da8f2ef235909e6a214eeaabf5019ec8692 | f8a05500bfd05770ebc5d74633fe6da8f2ef235909e6a214eeaabf5019ec8692 | no |
+
+## fae5e74c3a55ce7df8e36b7bc60d512cfaf36a1f5290e4d9b98847b2b420eca8
+
+Message: Ship the rebuilt NodeC runtime that fixes Offset Surface
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | c96da107ab372593611aba20b02c81c57b2c7549312f74bbcbb06789e5ae3b86 | c96da107ab372593611aba20b02c81c57b2c7549312f74bbcbb06789e5ae3b86 | 2071e7cb20316743f15f26bcb39b3ee817fa1c75af98cb4278dd89b25438487e | 2071e7cb20316743f15f26bcb39b3ee817fa1c75af98cb4278dd89b25438487e | no |
+| public/nodec/NodeC.wasm | cb35e6f137574c22e5678579f077632f60c2c60547dcd456392bf96d6397e963 | cb35e6f137574c22e5678579f077632f60c2c60547dcd456392bf96d6397e963 | ab9bb61e507485bef48444d0814b02081b97d2075f39b5456bd098a706bc649e | ab9bb61e507485bef48444d0814b02081b97d2075f39b5456bd098a706bc649e | no |
+
+## 5e7a834df5586874fdf5b764d4d87606cda3d07590a17234dfda57347fb80747
+
+Message: Add parameter input ports, Grasshopper-style default port data, quick casts (Point to Plane) and a flat node context menu
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/FRONTEND_SYNC.md | eb3a232d0ee1d743b15b48433d35ffe1f8224d853514d7f240126235950ca21b | eb3a232d0ee1d743b15b48433d35ffe1f8224d853514d7f240126235950ca21b | a6353ee03a75145cd9e7e27ee40638282f3e8fd9e0b5b38a22908106f36ba11e | a6353ee03a75145cd9e7e27ee40638282f3e8fd9e0b5b38a22908106f36ba11e | no |
+| docs/parameter-types.md | 553fdab532e4fc796fed17b3a31e6b0131d4d9bdb2e28dcfef5dabd45199a2d4 | 553fdab532e4fc796fed17b3a31e6b0131d4d9bdb2e28dcfef5dabd45199a2d4 | 0d28b328a6829fcaece44e799e18a823eb6cd935d93d742c70c61a39ccdaf083 | 0d28b328a6829fcaece44e799e18a823eb6cd935d93d742c70c61a39ccdaf083 | no |
+| public/editor/src/Kernel/Parameters/Param.js | 887274b6868462c3dd77587408a2ae83abe0c60e65a38614c831616596262a32 | 887274b6868462c3dd77587408a2ae83abe0c60e65a38614c831616596262a32 | 5f57a3ea75880fb9b7b894f3eac70dcdff0972ebe93b9d1f679db69d458af42e | 5f57a3ea75880fb9b7b894f3eac70dcdff0972ebe93b9d1f679db69d458af42e | no |
+| public/editor/src/Kernel/Parameters/ParamCast.js | 60fb3061de842a0c0efb6b0d45468346e2cba1ff6be9ff4312cb00a04dd6158a | 60fb3061de842a0c0efb6b0d45468346e2cba1ff6be9ff4312cb00a04dd6158a | 9d26ee113da5560a9fed7afc54da1350aa6d4d2bac8402b2215dfe7155ae0765 | 9d26ee113da5560a9fed7afc54da1350aa6d4d2bac8402b2215dfe7155ae0765 | no |
+| public/editor/src/PandaUI/GraphCanvas.js | c213912f870c95cebf576b4cf0cff809bbc9b38e9e477f4f5be4b5b6cedac25f | c213912f870c95cebf576b4cf0cff809bbc9b38e9e477f4f5be4b5b6cedac25f | 35195d8dbe88a918340d819154e0c153eef59b1157fd15ab42a3091d5c3911ca | 35195d8dbe88a918340d819154e0c153eef59b1157fd15ab42a3091d5c3911ca | no |
+| public/editor/src/PandaUI/NodeTooltip.js | 7127a8e3cc1aec04aab46df2d0f584add4dd78ed2cafc1ee1dc36ea1d2fb773c | 7127a8e3cc1aec04aab46df2d0f584add4dd78ed2cafc1ee1dc36ea1d2fb773c | 2361e3d39cf43220e969ac3dc3c71069bdc3182b3fc645ebab1d4b3998aac2fd | 2361e3d39cf43220e969ac3dc3c71069bdc3182b3fc645ebab1d4b3998aac2fd | no |
+| public/editor/src/PandaUI/Nodes/ParamNodes.js | 2d7de127f42a12a11796d6aedcfd43aeae4f90e779d0cfa3401eb2cbf57389f5 | 2d7de127f42a12a11796d6aedcfd43aeae4f90e779d0cfa3401eb2cbf57389f5 | ca93b731c29c9d5236e1a47c4f8c8c30bc90e723a112a249d272bc5afc063b53 | ca93b731c29c9d5236e1a47c4f8c8c30bc90e723a112a249d272bc5afc063b53 | no |
+| public/editor/src/PandaUI/Runtime.js | 2d2f51d38d9361d1e9b389c8f87142a8a53a5a49e9d1b4adb0753636427a1e32 | 2d2f51d38d9361d1e9b389c8f87142a8a53a5a49e9d1b4adb0753636427a1e32 | 8fe88646550cef31c2098fdf4b8238667b73d37a33323f8e3717dfddea9592bb | 8fe88646550cef31c2098fdf4b8238667b73d37a33323f8e3717dfddea9592bb | no |
+| public/editor/src/pandaui-wasm-packages.js | 5129fd27e85de09a02352178d527f218f08918b8b44250d92b57f09dd4a7da7f | 5129fd27e85de09a02352178d527f218f08918b8b44250d92b57f09dd4a7da7f | 47486be72a014f1dc8bc55b86c90c1ddb22ae4af5040756136cc238363949f24 | 47486be72a014f1dc8bc55b86c90c1ddb22ae4af5040756136cc238363949f24 | no |
+| scripts/sync-frontend-export.cjs | c10292b66cb5cd581052989fcc0f9812e659e29190d86fde8c186e402f9bfc44 | c10292b66cb5cd581052989fcc0f9812e659e29190d86fde8c186e402f9bfc44 | d8f9fcb0cb1d0f5332d3a96f4c94c65edae623ec0302d9c1429b48e6b92d49b5 | d8f9fcb0cb1d0f5332d3a96f4c94c65edae623ec0302d9c1429b48e6b92d49b5 | no |
+| scripts/test-node-menu-flat.js | absent | absent | 48d29425e769ad95f24a855690f1bdc7e598f213d78e26d696d2a129ae3e532c | 48d29425e769ad95f24a855690f1bdc7e598f213d78e26d696d2a129ae3e532c | no |
+| scripts/test-param-cast.js | ccc13e580103f4f586ffd605dcf134ae0ed3832d7d8970a23d0d875c1ba3c021 | ccc13e580103f4f586ffd605dcf134ae0ed3832d7d8970a23d0d875c1ba3c021 | e9a1015e4347826adafb437b1942db0ec75c608aece90b5d911c7a6f9752ffe2 | e9a1015e4347826adafb437b1942db0ec75c608aece90b5d911c7a6f9752ffe2 | no |
+
+## fc0b63f93afcf262ea7ca36cbf8913047c0262ba20cc965f8a7b03a97cf45f6b
+
+Message: Keep parameter input ports in step with the declared type when it is retargeted
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/PandaUI/Nodes/ParamNodes.js | ca93b731c29c9d5236e1a47c4f8c8c30bc90e723a112a249d272bc5afc063b53 | ca93b731c29c9d5236e1a47c4f8c8c30bc90e723a112a249d272bc5afc063b53 | 4830db147ae70420757896f02e1235f7ef33cc445dcf79c3315868347dad0650 | 4830db147ae70420757896f02e1235f7ef33cc445dcf79c3315868347dad0650 | no |
+| scripts/test-param-cast.js | e9a1015e4347826adafb437b1942db0ec75c608aece90b5d911c7a6f9752ffe2 | e9a1015e4347826adafb437b1942db0ec75c608aece90b5d911c7a6f9752ffe2 | 7e8ffa9dcd3f0ce0781723318d3a4f1fc096a76f471494c360276cb295df144c | 7e8ffa9dcd3f0ce0781723318d3a4f1fc096a76f471494c360276cb295df144c | no |
+
+## 8aa7ae6545286ea11f064e1bb1ccb30700afc271f49b311e4291aa7e3130b817
+
+Message: Give every parameter node a built-in input port instead of requiring the menu
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/parameter-types.md | 0d28b328a6829fcaece44e799e18a823eb6cd935d93d742c70c61a39ccdaf083 | 0d28b328a6829fcaece44e799e18a823eb6cd935d93d742c70c61a39ccdaf083 | cb8a551de38084e77cf616e89d44af58f9e4928326a3094707c7de19c384058c | cb8a551de38084e77cf616e89d44af58f9e4928326a3094707c7de19c384058c | no |
+| public/editor/src/PandaUI/GraphCanvas.js | 35195d8dbe88a918340d819154e0c153eef59b1157fd15ab42a3091d5c3911ca | 35195d8dbe88a918340d819154e0c153eef59b1157fd15ab42a3091d5c3911ca | a0e0277c225436a38ef530899315ef705389c565670fd15efd9c583bb2b3b0b3 | a0e0277c225436a38ef530899315ef705389c565670fd15efd9c583bb2b3b0b3 | no |
+| public/editor/src/PandaUI/Nodes/ParamNodes.js | 4830db147ae70420757896f02e1235f7ef33cc445dcf79c3315868347dad0650 | 4830db147ae70420757896f02e1235f7ef33cc445dcf79c3315868347dad0650 | 4266ec31439b97fb41b5799037727b233d05bbaa9d3e7c2bf38323b2b82e7480 | 4266ec31439b97fb41b5799037727b233d05bbaa9d3e7c2bf38323b2b82e7480 | no |
+| scripts/test-node-menu-flat.js | 48d29425e769ad95f24a855690f1bdc7e598f213d78e26d696d2a129ae3e532c | 48d29425e769ad95f24a855690f1bdc7e598f213d78e26d696d2a129ae3e532c | a98dff83319b6d62c5b164cd90e484289c3c61164331d55e827ede204306b3ff | a98dff83319b6d62c5b164cd90e484289c3c61164331d55e827ede204306b3ff | no |
+| scripts/test-param-cast.js | 7e8ffa9dcd3f0ce0781723318d3a4f1fc096a76f471494c360276cb295df144c | 7e8ffa9dcd3f0ce0781723318d3a4f1fc096a76f471494c360276cb295df144c | fe02ecd72b28e773558d048a56aab8cae64493a262790cec12ad74abad2e5bcc | fe02ecd72b28e773558d048a56aab8cae64493a262790cec12ad74abad2e5bcc | no |
+
+## f6d0e2a7dd8562a0b5eaf63475c2c8545a4c99c98705c752d66a9138dc59d6bc
+
+Message: Add a parameter input-port drawing and hit-test regression
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/FRONTEND_SYNC.md | a6353ee03a75145cd9e7e27ee40638282f3e8fd9e0b5b38a22908106f36ba11e | a6353ee03a75145cd9e7e27ee40638282f3e8fd9e0b5b38a22908106f36ba11e | 4245bfbbbb05ae69c89becaddbc01efbf0634250109141c2327becd74d172044 | 4245bfbbbb05ae69c89becaddbc01efbf0634250109141c2327becd74d172044 | no |
+| scripts/sync-frontend-export.cjs | d8f9fcb0cb1d0f5332d3a96f4c94c65edae623ec0302d9c1429b48e6b92d49b5 | d8f9fcb0cb1d0f5332d3a96f4c94c65edae623ec0302d9c1429b48e6b92d49b5 | 240281e98f2f2e1afdfe242f06e981ba4b08786659fc57a88154d41d32ea4a7f | 240281e98f2f2e1afdfe242f06e981ba4b08786659fc57a88154d41d32ea4a7f | no |
+| scripts/test-param-input-port.js | absent | absent | 1244e9cdd91bb4cec96547b6800ad765bd41dc9aaf46b03c96b0dc1592fb1107 | 1244e9cdd91bb4cec96547b6800ad765bd41dc9aaf46b03c96b0dc1592fb1107 | no |
+
+## af7004f24e7b2d1225d281895b0ef11919ee18b28133533a1805806b2db81adc
+
+Message: Remove the port menu link into the node menu: a port's type belongs to its node and cannot be retyped
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/parameter-types.md | cb8a551de38084e77cf616e89d44af58f9e4928326a3094707c7de19c384058c | cb8a551de38084e77cf616e89d44af58f9e4928326a3094707c7de19c384058c | 54a692e6ebd1707326640fcb40a53db9428da1f0406ed5007d8cfd999dfa84b9 | 54a692e6ebd1707326640fcb40a53db9428da1f0406ed5007d8cfd999dfa84b9 | no |
+| public/editor/src/PandaUI/GraphCanvas.js | a0e0277c225436a38ef530899315ef705389c565670fd15efd9c583bb2b3b0b3 | a0e0277c225436a38ef530899315ef705389c565670fd15efd9c583bb2b3b0b3 | 8afc6e49844a2215b4369056b717251be7566c84ddaf185cb8cedc5cb59bb64c | 8afc6e49844a2215b4369056b717251be7566c84ddaf185cb8cedc5cb59bb64c | no |
+| scripts/test-node-menu-flat.js | a98dff83319b6d62c5b164cd90e484289c3c61164331d55e827ede204306b3ff | a98dff83319b6d62c5b164cd90e484289c3c61164331d55e827ede204306b3ff | ec43993fc0004d56d2f78c6da157493d97978b6b6287c6f1fd07bb850da70fbb | ec43993fc0004d56d2f78c6da157493d97978b6b6287c6f1fd07bb850da70fbb | no |
+
+## 19536e91b14eaf0d540a95f9feaed6c08175e14e378eb0100f9980b4804828a3
+
+Message: Give a parameter node exactly one input: a second input could never be read because the node has a single output
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/parameter-types.md | 54a692e6ebd1707326640fcb40a53db9428da1f0406ed5007d8cfd999dfa84b9 | 54a692e6ebd1707326640fcb40a53db9428da1f0406ed5007d8cfd999dfa84b9 | 67e919054eb339972c9626fd703a72a9353f61a300edb9c6ee0a9d4763aa062c | 67e919054eb339972c9626fd703a72a9353f61a300edb9c6ee0a9d4763aa062c | no |
+| public/editor/src/PandaUI/GraphCanvas.js | 8afc6e49844a2215b4369056b717251be7566c84ddaf185cb8cedc5cb59bb64c | 8afc6e49844a2215b4369056b717251be7566c84ddaf185cb8cedc5cb59bb64c | 049d31b6a65a6b725312f876f39ef459078c1c85935a3e18d409284e6a96a2db | 049d31b6a65a6b725312f876f39ef459078c1c85935a3e18d409284e6a96a2db | no |
+| public/editor/src/PandaUI/Nodes/ParamNodes.js | 4266ec31439b97fb41b5799037727b233d05bbaa9d3e7c2bf38323b2b82e7480 | 4266ec31439b97fb41b5799037727b233d05bbaa9d3e7c2bf38323b2b82e7480 | 7098c95e9f602036151c48762e28b0c558ca3f2fbc76330cb0be7d8a7f39c7bc | 7098c95e9f602036151c48762e28b0c558ca3f2fbc76330cb0be7d8a7f39c7bc | no |
+| scripts/test-node-menu-flat.js | ec43993fc0004d56d2f78c6da157493d97978b6b6287c6f1fd07bb850da70fbb | ec43993fc0004d56d2f78c6da157493d97978b6b6287c6f1fd07bb850da70fbb | 5f6b642ea01ee62f3fe5531caf29ce20d7c192a933c5197668a4aba56d8b61ea | 5f6b642ea01ee62f3fe5531caf29ce20d7c192a933c5197668a4aba56d8b61ea | no |
+| scripts/test-param-cast.js | fe02ecd72b28e773558d048a56aab8cae64493a262790cec12ad74abad2e5bcc | fe02ecd72b28e773558d048a56aab8cae64493a262790cec12ad74abad2e5bcc | a20f310a5fa48cd37c6ba93ace5ae4af3e00543e509d780a521e01e4d854edc4 | a20f310a5fa48cd37c6ba93ace5ae4af3e00543e509d780a521e01e4d854edc4 | no |
+
+## 143c0fbbed4b37fdeddca530161e034ef0fcb2f8bf34c4b8b14c154bc80d0eb5
+
+Message: Pick geometry parameters from the 3D scene or draw them with the mouse, and add a Rectangle parameter
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/FRONTEND_SYNC.md | 4245bfbbbb05ae69c89becaddbc01efbf0634250109141c2327becd74d172044 | 4245bfbbbb05ae69c89becaddbc01efbf0634250109141c2327becd74d172044 | 70f98f890e7fef48d66e6ae6bd639dfb3d45f6651548e9e42c2aa8e20230283e | 70f98f890e7fef48d66e6ae6bd639dfb3d45f6651548e9e42c2aa8e20230283e | no |
+| docs/parameter-types.md | 67e919054eb339972c9626fd703a72a9353f61a300edb9c6ee0a9d4763aa062c | 67e919054eb339972c9626fd703a72a9353f61a300edb9c6ee0a9d4763aa062c | 1f77a1c8e6a510ac0f3135e695edd8805a2c22ce0b8f5d4ad00758204b004c8f | 1f77a1c8e6a510ac0f3135e695edd8805a2c22ce0b8f5d4ad00758204b004c8f | no |
+| public/editor/src/Kernel/Parameters/ParamCast.js | 9d26ee113da5560a9fed7afc54da1350aa6d4d2bac8402b2215dfe7155ae0765 | 9d26ee113da5560a9fed7afc54da1350aa6d4d2bac8402b2215dfe7155ae0765 | 5e1a8f1f5411afe5ac899b08c3d317e1bcb668228b5ec024c27314002fabe0c5 | 5e1a8f1f5411afe5ac899b08c3d317e1bcb668228b5ec024c27314002fabe0c5 | no |
+| public/editor/src/PandaUI/GraphCanvas.js | 049d31b6a65a6b725312f876f39ef459078c1c85935a3e18d409284e6a96a2db | 049d31b6a65a6b725312f876f39ef459078c1c85935a3e18d409284e6a96a2db | 627b7d3015835370b4ad39940372e56a4fb04709cecff060fd386fe2ffc263c5 | 627b7d3015835370b4ad39940372e56a4fb04709cecff060fd386fe2ffc263c5 | no |
+| public/editor/src/PandaUI/Nodes/ParamNodes.js | 7098c95e9f602036151c48762e28b0c558ca3f2fbc76330cb0be7d8a7f39c7bc | 7098c95e9f602036151c48762e28b0c558ca3f2fbc76330cb0be7d8a7f39c7bc | 1bf1d9c88d9852902867403c24ed144a14e3a1ec323da70401a47a1dd6de49dc | 1bf1d9c88d9852902867403c24ed144a14e3a1ec323da70401a47a1dd6de49dc | no |
+| public/editor/src/PandaUI/ParamDataDialog.js | d818db8bb5a418d6b36643d525ff29ed16cba8bea06003e449d6b4c3e053023f | d818db8bb5a418d6b36643d525ff29ed16cba8bea06003e449d6b4c3e053023f | d66fab300f2ae106e47f5637ecb8c7057b5589fde212fe934507a8714c046b68 | d66fab300f2ae106e47f5637ecb8c7057b5589fde212fe934507a8714c046b68 | no |
+| public/editor/src/PandaUI/ParamPick.js | absent | absent | e0f194649a5c391132b643f1eb000586150c31f296fd310ef06117ba3277ab25 | e0f194649a5c391132b643f1eb000586150c31f296fd310ef06117ba3277ab25 | no |
+| public/editor/src/pandaui-plugins.js | 093b9bd61e2f30bd56ab175d2ad8d5078e2b17b815dc942ebea9fd4d5dbd8719 | 093b9bd61e2f30bd56ab175d2ad8d5078e2b17b815dc942ebea9fd4d5dbd8719 | 1943fb5babb06b20d68d1fd1ba83253ace68687ed9e60809fb83c642918f5f73 | 1943fb5babb06b20d68d1fd1ba83253ace68687ed9e60809fb83c642918f5f73 | no |
+| scripts/sync-frontend-export.cjs | 240281e98f2f2e1afdfe242f06e981ba4b08786659fc57a88154d41d32ea4a7f | 240281e98f2f2e1afdfe242f06e981ba4b08786659fc57a88154d41d32ea4a7f | 0f8fb7e835842be41dcac6eb927f4de55f6a165267b9e5fad90a1290e31f1e52 | 0f8fb7e835842be41dcac6eb927f4de55f6a165267b9e5fad90a1290e31f1e52 | no |
+| scripts/test-param-scene-pick.js | absent | absent | 43b5fa2a463f7d1cc074d6facdb722e23f62074d891b52878e00d93f1808f167 | 43b5fa2a463f7d1cc074d6facdb722e23f62074d891b52878e00d93f1808f167 | no |
+| src/ParameterScenePicker.js | afc7080d1d74da3e697ccf3d7d8d399d7e6d2301224cfc4d0f66a9b97aaa9f6d | afc7080d1d74da3e697ccf3d7d8d399d7e6d2301224cfc4d0f66a9b97aaa9f6d | c31cf75f65aba077974c240bab6d405e6a8080b3832cbd1c75d4b135baab1501 | c31cf75f65aba077974c240bab6d405e6a8080b3832cbd1c75d4b135baab1501 | no |
+
+## 7752e3daad29f2ed2495a6525fed3e7bec05e44412f14898905a18226ad34623
+
+Message: Send geometry parameters straight to the 3D scene instead of a text dialog, and refuse typed text for pick-only types
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/FRONTEND_SYNC.md | 70f98f890e7fef48d66e6ae6bd639dfb3d45f6651548e9e42c2aa8e20230283e | 70f98f890e7fef48d66e6ae6bd639dfb3d45f6651548e9e42c2aa8e20230283e | 4baadd5e60eb97710c3183b5ff99a59ff4faf5667357fb0894de7fa533299fb2 | 4baadd5e60eb97710c3183b5ff99a59ff4faf5667357fb0894de7fa533299fb2 | no |
+| docs/parameter-types.md | 1f77a1c8e6a510ac0f3135e695edd8805a2c22ce0b8f5d4ad00758204b004c8f | 1f77a1c8e6a510ac0f3135e695edd8805a2c22ce0b8f5d4ad00758204b004c8f | eb0043d85d0024e5776d55803306974b15efad5b7645f548b7729e464471f527 | eb0043d85d0024e5776d55803306974b15efad5b7645f548b7729e464471f527 | no |
+| public/editor/src/Kernel/Parameters/ParamCast.js | 5e1a8f1f5411afe5ac899b08c3d317e1bcb668228b5ec024c27314002fabe0c5 | 5e1a8f1f5411afe5ac899b08c3d317e1bcb668228b5ec024c27314002fabe0c5 | a73bd48861dc736d9ea1cb2d01b38ba58fc6b84bb59ca6dbacdab8297c160f3d | a73bd48861dc736d9ea1cb2d01b38ba58fc6b84bb59ca6dbacdab8297c160f3d | no |
+| public/editor/src/PandaUI/GraphCanvas.js | 627b7d3015835370b4ad39940372e56a4fb04709cecff060fd386fe2ffc263c5 | 627b7d3015835370b4ad39940372e56a4fb04709cecff060fd386fe2ffc263c5 | b1dd15ae5301b68f9b036b0817a4deb0b48214fe401cabbb6c5a87db7a325bd3 | b1dd15ae5301b68f9b036b0817a4deb0b48214fe401cabbb6c5a87db7a325bd3 | no |
+| public/editor/src/PandaUI/ParamDataDialog.js | d66fab300f2ae106e47f5637ecb8c7057b5589fde212fe934507a8714c046b68 | d66fab300f2ae106e47f5637ecb8c7057b5589fde212fe934507a8714c046b68 | 008bf4f36bd5cd571eefb1529ae72e7910e33f2689f76fc1578c7459b6c12fe5 | 008bf4f36bd5cd571eefb1529ae72e7910e33f2689f76fc1578c7459b6c12fe5 | no |
+| scripts/sync-frontend-export.cjs | 0f8fb7e835842be41dcac6eb927f4de55f6a165267b9e5fad90a1290e31f1e52 | 0f8fb7e835842be41dcac6eb927f4de55f6a165267b9e5fad90a1290e31f1e52 | 22f66db4f1dbb08f7422e0bb536d1ae437ce27d55d7693083eb8618461dda45c | 22f66db4f1dbb08f7422e0bb536d1ae437ce27d55d7693083eb8618461dda45c | no |
+| scripts/test-param-pick-direct.js | absent | absent | 6d97d59faf3a2ca0c649283478ebeefd6c51199f0f36db451322f30c4f13bddc | 6d97d59faf3a2ca0c649283478ebeefd6c51199f0f36db451322f30c4f13bddc | no |
+| scripts/test-param-scene-pick.js | 43b5fa2a463f7d1cc074d6facdb722e23f62074d891b52878e00d93f1808f167 | 43b5fa2a463f7d1cc074d6facdb722e23f62074d891b52878e00d93f1808f167 | 935b53ab438ab26426decbbcf32681ce56a9c2030e59950959dff2c674a1a153 | 935b53ab438ab26426decbbcf32681ce56a9c2030e59950959dff2c674a1a153 | no |
+
+## 030f3e992570e201a51f507eb3043fc572edef2f1b12d154b36be11fdbff2ef6
+
+Message: Accept a surface value on a Brep input, bound the CSG build, and record the remaining sphere boolean limitation
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/FRONTEND_SYNC.md | 4baadd5e60eb97710c3183b5ff99a59ff4faf5667357fb0894de7fa533299fb2 | 4baadd5e60eb97710c3183b5ff99a59ff4faf5667357fb0894de7fa533299fb2 | 27f53b7c6123f95d3fcc2c6366ec8d83895852482ce56eb7fb65b291297d8329 | 27f53b7c6123f95d3fcc2c6366ec8d83895852482ce56eb7fb65b291297d8329 | no |
+| docs/solid-boolean-notes.md | absent | absent | 017acf8cd56cfb50f67fa8f231e332d982525459969d83587f2f08ec9ea446e2 | 017acf8cd56cfb50f67fa8f231e332d982525459969d83587f2f08ec9ea446e2 | no |
+| public/nodec/NodeC.wasm | ab9bb61e507485bef48444d0814b02081b97d2075f39b5456bd098a706bc649e | ab9bb61e507485bef48444d0814b02081b97d2075f39b5456bd098a706bc649e | 4a3cb411624c4d0f9fe7b2de885e251fd0d09ace92493689902e99b4bed18d95 | 4a3cb411624c4d0f9fe7b2de885e251fd0d09ace92493689902e99b4bed18d95 | no |
+| scripts/sync-frontend-export.cjs | 22f66db4f1dbb08f7422e0bb536d1ae437ce27d55d7693083eb8618461dda45c | 22f66db4f1dbb08f7422e0bb536d1ae437ce27d55d7693083eb8618461dda45c | b9b7d3db8e0a6f7ebb89bbe1e6324984e6803ccaf4c5ef38426feb7b868032cf | b9b7d3db8e0a6f7ebb89bbe1e6324984e6803ccaf4c5ef38426feb7b868032cf | no |
+| scripts/test-brep-input-bridge.cjs | absent | absent | b1bbb640aa59b444172c4cc9d0b6da97b89f4835fbbc6c02be086b472199c1a9 | b1bbb640aa59b444172c4cc9d0b6da97b89f4835fbbc6c02be086b472199c1a9 | no |
+
+## ef2e4efe5f548b1f3ae963be63d65cf3eb731214030d5955a7a7e697a6437f00
+
+Message: Fix Solid Intersection returning an operand for partial overlap, bound the CSG build so failures are fast, and document the open revolved-shell limitation
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/FRONTEND_SYNC.md | 27f53b7c6123f95d3fcc2c6366ec8d83895852482ce56eb7fb65b291297d8329 | 27f53b7c6123f95d3fcc2c6366ec8d83895852482ce56eb7fb65b291297d8329 | 842d8afbcb64c859063b62336237b5463c77fbfa8ebe0cfff1828af1852bbbeb | 842d8afbcb64c859063b62336237b5463c77fbfa8ebe0cfff1828af1852bbbeb | no |
+| docs/solid-boolean-notes.md | 017acf8cd56cfb50f67fa8f231e332d982525459969d83587f2f08ec9ea446e2 | 017acf8cd56cfb50f67fa8f231e332d982525459969d83587f2f08ec9ea446e2 | 0475163e3f8904ff5a3c09b724a1d3f1a6a599dd2178e85fb4b0ae612758d0ff | 0475163e3f8904ff5a3c09b724a1d3f1a6a599dd2178e85fb4b0ae612758d0ff | no |
+| public/nodec/NodeC.wasm | 4a3cb411624c4d0f9fe7b2de885e251fd0d09ace92493689902e99b4bed18d95 | 4a3cb411624c4d0f9fe7b2de885e251fd0d09ace92493689902e99b4bed18d95 | 6b9e8983c27e9d70b4b878560eba722712623a3e07d8b960c50c6119b490ef33 | 6b9e8983c27e9d70b4b878560eba722712623a3e07d8b960c50c6119b490ef33 | no |
+| scripts/sync-frontend-export.cjs | b9b7d3db8e0a6f7ebb89bbe1e6324984e6803ccaf4c5ef38426feb7b868032cf | b9b7d3db8e0a6f7ebb89bbe1e6324984e6803ccaf4c5ef38426feb7b868032cf | e89d1a214dc30311b9cee26b19f71176246e28625499beb36dfde0871d894f95 | e89d1a214dc30311b9cee26b19f71176246e28625499beb36dfde0871d894f95 | no |
+| scripts/test-boolean-containment.cjs | absent | absent | e1fddabae012696e7aadf75080c57dfdb0affe39c338f8fa906a837335c34313 | e1fddabae012696e7aadf75080c57dfdb0affe39c338f8fa906a837335c34313 | no |
+
+## 7c2915ee3c7599a2dd08fcb9a9568954926207a03e187301fc6cb6180d6c0842
+
+Message: Draw parameter nodes as a compact single-row pill: one chip per side on the centre line, the type name once, and the stored value inline when it adds information. Hit testing, link endpoints and the resize handle follow the pill.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/PandaUI/GraphCanvas.js | b1dd15ae5301b68f9b036b0817a4deb0b48214fe401cabbb6c5a87db7a325bd3 | b1dd15ae5301b68f9b036b0817a4deb0b48214fe401cabbb6c5a87db7a325bd3 | 3c4bd1174e482e5f475a8209a7ad3fb82b49bd4fc1d3e807e521af57c49a6dce | 3c4bd1174e482e5f475a8209a7ad3fb82b49bd4fc1d3e807e521af57c49a6dce | no |
+
+## Manual note: public/editor/index.html (not synced by the script)
+
+The compact-pill change also needs a cache-bust for GraphCanvas. The export lists
+`public/editor/index.html` as an adaptation: it normalises every asset to one version tag
+(`?v=20261123-4`) while the source carries varied tags. Running the sync script with
+`--allow-adapted` would overwrite that scheme with the source's tags, so the file was edited
+by hand instead — one line only:
+
+    src/PandaUI/GraphCanvas.js?v=20261123-4  ->  ?v=20261124-1
+
+Every other line, and the uniform-tag scheme itself, is unchanged. The matching entry in
+`docs/EXPORT_MANIFEST.json` was updated (sourceSha256 / exportSha256 / bytes) so that
+`scripts/check-release.cjs` still passes; it does (497 files checked).
+
+## 4cbf7689bff1435797a022f7199ea82b95efa77de210d869b817e1b319cbdcf3
+
+Message: Filter the add-node menu to the node types that can actually complete the dangling wire, rank the matching parameter node first, and say so when nothing fits.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/PandaUI/GraphCanvas.js | 3c4bd1174e482e5f475a8209a7ad3fb82b49bd4fc1d3e807e521af57c49a6dce | 3c4bd1174e482e5f475a8209a7ad3fb82b49bd4fc1d3e807e521af57c49a6dce | 7eb34b91c943ee47628ee3c3a4a0f8cc2483dd4343290c14c6c131b1e2047d03 | 7eb34b91c943ee47628ee3c3a4a0f8cc2483dd4343290c14c6c131b1e2047d03 | no |
+
+## 7f02b0e3a4032a925c8f4f585169bf8376124604ea4658c644fc40f86dc0d110
+
+Message: Open the wire-driven add-node menu as a flat list of selectable nodes instead of a category tree, with the category kept as a suffix on each row.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/PandaUI/GraphCanvas.js | 7eb34b91c943ee47628ee3c3a4a0f8cc2483dd4343290c14c6c131b1e2047d03 | 7eb34b91c943ee47628ee3c3a4a0f8cc2483dd4343290c14c6c131b1e2047d03 | 2788e2dbcba94d1e3296ac5a9cd4ce1f42e71fbe73be83f8b7fd4d1d7dae098c | 2788e2dbcba94d1e3296ac5a9cd4ce1f42e71fbe73be83f8b7fd4d1d7dae098c | no |
+
+## 2b78f1c0d0bfb1669c571ba52f0b7e173984aeb042cba1b7201dd448534d0ed6
+
+Message: Add DeepSeek, GLM, Kimi and Qwen to the AI assistant provider picker with a per-provider model selector, render reasoning as a collapsible line, and restyle the chat panel with the DeepSeek Harness conversation idiom.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/css/widget-controls.css | 97e207a5114301f4445729e87bd56f6a9299aa6c35bec061c64f7325e6fea4ba | 97e207a5114301f4445729e87bd56f6a9299aa6c35bec061c64f7325e6fea4ba | a743e9bb1f6e248d9682fa0018b57baf70e346770a5ccb0ecdc7e52de18c3556 | a743e9bb1f6e248d9682fa0018b57baf70e346770a5ccb0ecdc7e52de18c3556 | no |
+| public/editor/plugins/AI_Assistant.js | 2e8b5219a0fa0ee0dc1814839793f55fc13a4e5b68a4174b2ce1eebb170e8e7b | 2e8b5219a0fa0ee0dc1814839793f55fc13a4e5b68a4174b2ce1eebb170e8e7b | d43266a3385e1e3ad990fcf95c1c56a6ffe8b388ab3c3f6e1010a952e168f4df | d43266a3385e1e3ad990fcf95c1c56a6ffe8b388ab3c3f6e1010a952e168f4df | no |
+| public/editor/src/PandaUI/AgentSession.js | f0f0b7ae6ddc13d85b15ef2760daca32fbed90c0b3ab5435d89c2df7ddd1a354 | f0f0b7ae6ddc13d85b15ef2760daca32fbed90c0b3ab5435d89c2df7ddd1a354 | ee70f22b9f8e6e3d4e3dd3618cb3751b02eb939438ed1ad316080667a3ff5db3 | ee70f22b9f8e6e3d4e3dd3618cb3751b02eb939438ed1ad316080667a3ff5db3 | no |
+| public/editor/src/PandaUI/ConversationContext.js | 61bc282932f987827c99780d4dfc5a64633ea7ca9da9020baf33e6f89a6642aa | 61bc282932f987827c99780d4dfc5a64633ea7ca9da9020baf33e6f89a6642aa | 54afeec7276f30e4bc447a296af0666f2802b9e048e67ad432eeafe001b0c52f | 54afeec7276f30e4bc447a296af0666f2802b9e048e67ad432eeafe001b0c52f | no |
+| public/editor/src/PandaUI/WidgetControls.js | 9b146c3c7f439981ff1241bf1e578258f723201228cb97d0097de4424447532c | 9b146c3c7f439981ff1241bf1e578258f723201228cb97d0097de4424447532c | 56d2964f7324ecb2b30bb3c99cbf15af78550105ac99b2056dd0196d49acd2b5 | 56d2964f7324ecb2b30bb3c99cbf15af78550105ac99b2056dd0196d49acd2b5 | no |
+
+## c6d07df299e4f99870ab1d3217899668c623ea47f6fd7f149cf5278321859072
+
+Message: Make the AI chat node an opaque card and let its transcript scroll: the base sheet's flex-shrink:0 pinned the transcript so the panel clipped it instead of scrolling.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/css/widget-controls.css | a743e9bb1f6e248d9682fa0018b57baf70e346770a5ccb0ecdc7e52de18c3556 | a743e9bb1f6e248d9682fa0018b57baf70e346770a5ccb0ecdc7e52de18c3556 | 8205e40fafb4c5d0290c82c79d5799e41b83cbc72d72fc77790c8ca6f1e9f0c0 | 8205e40fafb4c5d0290c82c79d5799e41b83cbc72d72fc77790c8ca6f1e9f0c0 | no |
+| public/editor/src/PandaUI/GraphCanvas.js | 2788e2dbcba94d1e3296ac5a9cd4ce1f42e71fbe73be83f8b7fd4d1d7dae098c | 2788e2dbcba94d1e3296ac5a9cd4ce1f42e71fbe73be83f8b7fd4d1d7dae098c | f6c3a75fed18124aa6e6de7812b58680749e897620023a1d944b86f203660526 | f6c3a75fed18124aa6e6de7812b58680749e897620023a1d944b86f203660526 | no |
+
+## 5252a14c805ac1691c9a3a65d39af9ff836a4527b4e644f596ea33c2d22520d4
+
+Message: AI node gains API key and API address inputs: credentials travel per request, the key is never serialised into the document, and the hardcoded backend key is gone.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/css/widget-controls.css | 8205e40fafb4c5d0290c82c79d5799e41b83cbc72d72fc77790c8ca6f1e9f0c0 | 8205e40fafb4c5d0290c82c79d5799e41b83cbc72d72fc77790c8ca6f1e9f0c0 | a27b45ab6a816017a2ce4504a2a5d866077cdcf306ca99021f42effd66a30252 | a27b45ab6a816017a2ce4504a2a5d866077cdcf306ca99021f42effd66a30252 | no |
+| public/editor/plugins/AI_Assistant.js | d43266a3385e1e3ad990fcf95c1c56a6ffe8b388ab3c3f6e1010a952e168f4df | d43266a3385e1e3ad990fcf95c1c56a6ffe8b388ab3c3f6e1010a952e168f4df | fe1617c73a86f7899508d53ed8f923b07467f93660200ccc56f65d5498bd84e7 | fe1617c73a86f7899508d53ed8f923b07467f93660200ccc56f65d5498bd84e7 | no |
+| public/editor/src/PandaUI/AgentSession.js | ee70f22b9f8e6e3d4e3dd3618cb3751b02eb939438ed1ad316080667a3ff5db3 | ee70f22b9f8e6e3d4e3dd3618cb3751b02eb939438ed1ad316080667a3ff5db3 | b27bb63a10fdf308c9495bbf81ad88daec2c23aafead9de0640561380e2e593e | b27bb63a10fdf308c9495bbf81ad88daec2c23aafead9de0640561380e2e593e | no |
+| public/editor/src/PandaUI/WidgetControls.js | 56d2964f7324ecb2b30bb3c99cbf15af78550105ac99b2056dd0196d49acd2b5 | 56d2964f7324ecb2b30bb3c99cbf15af78550105ac99b2056dd0196d49acd2b5 | 7e0673d27f52797bd623f970b741a7ed0d2437d35ff2904603e5f69f9de52569 | 7e0673d27f52797bd623f970b741a7ed0d2437d35ff2904603e5f69f9de52569 | no |
+
+## 441cdb90f7f5ab57f58822428382c42051d174161806e2455518ad124d810f8f
+
+Message: Start browser runtime with NodeC and NodeBase; defer other node packages
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | b2efa5f1377c4e240df7f7fc7bfec9f82233cf1cc32d89fc6a1ab4cebda2651d | b2efa5f1377c4e240df7f7fc7bfec9f82233cf1cc32d89fc6a1ab4cebda2651d | 9affe2909cc529ba65ef114c8d76b37390477ad27ad87f0898791d027ac402ce | 9affe2909cc529ba65ef114c8d76b37390477ad27ad87f0898791d027ac402ce | no |
+| public/nodec/NodeC.js | 2071e7cb20316743f15f26bcb39b3ee817fa1c75af98cb4278dd89b25438487e | 2071e7cb20316743f15f26bcb39b3ee817fa1c75af98cb4278dd89b25438487e | b3460e20e8cff8037b74bda280f6b60e8759fcd1cbb9054eb9d280d524c59236 | b3460e20e8cff8037b74bda280f6b60e8759fcd1cbb9054eb9d280d524c59236 | no |
+| public/nodec/NodeC.wasm | 6b9e8983c27e9d70b4b878560eba722712623a3e07d8b960c50c6119b490ef33 | 6b9e8983c27e9d70b4b878560eba722712623a3e07d8b960c50c6119b490ef33 | 7b42b076e17d9adf16ae4ff2b4198d1100273f0525860f8231861395c9bc19e2 | 7b42b076e17d9adf16ae4ff2b4198d1100273f0525860f8231861395c9bc19e2 | no |
+| public/nodec/packages/index.json | 15c4658f968fdcfa823a24ac505bf21e9bd39c2f21635ca0e657091396869818 | 15c4658f968fdcfa823a24ac505bf21e9bd39c2f21635ca0e657091396869818 | b9200584d618aaed7cb9a01d2f7a36c73f8562af6733cddb93f5ca791410901b | b9200584d618aaed7cb9a01d2f7a36c73f8562af6733cddb93f5ca791410901b | no |
+
+## a4bae94e33ee5bf0dc5581a322d83209f68a39088f1711aecc493fd2e70c141a
+
+Message: Enable NodeCurveC with 117 compiled components and verified browser loading
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 9affe2909cc529ba65ef114c8d76b37390477ad27ad87f0898791d027ac402ce | 9affe2909cc529ba65ef114c8d76b37390477ad27ad87f0898791d027ac402ce | fdd35ac4a6cc85fd127fc9e20d0c85bf7a6de397eefbe6a1629f08d7285e295e | fdd35ac4a6cc85fd127fc9e20d0c85bf7a6de397eefbe6a1629f08d7285e295e | no |
+| public/nodec/NodeC.js | b3460e20e8cff8037b74bda280f6b60e8759fcd1cbb9054eb9d280d524c59236 | b3460e20e8cff8037b74bda280f6b60e8759fcd1cbb9054eb9d280d524c59236 | 95ef1bc0a9b64373bb6c5a1ed9a713b6f5bbee4eeb77bb93612b66b468c9a5c3 | 95ef1bc0a9b64373bb6c5a1ed9a713b6f5bbee4eeb77bb93612b66b468c9a5c3 | no |
+| public/nodec/NodeC.wasm | 7b42b076e17d9adf16ae4ff2b4198d1100273f0525860f8231861395c9bc19e2 | 7b42b076e17d9adf16ae4ff2b4198d1100273f0525860f8231861395c9bc19e2 | f52655029fee469c43a537b695dcd5c853ace24d2c3f8f896097e5fba70d1ce5 | f52655029fee469c43a537b695dcd5c853ace24d2c3f8f896097e5fba70d1ce5 | no |
+| public/nodec/NodePackageExecution.js | 558699e2a81bb0caab2d769889f9e9b943c42b289c123878689f96464abc4769 | 558699e2a81bb0caab2d769889f9e9b943c42b289c123878689f96464abc4769 | 1fef24f3fc1cab01968bdd306e72e55ab85e6484c12c27c414bf99c3ab359d79 | 1fef24f3fc1cab01968bdd306e72e55ab85e6484c12c27c414bf99c3ab359d79 | no |
+| public/nodec/licenses/nlohmann-json.txt | absent | absent | 86b998c792894ccb911a1cb7994f7a9652894e7a094c0b5e45be2f553f45cf14 | 86b998c792894ccb911a1cb7994f7a9652894e7a094c0b5e45be2f553f45cf14 | no |
+| public/nodec/packages/index.json | b9200584d618aaed7cb9a01d2f7a36c73f8562af6733cddb93f5ca791410901b | b9200584d618aaed7cb9a01d2f7a36c73f8562af6733cddb93f5ca791410901b | 4cee8e0c0c0de23da816444a4f120c281e0d927ab37a42eda44c32642543316d | 4cee8e0c0c0de23da816444a4f120c281e0d927ab37a42eda44c32642543316d | no |
+| public/nodec/packages/nodecurvec/NodeCurveC.wasm | 7783cae5f4c9a3b74329ae1ebf298553b5bd33f54ad0b509b346d1ff1178fd0e | 7783cae5f4c9a3b74329ae1ebf298553b5bd33f54ad0b509b346d1ff1178fd0e | 1ece02fdba540165503fafd515c6d7acf606e8e7f069f699887b999e10769581 | 1ece02fdba540165503fafd515c6d7acf606e8e7f069f699887b999e10769581 | no |
+| public/nodec/packages/nodecurvec/manifest.json | 124e5a78e8a3e5ceb6e123a275ee6a87b5263149ef5006c78225c3a9b14c9c4f | 124e5a78e8a3e5ceb6e123a275ee6a87b5263149ef5006c78225c3a9b14c9c4f | 1f5bb34d223ad728b77be8dc5078465b4db330b6c94ec9d6772257c7426aadbd | 1f5bb34d223ad728b77be8dc5078465b4db330b6c94ec9d6772257c7426aadbd | no |
+
+## 6b2572851ca3d50b27cf2f3709711fd758b575964507db69fdd8e4c18d60a82a
+
+Message: Share one NodeWASM kernel across eight node packages and preserve item tree results
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | fdd35ac4a6cc85fd127fc9e20d0c85bf7a6de397eefbe6a1629f08d7285e295e | fdd35ac4a6cc85fd127fc9e20d0c85bf7a6de397eefbe6a1629f08d7285e295e | 8579c76086afe5e84f735f5837e020db72783721c63c7532bc101c94c888486a | 8579c76086afe5e84f735f5837e020db72783721c63c7532bc101c94c888486a | no |
+| public/editor/src/pandaui-wasm-packages.js | 47486be72a014f1dc8bc55b86c90c1ddb22ae4af5040756136cc238363949f24 | 47486be72a014f1dc8bc55b86c90c1ddb22ae4af5040756136cc238363949f24 | ef491377bc93afe82e29c417397ef18745560b1ecd5cd026b4c293b08a4745c1 | ef491377bc93afe82e29c417397ef18745560b1ecd5cd026b4c293b08a4745c1 | no |
+| public/nodec/NodeC.js | 95ef1bc0a9b64373bb6c5a1ed9a713b6f5bbee4eeb77bb93612b66b468c9a5c3 | 95ef1bc0a9b64373bb6c5a1ed9a713b6f5bbee4eeb77bb93612b66b468c9a5c3 | b007b318d40bc87a4f65b06db6a55f5f39ef99a5d145be8c50a4aed66f31b8e2 | b007b318d40bc87a4f65b06db6a55f5f39ef99a5d145be8c50a4aed66f31b8e2 | no |
+| public/nodec/NodeC.wasm | f52655029fee469c43a537b695dcd5c853ace24d2c3f8f896097e5fba70d1ce5 | f52655029fee469c43a537b695dcd5c853ace24d2c3f8f896097e5fba70d1ce5 | 70c5d027227afdf3c8b3576d39b8a80415b81d3780d9945e1d8d2538d995a7ef | 70c5d027227afdf3c8b3576d39b8a80415b81d3780d9945e1d8d2538d995a7ef | no |
+| public/nodec/packages/NOTICE.txt | 54814053a7aa0f750013e15a35e63a5b54c380552e75dce9bd126288d4d9d362 | 54814053a7aa0f750013e15a35e63a5b54c380552e75dce9bd126288d4d9d362 | 9cc7c1f71011a44caa7e987644c3493acece75d6aba5be61d859babad0e2f088 | 9cc7c1f71011a44caa7e987644c3493acece75d6aba5be61d859babad0e2f088 | no |
+| public/nodec/packages/index.json | 4cee8e0c0c0de23da816444a4f120c281e0d927ab37a42eda44c32642543316d | 4cee8e0c0c0de23da816444a4f120c281e0d927ab37a42eda44c32642543316d | ef4df9b1a1243dc91bd9e8a4ec6c9f328dea3899733fc2529a40dae60ecf8dbb | ef4df9b1a1243dc91bd9e8a4ec6c9f328dea3899733fc2529a40dae60ecf8dbb | no |
+| scripts/test-node-packages-browser.cjs | f25fbc92284afdd5a1c1c839c0cea1292a231e3c75309ddb58752a68f365fb07 | f25fbc92284afdd5a1c1c839c0cea1292a231e3c75309ddb58752a68f365fb07 | 06a32522ae4e51aa10fb927f8c203315e9a24c1df82d92790c92564e1aa98e6a | 06a32522ae4e51aa10fb927f8c203315e9a24c1df82d92790c92564e1aa98e6a | no |
+
+## 3a771671b7621a480a47b48f18d2b759d4554cd478a20995e047895235851461
+
+Message: Add a search field to the wire-drag add-node menu
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/css/pandaui-node-editor.css | 4e6ec7a929b4f91a8887c6bd373515daecfbcdabd1ed7860b118a5c084f09c8d | 4e6ec7a929b4f91a8887c6bd373515daecfbcdabd1ed7860b118a5c084f09c8d | 4fd1f070be6e5f1678e74c3582f7d25ccca499a6f4c4bb2a14629b0ba7030964 | 4fd1f070be6e5f1678e74c3582f7d25ccca499a6f4c4bb2a14629b0ba7030964 | no |
+| public/editor/src/PandaUI/GraphCanvas.js | f6c3a75fed18124aa6e6de7812b58680749e897620023a1d944b86f203660526 | f6c3a75fed18124aa6e6de7812b58680749e897620023a1d944b86f203660526 | a732a1236eb8f9cbc46aa0699a7fc2210aff72aaf1a254be0e0dbcfcca2f577a | a732a1236eb8f9cbc46aa0699a7fc2210aff72aaf1a254be0e0dbcfcca2f577a | no |
+
+## f8a1e1cb27bf9a6d3531b30905b3347dce03cb0fbd7b01ffab67ba04f7112499
+
+Message: Align Offset Curve ports and route signed offsets and corner styles through the shared NodeC kernel
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 8579c76086afe5e84f735f5837e020db72783721c63c7532bc101c94c888486a | 8579c76086afe5e84f735f5837e020db72783721c63c7532bc101c94c888486a | 60205e55860c41f10c5e0d6c103817c183c6782cf94df71fd1f4c240ba245a48 | 60205e55860c41f10c5e0d6c103817c183c6782cf94df71fd1f4c240ba245a48 | no |
+| public/editor/src/pandaui-wasm-packages.js | ef491377bc93afe82e29c417397ef18745560b1ecd5cd026b4c293b08a4745c1 | ef491377bc93afe82e29c417397ef18745560b1ecd5cd026b4c293b08a4745c1 | 2642df6b3f2c531a7d46e06132b7e634e0fc1076446d1b0a72a4dbe00b4c01dc | 2642df6b3f2c531a7d46e06132b7e634e0fc1076446d1b0a72a4dbe00b4c01dc | no |
+| public/nodec/NodeC.js | b007b318d40bc87a4f65b06db6a55f5f39ef99a5d145be8c50a4aed66f31b8e2 | b007b318d40bc87a4f65b06db6a55f5f39ef99a5d145be8c50a4aed66f31b8e2 | 90eec606e8b77216b3ea18f19e850ffe009af6d065fb26f49014b252f944913d | 90eec606e8b77216b3ea18f19e850ffe009af6d065fb26f49014b252f944913d | no |
+| public/nodec/NodeC.wasm | 70c5d027227afdf3c8b3576d39b8a80415b81d3780d9945e1d8d2538d995a7ef | 70c5d027227afdf3c8b3576d39b8a80415b81d3780d9945e1d8d2538d995a7ef | f2e8321ddd64a0326d0325f9780c1348e8ad824231afed44ab7e05022e66b1ec | f2e8321ddd64a0326d0325f9780c1348e8ad824231afed44ab7e05022e66b1ec | no |
+| public/nodec/packages/nodecurvec/NodeCurveC.wasm | 1ece02fdba540165503fafd515c6d7acf606e8e7f069f699887b999e10769581 | 1ece02fdba540165503fafd515c6d7acf606e8e7f069f699887b999e10769581 | de8187cbf108886ab22bff4a23e2c4e557a66273ff4e3e50e72e42d631240038 | de8187cbf108886ab22bff4a23e2c4e557a66273ff4e3e50e72e42d631240038 | no |
+| public/nodec/packages/nodecurvec/manifest.json | 1f5bb34d223ad728b77be8dc5078465b4db330b6c94ec9d6772257c7426aadbd | 1f5bb34d223ad728b77be8dc5078465b4db330b6c94ec9d6772257c7426aadbd | eb03bbf8bac3682107c8fffc6e9cb5c69cd96f3eb2fb356e5cc4a39c7b4531f8 | eb03bbf8bac3682107c8fffc6e9cb5c69cd96f3eb2fb356e5cc4a39c7b4531f8 | no |
+| scripts/test-node-packages-browser.cjs | 06a32522ae4e51aa10fb927f8c203315e9a24c1df82d92790c92564e1aa98e6a | 06a32522ae4e51aa10fb927f8c203315e9a24c1df82d92790c92564e1aa98e6a | d7a67419747c6daa4483c19ada89a275a589bb59237f6248f6703ece71abf48e | d7a67419747c6daa4483c19ada89a275a589bb59237f6248f6703ece71abf48e | no |
+
+## 1df35d2169cd178c6560f8a628e05f1c5713b3751136c808abba1af9c12d6491
+
+Message: Restore curve defaults, native loose offset behavior and geometry ownership
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 60205e55860c41f10c5e0d6c103817c183c6782cf94df71fd1f4c240ba245a48 | 60205e55860c41f10c5e0d6c103817c183c6782cf94df71fd1f4c240ba245a48 | 95a304457a682c235bd87ea2fb04e000a97b485e1bd77e66486df9ba1f81a1d3 | 95a304457a682c235bd87ea2fb04e000a97b485e1bd77e66486df9ba1f81a1d3 | no |
+| public/nodec/NodeC.js | 90eec606e8b77216b3ea18f19e850ffe009af6d065fb26f49014b252f944913d | 90eec606e8b77216b3ea18f19e850ffe009af6d065fb26f49014b252f944913d | d8dce2807f529f1d83f46957f6ff606514af6b1d868c4c1f60692c2c19201747 | d8dce2807f529f1d83f46957f6ff606514af6b1d868c4c1f60692c2c19201747 | no |
+| public/nodec/NodeC.wasm | f2e8321ddd64a0326d0325f9780c1348e8ad824231afed44ab7e05022e66b1ec | f2e8321ddd64a0326d0325f9780c1348e8ad824231afed44ab7e05022e66b1ec | 6f8e7f44dfb9ca0f3421ad3e0e861c648144a3b64d2ab12ff501ab466c0a8988 | 6f8e7f44dfb9ca0f3421ad3e0e861c648144a3b64d2ab12ff501ab466c0a8988 | no |
+| public/nodec/packages/nodecurvec/NodeCurveC.wasm | de8187cbf108886ab22bff4a23e2c4e557a66273ff4e3e50e72e42d631240038 | de8187cbf108886ab22bff4a23e2c4e557a66273ff4e3e50e72e42d631240038 | 5744e5440b05cf81f9ff67248b7888d75fc59fab90874e6e37695cfd60bda906 | 5744e5440b05cf81f9ff67248b7888d75fc59fab90874e6e37695cfd60bda906 | no |
+| public/nodec/packages/nodecurvec/manifest.json | eb03bbf8bac3682107c8fffc6e9cb5c69cd96f3eb2fb356e5cc4a39c7b4531f8 | eb03bbf8bac3682107c8fffc6e9cb5c69cd96f3eb2fb356e5cc4a39c7b4531f8 | 7635e990e474bc9800923f3eab3e792581d278f6721aa5abd8541605f274786b | 7635e990e474bc9800923f3eab3e792581d278f6721aa5abd8541605f274786b | no |
+
+## 44c9dad9c588cc911157e1fabf45bd57e504a446a796a24e229b488be0185b18
+
+Message: Add Shatter and Dash Pattern curve solvers and correct knot vector behavior
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 95a304457a682c235bd87ea2fb04e000a97b485e1bd77e66486df9ba1f81a1d3 | 95a304457a682c235bd87ea2fb04e000a97b485e1bd77e66486df9ba1f81a1d3 | 1bfa440f5b522181412e3b4df9b530bd7650576559e05370e8acc5d582961dc8 | 1bfa440f5b522181412e3b4df9b530bd7650576559e05370e8acc5d582961dc8 | no |
+| public/nodec/NodeC.js | d8dce2807f529f1d83f46957f6ff606514af6b1d868c4c1f60692c2c19201747 | d8dce2807f529f1d83f46957f6ff606514af6b1d868c4c1f60692c2c19201747 | 0bf9df361ce262daebe0353e1ea2cc991f3bb09906f67ce3d0f05b1f5eb30465 | 0bf9df361ce262daebe0353e1ea2cc991f3bb09906f67ce3d0f05b1f5eb30465 | no |
+| public/nodec/NodeC.wasm | 6f8e7f44dfb9ca0f3421ad3e0e861c648144a3b64d2ab12ff501ab466c0a8988 | 6f8e7f44dfb9ca0f3421ad3e0e861c648144a3b64d2ab12ff501ab466c0a8988 | 80c3057cfb85afdc38b108d5d55b56265156b004b79ae59eab361ac07849c9bd | 80c3057cfb85afdc38b108d5d55b56265156b004b79ae59eab361ac07849c9bd | no |
+| public/nodec/packages/nodecurvec/NodeCurveC.wasm | 5744e5440b05cf81f9ff67248b7888d75fc59fab90874e6e37695cfd60bda906 | 5744e5440b05cf81f9ff67248b7888d75fc59fab90874e6e37695cfd60bda906 | 129bf3e72adc3d32a9aa2d4312a4644b790d796328def1ee11a9969b50fc70ef | 129bf3e72adc3d32a9aa2d4312a4644b790d796328def1ee11a9969b50fc70ef | no |
+| public/nodec/packages/nodecurvec/manifest.json | 7635e990e474bc9800923f3eab3e792581d278f6721aa5abd8541605f274786b | 7635e990e474bc9800923f3eab3e792581d278f6721aa5abd8541605f274786b | 2d546c8332de8cb9c0d3c0e63bf73d7c4eb61b61071c183bfac8b3bec48cd3d7 | 2d546c8332de8cb9c0d3c0e63bf73d7c4eb61b61071c183bfac8b3bec48cd3d7 | no |
+
+## e7259f5f91043f12385679181dbdd1f5dddce32064002dc47c48d7984a89527b
+
+Message: Draw the Curve parameter as a NURBS curve via the native interpolator
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/pandaui-plugins.js | 1943fb5babb06b20d68d1fd1ba83253ace68687ed9e60809fb83c642918f5f73 | 1943fb5babb06b20d68d1fd1ba83253ace68687ed9e60809fb83c642918f5f73 | d77106081b1d4361e45f592002f4abdc086e59bfb42fc091df971786a247a0e5 | d77106081b1d4361e45f592002f4abdc086e59bfb42fc091df971786a247a0e5 | no |
+| src/DisplayPipeline.js | 2552d2524939261bf4c43d2caf2d4bf0b1c17c20943a59da8877173fea5ded2a | 2552d2524939261bf4c43d2caf2d4bf0b1c17c20943a59da8877173fea5ded2a | 7fb404861eafaca7427a147e24e783eb70166d70e8ff0ec0ce4085c49f9157e3 | 7fb404861eafaca7427a147e24e783eb70166d70e8ff0ec0ce4085c49f9157e3 | no |
+| src/ParameterScenePicker.js | c31cf75f65aba077974c240bab6d405e6a8080b3832cbd1c75d4b135baab1501 | c31cf75f65aba077974c240bab6d405e6a8080b3832cbd1c75d4b135baab1501 | 355905718d358d524ea071d22feaa4a7ae59c6aad38533011e42202ada860b27 | 355905718d358d524ea071d22feaa4a7ae59c6aad38533011e42202ada860b27 | no |
+| src/display/DrawnCurve.js | absent | absent | d4b5aee315f5aace3ba899e3da70d494d9209bccb81f3859bfbddd8c9263a1fe | d4b5aee315f5aace3ba899e3da70d494d9209bccb81f3859bfbddd8c9263a1fe | no |
+| src/display/SceneInteraction.js | 7efd34b8169fba545d5f305162cbf85126f3f2dd8bce01289636f018b78f5a0b | 7efd34b8169fba545d5f305162cbf85126f3f2dd8bce01289636f018b78f5a0b | 9f112050a3a946f2edec20c3e47e11adcec63649d798f7f8c2a00aea836f20ec | 9f112050a3a946f2edec20c3e47e11adcec63649d798f7f8c2a00aea836f20ec | no |
+
+## 29d5fef27b101118ab2b50a66ee48df5bc90dc6a5f2a2e4d5f8bd72170655483
+
+Message: Share curve helper implementations between native and browser NodeC kernels
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 1bfa440f5b522181412e3b4df9b530bd7650576559e05370e8acc5d582961dc8 | 1bfa440f5b522181412e3b4df9b530bd7650576559e05370e8acc5d582961dc8 | 4b3ffec8148b256afef860e693dbec0e209486e87f1fe160bc0506a4aeae6567 | 4b3ffec8148b256afef860e693dbec0e209486e87f1fe160bc0506a4aeae6567 | no |
+| public/nodec/NodeC.js | 0bf9df361ce262daebe0353e1ea2cc991f3bb09906f67ce3d0f05b1f5eb30465 | 0bf9df361ce262daebe0353e1ea2cc991f3bb09906f67ce3d0f05b1f5eb30465 | a39ebfb2d37c75eda71a711060c72d0f0250d94ac2ce248c481bfd7939d53106 | a39ebfb2d37c75eda71a711060c72d0f0250d94ac2ce248c481bfd7939d53106 | no |
+| public/nodec/NodeC.wasm | 80c3057cfb85afdc38b108d5d55b56265156b004b79ae59eab361ac07849c9bd | 80c3057cfb85afdc38b108d5d55b56265156b004b79ae59eab361ac07849c9bd | 792cdda0d3c9ed6a0d473058b16f368b4c723cffd25c7df9bf8e4ba2fbf55354 | 792cdda0d3c9ed6a0d473058b16f368b4c723cffd25c7df9bf8e4ba2fbf55354 | no |
+
+## 1452ac1a08841d3fe8c037a0a8b5c3f6242300b061671ea30724c649a3b29b89
+
+Message: Add shared curve-plane intersection solving and preserve analytic circle parameters
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 4b3ffec8148b256afef860e693dbec0e209486e87f1fe160bc0506a4aeae6567 | 4b3ffec8148b256afef860e693dbec0e209486e87f1fe160bc0506a4aeae6567 | 4e1c3d52554ad79014f396aa783e2409f0bace69ed180c0f1d02ec03ce2acea7 | 4e1c3d52554ad79014f396aa783e2409f0bace69ed180c0f1d02ec03ce2acea7 | no |
+| public/nodec/NodeC.js | a39ebfb2d37c75eda71a711060c72d0f0250d94ac2ce248c481bfd7939d53106 | a39ebfb2d37c75eda71a711060c72d0f0250d94ac2ce248c481bfd7939d53106 | a0f00484ddf4784ff61a7fe4bb6e5498f9bea93e724e29025775fcb2c2a74919 | a0f00484ddf4784ff61a7fe4bb6e5498f9bea93e724e29025775fcb2c2a74919 | no |
+| public/nodec/NodeC.wasm | 792cdda0d3c9ed6a0d473058b16f368b4c723cffd25c7df9bf8e4ba2fbf55354 | 792cdda0d3c9ed6a0d473058b16f368b4c723cffd25c7df9bf8e4ba2fbf55354 | ea029af5d5b14e45af19a59c637037c0ae079ea34bd525a0a6981b89f9113337 | ea029af5d5b14e45af19a59c637037c0ae079ea34bd525a0a6981b89f9113337 | no |
+| public/nodec/NodePackageExecution.js | 1fef24f3fc1cab01968bdd306e72e55ab85e6484c12c27c414bf99c3ab359d79 | 1fef24f3fc1cab01968bdd306e72e55ab85e6484c12c27c414bf99c3ab359d79 | 24a7828506a379ac202456f29a3e0593f904f4058e0ab0be54c1f06faadfaada | 24a7828506a379ac202456f29a3e0593f904f4058e0ab0be54c1f06faadfaada | no |
+| public/nodec/packages/nodecurvec/NodeCurveC.wasm | 129bf3e72adc3d32a9aa2d4312a4644b790d796328def1ee11a9969b50fc70ef | 129bf3e72adc3d32a9aa2d4312a4644b790d796328def1ee11a9969b50fc70ef | 7dbbb2292e2afc7a1f28143f647b107474abce17b88b9b7f5006ab24ac8ca54f | 7dbbb2292e2afc7a1f28143f647b107474abce17b88b9b7f5006ab24ac8ca54f | no |
+| public/nodec/packages/nodecurvec/manifest.json | 2d546c8332de8cb9c0d3c0e63bf73d7c4eb61b61071c183bfac8b3bec48cd3d7 | 2d546c8332de8cb9c0d3c0e63bf73d7c4eb61b61071c183bfac8b3bec48cd3d7 | a75acca18e03972654c98a385464baf10efd7404952631a77abc7e55809cd8ea | a75acca18e03972654c98a385464baf10efd7404952631a77abc7e55809cd8ea | no |
+
+## 2a1d6c357e22b4a4d121ef013ef25fed4088d48fc9219cc392bff83721395b09
+
+Message: Add shared Project and Pull Curve solvers with exact planar projection
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 4e1c3d52554ad79014f396aa783e2409f0bace69ed180c0f1d02ec03ce2acea7 | 4e1c3d52554ad79014f396aa783e2409f0bace69ed180c0f1d02ec03ce2acea7 | f5b3bb39eba5bce89f6a4fda050b4358f3abf0e8a0ad0f2935e37718870bd6a9 | f5b3bb39eba5bce89f6a4fda050b4358f3abf0e8a0ad0f2935e37718870bd6a9 | no |
+| public/nodec/NodeC.js | a0f00484ddf4784ff61a7fe4bb6e5498f9bea93e724e29025775fcb2c2a74919 | a0f00484ddf4784ff61a7fe4bb6e5498f9bea93e724e29025775fcb2c2a74919 | 416d662608f2f1288ce0d3985fb2af23bbca7b4b9b7610946779fac3c266e9f7 | 416d662608f2f1288ce0d3985fb2af23bbca7b4b9b7610946779fac3c266e9f7 | no |
+| public/nodec/NodeC.wasm | ea029af5d5b14e45af19a59c637037c0ae079ea34bd525a0a6981b89f9113337 | ea029af5d5b14e45af19a59c637037c0ae079ea34bd525a0a6981b89f9113337 | a2baa486c1b8d88f840e44c7e37a0c08c2dce11e0d6962cf2cb59a1822862701 | a2baa486c1b8d88f840e44c7e37a0c08c2dce11e0d6962cf2cb59a1822862701 | no |
+| public/nodec/packages/nodecurvec/NodeCurveC.wasm | 7dbbb2292e2afc7a1f28143f647b107474abce17b88b9b7f5006ab24ac8ca54f | 7dbbb2292e2afc7a1f28143f647b107474abce17b88b9b7f5006ab24ac8ca54f | 182848391f2c7d4929501a7a532056e5e396feecf18e86be980afd38e9e57baf | 182848391f2c7d4929501a7a532056e5e396feecf18e86be980afd38e9e57baf | no |
+| public/nodec/packages/nodecurvec/manifest.json | a75acca18e03972654c98a385464baf10efd7404952631a77abc7e55809cd8ea | a75acca18e03972654c98a385464baf10efd7404952631a77abc7e55809cd8ea | 70e3c7ece1240a2e0c51c97624b7209c0acda0481b65585b984b55c39fc113aa | 70e3c7ece1240a2e0c51c97624b7209c0acda0481b65585b984b55c39fc113aa | no |
+
+## 50d89f1c56a03e6efebc92e5634c2dd3270f4de44d90e43278179207804fbd87
+
+Message: Solve Offset on Surface in the shared 3D curve-face kernel
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | f5b3bb39eba5bce89f6a4fda050b4358f3abf0e8a0ad0f2935e37718870bd6a9 | f5b3bb39eba5bce89f6a4fda050b4358f3abf0e8a0ad0f2935e37718870bd6a9 | 8ed55584c14c0cb90ef8a6fbe02e66f52cdf831ae33c9c890b79028c4ef320eb | 8ed55584c14c0cb90ef8a6fbe02e66f52cdf831ae33c9c890b79028c4ef320eb | no |
+| public/nodec/NodeC.js | 416d662608f2f1288ce0d3985fb2af23bbca7b4b9b7610946779fac3c266e9f7 | 416d662608f2f1288ce0d3985fb2af23bbca7b4b9b7610946779fac3c266e9f7 | 36628e95f5be24f09d7d6497cebf53f00a478f6d20e63487db6dc837a1af1b6b | 36628e95f5be24f09d7d6497cebf53f00a478f6d20e63487db6dc837a1af1b6b | no |
+| public/nodec/NodeC.wasm | a2baa486c1b8d88f840e44c7e37a0c08c2dce11e0d6962cf2cb59a1822862701 | a2baa486c1b8d88f840e44c7e37a0c08c2dce11e0d6962cf2cb59a1822862701 | 5942b48633247f2bd1ce485f9c76e0efa9eb29372f8a1fd89a690f25d12bb331 | 5942b48633247f2bd1ce485f9c76e0efa9eb29372f8a1fd89a690f25d12bb331 | no |
+
+## 0397c50afcfdfcc23c460a1f52deee65f600eceb5693e485291551480bd4b221
+
+Message: Add shared curve, self and multiple-curve intersection solvers
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 8ed55584c14c0cb90ef8a6fbe02e66f52cdf831ae33c9c890b79028c4ef320eb | 8ed55584c14c0cb90ef8a6fbe02e66f52cdf831ae33c9c890b79028c4ef320eb | f8329d004523279213a8226cc7e0b71bed4095a311a13beaa8576c9692ed6d2d | f8329d004523279213a8226cc7e0b71bed4095a311a13beaa8576c9692ed6d2d | no |
+| public/nodec/NodeC.js | 36628e95f5be24f09d7d6497cebf53f00a478f6d20e63487db6dc837a1af1b6b | 36628e95f5be24f09d7d6497cebf53f00a478f6d20e63487db6dc837a1af1b6b | 56f44c1a7ad5f09385121769658bdab2f1d38078b59a0a3c06c984729a1a8109 | 56f44c1a7ad5f09385121769658bdab2f1d38078b59a0a3c06c984729a1a8109 | no |
+| public/nodec/NodeC.wasm | 5942b48633247f2bd1ce485f9c76e0efa9eb29372f8a1fd89a690f25d12bb331 | 5942b48633247f2bd1ce485f9c76e0efa9eb29372f8a1fd89a690f25d12bb331 | 16d9c945b264765a00330c465e4468ca983aeb5d594bf40d32028238a8dfa0a9 | 16d9c945b264765a00330c465e4468ca983aeb5d594bf40d32028238a8dfa0a9 | no |
+| public/nodec/packages/nodecurvec/NodeCurveC.wasm | 182848391f2c7d4929501a7a532056e5e396feecf18e86be980afd38e9e57baf | 182848391f2c7d4929501a7a532056e5e396feecf18e86be980afd38e9e57baf | 9f7b8038ac4f89d867008af1881bbd2b624fcd151c57e0d89b338935dcf08f32 | 9f7b8038ac4f89d867008af1881bbd2b624fcd151c57e0d89b338935dcf08f32 | no |
+| public/nodec/packages/nodecurvec/manifest.json | 70e3c7ece1240a2e0c51c97624b7209c0acda0481b65585b984b55c39fc113aa | 70e3c7ece1240a2e0c51c97624b7209c0acda0481b65585b984b55c39fc113aa | 661ccc887e31a4fc7c0227a2f1776f6cfa57a6d2dfbe4c0ab8b53f0321f81d4b | 661ccc887e31a4fc7c0227a2f1776f6cfa57a6d2dfbe4c0ab8b53f0321f81d4b | no |
+
+## a65e7e4757a33f3f5d77cb403aa8d045f7d591b0450d044b93626ee62140d33d
+
+Message: Show a drawn parameter value in the viewport by routing inline geometry through the output dispatcher
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/pandaui-plugins.js | d77106081b1d4361e45f592002f4abdc086e59bfb42fc091df971786a247a0e5 | d77106081b1d4361e45f592002f4abdc086e59bfb42fc091df971786a247a0e5 | 860adeb5803ed414436da05fb769134ac1ca54f4bd838016adc51f573c917df1 | 860adeb5803ed414436da05fb769134ac1ca54f4bd838016adc51f573c917df1 | no |
+
+## 9674506c878f622f276b9573dec61271440b794edf12a6d54f1434378b8899f1
+
+Message: Connect Make2D to the PandaUI 3D scene and shared native Worker solver; add Brep split/trim nodes
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | f8329d004523279213a8226cc7e0b71bed4095a311a13beaa8576c9692ed6d2d | f8329d004523279213a8226cc7e0b71bed4095a311a13beaa8576c9692ed6d2d | 0eb1fc90370dc919f12950a50344e396db303e3169a63348f0f1e3ba1cb9c79b | 0eb1fc90370dc919f12950a50344e396db303e3169a63348f0f1e3ba1cb9c79b | no |
+| public/editor/src/pandaui-wasm-packages.js | 2642df6b3f2c531a7d46e06132b7e634e0fc1076446d1b0a72a4dbe00b4c01dc | 2642df6b3f2c531a7d46e06132b7e634e0fc1076446d1b0a72a4dbe00b4c01dc | 6b722cac92b3feb8e34b2ceba799817d264fc493b6b5f96b9459685ddcb627d3 | 6b722cac92b3feb8e34b2ceba799817d264fc493b6b5f96b9459685ddcb627d3 | no |
+| public/nodec/NodeC.js | 56f44c1a7ad5f09385121769658bdab2f1d38078b59a0a3c06c984729a1a8109 | 56f44c1a7ad5f09385121769658bdab2f1d38078b59a0a3c06c984729a1a8109 | 28d1128cfd4900a63be7960fc51505dde4a208f0ac158c272973a17a0e86ba42 | 28d1128cfd4900a63be7960fc51505dde4a208f0ac158c272973a17a0e86ba42 | no |
+| public/nodec/NodeC.wasm | 16d9c945b264765a00330c465e4468ca983aeb5d594bf40d32028238a8dfa0a9 | 16d9c945b264765a00330c465e4468ca983aeb5d594bf40d32028238a8dfa0a9 | 0bf0e3f58b5bb69abadb120727b92e4788ec9aa6cdfa91973ab3c10a274fef93 | 0bf0e3f58b5bb69abadb120727b92e4788ec9aa6cdfa91973ab3c10a274fef93 | no |
+| public/nodec/NodePackage.worker.mjs | 9f65b92a9766836b6217049a087d67609526713a23af3aaf869d22296b44b489 | 9f65b92a9766836b6217049a087d67609526713a23af3aaf869d22296b44b489 | 14b313d8396b9bf1d124a80189c2bb81e0e9be1075361ac78c8d4b6c0034816e | 14b313d8396b9bf1d124a80189c2bb81e0e9be1075361ac78c8d4b6c0034816e | no |
+| public/nodec/NodePackageExecution.js | 24a7828506a379ac202456f29a3e0593f904f4058e0ab0be54c1f06faadfaada | 24a7828506a379ac202456f29a3e0593f904f4058e0ab0be54c1f06faadfaada | 6327eb7937f238098591e9171f966416716d5e944092e018161d8ab46491dff4 | 6327eb7937f238098591e9171f966416716d5e944092e018161d8ab46491dff4 | no |
+| public/nodec/NodePackageLoader.mjs | 98d68ca19fa980d0d5bc328e952c52fe188472e1a2d631ea2f3ecb89c7997b22 | 98d68ca19fa980d0d5bc328e952c52fe188472e1a2d631ea2f3ecb89c7997b22 | ce9211ee8a6a943f683ae4800282e26ef956db62f62fe50184b3310ad3370ccd | ce9211ee8a6a943f683ae4800282e26ef956db62f62fe50184b3310ad3370ccd | no |
+| public/nodec/packages/nodecurvec/NodeCurveC.wasm | 9f7b8038ac4f89d867008af1881bbd2b624fcd151c57e0d89b338935dcf08f32 | 9f7b8038ac4f89d867008af1881bbd2b624fcd151c57e0d89b338935dcf08f32 | 42138339847b40b42a6eae84019f7993f662728bb260d21636f7dda562155ac1 | 42138339847b40b42a6eae84019f7993f662728bb260d21636f7dda562155ac1 | no |
+| public/nodec/packages/nodecurvec/manifest.json | 661ccc887e31a4fc7c0227a2f1776f6cfa57a6d2dfbe4c0ab8b53f0321f81d4b | 661ccc887e31a4fc7c0227a2f1776f6cfa57a6d2dfbe4c0ab8b53f0321f81d4b | 7196dff296a2d88cf8c6f04a1af3c025f42f89102d908875b31b749c684afaf2 | 7196dff296a2d88cf8c6f04a1af3c025f42f89102d908875b31b749c684afaf2 | no |
+| src/DisplayPipeline.js | 7fb404861eafaca7427a147e24e783eb70166d70e8ff0ec0ce4085c49f9157e3 | 7fb404861eafaca7427a147e24e783eb70166d70e8ff0ec0ce4085c49f9157e3 | 4b38ab1edd72a60fb79f8f9d2f1e27e6b9ee41975559f1ccc8b2377298b56164 | 4b38ab1edd72a60fb79f8f9d2f1e27e6b9ee41975559f1ccc8b2377298b56164 | no |
+| src/composables/useEditorBridge.js | e925eaef7746911596eb6b9b2a6b556a2f7bec63dd2515ae286bf6c7869937f7 | e925eaef7746911596eb6b9b2a6b556a2f7bec63dd2515ae286bf6c7869937f7 | 01037f11d7d3df1aa9c91c18b2f2cdfc1a66f27a50928627d939985589855789 | 01037f11d7d3df1aa9c91c18b2f2cdfc1a66f27a50928627d939985589855789 | no |
+| src/editor/Make2DSceneAdapter.js | absent | absent | 28fa286f79055d623fcbe74e7fc9bc1880e82b4f42bc0d32b75a40ef90ca99c9 | 28fa286f79055d623fcbe74e7fc9bc1880e82b4f42bc0d32b75a40ef90ca99c9 | no |
+
+## a9372de2f412d16f8db3e0ffb1e03b276ad5d10d68731be646c5b3e3f113f140
+
+Message: Restore supplemental curve defaults, saved graph defaults and edge angle units
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 0eb1fc90370dc919f12950a50344e396db303e3169a63348f0f1e3ba1cb9c79b | 0eb1fc90370dc919f12950a50344e396db303e3169a63348f0f1e3ba1cb9c79b | a576a33107c16f621434a92dbdb913b0c627c38db874756d0c216fe06ae24b28 | a576a33107c16f621434a92dbdb913b0c627c38db874756d0c216fe06ae24b28 | no |
+| public/editor/src/pandaui-wasm-packages.js | 6b722cac92b3feb8e34b2ceba799817d264fc493b6b5f96b9459685ddcb627d3 | 6b722cac92b3feb8e34b2ceba799817d264fc493b6b5f96b9459685ddcb627d3 | 200a199b6f92e0a8f120cec59d41a3b7ee761b91636b8b7fa8f8db94e7147fdc | 200a199b6f92e0a8f120cec59d41a3b7ee761b91636b8b7fa8f8db94e7147fdc | no |
+| public/nodec/NodeC.js | 28d1128cfd4900a63be7960fc51505dde4a208f0ac158c272973a17a0e86ba42 | 28d1128cfd4900a63be7960fc51505dde4a208f0ac158c272973a17a0e86ba42 | bda68f8a0db165bacceb57cdd8665b63080901aff58d48ddfd35f56f52bc9535 | bda68f8a0db165bacceb57cdd8665b63080901aff58d48ddfd35f56f52bc9535 | no |
+| public/nodec/NodeC.wasm | 0bf0e3f58b5bb69abadb120727b92e4788ec9aa6cdfa91973ab3c10a274fef93 | 0bf0e3f58b5bb69abadb120727b92e4788ec9aa6cdfa91973ab3c10a274fef93 | 61e0d1094af2882494939abe7d77fb47e75e3750e31b8076332457c573c27473 | 61e0d1094af2882494939abe7d77fb47e75e3750e31b8076332457c573c27473 | no |
+| public/nodec/packages/nodecurvec/NodeCurveC.wasm | 42138339847b40b42a6eae84019f7993f662728bb260d21636f7dda562155ac1 | 42138339847b40b42a6eae84019f7993f662728bb260d21636f7dda562155ac1 | be3e143f5f0a296a151fccca8645b370cf841494e5955f4562ea5159c5ea1454 | be3e143f5f0a296a151fccca8645b370cf841494e5955f4562ea5159c5ea1454 | no |
+| public/nodec/packages/nodecurvec/manifest.json | 7196dff296a2d88cf8c6f04a1af3c025f42f89102d908875b31b749c684afaf2 | 7196dff296a2d88cf8c6f04a1af3c025f42f89102d908875b31b749c684afaf2 | 62beb06dd8a9aba079394677ca777a7fbec32532e57085dd5c2846792f953804 | 62beb06dd8a9aba079394677ca777a7fbec32532e57085dd5c2846792f953804 | no |
+
+## 4a5eba632298805feab9206609fd366404455d0e20fc0f7e5a3bc604575c8a58
+
+Message: Share render status events and ambient light support with Preview
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/DisplayPipeline.js | 4b38ab1edd72a60fb79f8f9d2f1e27e6b9ee41975559f1ccc8b2377298b56164 | 4b38ab1edd72a60fb79f8f9d2f1e27e6b9ee41975559f1ccc8b2377298b56164 | 01d62f2a00a2a4f9fda4a2cffca1a2d22e8ab1830a68039ca934ef60c5b04e64 | 01d62f2a00a2a4f9fda4a2cffca1a2d22e8ab1830a68039ca934ef60c5b04e64 | no |
+| src/render/RenderResourceLighting.js | 6b90915e2216a73b9b43f17f758305211f2ee50afcb8959eb0ee0efa572dfffb | 6b90915e2216a73b9b43f17f758305211f2ee50afcb8959eb0ee0efa572dfffb | 38ccbba926db66198991e51c76a121e2aed62e69cbcbd2b217544009e66f1662 | 38ccbba926db66198991e51c76a121e2aed62e69cbcbd2b217544009e66f1662 | no |
+
+## 08bfebb4437f48defed4f61c759a4e79af9f2694280b5d55c3aa8d290f6a9ba4
+
+Message: Port the original managed Offset Polyline chain and loop algorithm to shared NodeC
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | a576a33107c16f621434a92dbdb913b0c627c38db874756d0c216fe06ae24b28 | a576a33107c16f621434a92dbdb913b0c627c38db874756d0c216fe06ae24b28 | e5aff32b81baec6fa18a9529492bcc9f819ae96a7166a321e38ced41c0b68c20 | e5aff32b81baec6fa18a9529492bcc9f819ae96a7166a321e38ced41c0b68c20 | no |
+| public/nodec/NodeC.js | bda68f8a0db165bacceb57cdd8665b63080901aff58d48ddfd35f56f52bc9535 | bda68f8a0db165bacceb57cdd8665b63080901aff58d48ddfd35f56f52bc9535 | ee455d329696e49d58ad3b4bf65f11623fd3dca7211845458ec44d1b64b58ad1 | ee455d329696e49d58ad3b4bf65f11623fd3dca7211845458ec44d1b64b58ad1 | no |
+| public/nodec/NodeC.wasm | 61e0d1094af2882494939abe7d77fb47e75e3750e31b8076332457c573c27473 | 61e0d1094af2882494939abe7d77fb47e75e3750e31b8076332457c573c27473 | db54efb46493789fa8445829bd3aed44fb0e34a2162e975b3e691eb42d38a821 | db54efb46493789fa8445829bd3aed44fb0e34a2162e975b3e691eb42d38a821 | no |
+
+## 3c9886deb449da34030dcfb22900f1646394938bcc30a3065c9fa482439704c7
+
+Message: Keep regenerated mesh feature edges out of shared document archives
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/storage/LocalDocumentArchive.js | a0f847195c5fd8c9171b7538b6583dbf72e12d5dd2f419f5b03f26288cebbe92 | a0f847195c5fd8c9171b7538b6583dbf72e12d5dd2f419f5b03f26288cebbe92 | d141e8d9df08029b120b332ee90310b5496ee3a12f4aa3761a7ca93ea406da3a | d141e8d9df08029b120b332ee90310b5496ee3a12f4aa3761a7ca93ea406da3a | no |
+
+## 312934e38f8b4987c8d968080c687b37beac512d8ed402d20621910f0c8438b8
+
+Message: Align Extrude Angled validation and units with the active C# reference path
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | e5aff32b81baec6fa18a9529492bcc9f819ae96a7166a321e38ced41c0b68c20 | e5aff32b81baec6fa18a9529492bcc9f819ae96a7166a321e38ced41c0b68c20 | 5d24cf3241e0fa5571e1bdd837c2dce69eedd21b0fefc57d7e7ce1193f389f27 | 5d24cf3241e0fa5571e1bdd837c2dce69eedd21b0fefc57d7e7ce1193f389f27 | no |
+| public/editor/src/pandaui-wasm-packages.js | 200a199b6f92e0a8f120cec59d41a3b7ee761b91636b8b7fa8f8db94e7147fdc | 200a199b6f92e0a8f120cec59d41a3b7ee761b91636b8b7fa8f8db94e7147fdc | 315bb19f4d200ef013a0b98dae3a7b558fe68c63b842ed892fea66607f099c7b | 315bb19f4d200ef013a0b98dae3a7b558fe68c63b842ed892fea66607f099c7b | no |
+| public/nodec/NodeC.js | ee455d329696e49d58ad3b4bf65f11623fd3dca7211845458ec44d1b64b58ad1 | ee455d329696e49d58ad3b4bf65f11623fd3dca7211845458ec44d1b64b58ad1 | e1548048c06e42d33f95dcb40da4943bcdff2f167e0e92d65adb23a3125a056d | e1548048c06e42d33f95dcb40da4943bcdff2f167e0e92d65adb23a3125a056d | no |
+| public/nodec/NodeC.wasm | db54efb46493789fa8445829bd3aed44fb0e34a2162e975b3e691eb42d38a821 | db54efb46493789fa8445829bd3aed44fb0e34a2162e975b3e691eb42d38a821 | 329d0ecf17d23eb5220188bb71edfb90a038e8fe29659ae3f9d69543f956bf5e | 329d0ecf17d23eb5220188bb71edfb90a038e8fe29659ae3f9d69543f956bf5e | no |
+
+## 773ffba4ce1d33470bf9c7667a0eb135cfa2653c5bd110457282101e0933b5da
+
+Message: Replace sampled curve extremes with shared Bezier quotient-derivative extrema
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 5d24cf3241e0fa5571e1bdd837c2dce69eedd21b0fefc57d7e7ce1193f389f27 | 5d24cf3241e0fa5571e1bdd837c2dce69eedd21b0fefc57d7e7ce1193f389f27 | 38ef97813a0cc65cbe5aca0f437f0936ee257dd9d00a39900bcc62bd2a53b098 | 38ef97813a0cc65cbe5aca0f437f0936ee257dd9d00a39900bcc62bd2a53b098 | no |
+| public/nodec/NodeC.js | e1548048c06e42d33f95dcb40da4943bcdff2f167e0e92d65adb23a3125a056d | e1548048c06e42d33f95dcb40da4943bcdff2f167e0e92d65adb23a3125a056d | d9c98bfaa14db02f7ca6c963e4030ed129c7def39bff3d866eff7f1fbe3f9e45 | d9c98bfaa14db02f7ca6c963e4030ed129c7def39bff3d866eff7f1fbe3f9e45 | no |
+| public/nodec/NodeC.wasm | 329d0ecf17d23eb5220188bb71edfb90a038e8fe29659ae3f9d69543f956bf5e | 329d0ecf17d23eb5220188bb71edfb90a038e8fe29659ae3f9d69543f956bf5e | 0d7ce4e0705315100023bd0899e1d02ae370cb270c0de8e20a5d49f7f231dda5 | 0d7ce4e0705315100023bd0899e1d02ae370cb270c0de8e20a5d49f7f231dda5 | no |
+
+## 6f04ab975f1f639042d1b55c081b3f0e1825fd785a1885808697ff1e72747142
+
+Message: Connect Make2D to display imports and render-only 3D scenes with shared WASM
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 38ef97813a0cc65cbe5aca0f437f0936ee257dd9d00a39900bcc62bd2a53b098 | 38ef97813a0cc65cbe5aca0f437f0936ee257dd9d00a39900bcc62bd2a53b098 | f92d8887a51ae63849046934e80e101e03497519c72eaf7fae2b14b8e9e0537e | f92d8887a51ae63849046934e80e101e03497519c72eaf7fae2b14b8e9e0537e | no |
+| public/editor/src/pandaui-wasm-packages.js | 315bb19f4d200ef013a0b98dae3a7b558fe68c63b842ed892fea66607f099c7b | 315bb19f4d200ef013a0b98dae3a7b558fe68c63b842ed892fea66607f099c7b | 05eb961a72b54d0947f95729d0f988bf6e64459cd47cb9378048e56e8094502b | 05eb961a72b54d0947f95729d0f988bf6e64459cd47cb9378048e56e8094502b | no |
+| public/nodec/NodeC.wasm | 0d7ce4e0705315100023bd0899e1d02ae370cb270c0de8e20a5d49f7f231dda5 | 0d7ce4e0705315100023bd0899e1d02ae370cb270c0de8e20a5d49f7f231dda5 | 53b7e84a3774efdd4e506dc134dee2b53f4c419b5b3e394d192325d52eb95f51 | 53b7e84a3774efdd4e506dc134dee2b53f4c419b5b3e394d192325d52eb95f51 | no |
+| public/nodec/NodePackageExecution.js | 6327eb7937f238098591e9171f966416716d5e944092e018161d8ab46491dff4 | 6327eb7937f238098591e9171f966416716d5e944092e018161d8ab46491dff4 | cb20e75d004334b9649b20d18f009105da6fa88bdec850f7e677b55fad6c6130 | cb20e75d004334b9649b20d18f009105da6fa88bdec850f7e677b55fad6c6130 | no |
+| src/DisplayPipeline.js | 01d62f2a00a2a4f9fda4a2cffca1a2d22e8ab1830a68039ca934ef60c5b04e64 | 01d62f2a00a2a4f9fda4a2cffca1a2d22e8ab1830a68039ca934ef60c5b04e64 | fde0c540597ec2276750493864472a98ae7c893d88c1f6c1f99a0380f8beddf0 | fde0c540597ec2276750493864472a98ae7c893d88c1f6c1f99a0380f8beddf0 | no |
+| src/composables/useEditorBridge.js | 01037f11d7d3df1aa9c91c18b2f2cdfc1a66f27a50928627d939985589855789 | 01037f11d7d3df1aa9c91c18b2f2cdfc1a66f27a50928627d939985589855789 | e604e1c76da60e4a1062b40bd2bbadc02ac3deed0389f55f6b732f51729edccc | e604e1c76da60e4a1062b40bd2bbadc02ac3deed0389f55f6b732f51729edccc | no |
+| src/editor/Make2DSceneAdapter.js | 28fa286f79055d623fcbe74e7fc9bc1880e82b4f42bc0d32b75a40ef90ca99c9 | 28fa286f79055d623fcbe74e7fc9bc1880e82b4f42bc0d32b75a40ef90ca99c9 | 05e00e0daec61136ac716181b34764d5d386d3d8873a95aba1721dded62da4f3 | 05e00e0daec61136ac716181b34764d5d386d3d8873a95aba1721dded62da4f3 | no |
+
+## fdaba8c01a545634f1a01888c9941bce20a6866b8c40136242181dfead378cc1
+
+Message: Restore variable high-order curve derivatives and scene preview labels
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | f92d8887a51ae63849046934e80e101e03497519c72eaf7fae2b14b8e9e0537e | f92d8887a51ae63849046934e80e101e03497519c72eaf7fae2b14b8e9e0537e | 25a5d9a96a2e6582468f48aa4ab5e548da5eb4e3cbac834103dac5cadbdee6ad | 25a5d9a96a2e6582468f48aa4ab5e548da5eb4e3cbac834103dac5cadbdee6ad | no |
+| public/editor/src/pandaui-plugins.js | 860adeb5803ed414436da05fb769134ac1ca54f4bd838016adc51f573c917df1 | 860adeb5803ed414436da05fb769134ac1ca54f4bd838016adc51f573c917df1 | d781ec60a31fbe2e544c237795e3062f9144435fa6ec1c6f53ff0c1e7b894417 | d781ec60a31fbe2e544c237795e3062f9144435fa6ec1c6f53ff0c1e7b894417 | no |
+| public/editor/src/pandaui-wasm-packages.js | 05eb961a72b54d0947f95729d0f988bf6e64459cd47cb9378048e56e8094502b | 05eb961a72b54d0947f95729d0f988bf6e64459cd47cb9378048e56e8094502b | f23f18eed626dc425dcc8dc7c0d68b50573c399c655b8293caf96411982ee7e7 | f23f18eed626dc425dcc8dc7c0d68b50573c399c655b8293caf96411982ee7e7 | no |
+| public/nodec/NodeC.js | d9c98bfaa14db02f7ca6c963e4030ed129c7def39bff3d866eff7f1fbe3f9e45 | d9c98bfaa14db02f7ca6c963e4030ed129c7def39bff3d866eff7f1fbe3f9e45 | d6ca947da6e826d2e83e770194de3ec6543d68634da3fefb9e3d6bcda0ca8be7 | d6ca947da6e826d2e83e770194de3ec6543d68634da3fefb9e3d6bcda0ca8be7 | no |
+| public/nodec/NodeC.wasm | 53b7e84a3774efdd4e506dc134dee2b53f4c419b5b3e394d192325d52eb95f51 | 53b7e84a3774efdd4e506dc134dee2b53f4c419b5b3e394d192325d52eb95f51 | 79000185c332a70a81e2fadcb29dfd084e9eb69feb989d2c44289d367433b2d8 | 79000185c332a70a81e2fadcb29dfd084e9eb69feb989d2c44289d367433b2d8 | no |
+| public/nodec/packages/nodecurvec/NodeCurveC.wasm | be3e143f5f0a296a151fccca8645b370cf841494e5955f4562ea5159c5ea1454 | be3e143f5f0a296a151fccca8645b370cf841494e5955f4562ea5159c5ea1454 | 8ae4597fdd851124f6b1795cbbafed0c513288a3d77a3bd9f0063bab3f43372f | 8ae4597fdd851124f6b1795cbbafed0c513288a3d77a3bd9f0063bab3f43372f | no |
+| public/nodec/packages/nodecurvec/manifest.json | 62beb06dd8a9aba079394677ca777a7fbec32532e57085dd5c2846792f953804 | 62beb06dd8a9aba079394677ca777a7fbec32532e57085dd5c2846792f953804 | 49ab9f486623fedff5288d1d37931ebfef6539dc3895ec90c1facf56eda6b355 | 49ab9f486623fedff5288d1d37931ebfef6539dc3895ec90c1facf56eda6b355 | no |
+| scripts/test-rhino-geometry-converter.cjs | 3d0473f5efeb786241f4cd116f26285b2c880272ed7cc76d3a6b5a1461836d9f | 3d0473f5efeb786241f4cd116f26285b2c880272ed7cc76d3a6b5a1461836d9f | 37d508ff12c876ae2378f2210acc65ef2199cbc1032327b027724e2718420701 | 37d508ff12c876ae2378f2210acc65ef2199cbc1032327b027724e2718420701 | no |
+| src/DisplayPipeline.js | fde0c540597ec2276750493864472a98ae7c893d88c1f6c1f99a0380f8beddf0 | fde0c540597ec2276750493864472a98ae7c893d88c1f6c1f99a0380f8beddf0 | eff62cabf642ddf37d3d1f2ed59af6b83acfa2602ac32b6fa07ac35fcb178cb9 | eff62cabf642ddf37d3d1f2ed59af6b83acfa2602ac32b6fa07ac35fcb178cb9 | no |
+| src/RhinoGeometryConverter.js | 12586b21b1d85db29973fcfffb8843f75521e37263d09f63a05f54625990c94e | 12586b21b1d85db29973fcfffb8843f75521e37263d09f63a05f54625990c94e | 3dbd04c8dc52897292390c6ff501a420b44b32efe4da5abd79c7c5d23c310c65 | 3dbd04c8dc52897292390c6ff501a420b44b32efe4da5abd79c7c5d23c310c65 | no |
+| src/composables/useEditorBridge.js | e604e1c76da60e4a1062b40bd2bbadc02ac3deed0389f55f6b732f51729edccc | e604e1c76da60e4a1062b40bd2bbadc02ac3deed0389f55f6b732f51729edccc | 6b876fd232f9c594d0c2d3b59a592528249995fc1139a50355ef73af3c80eeb7 | 6b876fd232f9c594d0c2d3b59a592528249995fc1139a50355ef73af3c80eeb7 | no |
+| src/display/GraphPreviewRegistry.js | 0023309a4e4bb27d07c160d1a00deeccdc11496e1d19bf938e86e015a92c434f | 0023309a4e4bb27d07c160d1a00deeccdc11496e1d19bf938e86e015a92c434f | ba3058afbc44105ce307b09f359e1096b244311bcac56985f8c77115768a00b0 | ba3058afbc44105ce307b09f359e1096b244311bcac56985f8c77115768a00b0 | no |
+
+## 2a90285dee3c12e565b394326bb69752a5400706111dd69e1071bce222f8292c
+
+Message: Preserve native derivative output count during archive restore
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 79000185c332a70a81e2fadcb29dfd084e9eb69feb989d2c44289d367433b2d8 | 79000185c332a70a81e2fadcb29dfd084e9eb69feb989d2c44289d367433b2d8 | c7af62a3c7e5f2112fde370a8c5c170c0724ceafa874d7add408f1f323e54eef | c7af62a3c7e5f2112fde370a8c5c170c0724ceafa874d7add408f1f323e54eef | no |
+
+## bce4715983eaeeea4aac5b8f339b782f9e4fe5e3bac52706278c658a24e68f86
+
+Message: Use shared rational curve containment and preserve region projection behavior
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 25a5d9a96a2e6582468f48aa4ab5e548da5eb4e3cbac834103dac5cadbdee6ad | 25a5d9a96a2e6582468f48aa4ab5e548da5eb4e3cbac834103dac5cadbdee6ad | 8fe042c0148d08fd9f75be6dd127fbb0d144754bccbbd77f3ebf2639c57040e7 | 8fe042c0148d08fd9f75be6dd127fbb0d144754bccbbd77f3ebf2639c57040e7 | no |
+| public/editor/src/pandaui-wasm-packages.js | f23f18eed626dc425dcc8dc7c0d68b50573c399c655b8293caf96411982ee7e7 | f23f18eed626dc425dcc8dc7c0d68b50573c399c655b8293caf96411982ee7e7 | 76af0b8a7352a53a5c6e422eb1aaa00517839f20f1082b2afd3c46a58c8df6b5 | 76af0b8a7352a53a5c6e422eb1aaa00517839f20f1082b2afd3c46a58c8df6b5 | no |
+| public/nodec/NodeC.js | d6ca947da6e826d2e83e770194de3ec6543d68634da3fefb9e3d6bcda0ca8be7 | d6ca947da6e826d2e83e770194de3ec6543d68634da3fefb9e3d6bcda0ca8be7 | 19965bc0d742fd648c971532f5f5a1f5039eb49c3c9487b7dca4adcbad7f9233 | 19965bc0d742fd648c971532f5f5a1f5039eb49c3c9487b7dca4adcbad7f9233 | no |
+| public/nodec/NodeC.wasm | c7af62a3c7e5f2112fde370a8c5c170c0724ceafa874d7add408f1f323e54eef | c7af62a3c7e5f2112fde370a8c5c170c0724ceafa874d7add408f1f323e54eef | 80d66801f6b56e6c7f31db1ba2ea43ac317e17eb51fcf5bcc5704c21be92716e | 80d66801f6b56e6c7f31db1ba2ea43ac317e17eb51fcf5bcc5704c21be92716e | no |
+
+## 53fc04d203df15ffec10c088bbbfa715be0e28132138955ec0b6f144dd210022
+
+Message: Complete current MeshEdit node contracts, preserve graph identities and mesh attributes in shared WASM; retain six unavailable historical identities
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 8fe042c0148d08fd9f75be6dd127fbb0d144754bccbbd77f3ebf2639c57040e7 | 8fe042c0148d08fd9f75be6dd127fbb0d144754bccbbd77f3ebf2639c57040e7 | 0ecca8dd3cb2417b8819cdde3af1e265842ed1fd767e2351036d1bcf1c7f6c4c | 0ecca8dd3cb2417b8819cdde3af1e265842ed1fd767e2351036d1bcf1c7f6c4c | no |
+| public/editor/src/pandaui-wasm-packages.js | 76af0b8a7352a53a5c6e422eb1aaa00517839f20f1082b2afd3c46a58c8df6b5 | 76af0b8a7352a53a5c6e422eb1aaa00517839f20f1082b2afd3c46a58c8df6b5 | b29a30b9e927a544a2b944b4d5e833d297f090a6d5910c173860d388f90c32a4 | b29a30b9e927a544a2b944b4d5e833d297f090a6d5910c173860d388f90c32a4 | no |
+| public/nodec/NodeC.js | 19965bc0d742fd648c971532f5f5a1f5039eb49c3c9487b7dca4adcbad7f9233 | 19965bc0d742fd648c971532f5f5a1f5039eb49c3c9487b7dca4adcbad7f9233 | 03ebd07deda8d26e8f36661a294eb831743f775566af5414ff8b1e75e25ce711 | 03ebd07deda8d26e8f36661a294eb831743f775566af5414ff8b1e75e25ce711 | no |
+| public/nodec/NodeC.wasm | 80d66801f6b56e6c7f31db1ba2ea43ac317e17eb51fcf5bcc5704c21be92716e | 80d66801f6b56e6c7f31db1ba2ea43ac317e17eb51fcf5bcc5704c21be92716e | 6a8bea2a57481a2e7ad298a4bdcebdc6e5bfb473ee0a7383bdf326684bcfd830 | 6a8bea2a57481a2e7ad298a4bdcebdc6e5bfb473ee0a7383bdf326684bcfd830 | no |
+| public/nodec/NodePackageExecution.js | cb20e75d004334b9649b20d18f009105da6fa88bdec850f7e677b55fad6c6130 | cb20e75d004334b9649b20d18f009105da6fa88bdec850f7e677b55fad6c6130 | 89f476cabcf328b0dfa563841a0ccbd508db3c640c3903b29e817a1d05cd384d | 89f476cabcf328b0dfa563841a0ccbd508db3c640c3903b29e817a1d05cd384d | no |
+| public/nodec/packages/nodemeshc/NodeMeshC.wasm | 5a38838a98dc3e30eccf94710b5a504172dc9dacbd0f4d8d60ba0483d374fe2c | 5a38838a98dc3e30eccf94710b5a504172dc9dacbd0f4d8d60ba0483d374fe2c | df9bd8e5fed8cb6a210839eb3d7ac24b58ce8dea13d089defe8eaf0a76b3523e | df9bd8e5fed8cb6a210839eb3d7ac24b58ce8dea13d089defe8eaf0a76b3523e | no |
+| public/nodec/packages/nodemeshc/manifest.json | e3ed16669403a08243cfa0d53b4a8f6f3c9608c862a370f102b7a2aa9be87172 | e3ed16669403a08243cfa0d53b4a8f6f3c9608c862a370f102b7a2aa9be87172 | 165088aec5b7d25928175835b316868a571af3a8c154524b46e8a1e125da8d26 | 165088aec5b7d25928175835b316868a571af3a8c154524b46e8a1e125da8d26 | no |
+| scripts/test-node-packages-browser.cjs | d7a67419747c6daa4483c19ada89a275a589bb59237f6248f6703ece71abf48e | d7a67419747c6daa4483c19ada89a275a589bb59237f6248f6703ece71abf48e | 65aaec909fa49d5a567aabe11d3a9dcd7ced74bd2f83907f5ec56a6754ae6a1e | 65aaec909fa49d5a567aabe11d3a9dcd7ced74bd2f83907f5ec56a6754ae6a1e | no |
+| scripts/test-node-packages.cjs | f8c05c251c269cc28dd442d010b990c78dd11de467e7a5be1d9ae607b2a24ed3 | f8c05c251c269cc28dd442d010b990c78dd11de467e7a5be1d9ae607b2a24ed3 | 219fc4ad3c956a637ea8fef7fef35c2f8f7a1f42c4d767e272ce3837738300c6 | 219fc4ad3c956a637ea8fef7fef35c2f8f7a1f42c4d767e272ce3837738300c6 | no |
+
+## b7c77aa75e3e6db31440bf24271af42fe8731a153311de313aeb93d48670bd7d
+
+Message: Restore object-keyed Brep and edge previews for streamed 3DM objects and block definitions alongside mesh feature edges
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/PandaUIDoc.js | 41cf344b71e3dfa54d1384a43512d10a8c5db03af60d164f65df0f2bd3c449a1 | 41cf344b71e3dfa54d1384a43512d10a8c5db03af60d164f65df0f2bd3c449a1 | 0e697831d19fe44528c78af6870fac6e80d9406f68b5483d1d8cfe604ca56691 | 0e697831d19fe44528c78af6870fac6e80d9406f68b5483d1d8cfe604ca56691 | no |
+| src/display/MeshFeatureEdges.js | absent | absent | b27c948e8219f035cb50add0428264433e50404e845ab5ae46193d59eec5e57c | b27c948e8219f035cb50add0428264433e50404e845ab5ae46193d59eec5e57c | no |
+
+## 309ae32daf616b964507987ad09ff9bfab04f7bb2a7f63171c514fbad802759a
+
+Message: mesh feature edges via ON_MeshTopology; bulk OBJ/STL mesh import
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 03ebd07deda8d26e8f36661a294eb831743f775566af5414ff8b1e75e25ce711 | 03ebd07deda8d26e8f36661a294eb831743f775566af5414ff8b1e75e25ce711 | 7a84a006ba4420fef149944fa4c12d09b9d248d1c419f6205b75e30039dbb82a | 7a84a006ba4420fef149944fa4c12d09b9d248d1c419f6205b75e30039dbb82a | no |
+| public/nodec/NodeC.wasm | 6a8bea2a57481a2e7ad298a4bdcebdc6e5bfb473ee0a7383bdf326684bcfd830 | 6a8bea2a57481a2e7ad298a4bdcebdc6e5bfb473ee0a7383bdf326684bcfd830 | 560a49e1dd2081de62d83f2626b81cbefe5f79bd577aad98af561ee985903970 | 560a49e1dd2081de62d83f2626b81cbefe5f79bd577aad98af561ee985903970 | no |
+| src/FileObj.js | d332c251170a1a9ccea8c7d87c49cab3bd342a7a432eaf6d0279292e05f06b17 | d332c251170a1a9ccea8c7d87c49cab3bd342a7a432eaf6d0279292e05f06b17 | 7829dadffe90d84a4029a1d2a5b1375c6790b2ce7715e253ea457398e48c59d9 | 7829dadffe90d84a4029a1d2a5b1375c6790b2ce7715e253ea457398e48c59d9 | no |
+| src/FileStl.js | 50d1447a1ee586242a29cd278c27678f18686b6b8ad311572177e5d985dc6ce3 | 50d1447a1ee586242a29cd278c27678f18686b6b8ad311572177e5d985dc6ce3 | 3ab9af7376c38b5a9918112f492319b29d810145d5b8a66ed28d45d443949058 | 3ab9af7376c38b5a9918112f492319b29d810145d5b8a66ed28d45d443949058 | no |
+| src/composables/useDisplaySettings.js | 3b4e64ce9ac95b14589cda86e9fd91dffb8fd97b9c28eaf349926f0b9be16287 | 3b4e64ce9ac95b14589cda86e9fd91dffb8fd97b9c28eaf349926f0b9be16287 | 95a3bca132124d6c4bc151e890ec6afdddac2a6a04810ea033cb4d9d21d91ff0 | 95a3bca132124d6c4bc151e890ec6afdddac2a6a04810ea033cb4d9d21d91ff0 | no |
+| src/display/SceneSelection.js | 7cf45b1f90233677aa6c54d3f7c34641345c791b34c9525d6967fe83da4c540b | 7cf45b1f90233677aa6c54d3f7c34641345c791b34c9525d6967fe83da4c540b | 7fdb456ee59d930177bfc7c8f8a619c1b97d24dc078adc7904aac5e85100306a | 7fdb456ee59d930177bfc7c8f8a619c1b97d24dc078adc7904aac5e85100306a | no |
+| src/import/ThreeMeshBridge.js | absent | absent | 3e9cd8a034ca696a3b5472e2f479310457fbf70ee4ea18b5e8f82b7ed47e4330 | 3e9cd8a034ca696a3b5472e2f479310457fbf70ee4ea18b5e8f82b7ed47e4330 | no |
+
+## 74281b4cd990b11da3087f18dfb15ef0df816944660edc52d122d189847cc822
+
+Message: mesh feature edges are naked edges only (welded by position, matching ON_MeshTopology)
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 7a84a006ba4420fef149944fa4c12d09b9d248d1c419f6205b75e30039dbb82a | 7a84a006ba4420fef149944fa4c12d09b9d248d1c419f6205b75e30039dbb82a | 01f5fd5eb6a2a7c5ae5d467dcd83e941f1d51493381f2a51a710f3b6b47809e8 | 01f5fd5eb6a2a7c5ae5d467dcd83e941f1d51493381f2a51a710f3b6b47809e8 | no |
+| public/nodec/NodeC.wasm | 560a49e1dd2081de62d83f2626b81cbefe5f79bd577aad98af561ee985903970 | 560a49e1dd2081de62d83f2626b81cbefe5f79bd577aad98af561ee985903970 | 89ca27de5a341bcf88b440892b1d1be13a2edf2c5d150cee60c433a3a06ac096 | 89ca27de5a341bcf88b440892b1d1be13a2edf2c5d150cee60c433a3a06ac096 | no |
+| src/display/MeshFeatureEdges.js | b27c948e8219f035cb50add0428264433e50404e845ab5ae46193d59eec5e57c | b27c948e8219f035cb50add0428264433e50404e845ab5ae46193d59eec5e57c | 55bd2f46098c5499ecd65062461da50271d21ae61849293bb452b89d7fd5ee1a | 55bd2f46098c5499ecd65062461da50271d21ae61849293bb452b89d7fd5ee1a | no |
+
+## e238417b501cf09e92c653bf40d8fae863bd3466ded83199c3ee57fb0b3eab6b
+
+Message: label the mesh naked-edge toggle so the switch is findable
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/components/DisplaySettingsPanel.vue | e5dbc8de94a7be6b36d9e20fbe6691af1bfb3e277b20dec0c4aa4ecc098209d8 | e5dbc8de94a7be6b36d9e20fbe6691af1bfb3e277b20dec0c4aa4ecc098209d8 | b3f76fe4ffa68225d9bb8c9e37f43bfa6b1941ad072ebb2f2701837d4e25a7ba | b3f76fe4ffa68225d9bb8c9e37f43bfa6b1941ad072ebb2f2701837d4e25a7ba | no |
+
+## 146f5475078404c26d39f37e3606dbd973d699f7aa6ed0bc633c399b9fd25cde
+
+Message: split mesh edge layers: independent naked and crease switches
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/GeometryDocumentViewState.js | 4fa7ec5605bf40263b25b1d60e3c312b1b3b9efbcd3f42d675a5cfe7738269b6 | 4fa7ec5605bf40263b25b1d60e3c312b1b3b9efbcd3f42d675a5cfe7738269b6 | 31f43d5442ff5e63dd7f1346b32717b1f159b9229c425b4540d7bc0fb5ef287d | 31f43d5442ff5e63dd7f1346b32717b1f159b9229c425b4540d7bc0fb5ef287d | no |
+| src/PandaUIApp.js | 76c3dc277f02f8ff59f6d0dc9b507def6672d5facac8897b2d42439dd0471e1d | 76c3dc277f02f8ff59f6d0dc9b507def6672d5facac8897b2d42439dd0471e1d | 9d7aeafc2a98294a173ab88519c971d7bd03a79cc1908ec25b6edca919a34693 | 9d7aeafc2a98294a173ab88519c971d7bd03a79cc1908ec25b6edca919a34693 | no |
+| src/PandaUIDoc.js | 0e697831d19fe44528c78af6870fac6e80d9406f68b5483d1d8cfe604ca56691 | 0e697831d19fe44528c78af6870fac6e80d9406f68b5483d1d8cfe604ca56691 | 6658d40e3b0fa8f33f35dc093008de78e80b7a8f0db1b648dae94a1ebfc5af49 | 6658d40e3b0fa8f33f35dc093008de78e80b7a8f0db1b648dae94a1ebfc5af49 | no |
+| src/components/DisplaySettingsPanel.vue | b3f76fe4ffa68225d9bb8c9e37f43bfa6b1941ad072ebb2f2701837d4e25a7ba | b3f76fe4ffa68225d9bb8c9e37f43bfa6b1941ad072ebb2f2701837d4e25a7ba | 9fdaf799db0af3c1c362e9a1534dcdfc248c5c9aaeeffcaad17527654ee3979a | 9fdaf799db0af3c1c362e9a1534dcdfc248c5c9aaeeffcaad17527654ee3979a | no |
+| src/composables/useDisplaySettings.js | 95a3bca132124d6c4bc151e890ec6afdddac2a6a04810ea033cb4d9d21d91ff0 | 95a3bca132124d6c4bc151e890ec6afdddac2a6a04810ea033cb4d9d21d91ff0 | 11946306810889aefdc83052e558d4d5f8f72c876ff374d2102e0e729d889892 | 11946306810889aefdc83052e558d4d5f8f72c876ff374d2102e0e729d889892 | no |
+| src/display/MeshFeatureEdges.js | 55bd2f46098c5499ecd65062461da50271d21ae61849293bb452b89d7fd5ee1a | 55bd2f46098c5499ecd65062461da50271d21ae61849293bb452b89d7fd5ee1a | 96650224e79798f3746122ad1eb1737f1684622c20a5bd6fda757b084d0c7ed1 | 96650224e79798f3746122ad1eb1737f1684622c20a5bd6fda757b084d0c7ed1 | no |
+| src/display/SceneSelection.js | 7fdb456ee59d930177bfc7c8f8a619c1b97d24dc078adc7904aac5e85100306a | 7fdb456ee59d930177bfc7c8f8a619c1b97d24dc078adc7904aac5e85100306a | abe0253c62e14c5697290d2a5a32ee3766fa8719f64d159b195b8194ecf77c05 | abe0253c62e14c5697290d2a5a32ee3766fa8719f64d159b195b8194ecf77c05 | no |
+
+## 12cb9638dffe0a96c064b57b8094500b817d9b384ea4e7c997f0b3857760c715
+
+Message: mesh feature edges use the unwelded rule (TL_IsMeshEdgeUnwelded) with a rule tag guard
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/PandaUIDoc.js | 6658d40e3b0fa8f33f35dc093008de78e80b7a8f0db1b648dae94a1ebfc5af49 | 6658d40e3b0fa8f33f35dc093008de78e80b7a8f0db1b648dae94a1ebfc5af49 | 66211eaa9f58020ba5c1e35b96f7d82695971264a5921631802e98fe336357bb | 66211eaa9f58020ba5c1e35b96f7d82695971264a5921631802e98fe336357bb | no |
+| src/components/DisplaySettingsPanel.vue | 9fdaf799db0af3c1c362e9a1534dcdfc248c5c9aaeeffcaad17527654ee3979a | 9fdaf799db0af3c1c362e9a1534dcdfc248c5c9aaeeffcaad17527654ee3979a | 4ba6f8e0a12c4b4cf0af313ddc67879a6dcbb72fb2362a04500a0cd576bb47ab | 4ba6f8e0a12c4b4cf0af313ddc67879a6dcbb72fb2362a04500a0cd576bb47ab | no |
+| src/display/MeshFeatureEdges.js | 96650224e79798f3746122ad1eb1737f1684622c20a5bd6fda757b084d0c7ed1 | 96650224e79798f3746122ad1eb1737f1684622c20a5bd6fda757b084d0c7ed1 | 847b9d2962a58360ca22697d9c0686ad2f401bcbc766ad7f2a13ce232f116bfa | 847b9d2962a58360ca22697d9c0686ad2f401bcbc766ad7f2a13ce232f116bfa | no |
+| src/display/SceneSelection.js | abe0253c62e14c5697290d2a5a32ee3766fa8719f64d159b195b8194ecf77c05 | abe0253c62e14c5697290d2a5a32ee3766fa8719f64d159b195b8194ecf77c05 | f1b7ca4b1cb0b20cb8fd21252cc1259ae127a421d79572e94e208029c8189bc7 | f1b7ca4b1cb0b20cb8fd21252cc1259ae127a421d79572e94e208029c8189bc7 | no |
+
+## d88f2e2a5e32dda12da187647b606900affc2138114ca1324aa1b5b63f57edcb
+
+Message: Fix native Curve parameter preview and local 3DM picking. Verified Draw Curve Finish and exact source curve picking in Edge on port 9000.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/PandaUI/Nodes/ParamNodes.js | 1bf1d9c88d9852902867403c24ed144a14e3a1ec323da70401a47a1dd6de49dc | 1bf1d9c88d9852902867403c24ed144a14e3a1ec323da70401a47a1dd6de49dc | c014c61cbd0583a661a801c0d0292237eb373c041de18b1ee4d4bc6a14474bfa | c014c61cbd0583a661a801c0d0292237eb373c041de18b1ee4d4bc6a14474bfa | no |
+| src/DisplayPipeline.js | eff62cabf642ddf37d3d1f2ed59af6b83acfa2602ac32b6fa07ac35fcb178cb9 | eff62cabf642ddf37d3d1f2ed59af6b83acfa2602ac32b6fa07ac35fcb178cb9 | d59ff509266859eefd792be984ce6cfe9d485b6629ab8a6f2e8c1e973a8fd9f6 | d59ff509266859eefd792be984ce6cfe9d485b6629ab8a6f2e8c1e973a8fd9f6 | no |
+| src/PandaUIDoc.js | 66211eaa9f58020ba5c1e35b96f7d82695971264a5921631802e98fe336357bb | 66211eaa9f58020ba5c1e35b96f7d82695971264a5921631802e98fe336357bb | 0b61e7e76fb12e42749480a4e648cabf7c946ecf505c35604f8fbac509d306ab | 0b61e7e76fb12e42749480a4e648cabf7c946ecf505c35604f8fbac509d306ab | no |
+| src/ParameterScenePicker.js | 355905718d358d524ea071d22feaa4a7ae59c6aad38533011e42202ada860b27 | 355905718d358d524ea071d22feaa4a7ae59c6aad38533011e42202ada860b27 | 28448e5d4190f2af4680b0bd4d0038dfcb67511aa0155be539668388b6c73024 | 28448e5d4190f2af4680b0bd4d0038dfcb67511aa0155be539668388b6c73024 | no |
+| src/RhinoGeometryConverter.js | 3dbd04c8dc52897292390c6ff501a420b44b32efe4da5abd79c7c5d23c310c65 | 3dbd04c8dc52897292390c6ff501a420b44b32efe4da5abd79c7c5d23c310c65 | a7705a8b9e4748156924f1616138edeaf14efe629eef0af0e93f22378d5a9111 | a7705a8b9e4748156924f1616138edeaf14efe629eef0af0e93f22378d5a9111 | no |
+| src/display/SceneInteraction.js | 9f112050a3a946f2edec20c3e47e11adcec63649d798f7f8c2a00aea836f20ec | 9f112050a3a946f2edec20c3e47e11adcec63649d798f7f8c2a00aea836f20ec | f4d9623162fcdd99464f50e6be5e6a108dea75aee149b03822e70417fad2d33d | f4d9623162fcdd99464f50e6be5e6a108dea75aee149b03822e70417fad2d33d | no |
+
+## 0adc46c722d2c495ed879ddbc0e289a9c33c32b2c1736a4e6748c753571b2226
+
+Message: Stream STL surfaces in the worker, calculate mesh edge layers across chunk boundaries and retain them in display packets. Verified progressive import, scene edge endpoints and packet round trip.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/PandaUIDoc.js | 0b61e7e76fb12e42749480a4e648cabf7c946ecf505c35604f8fbac509d306ab | 0b61e7e76fb12e42749480a4e648cabf7c946ecf505c35604f8fbac509d306ab | b7b94e6ab8bd232d96a0b16c2d712cf5809a0e6d64a116db49bb3776624864c2 | b7b94e6ab8bd232d96a0b16c2d712cf5809a0e6d64a116db49bb3776624864c2 | no |
+| src/collaboration/SceneDisplayPacket.js | 099a16d1fdca4e91e1ef0dfe02f1d04123031499f3d4aae7004a041fd19dfac8 | 099a16d1fdca4e91e1ef0dfe02f1d04123031499f3d4aae7004a041fd19dfac8 | 99e2befffce87107d8a44b3428d9e11d160fc3a2b519b3088ded4e163ae7d91c | 99e2befffce87107d8a44b3428d9e11d160fc3a2b519b3088ded4e163ae7d91c | no |
+| src/display/MeshFeatureEdges.js | 847b9d2962a58360ca22697d9c0686ad2f401bcbc766ad7f2a13ce232f116bfa | 847b9d2962a58360ca22697d9c0686ad2f401bcbc766ad7f2a13ce232f116bfa | 8e906d751fa6ddfc4230adb1d8196f32daf0f18792a256bbf7f0d1082291b5bd | 8e906d751fa6ddfc4230adb1d8196f32daf0f18792a256bbf7f0d1082291b5bd | no |
+| src/import/LocalImport.worker.js | b67ec2f6be8fa6f0b7247616e1322ac552b245b37d66da2f3a16eaff12455e7a | b67ec2f6be8fa6f0b7247616e1322ac552b245b37d66da2f3a16eaff12455e7a | da2565e633f9a3eec123b583390d0a70b2dc10f221da7aa394621a36f184da32 | da2565e633f9a3eec123b583390d0a70b2dc10f221da7aa394621a36f184da32 | no |
+
+## 59842f5499b178a7a1df86e0c555b3373ca6e372ca4ea0960a23826d799452e0
+
+Message: Keep display overlays on source meshes when render batching is active. Verified progressive import and equivalent 3DM edge layers.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/PandaUIDoc.js | b7b94e6ab8bd232d96a0b16c2d712cf5809a0e6d64a116db49bb3776624864c2 | b7b94e6ab8bd232d96a0b16c2d712cf5809a0e6d64a116db49bb3776624864c2 | ff2c2469b5249247678a68e3ccf69d57086e7593a6d4e704841affce85b47855 | ff2c2469b5249247678a68e3ccf69d57086e7593a6d4e704841affce85b47855 | no |
+| src/display/ImportedRenderBatcher.js | 6142218ccae4c8999e8f58bd717dfd75095e1cf4f8feef675f6f4bd353beae6d | 6142218ccae4c8999e8f58bd717dfd75095e1cf4f8feef675f6f4bd353beae6d | df369cf129e3d89ff9a8b842101ae6cb05778e7978b54c2340283992c72b9942 | df369cf129e3d89ff9a8b842101ae6cb05778e7978b54c2340283992c72b9942 | no |
+
+## d237beb84364c7f4ed061f0e38a1709e894d6df9683459c11235747b4c69d8d2
+
+Message: Retain imported meshes as openNURBS sources, recover older document meshes and control naked, unwelded and crease display independently. Verified all eight combinations across a full-document round trip, CAD/mesh imports and hidden material groups.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/BackendPandaUIDoc.js | 49aff12959a73ba5a2cc2e9263d657aaea159dafd36dffe7ffa0a20fd7d86060 | 49aff12959a73ba5a2cc2e9263d657aaea159dafd36dffe7ffa0a20fd7d86060 | 40f33beb61cfcdcaec2ec4cf077502376f7989106f2eb42d75af85ca411ddc2e | 40f33beb61cfcdcaec2ec4cf077502376f7989106f2eb42d75af85ca411ddc2e | no |
+| src/GeometryDocumentViewState.js | 31f43d5442ff5e63dd7f1346b32717b1f159b9229c425b4540d7bc0fb5ef287d | 31f43d5442ff5e63dd7f1346b32717b1f159b9229c425b4540d7bc0fb5ef287d | ecac9c5fc86ab62c4380b2fd67cd1e7391dd43630d69201a02077c41e90a4c71 | ecac9c5fc86ab62c4380b2fd67cd1e7391dd43630d69201a02077c41e90a4c71 | no |
+| src/PandaUIApp.js | 9d7aeafc2a98294a173ab88519c971d7bd03a79cc1908ec25b6edca919a34693 | 9d7aeafc2a98294a173ab88519c971d7bd03a79cc1908ec25b6edca919a34693 | 602580c62a6283d8779ab37927ffa97eab541005fc7ef029c856434e5806b8cc | 602580c62a6283d8779ab37927ffa97eab541005fc7ef029c856434e5806b8cc | no |
+| src/PandaUIDoc.js | ff2c2469b5249247678a68e3ccf69d57086e7593a6d4e704841affce85b47855 | ff2c2469b5249247678a68e3ccf69d57086e7593a6d4e704841affce85b47855 | f5678764a9ef0b5e56b77a91efd1eb7bcf7642acea344fafbd75a9d66b69851b | f5678764a9ef0b5e56b77a91efd1eb7bcf7642acea344fafbd75a9d66b69851b | no |
+| src/collaboration/FrontendGeometryPublisher.js | d5cff3f7e0f64d9618dba7c4f8a991bcc9aa032ad93773c5d0c9a4a1d665ddac | d5cff3f7e0f64d9618dba7c4f8a991bcc9aa032ad93773c5d0c9a4a1d665ddac | 43289f76e0388712ec4e3225f25da307f76be8de041bf7de0e0a23c7206f5cce | 43289f76e0388712ec4e3225f25da307f76be8de041bf7de0e0a23c7206f5cce | no |
+| src/collaboration/SceneDisplayPacket.js | 99e2befffce87107d8a44b3428d9e11d160fc3a2b519b3088ded4e163ae7d91c | 99e2befffce87107d8a44b3428d9e11d160fc3a2b519b3088ded4e163ae7d91c | cf87d0a6be1b227baff4bb6b81a38c30703b7bc9fda205c9afd7d710e2bb8e96 | cf87d0a6be1b227baff4bb6b81a38c30703b7bc9fda205c9afd7d710e2bb8e96 | no |
+| src/components/DisplaySettingsPanel.vue | 4ba6f8e0a12c4b4cf0af313ddc67879a6dcbb72fb2362a04500a0cd576bb47ab | 4ba6f8e0a12c4b4cf0af313ddc67879a6dcbb72fb2362a04500a0cd576bb47ab | 4be5018dd8e42a2213bc2ea9f9168532add8d40d1cba39147c8dd503308393ee | 4be5018dd8e42a2213bc2ea9f9168532add8d40d1cba39147c8dd503308393ee | no |
+| src/composables/useDisplaySettings.js | 11946306810889aefdc83052e558d4d5f8f72c876ff374d2102e0e729d889892 | 11946306810889aefdc83052e558d4d5f8f72c876ff374d2102e0e729d889892 | 0ff2f882e1676b82c759f89a038b1e5b2fc54e9c5c042972febb592a5b6a980c | 0ff2f882e1676b82c759f89a038b1e5b2fc54e9c5c042972febb592a5b6a980c | no |
+| src/display/MeshFeatureEdges.js | 8e906d751fa6ddfc4230adb1d8196f32daf0f18792a256bbf7f0d1082291b5bd | 8e906d751fa6ddfc4230adb1d8196f32daf0f18792a256bbf7f0d1082291b5bd | 20905e07f0b0542bb06898b0653199e575dc97e1ecff65a25a6ab2960dd4db9d | 20905e07f0b0542bb06898b0653199e575dc97e1ecff65a25a6ab2960dd4db9d | no |
+| src/display/SceneSelection.js | f1b7ca4b1cb0b20cb8fd21252cc1259ae127a421d79572e94e208029c8189bc7 | f1b7ca4b1cb0b20cb8fd21252cc1259ae127a421d79572e94e208029c8189bc7 | 90322bcc937bebabb086b15d8fc7bf439d50e9d6d732e8ed85e8100859f24a50 | 90322bcc937bebabb086b15d8fc7bf439d50e9d6d732e8ed85e8100859f24a50 | no |
+| src/import/DisplayObjectImport.js | d812f1cde99674bb855aadf01404693a0227524cf028361ab24d30be198fcebc | d812f1cde99674bb855aadf01404693a0227524cf028361ab24d30be198fcebc | 01b0e5e07a24eb3c3d8ce8674eabde26b8105d8db72dac9f227cb4864acd7b97 | 01b0e5e07a24eb3c3d8ce8674eabde26b8105d8db72dac9f227cb4864acd7b97 | no |
+| src/import/LocalImport.worker.js | da2565e633f9a3eec123b583390d0a70b2dc10f221da7aa394621a36f184da32 | da2565e633f9a3eec123b583390d0a70b2dc10f221da7aa394621a36f184da32 | 4067a1cc0d603a8308e8f415337616c5f872a4de5e8f67d0c4142044e4f3b53b | 4067a1cc0d603a8308e8f415337616c5f872a4de5e8f67d0c4142044e4f3b53b | no |
+| src/import/ThreeMeshBridge.js | 3e9cd8a034ca696a3b5472e2f479310457fbf70ee4ea18b5e8f82b7ed47e4330 | 3e9cd8a034ca696a3b5472e2f479310457fbf70ee4ea18b5e8f82b7ed47e4330 | 6c5dbe7cb58efd7a9220b9b6c784fff689c6359562eb22dfe2689cb6375fe645 | 6c5dbe7cb58efd7a9220b9b6c784fff689c6359562eb22dfe2689cb6375fe645 | no |
+| src/storage/LocalDocumentArchive.js | d141e8d9df08029b120b332ee90310b5496ee3a12f4aa3761a7ca93ea406da3a | d141e8d9df08029b120b332ee90310b5496ee3a12f4aa3761a7ca93ea406da3a | 7ecb2f12b6e2aaeafb4b997ae71a7de819fa572384d5b3997a0f6b1f357d7876 | 7ecb2f12b6e2aaeafb4b997ae71a7de819fa572384d5b3997a0f6b1f357d7876 | no |
+
+## 51672e54d04391e35999d2222cc2a670f70a798d9d387800f865aea041779984
+
+Message: Restore Surface node contracts and shared browser geometry; preserve saved graphs and native curve domains
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/FRONTEND_SYNC.md | 842d8afbcb64c859063b62336237b5463c77fbfa8ebe0cfff1828af1852bbbeb | 842d8afbcb64c859063b62336237b5463c77fbfa8ebe0cfff1828af1852bbbeb | 91a785867c3483723153582a42feb342f54d976a65e2b038adc6909f2711bbc1 | 91a785867c3483723153582a42feb342f54d976a65e2b038adc6909f2711bbc1 | no |
+| docs/WASM_NODE_PACKAGES.md | 0ecca8dd3cb2417b8819cdde3af1e265842ed1fd767e2351036d1bcf1c7f6c4c | 0ecca8dd3cb2417b8819cdde3af1e265842ed1fd767e2351036d1bcf1c7f6c4c | 68b7bdd63bd7b575c3bc2a55f6071c613e999164d81f4fed2bb35d57ebc60cb0 | 68b7bdd63bd7b575c3bc2a55f6071c613e999164d81f4fed2bb35d57ebc60cb0 | no |
+| public/editor/src/Kernel/Document/GraphDocument.js | c599d2ddecba714ceb625a7266546d296241ac0eb2aea85dc483843e9c3c3159 | c599d2ddecba714ceb625a7266546d296241ac0eb2aea85dc483843e9c3c3159 | af299c5b1e46d2362143766777819507c7ab060bb50c8ac0a2fb06334481589d | af299c5b1e46d2362143766777819507c7ab060bb50c8ac0a2fb06334481589d | no |
+| public/editor/src/Kernel/Document/GraphOperations.js | bf6a35d648fed0bb453d808d42b2246af5712da7ac7640a663c7cf93d20ad73c | bf6a35d648fed0bb453d808d42b2246af5712da7ac7640a663c7cf93d20ad73c | fe083cdaa343e0a1dd0ad04676eec0477c33197903d6749848b110c09913861e | fe083cdaa343e0a1dd0ad04676eec0477c33197903d6749848b110c09913861e | no |
+| public/editor/src/pandaui-wasm-packages.js | b29a30b9e927a544a2b944b4d5e833d297f090a6d5910c173860d388f90c32a4 | b29a30b9e927a544a2b944b4d5e833d297f090a6d5910c173860d388f90c32a4 | dc8db85214295d2bcbb10cb068328b0c68c2a8afd5fb9c1d2e2c98ea04e7e218 | dc8db85214295d2bcbb10cb068328b0c68c2a8afd5fb9c1d2e2c98ea04e7e218 | no |
+| public/nodec/NodeC.js | 01f5fd5eb6a2a7c5ae5d467dcd83e941f1d51493381f2a51a710f3b6b47809e8 | 01f5fd5eb6a2a7c5ae5d467dcd83e941f1d51493381f2a51a710f3b6b47809e8 | f229872a843650cb7e68f4bfc2b550e9bd597d05784e775b538b077b00cc4c8f | f229872a843650cb7e68f4bfc2b550e9bd597d05784e775b538b077b00cc4c8f | no |
+| public/nodec/NodeC.wasm | 89ca27de5a341bcf88b440892b1d1be13a2edf2c5d150cee60c433a3a06ac096 | 89ca27de5a341bcf88b440892b1d1be13a2edf2c5d150cee60c433a3a06ac096 | 4ece47add64a30f55be0a9ec47bf9c2b586600a9af620583ffe1deeda24abf4d | 4ece47add64a30f55be0a9ec47bf9c2b586600a9af620583ffe1deeda24abf4d | no |
+| public/nodec/NodePackageExecution.js | 89f476cabcf328b0dfa563841a0ccbd508db3c640c3903b29e817a1d05cd384d | 89f476cabcf328b0dfa563841a0ccbd508db3c640c3903b29e817a1d05cd384d | 9f6318858be44df52980b548bd5aed51e1a7911092fc93898316f7cd1a02fab2 | 9f6318858be44df52980b548bd5aed51e1a7911092fc93898316f7cd1a02fab2 | no |
+| public/nodec/packages/index.json | ef4df9b1a1243dc91bd9e8a4ec6c9f328dea3899733fc2529a40dae60ecf8dbb | ef4df9b1a1243dc91bd9e8a4ec6c9f328dea3899733fc2529a40dae60ecf8dbb | 8eddd421828d73df03eb824665435934dc5d607633672e07f235c9d8b53c6b65 | 8eddd421828d73df03eb824665435934dc5d607633672e07f235c9d8b53c6b65 | no |
+| public/nodec/packages/nodesurfacec/NodeSurfaceC.wasm | f8db602e4a35de5c46597b0c35920720eac8b69450168d64879b28dd269159fd | f8db602e4a35de5c46597b0c35920720eac8b69450168d64879b28dd269159fd | d5b25c681365ab6d0f1f5be9af7df556ea77e3f7fabd024bb1791c72b6625a75 | d5b25c681365ab6d0f1f5be9af7df556ea77e3f7fabd024bb1791c72b6625a75 | no |
+| public/nodec/packages/nodesurfacec/manifest.json | 578892be90a26534115733e95fd3b09cdebf7b62611127d1349393d7a4e40b5d | 578892be90a26534115733e95fd3b09cdebf7b62611127d1349393d7a4e40b5d | a4a02caf76a7913821d567795c66e6a6e6332f988832e4a3f1c866b4e67d86e9 | a4a02caf76a7913821d567795c66e6a6e6332f988832e4a3f1c866b4e67d86e9 | no |
+| scripts/sync-frontend-export.cjs | e89d1a214dc30311b9cee26b19f71176246e28625499beb36dfde0871d894f95 | e89d1a214dc30311b9cee26b19f71176246e28625499beb36dfde0871d894f95 | 9c7998a7f24f04c0e4ebc070de9b47ac1438001af9cd04c17fb32475d995ee50 | 9c7998a7f24f04c0e4ebc070de9b47ac1438001af9cd04c17fb32475d995ee50 | no |
+| scripts/test-make2d-scene-browser.cjs | absent | absent | 937b9e4c736aa907063fad7e0dfe6cb54131e3d48ec250857b366f08cfecfeaa | 937b9e4c736aa907063fad7e0dfe6cb54131e3d48ec250857b366f08cfecfeaa | no |
+| scripts/test-native-node-solvers.cjs | 0376efdbee98f8a4bba40b9bbf6284a71671e43858b41f199b6cab5612beadad | 0376efdbee98f8a4bba40b9bbf6284a71671e43858b41f199b6cab5612beadad | aa52354f9af672826946df3dd2e8b3e2fee35c2ba7d6e6e61c623b2b542871a8 | aa52354f9af672826946df3dd2e8b3e2fee35c2ba7d6e6e61c623b2b542871a8 | no |
+| scripts/test-nodec-number-transport.cjs | absent | absent | 445dd8049f50aaad4ff0fb3efcccd5ed4288c34d5b2190072ebf0da03548addd | 445dd8049f50aaad4ff0fb3efcccd5ed4288c34d5b2190072ebf0da03548addd | no |
+
+## c30b159964b968822d176c1b7792dd41075da27ca492f20b2ffbfd1996529018
+
+Message: Make standalone generated-scene regression create its local evidence directory
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| scripts/test-make2d-scene-browser.cjs | 937b9e4c736aa907063fad7e0dfe6cb54131e3d48ec250857b366f08cfecfeaa | 937b9e4c736aa907063fad7e0dfe6cb54131e3d48ec250857b366f08cfecfeaa | 846ec06ed6588407a37a9a65ada7f55c4b50644e8cc0faf007ce9a2e6af89e0d | 846ec06ed6588407a37a9a65ada7f55c4b50644e8cc0faf007ce9a2e6af89e0d | no |
+
+## 8f96ae6ef39fbec543d35d26223e3b1704f5e486ce7b3659623ddb441bdd2a5a
+
+Message: Repair frontend geometry parameter picking and previews. Browser checks cover 3DM Brep faces, standalone surfaces, extrusions, meshes, analytic curves, all five Draw tools, vector and plane previews.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/PandaUI/Nodes/ParamNodes.js | c014c61cbd0583a661a801c0d0292237eb373c041de18b1ee4d4bc6a14474bfa | c014c61cbd0583a661a801c0d0292237eb373c041de18b1ee4d4bc6a14474bfa | 7666375290e81202e15234b99b149cea4ac85fc0e2c1c7fed5c3e9045eee06a6 | 7666375290e81202e15234b99b149cea4ac85fc0e2c1c7fed5c3e9045eee06a6 | no |
+| public/editor/src/PandaUI/ParamPick.js | e0f194649a5c391132b643f1eb000586150c31f296fd310ef06117ba3277ab25 | e0f194649a5c391132b643f1eb000586150c31f296fd310ef06117ba3277ab25 | de81186ba53a185f202ac06a3d03e446b5e91e2da3c8a4b86a122affee959a0e | de81186ba53a185f202ac06a3d03e446b5e91e2da3c8a4b86a122affee959a0e | no |
+| src/DisplayPipeline.js | d59ff509266859eefd792be984ce6cfe9d485b6629ab8a6f2e8c1e973a8fd9f6 | d59ff509266859eefd792be984ce6cfe9d485b6629ab8a6f2e8c1e973a8fd9f6 | beb3c1577cfe02662498591e7fa9e1f94abe3ab5fd02a7bce4e20c24c61b53fa | beb3c1577cfe02662498591e7fa9e1f94abe3ab5fd02a7bce4e20c24c61b53fa | no |
+| src/PandaUIDoc.js | f5678764a9ef0b5e56b77a91efd1eb7bcf7642acea344fafbd75a9d66b69851b | f5678764a9ef0b5e56b77a91efd1eb7bcf7642acea344fafbd75a9d66b69851b | 0e5b8784ee6ca438faccb9967af337f912cc1af1601251e603a3cc1f43548520 | 0e5b8784ee6ca438faccb9967af337f912cc1af1601251e603a3cc1f43548520 | no |
+| src/ParameterScenePicker.js | 28448e5d4190f2af4680b0bd4d0038dfcb67511aa0155be539668388b6c73024 | 28448e5d4190f2af4680b0bd4d0038dfcb67511aa0155be539668388b6c73024 | d7edc9588e125313de96d370ce96cce41e4a28c0d99918b79da603879066814f | d7edc9588e125313de96d370ce96cce41e4a28c0d99918b79da603879066814f | no |
+| src/RhinoGeometryConverter.js | a7705a8b9e4748156924f1616138edeaf14efe629eef0af0e93f22378d5a9111 | a7705a8b9e4748156924f1616138edeaf14efe629eef0af0e93f22378d5a9111 | afe02793f004d5101255b827959c0c83e5f6ecbd3c38d467ac1d8e07f991a300 | afe02793f004d5101255b827959c0c83e5f6ecbd3c38d467ac1d8e07f991a300 | no |
+| src/SceneUtilities.js | afbd9ab2a037ac073b37a2143eb9c887d90f236b7aa2c8ed55e276076d7982c2 | afbd9ab2a037ac073b37a2143eb9c887d90f236b7aa2c8ed55e276076d7982c2 | 6f71d9f32caa546fc5ff6f2d8cc46eeb82a69db6000fce15fda04868dce26ac5 | 6f71d9f32caa546fc5ff6f2d8cc46eeb82a69db6000fce15fda04868dce26ac5 | no |
+| src/display/SceneInteraction.js | f4d9623162fcdd99464f50e6be5e6a108dea75aee149b03822e70417fad2d33d | f4d9623162fcdd99464f50e6be5e6a108dea75aee149b03822e70417fad2d33d | 18b6a5bb939dc4d3740537b36ac4a7178b3b3bbe2c3820d007b56b6d50b7918d | 18b6a5bb939dc4d3740537b36ac4a7178b3b3bbe2c3820d007b56b6d50b7918d | no |
+
+## 9420941ec482f21860c1ff4c60983a5dca81745ceeb6622c6a3216ba5292d3ed
+
+Message: Preserve shared runtime updates and restore Surface grid and preview contracts
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 68b7bdd63bd7b575c3bc2a55f6071c613e999164d81f4fed2bb35d57ebc60cb0 | 68b7bdd63bd7b575c3bc2a55f6071c613e999164d81f4fed2bb35d57ebc60cb0 | c842552d8e04674c2a82c0113ce9642806ff356187441d69388ea4a557ad6063 | c842552d8e04674c2a82c0113ce9642806ff356187441d69388ea4a557ad6063 | no |
+| public/editor/src/pandaui-wasm-packages.js | dc8db85214295d2bcbb10cb068328b0c68c2a8afd5fb9c1d2e2c98ea04e7e218 | dc8db85214295d2bcbb10cb068328b0c68c2a8afd5fb9c1d2e2c98ea04e7e218 | b7e14ff8b8ed7fbd8cedabda294e04bcffbaf6dfa069e6cbb6440558405e8c51 | b7e14ff8b8ed7fbd8cedabda294e04bcffbaf6dfa069e6cbb6440558405e8c51 | no |
+| public/nodec/NodeC.js | f229872a843650cb7e68f4bfc2b550e9bd597d05784e775b538b077b00cc4c8f | f229872a843650cb7e68f4bfc2b550e9bd597d05784e775b538b077b00cc4c8f | 56f42fb116b5be42417c84f5db033c6f8953e320874a99e576d7fc8a4d9bea4f | 56f42fb116b5be42417c84f5db033c6f8953e320874a99e576d7fc8a4d9bea4f | no |
+| public/nodec/NodeC.wasm | 4ece47add64a30f55be0a9ec47bf9c2b586600a9af620583ffe1deeda24abf4d | 4ece47add64a30f55be0a9ec47bf9c2b586600a9af620583ffe1deeda24abf4d | 2dd5b3a278abdbb6320928d4f8bf71f91954cfa17eb05e9344028f2b710dccea | 2dd5b3a278abdbb6320928d4f8bf71f91954cfa17eb05e9344028f2b710dccea | no |
+| public/nodec/packages/nodesurfacec/NodeSurfaceC.wasm | d5b25c681365ab6d0f1f5be9af7df556ea77e3f7fabd024bb1791c72b6625a75 | d5b25c681365ab6d0f1f5be9af7df556ea77e3f7fabd024bb1791c72b6625a75 | ace5f1d888bd54cf18f8cd86914d641b291007efe6331a32e94603f32d6ede3e | ace5f1d888bd54cf18f8cd86914d641b291007efe6331a32e94603f32d6ede3e | no |
+| public/nodec/packages/nodesurfacec/manifest.json | a4a02caf76a7913821d567795c66e6a6e6332f988832e4a3f1c866b4e67d86e9 | a4a02caf76a7913821d567795c66e6a6e6332f988832e4a3f1c866b4e67d86e9 | 77ddbb23592871e5d3d69a7ded3c82b5599a7c0a005c4f1cd03e79b22611d32c | 77ddbb23592871e5d3d69a7ded3c82b5599a7c0a005c4f1cd03e79b22611d32c | no |
+
+## 41f674c1260ef44281450a569b8b482fb0e3f6c4945c1b7dfd6926d2c43715e4
+
+Message: Use oriented surface offsets with retrimming and register the Offset Brep solver. Validate signed offsets on spheres and polyhedra, cylinder caps, trimmed faces and open boundary walls in the built runtime.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 2dd5b3a278abdbb6320928d4f8bf71f91954cfa17eb05e9344028f2b710dccea | 2dd5b3a278abdbb6320928d4f8bf71f91954cfa17eb05e9344028f2b710dccea | 7a5de75434cf0edfd67c3309754892958f7e1992f72c1e532814eda9b994f312 | 7a5de75434cf0edfd67c3309754892958f7e1992f72c1e532814eda9b994f312 | no |
+| public/nodec/NodePackageExecution.js | 9f6318858be44df52980b548bd5aed51e1a7911092fc93898316f7cd1a02fab2 | 9f6318858be44df52980b548bd5aed51e1a7911092fc93898316f7cd1a02fab2 | 293998f51ac0467b63912d18b96ef8c1d55812d63fc6c2ff0c7ab54ba9ca5925 | 293998f51ac0467b63912d18b96ef8c1d55812d63fc6c2ff0c7ab54ba9ca5925 | no |
+| scripts/test-offset-surface.cjs | f8a05500bfd05770ebc5d74633fe6da8f2ef235909e6a214eeaabf5019ec8692 | f8a05500bfd05770ebc5d74633fe6da8f2ef235909e6a214eeaabf5019ec8692 | 2a4def904a876f9fd26f3947caf9e16786f3d19f4cd08dceb17b45b8a1d99180 | 2a4def904a876f9fd26f3947caf9e16786f3d19f4cd08dceb17b45b8a1d99180 | no |
+
+## 34596168386f9554024ddb89a8d7d1bfcf3fc397f6c3c34578097c6709585880
+
+Message: Integrate original NURBS meshing, Brep join and cap processes with Surface value ownership
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | c842552d8e04674c2a82c0113ce9642806ff356187441d69388ea4a557ad6063 | c842552d8e04674c2a82c0113ce9642806ff356187441d69388ea4a557ad6063 | 0b0d71d2212ce4656969c093e38cec0f631c139225a612e21f6722eb485ddd8f | 0b0d71d2212ce4656969c093e38cec0f631c139225a612e21f6722eb485ddd8f | no |
+| public/nodec/NodeC.js | 56f42fb116b5be42417c84f5db033c6f8953e320874a99e576d7fc8a4d9bea4f | 56f42fb116b5be42417c84f5db033c6f8953e320874a99e576d7fc8a4d9bea4f | c6bca1659ad5ffbfc1fe981d9339dad063e3a85e96a7ca0aa2a660ba58495190 | c6bca1659ad5ffbfc1fe981d9339dad063e3a85e96a7ca0aa2a660ba58495190 | no |
+| public/nodec/NodeC.wasm | 7a5de75434cf0edfd67c3309754892958f7e1992f72c1e532814eda9b994f312 | 7a5de75434cf0edfd67c3309754892958f7e1992f72c1e532814eda9b994f312 | 9a98f45f2ebb3af83ac4fb2c46f9cc68cb9ce4f18649b52630f49cc652b9fbaa | 9a98f45f2ebb3af83ac4fb2c46f9cc68cb9ce4f18649b52630f49cc652b9fbaa | no |
+
+## 8b7f042344d841681231e52bcaa4bb5da90f95c6cb946c6eefea08595fbed8bf
+
+Message: Stage dirty graph previews until solve completion, replace obsolete loads, pack node geometry around 10 MiB and preserve per-node highlighting; verified in Edge
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/Clipping_Plane.js | 4c1f6431bdf437211b9e8d920b82d7574caf27c7461e9b51c8d8308618d49772 | 4c1f6431bdf437211b9e8d920b82d7574caf27c7461e9b51c8d8308618d49772 | fe5d3252735ca99c18b90798791924f1a47aea5d041c69eddcee2c48c07a238d | fe5d3252735ca99c18b90798791924f1a47aea5d041c69eddcee2c48c07a238d | no |
+| public/editor/plugins/Kuka_Robot.js | d66dcfedc44c9e62e89c2c42ed62e4f1aaf54574d13953ffb51e74f8637547e5 | d66dcfedc44c9e62e89c2c42ed62e4f1aaf54574d13953ffb51e74f8637547e5 | 64d0f9a1662f717bf3befbd8661e44f48545ab3522dfc6835a4fa3df5d2371f9 | 64d0f9a1662f717bf3befbd8661e44f48545ab3522dfc6835a4fa3df5d2371f9 | no |
+| public/editor/plugins/Render_Nodes.js | e4eb378bfa0a977e2ef62db4ec0a9df7e26316de80002476424a1307bd898593 | e4eb378bfa0a977e2ef62db4ec0a9df7e26316de80002476424a1307bd898593 | 3e50c70c2f1c7e436a067c76bcab19a1a0afbea50cd2f6df3dfad1813a3afe7d | 3e50c70c2f1c7e436a067c76bcab19a1a0afbea50cd2f6df3dfad1813a3afe7d | no |
+| public/editor/plugins/Sketch_Widget.js | e871434fc1a248c8659913c1d8bce5a0ad4504402aa68f2d21de90731f6705d7 | e871434fc1a248c8659913c1d8bce5a0ad4504402aa68f2d21de90731f6705d7 | 031c96b8484df061918dc5b2b90b49935b44675f50de41d7fc7705b1ec769dcb | 031c96b8484df061918dc5b2b90b49935b44675f50de41d7fc7705b1ec769dcb | no |
+| public/editor/plugins/TTransform.js | 8c9288743dae9887e3f9923ea3a44c06674a3a89ca940d5d977d00d380ebcb82 | 8c9288743dae9887e3f9923ea3a44c06674a3a89ca940d5d977d00d380ebcb82 | f8ce76a75f510a976f55824670817691e7d0b704affd4b1085edfa3b2d62a382 | f8ce76a75f510a976f55824670817691e7d0b704affd4b1085edfa3b2d62a382 | no |
+| public/editor/src/Kernel/Document/GraphDocument.js | af299c5b1e46d2362143766777819507c7ab060bb50c8ac0a2fb06334481589d | af299c5b1e46d2362143766777819507c7ab060bb50c8ac0a2fb06334481589d | 35e5756ee7e911887d33e48fae4669382a3d42332eee685b847e4f531854fb4d | 35e5756ee7e911887d33e48fae4669382a3d42332eee685b847e4f531854fb4d | no |
+| public/editor/src/Kernel/Document/SolutionScheduler.js | 50363ecab30f1a7b7e65be78192f8b446e50f1f3acf49de79e90ebfc6324e542 | 50363ecab30f1a7b7e65be78192f8b446e50f1f3acf49de79e90ebfc6324e542 | 67a55e10c257faa00f3f39258f98c91700fdeb4ffc7b441c051b0f20f771408a | 67a55e10c257faa00f3f39258f98c91700fdeb4ffc7b441c051b0f20f771408a | no |
+| public/editor/src/PandaUI/NativeNodes.js | 795897f253464abbaae545c9520bedf431a5d373fac91ee5b7a3c3b6baf9788f | 795897f253464abbaae545c9520bedf431a5d373fac91ee5b7a3c3b6baf9788f | b1e73f6492cf4b352a8a01d819c9aa6c560a95a34d88313724498893f84f0eaa | b1e73f6492cf4b352a8a01d819c9aa6c560a95a34d88313724498893f84f0eaa | no |
+| public/editor/src/pandaui-plugins.js | d781ec60a31fbe2e544c237795e3062f9144435fa6ec1c6f53ff0c1e7b894417 | d781ec60a31fbe2e544c237795e3062f9144435fa6ec1c6f53ff0c1e7b894417 | f84b51ae651e467fdcbacb6dd378089449265f81610f2c9c9a41f2ca744e4ea0 | f84b51ae651e467fdcbacb6dd378089449265f81610f2c9c9a41f2ca744e4ea0 | no |
+| scripts/test-graph-operations.js | bac25382f4c444559500682467d7ba5426bc24c9a3ae8c90c1621ba56a7c284e | bac25382f4c444559500682467d7ba5426bc24c9a3ae8c90c1621ba56a7c284e | 6e4a7b51b7c0eb5b7d8f80da51bb5cbfe39e1775712fa0d1a6ad25ce9cf44423 | 6e4a7b51b7c0eb5b7d8f80da51bb5cbfe39e1775712fa0d1a6ad25ce9cf44423 | no |
+| src/composables/useEditorBridge.js | 6b876fd232f9c594d0c2d3b59a592528249995fc1139a50355ef73af3c80eeb7 | 6b876fd232f9c594d0c2d3b59a592528249995fc1139a50355ef73af3c80eeb7 | ef50dce3f3c224143038130335c2195c25821f6b413839b1a0624da8057229a6 | ef50dce3f3c224143038130335c2195c25821f6b413839b1a0624da8057229a6 | no |
+
+## 009cc0e611d6c63781876ea2fb430fb3bb3d740ca4f8f7347309cbd07ae7417b
+
+Message: Batch straight node previews into 10 MiB LineSegments draws per port with exact per-segment picking. Verified 10000 lines in one draw, split boundary, selection and recompute in Edge.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/pandaui-plugins.js | f84b51ae651e467fdcbacb6dd378089449265f81610f2c9c9a41f2ca744e4ea0 | f84b51ae651e467fdcbacb6dd378089449265f81610f2c9c9a41f2ca744e4ea0 | c8cc0c8cce59fbb663c470a4d873cd4fe725ed85f8660f8c8e77a0880e960550 | c8cc0c8cce59fbb663c470a4d873cd4fe725ed85f8660f8c8e77a0880e960550 | no |
+| src/ParameterScenePicker.js | d7edc9588e125313de96d370ce96cce41e4a28c0d99918b79da603879066814f | d7edc9588e125313de96d370ce96cce41e4a28c0d99918b79da603879066814f | 5999646f79939ba6c0fb744821bd0f7bf94e7598f578e6f1060dc7e6fbc39221 | 5999646f79939ba6c0fb744821bd0f7bf94e7598f578e6f1060dc7e6fbc39221 | no |
+| src/composables/useEditorBridge.js | ef50dce3f3c224143038130335c2195c25821f6b413839b1a0624da8057229a6 | ef50dce3f3c224143038130335c2195c25821f6b413839b1a0624da8057229a6 | 7c3d7627cf4c7eb2ba2efce55e760e400ddff12d411d4c643c181b22a1860b20 | 7c3d7627cf4c7eb2ba2efce55e760e400ddff12d411d4c643c181b22a1860b20 | no |
+| src/display/GraphPreviewRegistry.js | ba3058afbc44105ce307b09f359e1096b244311bcac56985f8c77115768a00b0 | ba3058afbc44105ce307b09f359e1096b244311bcac56985f8c77115768a00b0 | cb28fb904d9706ec9b1fa003b255663ecb1e12f80535937fdea19778b95d4fb2 | cb28fb904d9706ec9b1fa003b255663ecb1e12f80535937fdea19778b95d4fb2 | no |
+
+## 6f72e446396b174401892801d5f86f7cdf1fec86f721a0016a7925e3941dd84a
+
+Message: Skip hidden and numeric-domain previews, apply materials locally, and batch sampled Brep edges and vertices. Validated slider timings, redisplay and individual picks in Edge.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/pandaui-plugins.js | c8cc0c8cce59fbb663c470a4d873cd4fe725ed85f8660f8c8e77a0880e960550 | c8cc0c8cce59fbb663c470a4d873cd4fe725ed85f8660f8c8e77a0880e960550 | eeb3b4e4a965ae011de0342775427653381728a589d5b2f4e07212b65b10bc93 | eeb3b4e4a965ae011de0342775427653381728a589d5b2f4e07212b65b10bc93 | no |
+| src/DisplayPipeline.js | beb3c1577cfe02662498591e7fa9e1f94abe3ab5fd02a7bce4e20c24c61b53fa | beb3c1577cfe02662498591e7fa9e1f94abe3ab5fd02a7bce4e20c24c61b53fa | 7fd712f67b20b1b11e306cc1661b5cf3a4564f108b061dfcc86d3dd9848b4a2e | 7fd712f67b20b1b11e306cc1661b5cf3a4564f108b061dfcc86d3dd9848b4a2e | no |
+| src/PandaUIApp.js | 602580c62a6283d8779ab37927ffa97eab541005fc7ef029c856434e5806b8cc | 602580c62a6283d8779ab37927ffa97eab541005fc7ef029c856434e5806b8cc | d645fb9a8a2618c204a6537210f8753a617dac46513d709d4c4921074bb9b9cc | d645fb9a8a2618c204a6537210f8753a617dac46513d709d4c4921074bb9b9cc | no |
+| src/ParameterScenePicker.js | 5999646f79939ba6c0fb744821bd0f7bf94e7598f578e6f1060dc7e6fbc39221 | 5999646f79939ba6c0fb744821bd0f7bf94e7598f578e6f1060dc7e6fbc39221 | c81ca95dc4098e65edbfd2b6b22d555441f56dc128da378ead5f8566ff83ea9d | c81ca95dc4098e65edbfd2b6b22d555441f56dc128da378ead5f8566ff83ea9d | no |
+| src/RhinoGeometryConverter.js | afe02793f004d5101255b827959c0c83e5f6ecbd3c38d467ac1d8e07f991a300 | afe02793f004d5101255b827959c0c83e5f6ecbd3c38d467ac1d8e07f991a300 | 46f58a5e38b25d588c0096ae47dd3c68fae198b378d4dc0a7b29a4332e862a60 | 46f58a5e38b25d588c0096ae47dd3c68fae198b378d4dc0a7b29a4332e862a60 | no |
+| src/composables/useEditorBridge.js | 7c3d7627cf4c7eb2ba2efce55e760e400ddff12d411d4c643c181b22a1860b20 | 7c3d7627cf4c7eb2ba2efce55e760e400ddff12d411d4c643c181b22a1860b20 | aedc65278520fdef1e9059e02071511f3731e57b6fd596dff57d3f3553d98ccd | aedc65278520fdef1e9059e02071511f3731e57b6fd596dff57d3f3553d98ccd | no |
+| src/display/GraphPreviewRegistry.js | cb28fb904d9706ec9b1fa003b255663ecb1e12f80535937fdea19778b95d4fb2 | cb28fb904d9706ec9b1fa003b255663ecb1e12f80535937fdea19778b95d4fb2 | 04138ee4a2daf4851afe10d502ed71a90ee4a63ec54dc5a15f512c11b9349c6e | 04138ee4a2daf4851afe10d502ed71a90ee4a63ec54dc5a15f512c11b9349c6e | no |
+
+## 92e6c9341909671ca4cc613e346f4bc8eeb664ed0847011b37c30a1efed4113b
+
+Message: Restore original task-capable Surface nodes, reference planar boundaries and typed Circle transport in shared WASM
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 0b0d71d2212ce4656969c093e38cec0f631c139225a612e21f6722eb485ddd8f | 0b0d71d2212ce4656969c093e38cec0f631c139225a612e21f6722eb485ddd8f | eb16ac0dbb7409f79ed6bbcd91c6f5ad862c06dbe9656e4d4bc9a50e4fb65402 | eb16ac0dbb7409f79ed6bbcd91c6f5ad862c06dbe9656e4d4bc9a50e4fb65402 | no |
+| public/nodec/NodeC.js | c6bca1659ad5ffbfc1fe981d9339dad063e3a85e96a7ca0aa2a660ba58495190 | c6bca1659ad5ffbfc1fe981d9339dad063e3a85e96a7ca0aa2a660ba58495190 | 127a4079cba38a27df72b0936eb8e57a2c01c495fcf15f5e4757ab3abfc171ab | 127a4079cba38a27df72b0936eb8e57a2c01c495fcf15f5e4757ab3abfc171ab | no |
+| public/nodec/NodeC.wasm | 9a98f45f2ebb3af83ac4fb2c46f9cc68cb9ce4f18649b52630f49cc652b9fbaa | 9a98f45f2ebb3af83ac4fb2c46f9cc68cb9ce4f18649b52630f49cc652b9fbaa | 5a1a41fa49000d5d7ea57886bd590396e154deb9bf2db0f48507d95df88f08da | 5a1a41fa49000d5d7ea57886bd590396e154deb9bf2db0f48507d95df88f08da | no |
+| public/nodec/NodePackageExecution.js | 293998f51ac0467b63912d18b96ef8c1d55812d63fc6c2ff0c7ab54ba9ca5925 | 293998f51ac0467b63912d18b96ef8c1d55812d63fc6c2ff0c7ab54ba9ca5925 | f26ed379b87a3e9e794be3721f86964cba4cbfd2b0ce8a71bd03bda7df5038f1 | f26ed379b87a3e9e794be3721f86964cba4cbfd2b0ce8a71bd03bda7df5038f1 | no |
+| public/nodec/packages/nodesurfacec/NodeSurfaceC.wasm | ace5f1d888bd54cf18f8cd86914d641b291007efe6331a32e94603f32d6ede3e | ace5f1d888bd54cf18f8cd86914d641b291007efe6331a32e94603f32d6ede3e | c09ff42820fad7e53979c5640a9d76bfe2d17f12fd177dccddfb5f474c7525d1 | c09ff42820fad7e53979c5640a9d76bfe2d17f12fd177dccddfb5f474c7525d1 | no |
+| public/nodec/packages/nodesurfacec/manifest.json | 77ddbb23592871e5d3d69a7ded3c82b5599a7c0a005c4f1cd03e79b22611d32c | 77ddbb23592871e5d3d69a7ded3c82b5599a7c0a005c4f1cd03e79b22611d32c | 6ab811c078f9b4c38c9feeef030aae7b0310cf2f6f90dc9d36473be8be900c07 | 6ab811c078f9b4c38c9feeef030aae7b0310cf2f6f90dc9d36473be8be900c07 | no |
+| scripts/test-node-packages.cjs | 219fc4ad3c956a637ea8fef7fef35c2f8f7a1f42c4d767e272ce3837738300c6 | 219fc4ad3c956a637ea8fef7fef35c2f8f7a1f42c4d767e272ce3837738300c6 | 7ea541569862da8e603b840619c78ab62a36eb81e74dd378883222383098b4f9 | 7ea541569862da8e603b840619c78ab62a36eb81e74dd378883222383098b4f9 | no |
+
+## eb211bb043bf58d77de93a4c3e182b3cd5c3c41dd8b5ed0f260d89e046ee6546
+
+Message: Coalesce widget changes through solve and viewport completion, then execute only the latest values. Verified with 14 slider inputs in Edge and graph scheduler regressions.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/Kernel/Document/SolutionScheduler.js | 67a55e10c257faa00f3f39258f98c91700fdeb4ffc7b441c051b0f20f771408a | 67a55e10c257faa00f3f39258f98c91700fdeb4ffc7b441c051b0f20f771408a | 666f8594368a3482240f899b4ec32749c2e636865cc064aa4a4a36e7692a4eba | 666f8594368a3482240f899b4ec32749c2e636865cc064aa4a4a36e7692a4eba | no |
+| public/editor/src/PandaUI/GraphCanvas.js | a732a1236eb8f9cbc46aa0699a7fc2210aff72aaf1a254be0e0dbcfcca2f577a | a732a1236eb8f9cbc46aa0699a7fc2210aff72aaf1a254be0e0dbcfcca2f577a | ec1c2c87cca39c611deb05a00586a8fe679010ede71bc9e1504885f4305629b0 | ec1c2c87cca39c611deb05a00586a8fe679010ede71bc9e1504885f4305629b0 | no |
+| public/editor/src/PandaUI/Nodes/InterfaceNodeFixes.js | 7cdfd22394551ea04e3a0c7a85117a60a73ae94ee3c11db77714576f3a724604 | 7cdfd22394551ea04e3a0c7a85117a60a73ae94ee3c11db77714576f3a724604 | d82bca244b7c9b9ca7a7cb1a20cb163fad2393799cbdce9d2032892e7b8f4cc2 | d82bca244b7c9b9ca7a7cb1a20cb163fad2393799cbdce9d2032892e7b8f4cc2 | no |
+| public/editor/src/PandaUI/WidgetControls.js | 7e0673d27f52797bd623f970b741a7ed0d2437d35ff2904603e5f69f9de52569 | 7e0673d27f52797bd623f970b741a7ed0d2437d35ff2904603e5f69f9de52569 | 7becc75d49d36ec2c774d82f8b34d4ca73779c21ee325952f4e67ae16751fa9c | 7becc75d49d36ec2c774d82f8b34d4ca73779c21ee325952f4e67ae16751fa9c | no |
+| scripts/test-graph-operations.js | 6e4a7b51b7c0eb5b7d8f80da51bb5cbfe39e1775712fa0d1a6ad25ce9cf44423 | 6e4a7b51b7c0eb5b7d8f80da51bb5cbfe39e1775712fa0d1a6ad25ce9cf44423 | 43c7ee3bd30399f4a3f320866b49a48d66071e7278872ff1c6450731f9d0750b | 43c7ee3bd30399f4a3f320866b49a48d66071e7278872ff1c6450731f9d0750b | no |
+| src/composables/useEditorBridge.js | aedc65278520fdef1e9059e02071511f3731e57b6fd596dff57d3f3553d98ccd | aedc65278520fdef1e9059e02071511f3731e57b6fd596dff57d3f3553d98ccd | 3720b8d80a8169c676a934bf21fea02eee7c18c4f8c830656b27ab1c448d498c | 3720b8d80a8169c676a934bf21fea02eee7c18c4f8c830656b27ab1c448d498c | no |
+
+## e598a5d722ff33969252b859c09e7732ac82da8a0304bbc56e67e0cd84cb6872
+
+Message: Restore shared mesh plane sections and original typed empty geometry behavior
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | eb16ac0dbb7409f79ed6bbcd91c6f5ad862c06dbe9656e4d4bc9a50e4fb65402 | eb16ac0dbb7409f79ed6bbcd91c6f5ad862c06dbe9656e4d4bc9a50e4fb65402 | 2ed1753b3f8f6aaf3bd663240e1ac0adcf3c0f72ce7c65db9ed307dae7d2c8ab | 2ed1753b3f8f6aaf3bd663240e1ac0adcf3c0f72ce7c65db9ed307dae7d2c8ab | no |
+| public/nodec/NodeC.wasm | 5a1a41fa49000d5d7ea57886bd590396e154deb9bf2db0f48507d95df88f08da | 5a1a41fa49000d5d7ea57886bd590396e154deb9bf2db0f48507d95df88f08da | e80661faf2622daed569bd15ff150b709a4ab648449b076f274538479657124e | e80661faf2622daed569bd15ff150b709a4ab648449b076f274538479657124e | no |
+| public/nodec/packages/nodesurfacec/NodeSurfaceC.wasm | c09ff42820fad7e53979c5640a9d76bfe2d17f12fd177dccddfb5f474c7525d1 | c09ff42820fad7e53979c5640a9d76bfe2d17f12fd177dccddfb5f474c7525d1 | fb0b1be8328374246306cc7b63453b1f294d3ed94bc3785cacf0cc2cd3761cc8 | fb0b1be8328374246306cc7b63453b1f294d3ed94bc3785cacf0cc2cd3761cc8 | no |
+| public/nodec/packages/nodesurfacec/manifest.json | 6ab811c078f9b4c38c9feeef030aae7b0310cf2f6f90dc9d36473be8be900c07 | 6ab811c078f9b4c38c9feeef030aae7b0310cf2f6f90dc9d36473be8be900c07 | c01addd74c965ed9e58f8e77c32ce05b31b363948fab71884a0219bf0a699d97 | c01addd74c965ed9e58f8e77c32ce05b31b363948fab71884a0219bf0a699d97 | no |
+| scripts/test-node-packages.cjs | 7ea541569862da8e603b840619c78ab62a36eb81e74dd378883222383098b4f9 | 7ea541569862da8e603b840619c78ab62a36eb81e74dd378883222383098b4f9 | 84741fc5dc68fb795847b7e79062dde73a85165e4c0229f509ae7ffecbba5af9 | 84741fc5dc68fb795847b7e79062dde73a85165e4c0229f509ae7ffecbba5af9 | no |
+
+## da557cc1fd097d50d1e9ecad3d00858f0fd653e769f87cce4b8def34136cd208
+
+Message: Convert surfaces and single-face Breps to their UV domains in shared NodeBase. Verified non-unit domains, branched parameter wiring, subdivision and Isotrim with NodeC WASM.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/parameter-types.md | eb0043d85d0024e5776d55803306974b15efad5b7645f548b7729e464471f527 | eb0043d85d0024e5776d55803306974b15efad5b7645f548b7729e464471f527 | 52b17f760164cd06dc8c7d2d1b5ebf42058ff9d4006172dca947f12e82a822be | 52b17f760164cd06dc8c7d2d1b5ebf42058ff9d4006172dca947f12e82a822be | no |
+| public/editor/src/Kernel/Parameters/ParamCast.js | a73bd48861dc736d9ea1cb2d01b38ba58fc6b84bb59ca6dbacdab8297c160f3d | a73bd48861dc736d9ea1cb2d01b38ba58fc6b84bb59ca6dbacdab8297c160f3d | a1e97ec6435f4c812899e1b6f51e2ad094129eb2bae260b2e326858e350d01ca | a1e97ec6435f4c812899e1b6f51e2ad094129eb2bae260b2e326858e350d01ca | no |
+| public/editor/src/PandaUI/Nodes/ParamNodes.js | 7666375290e81202e15234b99b149cea4ac85fc0e2c1c7fed5c3e9045eee06a6 | 7666375290e81202e15234b99b149cea4ac85fc0e2c1c7fed5c3e9045eee06a6 | c6d5bc3ee4d9f233e3e73882b8157d6fc2b50d63684730093b8987d392812375 | c6d5bc3ee4d9f233e3e73882b8157d6fc2b50d63684730093b8987d392812375 | no |
+| public/nodec/NodeC.js | 127a4079cba38a27df72b0936eb8e57a2c01c495fcf15f5e4757ab3abfc171ab | 127a4079cba38a27df72b0936eb8e57a2c01c495fcf15f5e4757ab3abfc171ab | 719201cb869d9ee3c4c3ba086be75ce5716a6697c5be846f1a417247bbd87841 | 719201cb869d9ee3c4c3ba086be75ce5716a6697c5be846f1a417247bbd87841 | no |
+| public/nodec/NodeC.wasm | e80661faf2622daed569bd15ff150b709a4ab648449b076f274538479657124e | e80661faf2622daed569bd15ff150b709a4ab648449b076f274538479657124e | 5c8194d9af98db4697c32a945b84749313a823cde36684088a0c01929fcaaaf4 | 5c8194d9af98db4697c32a945b84749313a823cde36684088a0c01929fcaaaf4 | no |
+| scripts/test-param-cast.js | a20f310a5fa48cd37c6ba93ace5ae4af3e00543e509d780a521e01e4d854edc4 | a20f310a5fa48cd37c6ba93ace5ae4af3e00543e509d780a521e01e4d854edc4 | 74b49575beedd11fbf36625c97b6a7183fb0842afb45c8bf76455d690af0a610 | 74b49575beedd11fbf36625c97b6a7183fb0842afb45c8bf76455d690af0a610 | no |
+| src/composables/useEditorBridge.js | 3720b8d80a8169c676a934bf21fea02eee7c18c4f8c830656b27ab1c448d498c | 3720b8d80a8169c676a934bf21fea02eee7c18c4f8c830656b27ab1c448d498c | ba46171665600e0bbaa259fccd509c9ff129eec3db169aa11dc6759c206c6ee5 | ba46171665600e0bbaa259fccd509c9ff129eec3db169aa11dc6759c206c6ee5 | no |
+
+## dc55997552ae51918ee12598e0d8603a325e5390cf2428f2b40b9f8254f545a9
+
+Message: Restore four original Brep intersection contracts and Limit To First state; preserve original Mesh Contour empty trees and combined surface domain conversion
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 2ed1753b3f8f6aaf3bd663240e1ac0adcf3c0f72ce7c65db9ed307dae7d2c8ab | 2ed1753b3f8f6aaf3bd663240e1ac0adcf3c0f72ce7c65db9ed307dae7d2c8ab | 30a8ac5714f1059a535fe4c17d88e260627b251727471d1b326616a3f341d07e | 30a8ac5714f1059a535fe4c17d88e260627b251727471d1b326616a3f341d07e | no |
+| public/editor/src/pandaui-wasm-packages.js | b7e14ff8b8ed7fbd8cedabda294e04bcffbaf6dfa069e6cbb6440558405e8c51 | b7e14ff8b8ed7fbd8cedabda294e04bcffbaf6dfa069e6cbb6440558405e8c51 | 7643de3fa39aa2eb302f6f0c8c10bfb1514382646046eafdeedb0eace8904cd8 | 7643de3fa39aa2eb302f6f0c8c10bfb1514382646046eafdeedb0eace8904cd8 | no |
+| public/nodec/packages/nodesurfacec/NodeSurfaceC.wasm | fb0b1be8328374246306cc7b63453b1f294d3ed94bc3785cacf0cc2cd3761cc8 | fb0b1be8328374246306cc7b63453b1f294d3ed94bc3785cacf0cc2cd3761cc8 | 5d4b842cdcaae037c87503eb69dfdc88c3ea4ea94335a901849b550d42dc3c9b | 5d4b842cdcaae037c87503eb69dfdc88c3ea4ea94335a901849b550d42dc3c9b | no |
+| public/nodec/packages/nodesurfacec/manifest.json | c01addd74c965ed9e58f8e77c32ce05b31b363948fab71884a0219bf0a699d97 | c01addd74c965ed9e58f8e77c32ce05b31b363948fab71884a0219bf0a699d97 | 69e288b430c3767ebb956cf09f41c7010c5d12608b52a9db0a29d7fd8d24559e | 69e288b430c3767ebb956cf09f41c7010c5d12608b52a9db0a29d7fd8d24559e | no |
+| scripts/test-node-packages.cjs | 84741fc5dc68fb795847b7e79062dde73a85165e4c0229f509ae7ffecbba5af9 | 84741fc5dc68fb795847b7e79062dde73a85165e4c0229f509ae7ffecbba5af9 | ff640623f9cda752e99d6acec5ef4fcef75a08c2d150afdf54b6bec50c060b40 | ff640623f9cda752e99d6acec5ef4fcef75a08c2d150afdf54b6bec50c060b40 | no |
+
+## 620e2c4d16adb8ce421118273ef3b76bb43cc8b8f6535cb8b4caabfdcb6057a6
+
+Message: Reuse worker-resident geometry across native package solves and preserve item identity in list selection. Verified 9900 Breps in Edge, native data trees, placements, mesh edits and eviction recovery.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 30a8ac5714f1059a535fe4c17d88e260627b251727471d1b326616a3f341d07e | 30a8ac5714f1059a535fe4c17d88e260627b251727471d1b326616a3f341d07e | 8b5549f41da7b87d1444fbec263e94e1fcaad569fa053c67de07a573e97f4884 | 8b5549f41da7b87d1444fbec263e94e1fcaad569fa053c67de07a573e97f4884 | no |
+| public/editor/src/pandaui-wasm-packages.js | 7643de3fa39aa2eb302f6f0c8c10bfb1514382646046eafdeedb0eace8904cd8 | 7643de3fa39aa2eb302f6f0c8c10bfb1514382646046eafdeedb0eace8904cd8 | 873d7f5808e79b8990f406d77a1641cc31f73acd4f1fa94153d58f836e735c8c | 873d7f5808e79b8990f406d77a1641cc31f73acd4f1fa94153d58f836e735c8c | no |
+| public/nodec/NodeC.js | 719201cb869d9ee3c4c3ba086be75ce5716a6697c5be846f1a417247bbd87841 | 719201cb869d9ee3c4c3ba086be75ce5716a6697c5be846f1a417247bbd87841 | 24d091c33d1ac4214a0340863182456eb4058e0c9acae5a389b9558846475a50 | 24d091c33d1ac4214a0340863182456eb4058e0c9acae5a389b9558846475a50 | no |
+| public/nodec/NodeC.wasm | 5c8194d9af98db4697c32a945b84749313a823cde36684088a0c01929fcaaaf4 | 5c8194d9af98db4697c32a945b84749313a823cde36684088a0c01929fcaaaf4 | 6bae494c1fa36e75ce6ad224fc0c5404b3513745fe2a1d43543b6cd2094b8044 | 6bae494c1fa36e75ce6ad224fc0c5404b3513745fe2a1d43543b6cd2094b8044 | no |
+| public/nodec/NodeCClient.mjs | f190491406f68699a6005a37b129ad6d83a20af07a81e17d40c2bdc6f879ec8f | f190491406f68699a6005a37b129ad6d83a20af07a81e17d40c2bdc6f879ec8f | 6a253fc675928f5aa025d85fb5e526f4e1b24a32aa01e028cef7bb6989e656d4 | 6a253fc675928f5aa025d85fb5e526f4e1b24a32aa01e028cef7bb6989e656d4 | no |
+| public/nodec/NodePackage.worker.mjs | 14b313d8396b9bf1d124a80189c2bb81e0e9be1075361ac78c8d4b6c0034816e | 14b313d8396b9bf1d124a80189c2bb81e0e9be1075361ac78c8d4b6c0034816e | 454e0457fefb325dfe1220b9cf34c9da453011dbded5cce1728b2666dcb8d214 | 454e0457fefb325dfe1220b9cf34c9da453011dbded5cce1728b2666dcb8d214 | no |
+| public/nodec/NodePackageExecution.js | f26ed379b87a3e9e794be3721f86964cba4cbfd2b0ce8a71bd03bda7df5038f1 | f26ed379b87a3e9e794be3721f86964cba4cbfd2b0ce8a71bd03bda7df5038f1 | 9950b64e71d4652651314cdc77ff8eebd583c4f51c9fcfcdb3c3c2c7ad86a035 | 9950b64e71d4652651314cdc77ff8eebd583c4f51c9fcfcdb3c3c2c7ad86a035 | no |
+| public/nodec/NodePackageLoader.mjs | ce9211ee8a6a943f683ae4800282e26ef956db62f62fe50184b3310ad3370ccd | ce9211ee8a6a943f683ae4800282e26ef956db62f62fe50184b3310ad3370ccd | fff905087d675719fa94134f191b44f9c845b77c07b82fa66a442d8b63656d68 | fff905087d675719fa94134f191b44f9c845b77c07b82fa66a442d8b63656d68 | no |
+| scripts/test-native-node-solvers.cjs | aa52354f9af672826946df3dd2e8b3e2fee35c2ba7d6e6e61c623b2b542871a8 | aa52354f9af672826946df3dd2e8b3e2fee35c2ba7d6e6e61c623b2b542871a8 | e3d98a08b1a86d26230321d4badd4f3bdbf287eb5e518a9e1cfc5bf076138d33 | e3d98a08b1a86d26230321d4badd4f3bdbf287eb5e518a9e1cfc5bf076138d33 | no |
+
+## 9892ab0814b4a8498c0532f5d70d28ede50ff5ed0c574ce135525d7a65487937
+
+Message: Preserve typed Mesh input isolation and distinguish typed empty geometry from raw null in shared Worker solves
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 8b5549f41da7b87d1444fbec263e94e1fcaad569fa053c67de07a573e97f4884 | 8b5549f41da7b87d1444fbec263e94e1fcaad569fa053c67de07a573e97f4884 | 2bfcab963154f4c1eb022f1b1863a88414a3d781e18fa56682804e2ba82392d2 | 2bfcab963154f4c1eb022f1b1863a88414a3d781e18fa56682804e2ba82392d2 | no |
+| scripts/test-node-packages.cjs | ff640623f9cda752e99d6acec5ef4fcef75a08c2d150afdf54b6bec50c060b40 | ff640623f9cda752e99d6acec5ef4fcef75a08c2d150afdf54b6bec50c060b40 | 3cef21ba45d6282e56751a150d53a821f5b34e444bb09268e90bfdb08ef6fd7e | 3cef21ba45d6282e56751a150d53a821f5b34e444bb09268e90bfdb08ef6fd7e | no |
+
+## 40d02ed135afd90653532433800eb61142e9e4a768a10d1aa3528947b056daad
+
+Message: Publish reviewed shared mesh mass and Brep Contour contracts after native and real Worker gates
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 2bfcab963154f4c1eb022f1b1863a88414a3d781e18fa56682804e2ba82392d2 | 2bfcab963154f4c1eb022f1b1863a88414a3d781e18fa56682804e2ba82392d2 | 1e3b8e2b262c7a19f5e3425c61fd078d9e8abb290f1a97470fbf63d379ef8805 | 1e3b8e2b262c7a19f5e3425c61fd078d9e8abb290f1a97470fbf63d379ef8805 | no |
+| public/nodec/NodeC.js | 24d091c33d1ac4214a0340863182456eb4058e0c9acae5a389b9558846475a50 | 24d091c33d1ac4214a0340863182456eb4058e0c9acae5a389b9558846475a50 | 3936c241b5d1ea0885523af0d8621cd627650d0adc713958623eaedd6d7d0974 | 3936c241b5d1ea0885523af0d8621cd627650d0adc713958623eaedd6d7d0974 | no |
+| public/nodec/NodeC.wasm | 6bae494c1fa36e75ce6ad224fc0c5404b3513745fe2a1d43543b6cd2094b8044 | 6bae494c1fa36e75ce6ad224fc0c5404b3513745fe2a1d43543b6cd2094b8044 | 3919140dd3ca6fc4dcf24fa4983676d8322fdf73c7c632dbbb4a253ed06295b3 | 3919140dd3ca6fc4dcf24fa4983676d8322fdf73c7c632dbbb4a253ed06295b3 | no |
+
+## 54cb731c8e1effd21137d44248df05774cd8bbe30d96cb5ae887c7a8ca5873e6
+
+Message: Publish shared original Brep Inside process, native module type bridge and typed-empty geometry wire preservation
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 1e3b8e2b262c7a19f5e3425c61fd078d9e8abb290f1a97470fbf63d379ef8805 | 1e3b8e2b262c7a19f5e3425c61fd078d9e8abb290f1a97470fbf63d379ef8805 | 1076ade9bac4df837ea04155b1bb5d2c53808c07a56fe19a0e99dfe5d6a36fca | 1076ade9bac4df837ea04155b1bb5d2c53808c07a56fe19a0e99dfe5d6a36fca | no |
+| public/nodec/NodeC.js | 3936c241b5d1ea0885523af0d8621cd627650d0adc713958623eaedd6d7d0974 | 3936c241b5d1ea0885523af0d8621cd627650d0adc713958623eaedd6d7d0974 | 6da6391d7d3d3e40e51a4ff61a81e30226d731edab9e9cfb7deeddf09fbd629b | 6da6391d7d3d3e40e51a4ff61a81e30226d731edab9e9cfb7deeddf09fbd629b | no |
+| public/nodec/NodeC.wasm | 3919140dd3ca6fc4dcf24fa4983676d8322fdf73c7c632dbbb4a253ed06295b3 | 3919140dd3ca6fc4dcf24fa4983676d8322fdf73c7c632dbbb4a253ed06295b3 | a9fa33897ffc53d5d01d47607f924ad32931999900006316688ef0960ef8ce2c | a9fa33897ffc53d5d01d47607f924ad32931999900006316688ef0960ef8ce2c | no |
+| scripts/test-node-packages.cjs | 3cef21ba45d6282e56751a150d53a821f5b34e444bb09268e90bfdb08ef6fd7e | 3cef21ba45d6282e56751a150d53a821f5b34e444bb09268e90bfdb08ef6fd7e | 544d2f7bb5913f76c634b218021b51a5887ac3f2a19baf61e6f70b683e83154a | 544d2f7bb5913f76c634b218021b51a5887ac3f2a19baf61e6f70b683e83154a | no |
+
+## 93e45edc8838050056700453ee2f4b32f737f5e095602622fa550a09e4401af1
+
+Message: Publish original polyline area integration, finite Brep-plane empty results and owned geometry release contracts
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 1076ade9bac4df837ea04155b1bb5d2c53808c07a56fe19a0e99dfe5d6a36fca | 1076ade9bac4df837ea04155b1bb5d2c53808c07a56fe19a0e99dfe5d6a36fca | f500ab2be517c435160f23baa659f610233f61e5fb8a6f842f74452c32036b01 | f500ab2be517c435160f23baa659f610233f61e5fb8a6f842f74452c32036b01 | no |
+| scripts/test-node-packages.cjs | 544d2f7bb5913f76c634b218021b51a5887ac3f2a19baf61e6f70b683e83154a | 544d2f7bb5913f76c634b218021b51a5887ac3f2a19baf61e6f70b683e83154a | dfa3c3aaae2def574012c7b46dc847f0594d9061fbaea520636082fa3671f17a | dfa3c3aaae2def574012c7b46dc847f0594d9061fbaea520636082fa3671f17a | no |
+
+## cbd8419dd9cd383cd48552d0dc55c414fc34c3341848f36c713194f5af02945a
+
+Message: Complete batch31 binary promotion after verifying identical package-index contents
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 6da6391d7d3d3e40e51a4ff61a81e30226d731edab9e9cfb7deeddf09fbd629b | 6da6391d7d3d3e40e51a4ff61a81e30226d731edab9e9cfb7deeddf09fbd629b | b167cba687ea2229c422b7186f12dac5bcb063efab0304193844ecfebd5471a5 | b167cba687ea2229c422b7186f12dac5bcb063efab0304193844ecfebd5471a5 | no |
+| public/nodec/NodeC.wasm | a9fa33897ffc53d5d01d47607f924ad32931999900006316688ef0960ef8ce2c | a9fa33897ffc53d5d01d47607f924ad32931999900006316688ef0960ef8ce2c | d85e29a6ede3849b9d26aaa06d894f1457908ddade6ace8e2c78eef83ce01821 | d85e29a6ede3849b9d26aaa06d894f1457908ddade6ace8e2c78eef83ce01821 | no |
+
+## 5d3010c7da0a9cc8bad82d4ce64ecb6346092520d3c1725daaead9f8b957b943
+
+Message: Restore reviewed Sum Surface and Revolution behavior and shared surface normals
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | f500ab2be517c435160f23baa659f610233f61e5fb8a6f842f74452c32036b01 | f500ab2be517c435160f23baa659f610233f61e5fb8a6f842f74452c32036b01 | 4a6ddeef0eb1fd39b4ae5b8c364dd3f65dfec3477bf734ad08f3da675efc1e4b | 4a6ddeef0eb1fd39b4ae5b8c364dd3f65dfec3477bf734ad08f3da675efc1e4b | no |
+| public/nodec/NodeC.js | b167cba687ea2229c422b7186f12dac5bcb063efab0304193844ecfebd5471a5 | b167cba687ea2229c422b7186f12dac5bcb063efab0304193844ecfebd5471a5 | bb94956a4718b4c0ecc67d2d7cadf4770002c26fb077cb4e80a42edc38db96aa | bb94956a4718b4c0ecc67d2d7cadf4770002c26fb077cb4e80a42edc38db96aa | no |
+| public/nodec/NodeC.wasm | d85e29a6ede3849b9d26aaa06d894f1457908ddade6ace8e2c78eef83ce01821 | d85e29a6ede3849b9d26aaa06d894f1457908ddade6ace8e2c78eef83ce01821 | 6704e561b232b692925e369b0c9adbdb5bf20535e92a9a6d4aca0a2923bfcc0b | 6704e561b232b692925e369b0c9adbdb5bf20535e92a9a6d4aca0a2923bfcc0b | no |
+
+## ba38ef2e4c061dab15c666c70e61953dd3b0476f95ab81fc7b51cb84d8c200ed
+
+Message: Use shared original straight and point extrusion with restored component contracts
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 4a6ddeef0eb1fd39b4ae5b8c364dd3f65dfec3477bf734ad08f3da675efc1e4b | 4a6ddeef0eb1fd39b4ae5b8c364dd3f65dfec3477bf734ad08f3da675efc1e4b | c7dfb2f216b811adea5ef4fa1c87f05d68d4b994fc60b15aff5e2990a2030565 | c7dfb2f216b811adea5ef4fa1c87f05d68d4b994fc60b15aff5e2990a2030565 | no |
+| public/nodec/NodeC.js | bb94956a4718b4c0ecc67d2d7cadf4770002c26fb077cb4e80a42edc38db96aa | bb94956a4718b4c0ecc67d2d7cadf4770002c26fb077cb4e80a42edc38db96aa | 822b848a689c8a8469ea2e47669a729963d559fc3a19bd72cce07b69764f978e | 822b848a689c8a8469ea2e47669a729963d559fc3a19bd72cce07b69764f978e | no |
+| public/nodec/NodeC.wasm | 6704e561b232b692925e369b0c9adbdb5bf20535e92a9a6d4aca0a2923bfcc0b | 6704e561b232b692925e369b0c9adbdb5bf20535e92a9a6d4aca0a2923bfcc0b | f2697f581d3e75e3a2d21fae2ae27e91b183e51c8598d9bd9c48d46aa97500e2 | f2697f581d3e75e3a2d21fae2ae27e91b183e51c8598d9bd9c48d46aa97500e2 | no |
+
+## cca43b60d040ef6d35e7d8b05c3d37206e611eebe93a7aee3f159d65c1aded78
+
+Message: Extrude Linear original frame conversion and shared browser extrusion
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | c7dfb2f216b811adea5ef4fa1c87f05d68d4b994fc60b15aff5e2990a2030565 | c7dfb2f216b811adea5ef4fa1c87f05d68d4b994fc60b15aff5e2990a2030565 | 0017d6bdfa1e1f41d6b2a0949802bb0e4c7ec339cbf0f3f1b30606f39eb880ac | 0017d6bdfa1e1f41d6b2a0949802bb0e4c7ec339cbf0f3f1b30606f39eb880ac | no |
+| public/nodec/NodeC.wasm | f2697f581d3e75e3a2d21fae2ae27e91b183e51c8598d9bd9c48d46aa97500e2 | f2697f581d3e75e3a2d21fae2ae27e91b183e51c8598d9bd9c48d46aa97500e2 | b976d4ccd051a315ff4a36517c69b4f0726399bea2d1894c1e7c9c9af1811377 | b976d4ccd051a315ff4a36517c69b4f0726399bea2d1894c1e7c9c9af1811377 | no |
+
+## 4fb8a1803109e4e80d97939a667e7d0864426731aa2da5aa07cbbee1b4014a1f
+
+Message: Extrude Along original rail translation, Brep sides and failure behavior
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 0017d6bdfa1e1f41d6b2a0949802bb0e4c7ec339cbf0f3f1b30606f39eb880ac | 0017d6bdfa1e1f41d6b2a0949802bb0e4c7ec339cbf0f3f1b30606f39eb880ac | d4aa7329c1f98923fb5a133497eedca1d6af657ab8ef6da7b5572b04829e4fa9 | d4aa7329c1f98923fb5a133497eedca1d6af657ab8ef6da7b5572b04829e4fa9 | no |
+| public/nodec/NodeC.js | 822b848a689c8a8469ea2e47669a729963d559fc3a19bd72cce07b69764f978e | 822b848a689c8a8469ea2e47669a729963d559fc3a19bd72cce07b69764f978e | b4be081696402188365f21f89db961004a814f78c47929aa47e3c2aa90acde61 | b4be081696402188365f21f89db961004a814f78c47929aa47e3c2aa90acde61 | no |
+| public/nodec/NodeC.wasm | b976d4ccd051a315ff4a36517c69b4f0726399bea2d1894c1e7c9c9af1811377 | b976d4ccd051a315ff4a36517c69b4f0726399bea2d1894c1e7c9c9af1811377 | d3bf95400cc59abbe6c84e46406033e38c2001cbdf3e0eae1342d9fe1f06d45e | d3bf95400cc59abbe6c84e46406033e38c2001cbdf3e0eae1342d9fe1f06d45e | no |
+
+## f1ace05252770ac05173305b4d284f115bcf50ce72da4e28cc07cc459e6c2ac8
+
+Message: Run editor package solvers on the page with the shared NodeC runtime; verified embedded and standalone Edge solves, geometry identity and no package workers
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | d4aa7329c1f98923fb5a133497eedca1d6af657ab8ef6da7b5572b04829e4fa9 | d4aa7329c1f98923fb5a133497eedca1d6af657ab8ef6da7b5572b04829e4fa9 | 3c28d24fb6dbda510773764125325a42ca68f7480f4237b975d1471422015484 | 3c28d24fb6dbda510773764125325a42ca68f7480f4237b975d1471422015484 | no |
+| public/editor/src/pandaui-wasm-packages.js | 873d7f5808e79b8990f406d77a1641cc31f73acd4f1fa94153d58f836e735c8c | 873d7f5808e79b8990f406d77a1641cc31f73acd4f1fa94153d58f836e735c8c | 3ae952ae7f93a60b9e8ca3af8c38b24ab6bfa3333e8a2277c7d982de2b574b9f | 3ae952ae7f93a60b9e8ca3af8c38b24ab6bfa3333e8a2277c7d982de2b574b9f | no |
+| public/nodec/NodePackageLoader.mjs | fff905087d675719fa94134f191b44f9c845b77c07b82fa66a442d8b63656d68 | fff905087d675719fa94134f191b44f9c845b77c07b82fa66a442d8b63656d68 | 6de75345a08e2398c773ed3212012611e9b48c7c20721fdf40d2c89d26b1ce9d | 6de75345a08e2398c773ed3212012611e9b48c7c20721fdf40d2c89d26b1ce9d | no |
+| src/PandaUIApp.js | d645fb9a8a2618c204a6537210f8753a617dac46513d709d4c4921074bb9b9cc | d645fb9a8a2618c204a6537210f8753a617dac46513d709d4c4921074bb9b9cc | a0ab3cf4a8834c4cd076a3b6a6e718efd21f071153cc46d4021b0f9619779aa5 | a0ab3cf4a8834c4cd076a3b6a6e718efd21f071153cc46d4021b0f9619779aa5 | no |
+| src/composables/useEditorBridge.js | ba46171665600e0bbaa259fccd509c9ff129eec3db169aa11dc6759c206c6ee5 | ba46171665600e0bbaa259fccd509c9ff129eec3db169aa11dc6759c206c6ee5 | 02b19682e7c11ee7fa171bfc8f55bb298fe8c66f0b821a6604ba80ebe071b3f1 | 02b19682e7c11ee7fa171bfc8f55bb298fe8c66f0b821a6604ba80ebe071b3f1 | no |
+
+## 84448e0928df671c08336f8c6303625cdab7319c7f85c573da5416613f43b77f
+
+Message: Curve Contour original control flow and shared CurvePlane preprocessing; nonempty events remain pending
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/WASM_NODE_PACKAGES.md | 3c28d24fb6dbda510773764125325a42ca68f7480f4237b975d1471422015484 | 3c28d24fb6dbda510773764125325a42ca68f7480f4237b975d1471422015484 | 722a00d4cfe16119be764be62cd6b2a5caef0139a522720b32015f56801db469 | 722a00d4cfe16119be764be62cd6b2a5caef0139a522720b32015f56801db469 | no |
+| public/nodec/NodeC.js | b4be081696402188365f21f89db961004a814f78c47929aa47e3c2aa90acde61 | b4be081696402188365f21f89db961004a814f78c47929aa47e3c2aa90acde61 | 378432026e3755ec679ab27318fcd61d415bcb3e3d5b3772763005af5c7be89b | 378432026e3755ec679ab27318fcd61d415bcb3e3d5b3772763005af5c7be89b | no |
+| public/nodec/NodeC.wasm | d3bf95400cc59abbe6c84e46406033e38c2001cbdf3e0eae1342d9fe1f06d45e | d3bf95400cc59abbe6c84e46406033e38c2001cbdf3e0eae1342d9fe1f06d45e | 6568dde6e7625d6be9a6c79a9faa6bb20eefdde275b948cc0ecd938af5db849e | 6568dde6e7625d6be9a6c79a9faa6bb20eefdde275b948cc0ecd938af5db849e | no |
+
+## 0d0eec4cb44b10cc9450e0d59f6662bf2a84f4e38e0a386ffa3738605deafcf0
+
+Message: Verify Make2D uses the configured page runtime shared with the 3D scene; retain legacy Worker checks
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| scripts/test-make2d-scene-browser.cjs | 846ec06ed6588407a37a9a65ada7f55c4b50644e8cc0faf007ce9a2e6af89e0d | 846ec06ed6588407a37a9a65ada7f55c4b50644e8cc0faf007ce9a2e6af89e0d | fdd4ce81936e70194be3b244d6a8373e2bda5df546be8a02667f482a4656fd89 | fdd4ce81936e70194be3b244d6a8373e2bda5df546be8a02667f482a4656fd89 | no |
+
+## abdf706134c89df3521e4279c92fd47be2e84266ba4b9df4b868670e416ba495
+
+Message: Batch viewport preview payloads within the 10 MiB pack limit while preserving item ids and node highlighting
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/Kernel/Document/SolutionScheduler.js | 666f8594368a3482240f899b4ec32749c2e636865cc064aa4a4a36e7692a4eba | 666f8594368a3482240f899b4ec32749c2e636865cc064aa4a4a36e7692a4eba | c7366d8170537ebd90400fcb1f04c85264ab4dbe365b49b6f23508a8f33b3ef3 | c7366d8170537ebd90400fcb1f04c85264ab4dbe365b49b6f23508a8f33b3ef3 | no |
+
+## ee52514ab56505e4af0fce10c44ba15b512a524b4e7dfd4bf2817f5d57a67a0f
+
+Message: Repair Pipe end caps and Solid Boolean topology and empty outputs; validated with native and WASM node tests
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 378432026e3755ec679ab27318fcd61d415bcb3e3d5b3772763005af5c7be89b | 378432026e3755ec679ab27318fcd61d415bcb3e3d5b3772763005af5c7be89b | 814486a406b7349c54f52511e16ccfff1f550a408d8a23e8c45729973038c993 | 814486a406b7349c54f52511e16ccfff1f550a408d8a23e8c45729973038c993 | no |
+| public/nodec/NodeC.wasm | 6568dde6e7625d6be9a6c79a9faa6bb20eefdde275b948cc0ecd938af5db849e | 6568dde6e7625d6be9a6c79a9faa6bb20eefdde275b948cc0ecd938af5db849e | 93bd860a7d5e8bdb693e38d6e11c7d68159b5671bb4ed2e352d80368789d8fc1 | 93bd860a7d5e8bdb693e38d6e11c7d68159b5671bb4ed2e352d80368789d8fc1 | no |
+
+## 96265a85be378b2d1005c738c56ba60604cfb600d94fa624f1a847276a7b8407
+
+Message: Use exact spherical caps for intersecting sphere booleans; checked three node operations, closed Breps and full display meshes
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 814486a406b7349c54f52511e16ccfff1f550a408d8a23e8c45729973038c993 | 814486a406b7349c54f52511e16ccfff1f550a408d8a23e8c45729973038c993 | 97b49ea33f6382ae006fe5c45f25d8da4f7df69eb7ed8a0927e029969723deb1 | 97b49ea33f6382ae006fe5c45f25d8da4f7df69eb7ed8a0927e029969723deb1 | no |
+| public/nodec/NodeC.wasm | 93bd860a7d5e8bdb693e38d6e11c7d68159b5671bb4ed2e352d80368789d8fc1 | 93bd860a7d5e8bdb693e38d6e11c7d68159b5671bb4ed2e352d80368789d8fc1 | 366cafa8a55fb019b557a92a3a7ded88b576ae9dbd51f46d57c17adc69f87085 | 366cafa8a55fb019b557a92a3a7ded88b576ae9dbd51f46d57c17adc69f87085 | no |
+
+## 7fce7adbe0c5ac642499f3df33f82d42b3177b4df7e3209632dbd0a4fca24d7f
+
+Message: Document exact sphere Boolean reconstruction and remaining cylinder regression
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| docs/solid-boolean-notes.md | 0475163e3f8904ff5a3c09b724a1d3f1a6a599dd2178e85fb4b0ae612758d0ff | 0475163e3f8904ff5a3c09b724a1d3f1a6a599dd2178e85fb4b0ae612758d0ff | 4edc4b4b2fb8d1d003fc004765a9a5e2a5516a35186227ae0a542a34c8eebca2 | 4edc4b4b2fb8d1d003fc004765a9a5e2a5516a35186227ae0a542a34c8eebca2 | no |
+
+## 1b09df9bc15a32ca656aa12c14cef65072cae4b7a8791893567a188b9270bafc
+
+Message: Reuse native KUKA CORE trajectory and inputs while scrubbing the simulation slider; verified both CORE variants against cold solves after command, robot and tool changes
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 366cafa8a55fb019b557a92a3a7ded88b576ae9dbd51f46d57c17adc69f87085 | 366cafa8a55fb019b557a92a3a7ded88b576ae9dbd51f46d57c17adc69f87085 | 463ee51ccd8e608a5002d242ab63fcdc57fa83fc19252805a41b91d272aec4db | 463ee51ccd8e608a5002d242ab63fcdc57fa83fc19252805a41b91d272aec4db | no |
+
+## 6830feb55b961f2cbda9c0ad06756bf83a663dc89417851a8e7baeb12e9e3392
+
+Message: Rename robot node labels and ports to RoboArm and restore old saved captions on load
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/js/code.js | f232d641ade260f48ad4766120e240f556c858e76ad22d7c9fbe6a890e1f8b14 | f232d641ade260f48ad4766120e240f556c858e76ad22d7c9fbe6a890e1f8b14 | 030aa50197ae1a33a86e85a088d59e0e11cb5573cf41bcc6b5f36e149101a341 | 030aa50197ae1a33a86e85a088d59e0e11cb5573cf41bcc6b5f36e149101a341 | no |
+| public/editor/src/PandaUI/GraphCanvas.js | ec1c2c87cca39c611deb05a00586a8fe679010ede71bc9e1504885f4305629b0 | ec1c2c87cca39c611deb05a00586a8fe679010ede71bc9e1504885f4305629b0 | 65a61792342d3ad9bb00793f9679b1b9fb38bc7319c6fd0ec1085379d07dce4a | 65a61792342d3ad9bb00793f9679b1b9fb38bc7319c6fd0ec1085379d07dce4a | no |
+| public/editor/src/pandaui-plugins.js | eeb3b4e4a965ae011de0342775427653381728a589d5b2f4e07212b65b10bc93 | eeb3b4e4a965ae011de0342775427653381728a589d5b2f4e07212b65b10bc93 | 8eb1b0235c65b56c98f59eb2387398f0b3f9368e81ba342b64c1a3dbb8c08487 | 8eb1b0235c65b56c98f59eb2387398f0b3f9368e81ba342b64c1a3dbb8c08487 | no |
+| public/editor/src/pandaui-wasm-packages.js | 3ae952ae7f93a60b9e8ca3af8c38b24ab6bfa3333e8a2277c7d982de2b574b9f | 3ae952ae7f93a60b9e8ca3af8c38b24ab6bfa3333e8a2277c7d982de2b574b9f | 7622a07a9633bdecf89d5b2ccdd248947bbd9c8c78a43d99252abb7b92a1ccdf | 7622a07a9633bdecf89d5b2ccdd248947bbd9c8c78a43d99252abb7b92a1ccdf | no |
+| public/nodec/NodeC.wasm | 463ee51ccd8e608a5002d242ab63fcdc57fa83fc19252805a41b91d272aec4db | 463ee51ccd8e608a5002d242ab63fcdc57fa83fc19252805a41b91d272aec4db | af067a705bc692875f2433169b34e79912718c602aa71cb2508b91d9ce8a2968 | af067a705bc692875f2433169b34e79912718c602aa71cb2508b91d9ce8a2968 | no |
+| public/nodec/NodePackageExecution.js | 9950b64e71d4652651314cdc77ff8eebd583c4f51c9fcfcdb3c3c2c7ad86a035 | 9950b64e71d4652651314cdc77ff8eebd583c4f51c9fcfcdb3c3c2c7ad86a035 | 326091076ff82db3d3140b681a247537e23b9dc0333f383bde7c1aa4fbcdcdad | 326091076ff82db3d3140b681a247537e23b9dc0333f383bde7c1aa4fbcdcdad | no |
+| public/nodec/packages/kukanodec/KukaNodeC.wasm | e6a17ab9ef40c4f716932dea4805fc5f7d99ef564a26a9be22150049c66af11d | e6a17ab9ef40c4f716932dea4805fc5f7d99ef564a26a9be22150049c66af11d | 152ec3f6517a55a9eff90c4d033987253e6637a7fa09ea355c5dfb065358f6fd | 152ec3f6517a55a9eff90c4d033987253e6637a7fa09ea355c5dfb065358f6fd | no |
+| public/nodec/packages/kukanodec/manifest.json | 3572d3e902a31264f2f1497861560de45e766317c852002e9086345d8d635cb5 | 3572d3e902a31264f2f1497861560de45e766317c852002e9086345d8d635cb5 | bb8e11c1923213d8bc353a335cbbe8f03fc29b24e059dc0b615fdfed29212f4d | bb8e11c1923213d8bc353a335cbbe8f03fc29b24e059dc0b615fdfed29212f4d | no |
+| scripts/test-editor-pandaui-runtime.js | 876837869989228a15a9f0f5eb7a7f0b2e9c5a2a0b59cd9094c4e48b1943af93 | 876837869989228a15a9f0f5eb7a7f0b2e9c5a2a0b59cd9094c4e48b1943af93 | 31867f8c24b6d4e76a228961e4a6b979a76324d17a7cdd0e830ee9e5679f03f7 | 31867f8c24b6d4e76a228961e4a6b979a76324d17a7cdd0e830ee9e5679f03f7 | no |
+| scripts/test-kuka-nodec.cjs | f5d9d540efc1c7669102bd11846a229ec352b5433576953252d76195ab3621ba | f5d9d540efc1c7669102bd11846a229ec352b5433576953252d76195ab3621ba | 2e1cb540414b544d1ac5c4672480da9a915bf529e8f5341df2272d9b5030387f | 2e1cb540414b544d1ac5c4672480da9a915bf529e8f5341df2272d9b5030387f | no |
+| src/composables/useNodePlugins.js | aa651fb2da74f67f01d1653f63ae9fd22aeb3f5251498bd8d854fa52386c48c8 | aa651fb2da74f67f01d1653f63ae9fd22aeb3f5251498bd8d854fa52386c48c8 | e63059d565879fa3d108cdcae375578a590ce748def17082a6c72c4b64b454bd | e63059d565879fa3d108cdcae375578a590ce748def17082a6c72c4b64b454bd | yes |
+
+## 0bbe43957235a94e4fbb98fb7d5c3556c4c13ff7844ec8f84a62f73dc25c6042
+
+Message: Draw a warm drafting sheet behind geometry and dock ten transparent Panels at fixed screen size
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/Panel_Nodes.js | 272d908edaf0f7c20ee78f8f9502c6c2aa80009bce8a1fb68bf76ade66cb5689 | 272d908edaf0f7c20ee78f8f9502c6c2aa80009bce8a1fb68bf76ade66cb5689 | 6b0275c764dddf867ec2e44f69a98925aecfa06c61d8da94e2d10e750d03219d | 6b0275c764dddf867ec2e44f69a98925aecfa06c61d8da94e2d10e750d03219d | no |
+| public/editor/src/PandaUI/GraphCanvas.js | 65a61792342d3ad9bb00793f9679b1b9fb38bc7319c6fd0ec1085379d07dce4a | 65a61792342d3ad9bb00793f9679b1b9fb38bc7319c6fd0ec1085379d07dce4a | 19ced17f366b00810317a04887269b2f980cc6365c7f0aa84f0c04d6e63a318d | 19ced17f366b00810317a04887269b2f980cc6365c7f0aa84f0c04d6e63a318d | no |
+| src/DisplayMode.js | d64128bfd472d489d92e2830d314743a4f77642b281c0cf241bf08a2d3e6d74c | d64128bfd472d489d92e2830d314743a4f77642b281c0cf241bf08a2d3e6d74c | 3b3be001c1f6297eb763c9c5943d90b939151dd48c63b3a78f82cc543962085f | 3b3be001c1f6297eb763c9c5943d90b939151dd48c63b3a78f82cc543962085f | no |
+| src/DisplayPipeline.js | 7fd712f67b20b1b11e306cc1661b5cf3a4564f108b061dfcc86d3dd9848b4a2e | 7fd712f67b20b1b11e306cc1661b5cf3a4564f108b061dfcc86d3dd9848b4a2e | 8c7374f41a10e0aa3d936994adaff6884fe56a6512274d4db0e3940a2d2366e4 | 8c7374f41a10e0aa3d936994adaff6884fe56a6512274d4db0e3940a2d2366e4 | no |
+| src/components/LoginScene.vue | 82bbf384d6ef67a3c5cc81675347081bf2b1d2c73f52a0acc54596e0a6ba8e18 | 82bbf384d6ef67a3c5cc81675347081bf2b1d2c73f52a0acc54596e0a6ba8e18 | 601c767ddd92bde8ff647b9067a2aedbf893c36a8c631b05ec0f9bbdb91604ad | 601c767ddd92bde8ff647b9067a2aedbf893c36a8c631b05ec0f9bbdb91604ad | no |
+| src/display/DraftingBackdrop.js | absent | absent | 4c9db9143f753b5a99a8f345535deee6d160b6fed2f610a786af48c3e54d3031 | 4c9db9143f753b5a99a8f345535deee6d160b6fed2f610a786af48c3e54d3031 | no |
+
+## 83033ed7f56162af77028aae1dc972893d3a6f19210263535dd220622ce59bce
+
+Message: Reduce drafting grid contrast after viewport inspection. Verified ten transparent docks in Edge at 30 and 240 percent zoom, title dragging, closing and graph operations.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/DisplayPipeline.js | 8c7374f41a10e0aa3d936994adaff6884fe56a6512274d4db0e3940a2d2366e4 | 8c7374f41a10e0aa3d936994adaff6884fe56a6512274d4db0e3940a2d2366e4 | 959df2078d0d4a4f17c9ba8de30a04574cb6ecf90e6abcdde9f65a8c99e84615 | 959df2078d0d4a4f17c9ba8de30a04574cb6ecf90e6abcdde9f65a8c99e84615 | no |
+| src/components/LoginScene.vue | 601c767ddd92bde8ff647b9067a2aedbf893c36a8c631b05ec0f9bbdb91604ad | 601c767ddd92bde8ff647b9067a2aedbf893c36a8c631b05ec0f9bbdb91604ad | 59d4d80d456ef99a16d9e03c4cc18c6ea041a8d0cf6f14fdf4ed8c0c60d5bcd1 | 59d4d80d456ef99a16d9e03c4cc18c6ea041a8d0cf6f14fdf4ed8c0c60d5bcd1 | no |
+| src/display/DraftingBackdrop.js | 4c9db9143f753b5a99a8f345535deee6d160b6fed2f610a786af48c3e54d3031 | 4c9db9143f753b5a99a8f345535deee6d160b6fed2f610a786af48c3e54d3031 | 4758b1e5788cfa55da341274048f2d93c58d8ce39a8b77d25700c2c8196ba88d | 4758b1e5788cfa55da341274048f2d93c58d8ce39a8b77d25700c2c8196ba88d | no |
+
+## c91e3d9f7de9a1881ac001249d1a15ec0ebd9405e74d938427852fa6d6520397
+
+Message: Hide collapsed node borders and connected wires. Verified manual and automatic collapse, selected outlines, wire hit testing and restoration in Edge.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/Kernel/Rendering/CanvasRenderer.js | c5bffeefc175e3c3dcf3dba9b512fc54b23a3f0a32fb9097b8e49362b9cd3b37 | c5bffeefc175e3c3dcf3dba9b512fc54b23a3f0a32fb9097b8e49362b9cd3b37 | a9c91b58f8466c0cac246f8caa00548ee96e757a5eb758ae07e57b17fc0720a1 | a9c91b58f8466c0cac246f8caa00548ee96e757a5eb758ae07e57b17fc0720a1 | no |
+| public/editor/src/PandaUI/GraphCanvas.js | 19ced17f366b00810317a04887269b2f980cc6365c7f0aa84f0c04d6e63a318d | 19ced17f366b00810317a04887269b2f980cc6365c7f0aa84f0c04d6e63a318d | e64097199b8009a761e92cbea0c041a8eecb16958e661a65de09289817b4cb20 | e64097199b8009a761e92cbea0c041a8eecb16958e661a65de09289817b4cb20 | no |
+
+## 428e3b7688324f5e31a72f4e3e87f289d30f68beb57f25747d4bf09e2f862bea
+
+Message: Add middle-button crossing selection of viewport geometry. Verified multiple and hidden objects, stationary camera, Escape and empty selection in Edge.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/DisplayPipeline.js | 959df2078d0d4a4f17c9ba8de30a04574cb6ecf90e6abcdde9f65a8c99e84615 | 959df2078d0d4a4f17c9ba8de30a04574cb6ecf90e6abcdde9f65a8c99e84615 | c46287bf2c1f360f7ff5b8096c5dadfbda5b340df4483ab0cd12b18101b157d7 | c46287bf2c1f360f7ff5b8096c5dadfbda5b340df4483ab0cd12b18101b157d7 | no |
+| src/display/SceneInteraction.js | 18b6a5bb939dc4d3740537b36ac4a7178b3b3bbe2c3820d007b56b6d50b7918d | 18b6a5bb939dc4d3740537b36ac4a7178b3b3bbe2c3820d007b56b6d50b7918d | 54f6504a1826e1c1d6661b4a28cc22de6a142afcdfb6999c47d5cd135bf65fc5 | 54f6504a1826e1c1d6661b4a28cc22de6a142afcdfb6999c47d5cd135bf65fc5 | no |
+| src/display/SceneSelection.js | 90322bcc937bebabb086b15d8fc7bf439d50e9d6d732e8ed85e8100859f24a50 | 90322bcc937bebabb086b15d8fc7bf439d50e9d6d732e8ed85e8100859f24a50 | f420bb2954e4ac1adf49d4b623dc1d48286a8798dd8ce8ec91b368e00af9c3ff | f420bb2954e4ac1adf49d4b623dc1d48286a8798dd8ce8ec91b368e00af9c3ff | no |
+
+## 7ad372a0f55237cf7a83d782d0843f1fdf274d5544be9d593fcac63ec4b1e6a1
+
+Message: Keep old node previews until replacements appear, cancel superseded jobs and group up to 10 MiB per frame. Validated with 19 graph regressions, robot cache and handover checks in Edge, and an 80-to-2 viewport update on port 9000.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/Kuka_Robot.js | 64d0f9a1662f717bf3befbd8661e44f48545ab3522dfc6835a4fa3df5d2371f9 | 64d0f9a1662f717bf3befbd8661e44f48545ab3522dfc6835a4fa3df5d2371f9 | c05ef89b8e359b18a0d61fa9ac17b6fc936805fa40ff692cc5151740dc50c593 | c05ef89b8e359b18a0d61fa9ac17b6fc936805fa40ff692cc5151740dc50c593 | no |
+| public/editor/src/Kernel/Document/GraphDocument.js | 35e5756ee7e911887d33e48fae4669382a3d42332eee685b847e4f531854fb4d | 35e5756ee7e911887d33e48fae4669382a3d42332eee685b847e4f531854fb4d | 10994739d9a25a5627f892240d4c73e7f8a01de1f6b1ac268752db49e4a57467 | 10994739d9a25a5627f892240d4c73e7f8a01de1f6b1ac268752db49e4a57467 | no |
+| public/editor/src/Kernel/Document/SolutionScheduler.js | c7366d8170537ebd90400fcb1f04c85264ab4dbe365b49b6f23508a8f33b3ef3 | c7366d8170537ebd90400fcb1f04c85264ab4dbe365b49b6f23508a8f33b3ef3 | 66f351a46f23352d70034e1d2037f19888092b67c2b58819a11ae3be9ceda453 | 66f351a46f23352d70034e1d2037f19888092b67c2b58819a11ae3be9ceda453 | no |
+| public/editor/src/pandaui-plugins.js | 8eb1b0235c65b56c98f59eb2387398f0b3f9368e81ba342b64c1a3dbb8c08487 | 8eb1b0235c65b56c98f59eb2387398f0b3f9368e81ba342b64c1a3dbb8c08487 | e9030755e87a407b4195dba0d1b7adb289e224fa70ba57e647b458148e7a5365 | e9030755e87a407b4195dba0d1b7adb289e224fa70ba57e647b458148e7a5365 | no |
+| scripts/test-graph-operations.js | 43c7ee3bd30399f4a3f320866b49a48d66071e7278872ff1c6450731f9d0750b | 43c7ee3bd30399f4a3f320866b49a48d66071e7278872ff1c6450731f9d0750b | 814b4566374511c42f33871ae8b2ca58809f755b4da1972bf6c40ea223b3442c | 814b4566374511c42f33871ae8b2ca58809f755b4da1972bf6c40ea223b3442c | no |
+| scripts/test-robot-render-cache.cjs | efb691779ab78495ec1717058ebeefc892609816a6e67eafa9aa4f3cd707f2d6 | efb691779ab78495ec1717058ebeefc892609816a6e67eafa9aa4f3cd707f2d6 | 71b19624e2b37d280499201b694af826d60f59b64756f745aa4889977935fead | 71b19624e2b37d280499201b694af826d60f59b64756f745aa4889977935fead | no |
+| src/DisplayPipeline.js | c46287bf2c1f360f7ff5b8096c5dadfbda5b340df4483ab0cd12b18101b157d7 | c46287bf2c1f360f7ff5b8096c5dadfbda5b340df4483ab0cd12b18101b157d7 | 9b1bdd4b0f802e6bb434fa8e2de7d254ef93e9a1de6556d197611671cfa1945d | 9b1bdd4b0f802e6bb434fa8e2de7d254ef93e9a1de6556d197611671cfa1945d | no |
+| src/PandaUIApp.js | a0ab3cf4a8834c4cd076a3b6a6e718efd21f071153cc46d4021b0f9619779aa5 | a0ab3cf4a8834c4cd076a3b6a6e718efd21f071153cc46d4021b0f9619779aa5 | 52ed824fc18c830ae5e57c8f4cac97ac32976e09fde24aa5b0608e03094bf036 | 52ed824fc18c830ae5e57c8f4cac97ac32976e09fde24aa5b0608e03094bf036 | no |
+| src/composables/useEditorBridge.js | 02b19682e7c11ee7fa171bfc8f55bb298fe8c66f0b821a6604ba80ebe071b3f1 | 02b19682e7c11ee7fa171bfc8f55bb298fe8c66f0b821a6604ba80ebe071b3f1 | be2a5a77e1451589fecfa29d2630e1c6a53326950e1cf8cf5f3a87c32af53e27 | be2a5a77e1451589fecfa29d2630e1c6a53326950e1cf8cf5f3a87c32af53e27 | no |
+| src/display/GraphPreviewRegistry.js | 04138ee4a2daf4851afe10d502ed71a90ee4a63ec54dc5a15f512c11b9349c6e | 04138ee4a2daf4851afe10d502ed71a90ee4a63ec54dc5a15f512c11b9349c6e | 1328db2ad0ff457c588b21b734d2fcba7db76124181cb76b5e1328bef934c3a8 | 1328db2ad0ff457c588b21b734d2fcba7db76124181cb76b5e1328bef934c3a8 | no |
+| src/editor/EditorMessageRouter.js | fe45bfcc4bd445c597f2777ab645ffd881827414dcfe88c5cbaaa3cf513f7f88 | fe45bfcc4bd445c597f2777ab645ffd881827414dcfe88c5cbaaa3cf513f7f88 | 76b0be7c0c53860a49ad0ba63ffb6183bf26a2b6be37e12fd039d1144c6305c1 | 76b0be7c0c53860a49ad0ba63ffb6183bf26a2b6be37e12fd039d1144c6305c1 | no |
+| src/plugins/KukaPreview.js | dcdfc91bcbe114aa09dbe5f54020262b8303827b91ca0cd68514fcfa905ec5b1 | dcdfc91bcbe114aa09dbe5f54020262b8303827b91ca0cd68514fcfa905ec5b1 | b70960694b3c7d4b9a57205f7cf42097549f111f4932aaa8385932aec09b6aff | b70960694b3c7d4b9a57205f7cf42097549f111f4932aaa8385932aec09b6aff | no |
+
+## 6417ed1112cee546ed0f15ee567bacb1f775607d3b7029b47e4ad76d47e84912
+
+Message: Solid Boolean nodes preserve the original Breps when topology is unresolved. Native Release and WASM built and eight WASM node cases passed.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 97b49ea33f6382ae006fe5c45f25d8da4f7df69eb7ed8a0927e029969723deb1 | 97b49ea33f6382ae006fe5c45f25d8da4f7df69eb7ed8a0927e029969723deb1 | d4d968bb14ae578c067d60a43e2a648c817ded28a5fd6a6e08df1b955f4e62ad | d4d968bb14ae578c067d60a43e2a648c817ded28a5fd6a6e08df1b955f4e62ad | no |
+| public/nodec/NodeC.wasm | af067a705bc692875f2433169b34e79912718c602aa71cb2508b91d9ce8a2968 | af067a705bc692875f2433169b34e79912718c602aa71cb2508b91d9ce8a2968 | 3d9fdb08207e72362f57c7021ec005fed7e088ea1ddffa4363e1fbf507905075 | 3d9fdb08207e72362f57c7021ec005fed7e088ea1ddffa4363e1fbf507905075 | no |
+
+## 90d66ad35ac80e4f1ac02618be82579a5bc84a6add6064439d87c89f49dfea60
+
+Message: Skip mesh feature extraction for Brep shading geometry during import, archive restore and selection. Validated mixed geometry and toggle behavior, display packet regression and a 10624-row render archive with zero queued analytic display meshes.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/PandaUIDoc.js | 0e5b8784ee6ca438faccb9967af337f912cc1af1601251e603a3cc1f43548520 | 0e5b8784ee6ca438faccb9967af337f912cc1af1601251e603a3cc1f43548520 | 5143d8c35340e23ddb02479342bdd949046d728ab2d98ab8b85cbb6268a85bf3 | 5143d8c35340e23ddb02479342bdd949046d728ab2d98ab8b85cbb6268a85bf3 | no |
+| src/display/MeshFeatureEdges.js | 20905e07f0b0542bb06898b0653199e575dc97e1ecff65a25a6ab2960dd4db9d | 20905e07f0b0542bb06898b0653199e575dc97e1ecff65a25a6ab2960dd4db9d | 54ea00eda6c5c0139cfc44f92024aa0b72419e069976273cdbf3aff6ee9d054f | 54ea00eda6c5c0139cfc44f92024aa0b72419e069976273cdbf3aff6ee9d054f | no |
+| src/display/SceneSelection.js | f420bb2954e4ac1adf49d4b623dc1d48286a8798dd8ce8ec91b368e00af9c3ff | f420bb2954e4ac1adf49d4b623dc1d48286a8798dd8ce8ec91b368e00af9c3ff | ae0b672c18202b32c3841a11fe43c048e799aaa330035c6e7f4ed46b59fc5b2f | ae0b672c18202b32c3841a11fe43c048e799aaa330035c6e7f4ed46b59fc5b2f | no |
+| src/import/DisplayObjectImport.js | 01b0e5e07a24eb3c3d8ce8674eabde26b8105d8db72dac9f227cb4864acd7b97 | 01b0e5e07a24eb3c3d8ce8674eabde26b8105d8db72dac9f227cb4864acd7b97 | a122528a4088712c05b34838b40d2ac0b2462772c6615aa27dda044a832a929d | a122528a4088712c05b34838b40d2ac0b2462772c6615aa27dda044a832a929d | no |
+
+## 119ac659701929a5f414894c99f01291d573b0129bf603af5c92b2907865c8bc
+
+Message: Use SKP authored soft-edge visibility and smooth corner normals, drop the unused triangle line buffers and skip mesh feature classifiers on open and restore. Display packet regression passed.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/collaboration/SceneDisplayPacket.js | cf87d0a6be1b227baff4bb6b81a38c30703b7bc9fda205c9afd7d710e2bb8e96 | cf87d0a6be1b227baff4bb6b81a38c30703b7bc9fda205c9afd7d710e2bb8e96 | f6e2c93a0275a3172cc1b209330b6909580a471e2b94eb9ab1d633a20259cb14 | f6e2c93a0275a3172cc1b209330b6909580a471e2b94eb9ab1d633a20259cb14 | no |
+| src/display/MeshFeatureEdges.js | 54ea00eda6c5c0139cfc44f92024aa0b72419e069976273cdbf3aff6ee9d054f | 54ea00eda6c5c0139cfc44f92024aa0b72419e069976273cdbf3aff6ee9d054f | f8a14735cdedffc5f8e2f5c1089f1eb980f35eacbe54cd78573423f274387995 | f8a14735cdedffc5f8e2f5c1089f1eb980f35eacbe54cd78573423f274387995 | no |
+| src/import/DisplayObjectImport.js | a122528a4088712c05b34838b40d2ac0b2462772c6615aa27dda044a832a929d | a122528a4088712c05b34838b40d2ac0b2462772c6615aa27dda044a832a929d | 9ca7670f190cb726d9f009b8b9df395ffa79c1b7e1c4dc1d39b3c93593af2048 | 9ca7670f190cb726d9f009b8b9df395ffa79c1b7e1c4dc1d39b3c93593af2048 | no |
+| src/import/SketchUpImport.js | 0277834d8e4786c187676474c5de04405def73596107aa4e6149544c9bb64f14 | 0277834d8e4786c187676474c5de04405def73596107aa4e6149544c9bb64f14 | 40bdca7dd0988cf77451ef8010f891d2c3e28e1a047dbcb928c487705067711e | 40bdca7dd0988cf77451ef8010f891d2c3e28e1a047dbcb928c487705067711e | no |
+
+## f865cbc45c7a303f8352c1b955eff81b7cdec2cb91dfc60f31dbc544b85bae54
+
+Message: Compress render-only records and omit object edges. Verified 2165 mesh buffers losslessly; Beastie Mini decreased from 1121 MB to 301 MB; folder regressions passed.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/collaboration/SceneDisplayPacket.js | f6e2c93a0275a3172cc1b209330b6909580a471e2b94eb9ab1d633a20259cb14 | f6e2c93a0275a3172cc1b209330b6909580a471e2b94eb9ab1d633a20259cb14 | ed41fc9bcd02a941973436572b5c10dd00db6018727cdd92156179465a65781a | ed41fc9bcd02a941973436572b5c10dd00db6018727cdd92156179465a65781a | no |
+| src/display/MeshFeatureEdges.js | f8a14735cdedffc5f8e2f5c1089f1eb980f35eacbe54cd78573423f274387995 | f8a14735cdedffc5f8e2f5c1089f1eb980f35eacbe54cd78573423f274387995 | 4388d392917f7f9327f6916eb4db4867a55a7e3a3bc091f6a35626a779ff77c3 | 4388d392917f7f9327f6916eb4db4867a55a7e3a3bc091f6a35626a779ff77c3 | no |
+| src/storage/FolderDocumentStore.mjs | 60e6fdfb3e1916b4fb9cd5f3a2106b71215507de7e7d631be9cf09ef255d3ba9 | 60e6fdfb3e1916b4fb9cd5f3a2106b71215507de7e7d631be9cf09ef255d3ba9 | e6cba786399250dbd2239e55fbd639626c9a0fe7f278251db4846ffc6303a2e3 | e6cba786399250dbd2239e55fbd639626c9a0fe7f278251db4846ffc6303a2e3 | no |
+| src/storage/LocalDocumentArchive.js | 7ecb2f12b6e2aaeafb4b997ae71a7de819fa572384d5b3997a0f6b1f357d7876 | 7ecb2f12b6e2aaeafb4b997ae71a7de819fa572384d5b3997a0f6b1f357d7876 | 47a9ac1489db0100c432860bf7bdf7bc8e4475e63358add20c958257a11a92ce | 47a9ac1489db0100c432860bf7bdf7bc8e4475e63358add20c958257a11a92ce | no |
+
+## 432e6be510fd13423714c3a209ba7680dac312d71d59ef00394a117cbda335fa
+
+Message: Rebuild missing mesh feature edges on archive open and optionally export all three compressed index layers. Round trips with and without cached edges, layer toggles, empty native edges and SKP/Brep exclusions passed.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/PandaUIApp.js | 52ed824fc18c830ae5e57c8f4cac97ac32976e09fde24aa5b0608e03094bf036 | 52ed824fc18c830ae5e57c8f4cac97ac32976e09fde24aa5b0608e03094bf036 | e42ccd2498fffb3f0cd12e2872b0a79da27e31c3c3983a9ac1355902b3ac1810 | e42ccd2498fffb3f0cd12e2872b0a79da27e31c3c3983a9ac1355902b3ac1810 | no |
+| src/components/SceneDocumentsPanel.vue | e9e89511ceffd8bd3370edeecf9f1f8e99c25ed97ef63b9d7fba071525088811 | e9e89511ceffd8bd3370edeecf9f1f8e99c25ed97ef63b9d7fba071525088811 | 35b6c537baa1f16afdd544ed77694ae9492610133e8f9f7817b3e4f06ff4dd6a | 35b6c537baa1f16afdd544ed77694ae9492610133e8f9f7817b3e4f06ff4dd6a | no |
+| src/display/MeshFeatureEdges.js | 4388d392917f7f9327f6916eb4db4867a55a7e3a3bc091f6a35626a779ff77c3 | 4388d392917f7f9327f6916eb4db4867a55a7e3a3bc091f6a35626a779ff77c3 | f72ca75393474889511eb81f4606996c6c18f4a651cfc1161099204f570810c6 | f72ca75393474889511eb81f4606996c6c18f4a651cfc1161099204f570810c6 | no |
+| src/storage/LocalDocumentArchive.js | 47a9ac1489db0100c432860bf7bdf7bc8e4475e63358add20c958257a11a92ce | 47a9ac1489db0100c432860bf7bdf7bc8e4475e63358add20c958257a11a92ce | 4c0d5ce4634bd1d428df8e36ca3ed003c26be53f4895b187cbb6438f5a9213e8 | 4c0d5ce4634bd1d428df8e36ca3ed003c26be53f4895b187cbb6438f5a9213e8 | no |
+
+## f7ddd8b1fbb0365352662b30b208fbf227c7d9bc57c19dbaa597cf4dbd963653
+
+Message: Add per-mode viewport backgrounds and DWG text and dimension-block display; DXF regression (21 cases), DWG conversion and viewport checks passed
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/DisplayMaterialSettings.js | 1e05e75dfcee5fb7001ab4a37d29f1c23c79bee04e7b4a8acc8be23c2f26322a | 1e05e75dfcee5fb7001ab4a37d29f1c23c79bee04e7b4a8acc8be23c2f26322a | f4502b2a49d1dd4f5bb208ed266fa7ff426c3196160032d1b665aabf7976bd22 | f4502b2a49d1dd4f5bb208ed266fa7ff426c3196160032d1b665aabf7976bd22 | no |
+| src/DisplayPipeline.js | 9b1bdd4b0f802e6bb434fa8e2de7d254ef93e9a1de6556d197611671cfa1945d | 9b1bdd4b0f802e6bb434fa8e2de7d254ef93e9a1de6556d197611671cfa1945d | 56a8c85922cf471920e12a4ac32f13f4a58d7bf951e5b1c2c0041388fa602550 | 56a8c85922cf471920e12a4ac32f13f4a58d7bf951e5b1c2c0041388fa602550 | no |
+| src/components/DisplaySettingsPanel.vue | 4be5018dd8e42a2213bc2ea9f9168532add8d40d1cba39147c8dd503308393ee | 4be5018dd8e42a2213bc2ea9f9168532add8d40d1cba39147c8dd503308393ee | d3d903df0d006d14ad3c307ec9fafaff4d1b80c3009e69ea3f9695eb1b2a62f5 | d3d903df0d006d14ad3c307ec9fafaff4d1b80c3009e69ea3f9695eb1b2a62f5 | no |
+| src/import/CadTextDisplay.js | absent | absent | 94a95648d5d94435dab79a356ac5abd85272e8f58b8c57723f96d57e297690fb | 94a95648d5d94435dab79a356ac5abd85272e8f58b8c57723f96d57e297690fb | no |
+| src/import/DxfImport.js | c504ae25a7c1934fc85e6b603d435975002c320181748296898ce9043673b27a | c504ae25a7c1934fc85e6b603d435975002c320181748296898ce9043673b27a | ffc92f9f57e5ec80ec97391c70d22a979c6a5e340f4febfb22cca0ad1ceabd23 | ffc92f9f57e5ec80ec97391c70d22a979c6a5e340f4febfb22cca0ad1ceabd23 | no |
+
+## 5ac4d425cb517a8b6dff86c13076f3a683580e84acb771f65c705b1e6fbe769e
+
+Message: Fill CAD glyphs using interpolated contours and hole-aware triangulation in all viewport modes; DWG and 21 DXF import checks passed
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/GeometryDocumentViewState.js | ecac9c5fc86ab62c4380b2fd67cd1e7391dd43630d69201a02077c41e90a4c71 | ecac9c5fc86ab62c4380b2fd67cd1e7391dd43630d69201a02077c41e90a4c71 | f7a467febf59d3ccb7fe245ac9b7444595d5de518abbb312330ef598ce292823 | f7a467febf59d3ccb7fe245ac9b7444595d5de518abbb312330ef598ce292823 | no |
+| src/PandaUIApp.js | e42ccd2498fffb3f0cd12e2872b0a79da27e31c3c3983a9ac1355902b3ac1810 | e42ccd2498fffb3f0cd12e2872b0a79da27e31c3c3983a9ac1355902b3ac1810 | 3f25a1b7b05c3a9fc838e2876cff242df774e2d64e47f74c0535a1a49c639ad6 | 3f25a1b7b05c3a9fc838e2876cff242df774e2d64e47f74c0535a1a49c639ad6 | no |
+| src/PandaUIDoc.js | 5143d8c35340e23ddb02479342bdd949046d728ab2d98ab8b85cbb6268a85bf3 | 5143d8c35340e23ddb02479342bdd949046d728ab2d98ab8b85cbb6268a85bf3 | f51b1ffc453aa578bf5bf04e2dfb438fd2fc64c0c7ef383c641e7be02c03c24a | f51b1ffc453aa578bf5bf04e2dfb438fd2fc64c0c7ef383c641e7be02c03c24a | no |
+| src/collaboration/SceneDisplayPacket.js | ed41fc9bcd02a941973436572b5c10dd00db6018727cdd92156179465a65781a | ed41fc9bcd02a941973436572b5c10dd00db6018727cdd92156179465a65781a | 02e4a1e42d196457aa7d9f8a8f8dda79884ca64eba7020b4a06cb8609e9b96a8 | 02e4a1e42d196457aa7d9f8a8f8dda79884ca64eba7020b4a06cb8609e9b96a8 | no |
+| src/display/MeshFeatureEdges.js | f72ca75393474889511eb81f4606996c6c18f4a651cfc1161099204f570810c6 | f72ca75393474889511eb81f4606996c6c18f4a651cfc1161099204f570810c6 | ad50bce4728407b1c0067fd277120abe2a75ba335b6a1c4ddd3e2987de17cdf2 | ad50bce4728407b1c0067fd277120abe2a75ba335b6a1c4ddd3e2987de17cdf2 | no |
+| src/display/MeshTriangleEdges.js | d2e3757ea924eaf5c45c2d655c73d6e74c03b83ad25bb457acee915080b2585e | d2e3757ea924eaf5c45c2d655c73d6e74c03b83ad25bb457acee915080b2585e | dc4a89e9a0d566147800925401467d3d6055c04e2ed5c6ac20a8f7b29011d2ff | dc4a89e9a0d566147800925401467d3d6055c04e2ed5c6ac20a8f7b29011d2ff | no |
+| src/import/CadTextDisplay.js | 94a95648d5d94435dab79a356ac5abd85272e8f58b8c57723f96d57e297690fb | 94a95648d5d94435dab79a356ac5abd85272e8f58b8c57723f96d57e297690fb | 23dcbdcdc4e298548eb65ed025c5d40d7cefab4e164345d28c6f20c859c532e0 | 23dcbdcdc4e298548eb65ed025c5d40d7cefab4e164345d28c6f20c859c532e0 | no |
+| src/import/DisplayObjectImport.js | 9ca7670f190cb726d9f009b8b9df395ffa79c1b7e1c4dc1d39b3c93593af2048 | 9ca7670f190cb726d9f009b8b9df395ffa79c1b7e1c4dc1d39b3c93593af2048 | c293220723019a1e98f520f9793fd21b1c64e1109b6cf513447070e7ee855200 | c293220723019a1e98f520f9793fd21b1c64e1109b6cf513447070e7ee855200 | no |
+| src/import/DxfImport.js | ffc92f9f57e5ec80ec97391c70d22a979c6a5e340f4febfb22cca0ad1ceabd23 | ffc92f9f57e5ec80ec97391c70d22a979c6a5e340f4febfb22cca0ad1ceabd23 | 12cc36b17dabe937290025d5ae5c6f82c31b352db7ccb21ed2df364d47095647 | 12cc36b17dabe937290025d5ae5c6f82c31b352db7ccb21ed2df364d47095647 | no |
+
+## 13de0ccd58510d3776ab1cf9ae09a79fb3a4a84cc4ef32a32eca8a2f5df5214d
+
+Message: Keep CAD dimensions selectable as one entity and outline filled glyphs on selection; DXF regression and DWG conversion passed
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/display/GroupEditContext.js | e7c2d1f018f1ee1faa781d09eca8a80d2645de88d7119b64fd671c6daa1e1bf1 | e7c2d1f018f1ee1faa781d09eca8a80d2645de88d7119b64fd671c6daa1e1bf1 | 3af6a9b4f8315cbb4b50decb727596282b6a33e6c9c6b8644a9b543cc4c9ae2c | 3af6a9b4f8315cbb4b50decb727596282b6a33e6c9c6b8644a9b543cc4c9ae2c | no |
+| src/display/SceneSelection.js | ae0b672c18202b32c3841a11fe43c048e799aaa330035c6e7f4ed46b59fc5b2f | ae0b672c18202b32c3841a11fe43c048e799aaa330035c6e7f4ed46b59fc5b2f | ec893a80fb4da59c10bb867d0d795ddc4ea481b9f2cae3f258e7cd48afc4bf4a | ec893a80fb4da59c10bb867d0d795ddc4ea481b9f2cae3f258e7cd48afc4bf4a | no |
+| src/import/DisplayObjectImport.js | c293220723019a1e98f520f9793fd21b1c64e1109b6cf513447070e7ee855200 | c293220723019a1e98f520f9793fd21b1c64e1109b6cf513447070e7ee855200 | 075bd17ffc38774a1e9fa55b49d4b1fb9484a920c66b20e0efc832fe30fdf6cc | 075bd17ffc38774a1e9fa55b49d4b1fb9484a920c66b20e0efc832fe30fdf6cc | no |
+| src/import/DxfImport.js | 12cc36b17dabe937290025d5ae5c6f82c31b352db7ccb21ed2df364d47095647 | 12cc36b17dabe937290025d5ae5c6f82c31b352db7ccb21ed2df364d47095647 | 92b543e3f43d36cab9b67ccc2a3fb96f42643647b791dc5cc679dff7d78b75e4 | 92b543e3f43d36cab9b67ccc2a3fb96f42643647b791dc5cc679dff7d78b75e4 | no |
+
+## 0918146e0f88131995c73e63d4faebc5c0e762b0aebeba7e2d5736e781012266
+
+Message: Add the SurfaceSub registration package, editor category and 76 C++ node contracts; verified all 837 package definitions and executable status
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/PandaUI/GraphCanvas.js | e64097199b8009a761e92cbea0c041a8eecb16958e661a65de09289817b4cb20 | e64097199b8009a761e92cbea0c041a8eecb16958e661a65de09289817b4cb20 | 6eb1045fa957f040c2ab94146fc0fd3bc3453e1ad772fb4081775664be84c646 | 6eb1045fa957f040c2ab94146fc0fd3bc3453e1ad772fb4081775664be84c646 | no |
+| public/nodec/packages/index.json | 8eddd421828d73df03eb824665435934dc5d607633672e07f235c9d8b53c6b65 | 8eddd421828d73df03eb824665435934dc5d607633672e07f235c9d8b53c6b65 | 5e64abed83e5a3a9a73128de784e6f5fee54db91bc57df68dae14885f0a03be5 | 5e64abed83e5a3a9a73128de784e6f5fee54db91bc57df68dae14885f0a03be5 | no |
+| public/nodec/packages/nodesurfacesubc/NodeSurfaceSubC.wasm | absent | absent | 3a80fe613f6ee64568df89f57967827adbc715ffc001238f939075ed9f8d9ee7 | 3a80fe613f6ee64568df89f57967827adbc715ffc001238f939075ed9f8d9ee7 | no |
+| public/nodec/packages/nodesurfacesubc/manifest.json | absent | absent | d62883214e07270761d227145d7ada589cc722e29245496b098f989597c40697 | d62883214e07270761d227145d7ada589cc722e29245496b098f989597c40697 | no |
+| scripts/test-node-packages-browser.cjs | 65aaec909fa49d5a567aabe11d3a9dcd7ced74bd2f83907f5ec56a6754ae6a1e | 65aaec909fa49d5a567aabe11d3a9dcd7ced74bd2f83907f5ec56a6754ae6a1e | ac40b97b237a4551b080f2dcb57f22ab088b6750c04874538c08da73992a6160 | ac40b97b237a4551b080f2dcb57f22ab088b6750c04874538c08da73992a6160 | no |
+| scripts/test-node-packages.cjs | dfa3c3aaae2def574012c7b46dc847f0594d9061fbaea520636082fa3671f17a | dfa3c3aaae2def574012c7b46dc847f0594d9061fbaea520636082fa3671f17a | 953f6c2f87ee7f6050be03d0a1dd2c805a30690a00b6b1335a1750cbdf9b6756 | 953f6c2f87ee7f6050be03d0a1dd2c805a30690a00b6b1335a1750cbdf9b6756 | no |
+
+## c34f12cc244ac1b2332eabce7d4ac768c23338e631746fbfc29b77844e54b61e
+
+Message: Enable 46 compiled SurfaceSub solvers and verify surface subdivision, structural grid and CSV round trip
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | d4d968bb14ae578c067d60a43e2a648c817ded28a5fd6a6e08df1b955f4e62ad | d4d968bb14ae578c067d60a43e2a648c817ded28a5fd6a6e08df1b955f4e62ad | 907efd48bc83016dfb7fe7468448b682d96351942700fdbffc0e9caa6b3052e1 | 907efd48bc83016dfb7fe7468448b682d96351942700fdbffc0e9caa6b3052e1 | no |
+| public/nodec/NodeC.wasm | 3d9fdb08207e72362f57c7021ec005fed7e088ea1ddffa4363e1fbf507905075 | 3d9fdb08207e72362f57c7021ec005fed7e088ea1ddffa4363e1fbf507905075 | 12a711cf629441fcf06bad0fe215a0fc0db25495854fbea4d91fb9b5012a7c27 | 12a711cf629441fcf06bad0fe215a0fc0db25495854fbea4d91fb9b5012a7c27 | no |
+| public/nodec/NodePackageProtocol.mjs | 4b34ad90996c314a03ef1116ebeb4e958c6d0a5699b498ea702f5d23ac32f683 | 4b34ad90996c314a03ef1116ebeb4e958c6d0a5699b498ea702f5d23ac32f683 | c7a3781dc4938dd1a1c563ccf112b772ca20fbe9ed5660e4be31ca6e6e96292c | c7a3781dc4938dd1a1c563ccf112b772ca20fbe9ed5660e4be31ca6e6e96292c | no |
+| public/nodec/packages/nodesurfacesubc/NodeSurfaceSubC.wasm | 3a80fe613f6ee64568df89f57967827adbc715ffc001238f939075ed9f8d9ee7 | 3a80fe613f6ee64568df89f57967827adbc715ffc001238f939075ed9f8d9ee7 | 83b75da66254882e472108f2e9acc13f518e3cdfcac9233fa16081526c065a05 | 83b75da66254882e472108f2e9acc13f518e3cdfcac9233fa16081526c065a05 | no |
+| public/nodec/packages/nodesurfacesubc/manifest.json | d62883214e07270761d227145d7ada589cc722e29245496b098f989597c40697 | d62883214e07270761d227145d7ada589cc722e29245496b098f989597c40697 | 8032488ac2ae3b91c290610b964a1f56caf84457aea9d4396e4482a615be05e0 | 8032488ac2ae3b91c290610b964a1f56caf84457aea9d4396e4482a615be05e0 | no |
+| scripts/test-node-packages.cjs | 953f6c2f87ee7f6050be03d0a1dd2c805a30690a00b6b1335a1750cbdf9b6756 | 953f6c2f87ee7f6050be03d0a1dd2c805a30690a00b6b1335a1750cbdf9b6756 | 0a831cf263093ddc82a9dd80dd8f9562c515c43899c63201f289b4ccb80c6103 | 0a831cf263093ddc82a9dd80dd8f9562c515c43899c63201f289b4ccb80c6103 | no |
+
+## cc7d618a83587dddecfb0a312b7e47cb839e98a9a01c99834717025be981e727
+
+Message: Ship 63 SurfaceSub browser solvers with validated closed Platonic Breps, planar unfolding, XML, CSV and dataset round trips
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 907efd48bc83016dfb7fe7468448b682d96351942700fdbffc0e9caa6b3052e1 | 907efd48bc83016dfb7fe7468448b682d96351942700fdbffc0e9caa6b3052e1 | f06d67406bbeacd22590e0768d1e5cf35d484741eee5c889ed431ee557768903 | f06d67406bbeacd22590e0768d1e5cf35d484741eee5c889ed431ee557768903 | no |
+| public/nodec/NodeC.wasm | 12a711cf629441fcf06bad0fe215a0fc0db25495854fbea4d91fb9b5012a7c27 | 12a711cf629441fcf06bad0fe215a0fc0db25495854fbea4d91fb9b5012a7c27 | b76f55788379282f9f19d67e132d771e9c7fe0c40b1e77675be851ab44a3991a | b76f55788379282f9f19d67e132d771e9c7fe0c40b1e77675be851ab44a3991a | no |
+| public/nodec/licenses/pugixml.txt | absent | absent | 90974fbb120e966b452654eaae3ba6ee55f3647db3b28918a7649733ee99da97 | 90974fbb120e966b452654eaae3ba6ee55f3647db3b28918a7649733ee99da97 | no |
+| public/nodec/packages/nodesurfacesubc/NodeSurfaceSubC.wasm | 83b75da66254882e472108f2e9acc13f518e3cdfcac9233fa16081526c065a05 | 83b75da66254882e472108f2e9acc13f518e3cdfcac9233fa16081526c065a05 | bd4847ccb530e13dcc266e1aa4f5a9ddf02aee6029b502b73f470b67d403daf7 | bd4847ccb530e13dcc266e1aa4f5a9ddf02aee6029b502b73f470b67d403daf7 | no |
+| public/nodec/packages/nodesurfacesubc/manifest.json | 8032488ac2ae3b91c290610b964a1f56caf84457aea9d4396e4482a615be05e0 | 8032488ac2ae3b91c290610b964a1f56caf84457aea9d4396e4482a615be05e0 | c343881b928287f2ada22421a073a49a15e0a25c57fa1c0a0e0ed139a6e18b3f | c343881b928287f2ada22421a073a49a15e0a25c57fa1c0a0e0ed139a6e18b3f | no |
+| scripts/test-node-packages.cjs | 0a831cf263093ddc82a9dd80dd8f9562c515c43899c63201f289b4ccb80c6103 | 0a831cf263093ddc82a9dd80dd8f9562c515c43899c63201f289b4ccb80c6103 | 0fdca43bc7ee87570039b8deeacfb8fc4a466895f5fc6614b37357a20e7987a8 | 0fdca43bc7ee87570039b8deeacfb8fc4a466895f5fc6614b37357a20e7987a8 | no |
+
+## aee2897a70364bed5a05b0eea6e5089f9dd0d93b9a51626bc2d6a07558c9c80f
+
+Message: Preserve sampled Brep edges in render archives with mesh feature edges enabled or disabled; Edge verified all 12 box edges and coordinates on reopen
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/storage/LocalDocumentArchive.js | 4c0d5ce4634bd1d428df8e36ca3ed003c26be53f4895b187cbb6438f5a9213e8 | 4c0d5ce4634bd1d428df8e36ca3ed003c26be53f4895b187cbb6438f5a9213e8 | 60917dcd2a3a61dda8d2d217a7b9543e44f4c12622fff3aa5491bf803232f289 | 60917dcd2a3a61dda8d2d217a7b9543e44f4c12622fff3aa5491bf803232f289 | no |
+
+## 104020f615694764c2a47e7db2502db4219166224f33283ff9547915db45180b
+
+Message: Accelerate clipping sections with cached mesh and triangle block bounds and per-plane invalidation; verified 12 cuts, caps, instances, edited buffers and draw ranges in Edge
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/ClippingPlaneDisplay.js | e415ebe233e938523b3513ba61725a61aef4068a8c8f44e81806ffa467523a86 | e415ebe233e938523b3513ba61725a61aef4068a8c8f44e81806ffa467523a86 | 68f4611a3ea651929038ca6aabfe96a81a65aeec7b1834417271a6fdfb16a7ba | 68f4611a3ea651929038ca6aabfe96a81a65aeec7b1834417271a6fdfb16a7ba | no |
+| src/DisplayPipeline.js | 56a8c85922cf471920e12a4ac32f13f4a58d7bf951e5b1c2c0041388fa602550 | 56a8c85922cf471920e12a4ac32f13f4a58d7bf951e5b1c2c0041388fa602550 | 1997d864f75d530c18b28d192ebbb5ec709be8b6949d65bf087ab3108747faff | 1997d864f75d530c18b28d192ebbb5ec709be8b6949d65bf087ab3108747faff | no |
+| src/display/SceneInteraction.js | 54f6504a1826e1c1d6661b4a28cc22de6a142afcdfb6999c47d5cd135bf65fc5 | 54f6504a1826e1c1d6661b4a28cc22de6a142afcdfb6999c47d5cd135bf65fc5 | dfa342207d59096a60d6edc2037eeca34f6f049ae7ecc3256e4cf1601e63ecc6 | dfa342207d59096a60d6edc2037eeca34f6f049ae7ecc3256e4cf1601e63ecc6 | no |
+
+## e3e74117f5649ea2dc7a77ff5081ab9dbf68035dee1faed56f75e4c02d2e4e64
+
+Message: Add editable model-space openNURBS text, leaders, aligned dimensions and rectangular solid hatches; verified 3D measurement, Unicode editing and four native full-document round trips in Edge
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/Panel_Nodes.js | 6b0275c764dddf867ec2e44f69a98925aecfa06c61d8da94e2d10e750d03219d | 6b0275c764dddf867ec2e44f69a98925aecfa06c61d8da94e2d10e750d03219d | 6c1205c29ec1077633184b6b9db31eb5733088986cbe5d52ac989d13ad0459ca | 6c1205c29ec1077633184b6b9db31eb5733088986cbe5d52ac989d13ad0459ca | no |
+| public/nodec/NodeC.js | f06d67406bbeacd22590e0768d1e5cf35d484741eee5c889ed431ee557768903 | f06d67406bbeacd22590e0768d1e5cf35d484741eee5c889ed431ee557768903 | 9741a0f1f95c381b1121453a7791660feef47f2573f92a079fa6e780390079df | 9741a0f1f95c381b1121453a7791660feef47f2573f92a079fa6e780390079df | no |
+| public/nodec/NodeC.wasm | b76f55788379282f9f19d67e132d771e9c7fe0c40b1e77675be851ab44a3991a | b76f55788379282f9f19d67e132d771e9c7fe0c40b1e77675be851ab44a3991a | 673f8f760d868af441f4076f06eaccd3ebf84c3c76e6ab503221c2b2f3709f73 | 673f8f760d868af441f4076f06eaccd3ebf84c3c76e6ab503221c2b2f3709f73 | no |
+| src/collaboration/SceneDisplayPacket.js | 02e4a1e42d196457aa7d9f8a8f8dda79884ca64eba7020b4a06cb8609e9b96a8 | 02e4a1e42d196457aa7d9f8a8f8dda79884ca64eba7020b4a06cb8609e9b96a8 | 61fb94690f14be9b7fff6fb2550913e00c64a2a3ffc7505cf0b43dadc5f64b9c | 61fb94690f14be9b7fff6fb2550913e00c64a2a3ffc7505cf0b43dadc5f64b9c | no |
+| src/components/ModelAnnotationsPanel.vue | absent | absent | b50f55b1e22e6dc1b95d1627bebbad323c3b2a86bd937a59aaa979e804610046 | b50f55b1e22e6dc1b95d1627bebbad323c3b2a86bd937a59aaa979e804610046 | no |
+| src/components/ViewportOverlay.vue | 4ce9b5ba75035d3ced13088c7255f2987f278b8c0a7e6ad72cd65e028c7fc142 | 4ce9b5ba75035d3ced13088c7255f2987f278b8c0a7e6ad72cd65e028c7fc142 | 4e52186c0a6c33d76f94dfd4857f319cf2310a5731aac5f4293750682b573147 | 4e52186c0a6c33d76f94dfd4857f319cf2310a5731aac5f4293750682b573147 | no |
+| src/display/SceneInteraction.js | dfa342207d59096a60d6edc2037eeca34f6f049ae7ecc3256e4cf1601e63ecc6 | dfa342207d59096a60d6edc2037eeca34f6f049ae7ecc3256e4cf1601e63ecc6 | adf2552de7fab882c93d4b32ffebe073e0b6d3e7146e2c12138fddbede00ba7b | adf2552de7fab882c93d4b32ffebe073e0b6d3e7146e2c12138fddbede00ba7b | no |
+| src/layouts/MainLayout.vue | cfbb6e851a4ed526a5d6d881717bea9d8e47f520d1c0a836a43c88cf48b4b47e | cfbb6e851a4ed526a5d6d881717bea9d8e47f520d1c0a836a43c88cf48b4b47e | 5fe712b110a3238a89217159f35782b3a08817c8860d9435d1c5e1aced59b859 | 5fe712b110a3238a89217159f35782b3a08817c8860d9435d1c5e1aced59b859 | no |
+| src/modeling/ModelAnnotation.js | absent | absent | a1ce3621c90ae66c5a40d18a8aff0fca2f455584fd6a1fdf611bd65734066a37 | a1ce3621c90ae66c5a40d18a8aff0fca2f455584fd6a1fdf611bd65734066a37 | no |
+
+## 84ec662f22d4b1a2648913d99b56dfbf31e42bdac7d266375db191d26e08922e
+
+Message: Support AP242 tessellated STEP mesh import
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/PandaUIDoc.js | f51b1ffc453aa578bf5bf04e2dfb438fd2fc64c0c7ef383c641e7be02c03c24a | f51b1ffc453aa578bf5bf04e2dfb438fd2fc64c0c7ef383c641e7be02c03c24a | ba9ddcf13a268906a069db7269fb6c7b873091daba2d67f113ca733c6a62f97e | ba9ddcf13a268906a069db7269fb6c7b873091daba2d67f113ca733c6a62f97e | no |
+| src/import/ProgressiveStepImport.js | 467867f53f867030411c5c32ae669a986e6104943401e374cd023d4b5f9bce79 | 467867f53f867030411c5c32ae669a986e6104943401e374cd023d4b5f9bce79 | 29aa9d264af1a07332807891fc63214070380ad89ed1c138d1c655611a4d4ab4 | 29aa9d264af1a07332807891fc63214070380ad89ed1c138d1c655611a4d4ab4 | no |
+| src/import/StepNativeImport.js | c0885133b4be99c4beb21c8a225ead160da02278a5df98a352c3b11c97735556 | c0885133b4be99c4beb21c8a225ead160da02278a5df98a352c3b11c97735556 | 6fc9f67e91c6aaf5980c9c3099e086838b46c7b347e66f323e64435c1ba91af4 | 6fc9f67e91c6aaf5980c9c3099e086838b46c7b347e66f323e64435c1ba91af4 | no |
+| src/import/StepPart21.js | 5096413a1d5f877ced9199841d4bb922dcf9e8d4ac6d5189b7b0d52702a8845b | 5096413a1d5f877ced9199841d4bb922dcf9e8d4ac6d5189b7b0d52702a8845b | dde641f265f8b08f6c8d7ae9ac7318bf44dfab3dac84aa873c669dfec1dc62b1 | dde641f265f8b08f6c8d7ae9ac7318bf44dfab3dac84aa873c669dfec1dc62b1 | no |
+
+## 538677a2c46807a09c1d9c1ab47be6af00b221bad9a17ff7d511b7a5f1768f8b
+
+Message: Open CATIA 3DXML assemblies progressively with native meshes and source polylines
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/PandaUIApp.js | 3f25a1b7b05c3a9fc838e2876cff242df774e2d64e47f74c0535a1a49c639ad6 | 3f25a1b7b05c3a9fc838e2876cff242df774e2d64e47f74c0535a1a49c639ad6 | 2281868831b7ac2e77bcb84515f248d427632b90bd5124405d1679e1e6f5e8d6 | 2281868831b7ac2e77bcb84515f248d427632b90bd5124405d1679e1e6f5e8d6 | no |
+| src/import/DisplayObjectImport.js | 075bd17ffc38774a1e9fa55b49d4b1fb9484a920c66b20e0efc832fe30fdf6cc | 075bd17ffc38774a1e9fa55b49d4b1fb9484a920c66b20e0efc832fe30fdf6cc | c50a885a98f49e53d73dcc842382351e41466186869765394c3237f30d9606ec | c50a885a98f49e53d73dcc842382351e41466186869765394c3237f30d9606ec | no |
+| src/import/ModelFileFormats.js | 710deeb90a33f53563916409ba6cd23601210d685be98bcaf0ad9843c2005dc8 | 710deeb90a33f53563916409ba6cd23601210d685be98bcaf0ad9843c2005dc8 | f325f28a46f82c50f626055b92253ba59d5a09a8b80c63fba6a89811ce773e18 | f325f28a46f82c50f626055b92253ba59d5a09a8b80c63fba6a89811ce773e18 | no |
+| src/import/ThreeXmlArchive.mjs | absent | absent | 82f2bd361817e12ee1a8eb92747a5e71bdd78541030ff90bec087688e2b0494a | 82f2bd361817e12ee1a8eb92747a5e71bdd78541030ff90bec087688e2b0494a | no |
+| src/import/ThreeXmlImport.js | absent | absent | e6964a55d01c38267bb50b3a4a371f3d45178dc0c3f3398e13790d82165d5780 | e6964a55d01c38267bb50b3a4a371f3d45178dc0c3f3398e13790d82165d5780 | no |
+| src/import/ThreeXmlRep.mjs | absent | absent | 09b6b9843e0ca6ecf41b92e4f424730d76440a114d741c7c04016d27d25d758b | 09b6b9843e0ca6ecf41b92e4f424730d76440a114d741c7c04016d27d25d758b | no |
+| src/import/createLocalImport.js | f9b88d1fbfe4b0c134a239619c899ad4451881c3ddbc5bf79e050acf1ecacb8b | f9b88d1fbfe4b0c134a239619c899ad4451881c3ddbc5bf79e050acf1ecacb8b | c4933f9614661cc56171cd4d64b6268251c79eb87f4a17661f2193b83d2a44d4 | c4933f9614661cc56171cd4d64b6268251c79eb87f4a17661f2193b83d2a44d4 | no |
+
+## 81376582356f03c27980ace5f4a842b0b4f3063821b529f6b82797cec2352704
+
+Message: Validate 3DXML coordinates against source bounds and resolve zero-LOD draw records
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/import/ThreeXmlRep.mjs | 09b6b9843e0ca6ecf41b92e4f424730d76440a114d741c7c04016d27d25d758b | 09b6b9843e0ca6ecf41b92e4f424730d76440a114d741c7c04016d27d25d758b | 4c5c2e77adc04b4b673d56a1a9ac91b039d23428f3e1e7886b19eaae57a1c1ac | 4c5c2e77adc04b4b673d56a1a9ac91b039d23428f3e1e7886b19eaae57a1c1ac | no |
+
+## 7e53ad853b8af520e37d3fc1aeae25aec93b755dec5e36edbffd7dfcc2b09693
+
+Message: Carry packed indices through consecutive source wire runs and preserve their unique segments
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/import/ThreeXmlRep.mjs | 4c5c2e77adc04b4b673d56a1a9ac91b039d23428f3e1e7886b19eaae57a1c1ac | 4c5c2e77adc04b4b673d56a1a9ac91b039d23428f3e1e7886b19eaae57a1c1ac | 6b60bb5152c152d34751b777546fb744d6605c4140cd7843d07fb649dc0ebe77 | 6b60bb5152c152d34751b777546fb744d6605c4140cd7843d07fb649dc0ebe77 | no |
+
+## 63e69475f54d321b6613e7ca30458937aa8ef78855678c81d74ef1a8a3439036
+
+Message: Decode compact normals, empty draw packets, alternate wire styles and UVR bit continuity across blocks and levels of detail
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/import/ThreeXmlImport.js | e6964a55d01c38267bb50b3a4a371f3d45178dc0c3f3398e13790d82165d5780 | e6964a55d01c38267bb50b3a4a371f3d45178dc0c3f3398e13790d82165d5780 | b41c05f8b502cee80556652b26be3a0e4aec00c7f1ffad6954151a5f675cdad0 | b41c05f8b502cee80556652b26be3a0e4aec00c7f1ffad6954151a5f675cdad0 | no |
+| src/import/ThreeXmlRep.mjs | 6b60bb5152c152d34751b777546fb744d6605c4140cd7843d07fb649dc0ebe77 | 6b60bb5152c152d34751b777546fb744d6605c4140cd7843d07fb649dc0ebe77 | 298bc5e11049cdede27b0ec7bb9c63ed9b9a705ee665b4660344fefec460949a | 298bc5e11049cdede27b0ec7bb9c63ed9b9a705ee665b4660344fefec460949a | no |
+
+## 4421ff047e2aa3e797a0eab6c5f74215225558aed78adf67887714d3d6276854
+
+Message: Restore offline AI model choices and correct provider switching. Edge picker regression and 34 assistant/proxy cases passed.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/ai-models.json | absent | absent | 28aab66e2e5fe76bf22c2e8e8fdb9c76c9bc0de57aab2fb57ebdc8ff01c9e127 | 28aab66e2e5fe76bf22c2e8e8fdb9c76c9bc0de57aab2fb57ebdc8ff01c9e127 | no |
+| public/editor/plugins/AI_Assistant.js | fe1617c73a86f7899508d53ed8f923b07467f93660200ccc56f65d5498bd84e7 | fe1617c73a86f7899508d53ed8f923b07467f93660200ccc56f65d5498bd84e7 | 06a50db1012da6b678766aa4daaa39d2dea62f4a2e11951f853de67e24ce538a | 06a50db1012da6b678766aa4daaa39d2dea62f4a2e11951f853de67e24ce538a | no |
+| public/editor/src/PandaUI/WidgetControls.js | 7becc75d49d36ec2c774d82f8b34d4ca73779c21ee325952f4e67ae16751fa9c | 7becc75d49d36ec2c774d82f8b34d4ca73779c21ee325952f4e67ae16751fa9c | 42700d9c3bbf0f8330ea4c4fbf6d38655ae085b8077d4ee4801362e90da5f8f4 | 42700d9c3bbf0f8330ea4c4fbf6d38655ae085b8077d4ee4801362e90da5f8f4 | no |
+
+## 10fc2414180bf749da91b9e3e7482ddcb33923de130e72fbc85ff154aef8df78
+
+Message: Keep AI turns active across chat and panel layout updates. Edge interaction and 16 assistant regression cases passed.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/PandaUI/GraphAgent.js | c24375c915c9aa2ab87b9e95c346fda3463db216bdda58c60c7333ebae03f2dd | c24375c915c9aa2ab87b9e95c346fda3463db216bdda58c60c7333ebae03f2dd | 6bdaa049f050dfd75db87aaf415b8c963ff9124a91631e6a4bc36a3cb35c461c | 6bdaa049f050dfd75db87aaf415b8c963ff9124a91631e6a4bc36a3cb35c461c | no |
+
+## f11ccfdc8254bb45c43b6e939ccb46db07aeb9c5db6f3b0a0f7cb7c2a8e15156
+
+Message: Use backend environment credentials and remove manual key and endpoint inputs. Edge interaction and 35 assistant/proxy cases passed.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/AI_Assistant.js | 06a50db1012da6b678766aa4daaa39d2dea62f4a2e11951f853de67e24ce538a | 06a50db1012da6b678766aa4daaa39d2dea62f4a2e11951f853de67e24ce538a | 207f48a6bfdb7bb7a72eb2df48262902ae3f4f9caf5bab5ea76e56b27ce381be | 207f48a6bfdb7bb7a72eb2df48262902ae3f4f9caf5bab5ea76e56b27ce381be | no |
+| public/editor/src/PandaUI/AgentSession.js | b27bb63a10fdf308c9495bbf81ad88daec2c23aafead9de0640561380e2e593e | b27bb63a10fdf308c9495bbf81ad88daec2c23aafead9de0640561380e2e593e | 56fb06cb3e786988249a75aac07139e489aceed249120b1e8844ea68f26dc666 | 56fb06cb3e786988249a75aac07139e489aceed249120b1e8844ea68f26dc666 | no |
+| public/editor/src/PandaUI/WidgetControls.js | 42700d9c3bbf0f8330ea4c4fbf6d38655ae085b8077d4ee4801362e90da5f8f4 | 42700d9c3bbf0f8330ea4c4fbf6d38655ae085b8077d4ee4801362e90da5f8f4 | 8056202c36d5f7fdaf432b0d5325a20be8768c998476a417a0ed2c3c7913d901 | 8056202c36d5f7fdaf432b0d5325a20be8768c998476a417a0ed2c3c7913d901 | no |
+
+## 605255d6fe9cbcdaf1fea858d4890cd6475d70e815da6f38de9dfaa6e620503e
+
+Message: Save browser-local AI settings across reloads and use them for direct gateway requests. Edge saved-key, removal and graph serialization checks, 35 core and proxy cases passed.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/ai-tool-contract.json | absent | absent | 5c4d24f3c2d2e12386518fa1547255ff6e2bc33da25b6780375af84fd7043094 | 5c4d24f3c2d2e12386518fa1547255ff6e2bc33da25b6780375af84fd7043094 | no |
+| public/editor/plugins/AI_Assistant.js | 207f48a6bfdb7bb7a72eb2df48262902ae3f4f9caf5bab5ea76e56b27ce381be | 207f48a6bfdb7bb7a72eb2df48262902ae3f4f9caf5bab5ea76e56b27ce381be | a4113e36d2860fd10e68da620f5489efb5c3e11c0bdc85b65c339708be848475 | a4113e36d2860fd10e68da620f5489efb5c3e11c0bdc85b65c339708be848475 | no |
+| public/editor/src/PandaUI/AgentSession.js | 56fb06cb3e786988249a75aac07139e489aceed249120b1e8844ea68f26dc666 | 56fb06cb3e786988249a75aac07139e489aceed249120b1e8844ea68f26dc666 | 4db00a6f36e729d3d0c2b3fbfa1244c2ab40bdf5fc7ec3105832c3b271ae254e | 4db00a6f36e729d3d0c2b3fbfa1244c2ab40bdf5fc7ec3105832c3b271ae254e | no |
+| public/editor/src/PandaUI/BrowserAiTransport.js | absent | absent | 97a8c706b80e91b34f1661745fac021819a64714e5769d236886dbbd495c4ce3 | 97a8c706b80e91b34f1661745fac021819a64714e5769d236886dbbd495c4ce3 | no |
+| public/editor/src/PandaUI/WidgetControls.js | 8056202c36d5f7fdaf432b0d5325a20be8768c998476a417a0ed2c3c7913d901 | 8056202c36d5f7fdaf432b0d5325a20be8768c998476a417a0ed2c3c7913d901 | a23520190d6395443e4629ceb2526d22b9bb2f618dd5be478290b1401d8cb21e | a23520190d6395443e4629ceb2526d22b9bb2f618dd5be478290b1401d8cb21e | no |
+
+## d799c56b12277cbb637bdd3103b59a3895cb4d0decae801986f4570f685fc8e2
+
+Message: Relay browser-saved PixMoving keys through the frontend site. Edge reached all three upstream APIs on port 9000. Preserve standalone Quasar settings and supply an Nginx deployment include.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| deploy/pixmoving-gateway.nginx.conf | absent | absent | 01333e20a77ac8e0182e2bd5fc172c0a30d527d8ba438fe740b474d7a1296929 | 01333e20a77ac8e0182e2bd5fc172c0a30d527d8ba438fe740b474d7a1296929 | no |
+| public/editor/src/PandaUI/BrowserAiTransport.js | 97a8c706b80e91b34f1661745fac021819a64714e5769d236886dbbd495c4ce3 | 97a8c706b80e91b34f1661745fac021819a64714e5769d236886dbbd495c4ce3 | a610272819e3c2b5d09a019831155613816c765816f0d9c8bc1c3c9bbed84596 | a610272819e3c2b5d09a019831155613816c765816f0d9c8bc1c3c9bbed84596 | no |
+| quasar.conf.js | c4bf7f86ccf6fe25e8a04bc1aa570d36d59da12e5769ee54ab7d0befed10f480 | c4bf7f86ccf6fe25e8a04bc1aa570d36d59da12e5769ee54ab7d0befed10f480 | 5f25f69f20211773e1423dcf90798805149f086e90fba1a045dd6f3e1847422e | e18bf4e22189a46bd91e2e70e4bb859fdbe1521c1eb0ac46ffea801a7fa7ad7f | yes |
+| scripts/pixmoving-gateway.js | absent | absent | 24d2b28059b3b6e97badd48fca8a7069f868e9b9da979d3e75c5f0c3562324c9 | 24d2b28059b3b6e97badd48fca8a7069f868e9b9da979d3e75c5f0c3562324c9 | no |
+| scripts/sync-frontend-export.cjs | 9c7998a7f24f04c0e4ebc070de9b47ac1438001af9cd04c17fb32475d995ee50 | 9c7998a7f24f04c0e4ebc070de9b47ac1438001af9cd04c17fb32475d995ee50 | 933dcff37eaa080cf2e7760e2d4de037663fd2131030e2989cddc098b52b6dc1 | 933dcff37eaa080cf2e7760e2d4de037663fd2131030e2989cddc098b52b6dc1 | no |
+
+## 02bb5312473709a519c8e5bf5a37a450e7cb3f93c5936d7d71d855543b39a0c9
+
+Message: Preserve node edits and tool history at the 24-request limit. All 17 assistant cases passed including continuation and undo.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/PandaUI/AgentSession.js | 4db00a6f36e729d3d0c2b3fbfa1244c2ab40bdf5fc7ec3105832c3b271ae254e | 4db00a6f36e729d3d0c2b3fbfa1244c2ab40bdf5fc7ec3105832c3b271ae254e | 3adfb87d369902dcf88c8383aa111a9602ac5e8d81e84226da480ac7aa894c77 | 3adfb87d369902dcf88c8383aa111a9602ac5e8d81e84226da480ac7aa894c77 | no |
+
+## 4e403d89b405fcfa8e40d2f3ef95b38adc26c7532bfc1a59e956d4e81a5c5640
+
+Message: Raise the AI turn limit to 64 model requests. All 17 assistant tests passed including partial-edit continuation and undo.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/PandaUI/AgentSession.js | 3adfb87d369902dcf88c8383aa111a9602ac5e8d81e84226da480ac7aa894c77 | 3adfb87d369902dcf88c8383aa111a9602ac5e8d81e84226da480ac7aa894c77 | 49a18d9966cd0585962e0c662c118afe003a7aa0520e289c1ad9b373906c0927 | 49a18d9966cd0585962e0c662c118afe003a7aa0520e289c1ad9b373906c0927 | no |
+
+## 716abf417a1b102bb76f5c90674132d5f40547eaa82e9af416514a6e285f6d8b
+
+Message: Rename the PNurbs editing kernel and expose its browser type with legacy SubD document compatibility. Real WASM crease, face split and archive roundtrip checks passed.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 383011dec7b5cd3cb46bb166c15c169261cb0137566ed70fc1b3191f138d4c75 | 383011dec7b5cd3cb46bb166c15c169261cb0137566ed70fc1b3191f138d4c75 | dbade40c8af22f653cf1f0a815b71ae8cab9ca37a3615abcb9f394044177483f | dbade40c8af22f653cf1f0a815b71ae8cab9ca37a3615abcb9f394044177483f | no |
+| public/nodec/NodeC.js | 9741a0f1f95c381b1121453a7791660feef47f2573f92a079fa6e780390079df | 9741a0f1f95c381b1121453a7791660feef47f2573f92a079fa6e780390079df | a03586bef2398f2961d2d67d0b743ecd4ba28461e961d4af51c18f12c743ef86 | a03586bef2398f2961d2d67d0b743ecd4ba28461e961d4af51c18f12c743ef86 | no |
+| public/nodec/NodeC.wasm | 673f8f760d868af441f4076f06eaccd3ebf84c3c76e6ab503221c2b2f3709f73 | 673f8f760d868af441f4076f06eaccd3ebf84c3c76e6ab503221c2b2f3709f73 | 812f303174e5fc725503c66e9eb90a23fc83bc771313636b6b767ee70efa78df | 812f303174e5fc725503c66e9eb90a23fc83bc771313636b6b767ee70efa78df | no |
+| src/composables/useEditorBridge.js | be2a5a77e1451589fecfa29d2630e1c6a53326950e1cf8cf5f3a87c32af53e27 | be2a5a77e1451589fecfa29d2630e1c6a53326950e1cf8cf5f3a87c32af53e27 | c9dc2221402073ef0d179ba49ac80e7209cc31ebb8ea10802f1a21c78fe0ee23 | c9dc2221402073ef0d179ba49ac80e7209cc31ebb8ea10802f1a21c78fe0ee23 | no |
+| src/modeling/SubDDisplayController.js | 336825c3a941b77f8f15480f3a8a141de2018850175f8dfdeca3065cf8a53ab2 | 336825c3a941b77f8f15480f3a8a141de2018850175f8dfdeca3065cf8a53ab2 | f007778f93fd7169eb46756fee7c046aabfa51673535c66f5cd2104ea00d9c51 | f007778f93fd7169eb46756fee7c046aabfa51673535c66f5cd2104ea00d9c51 | no |
+
+## 4638b4421dafe4baba522ce003cdf41b79ae5a9391f0c13262f462f8326df795
+
+Message: Expose editable PNurbs across compiled graph nodes and add crease commands
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/pandaui-wasm-packages.js | 7622a07a9633bdecf89d5b2ccdd248947bbd9c8c78a43d99252abb7b92a1ccdf | 7622a07a9633bdecf89d5b2ccdd248947bbd9c8c78a43d99252abb7b92a1ccdf | 5538ee682bc2bde69ead2eb904b407dddc554bf9136810797bb7c4de96197fbf | 5538ee682bc2bde69ead2eb904b407dddc554bf9136810797bb7c4de96197fbf | no |
+| public/nodec/NodeC.js | a03586bef2398f2961d2d67d0b743ecd4ba28461e961d4af51c18f12c743ef86 | a03586bef2398f2961d2d67d0b743ecd4ba28461e961d4af51c18f12c743ef86 | 1a7038580c2be9f8958d16138afd826542980f7ac9abf8a44b3cc58cbbb2efe5 | 1a7038580c2be9f8958d16138afd826542980f7ac9abf8a44b3cc58cbbb2efe5 | no |
+| public/nodec/NodeC.wasm | 812f303174e5fc725503c66e9eb90a23fc83bc771313636b6b767ee70efa78df | 812f303174e5fc725503c66e9eb90a23fc83bc771313636b6b767ee70efa78df | 5b6f10641756d3a622dbd0ce06505bf98dd8803b6dd6c5a4fded9fc6672e8412 | 5b6f10641756d3a622dbd0ce06505bf98dd8803b6dd6c5a4fded9fc6672e8412 | no |
+| public/nodec/NodePackageExecution.js | 326091076ff82db3d3140b681a247537e23b9dc0333f383bde7c1aa4fbcdcdad | 326091076ff82db3d3140b681a247537e23b9dc0333f383bde7c1aa4fbcdcdad | e73e6393c901bef8af705c0210f5fb28b11f8d55215bfa5bdebcf5a527499e26 | e73e6393c901bef8af705c0210f5fb28b11f8d55215bfa5bdebcf5a527499e26 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | f384617265d1fb31bfbeada5156b71f4ea2d462e51242dc4ff1b400e8f24c7c7 | f384617265d1fb31bfbeada5156b71f4ea2d462e51242dc4ff1b400e8f24c7c7 | 990f4764e587f96d3e9836017ace4f04328f098ba12df5e1caf7dc7fd55683b3 | 990f4764e587f96d3e9836017ace4f04328f098ba12df5e1caf7dc7fd55683b3 | no |
+| public/nodec/packages/nodexformc/manifest.json | 6b2fdc193d64bf6d6eb5e3fb458a1e6928cc7a8944af3109e96b79ce61172cf2 | 6b2fdc193d64bf6d6eb5e3fb458a1e6928cc7a8944af3109e96b79ce61172cf2 | 0a72ae3207afbd97cd49d648d704f393c1a314fed82ba04d83ea372084160240 | 0a72ae3207afbd97cd49d648d704f393c1a314fed82ba04d83ea372084160240 | no |
+
+## d0a6ef3624d3736060c5f257af76b21dc528fa99eebc6a41492a0f3627128809
+
+Message: Add PNurbs control-net edge loop and ring selection nodes
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 1a7038580c2be9f8958d16138afd826542980f7ac9abf8a44b3cc58cbbb2efe5 | 1a7038580c2be9f8958d16138afd826542980f7ac9abf8a44b3cc58cbbb2efe5 | ac9127499096f82649dbfe71b2e920adc13af196b08d6c8e61e72434799c6eaf | ac9127499096f82649dbfe71b2e920adc13af196b08d6c8e61e72434799c6eaf | no |
+| public/nodec/NodeC.wasm | 5b6f10641756d3a622dbd0ce06505bf98dd8803b6dd6c5a4fded9fc6672e8412 | 5b6f10641756d3a622dbd0ce06505bf98dd8803b6dd6c5a4fded9fc6672e8412 | 902219ff2f827bdbdc371dd7eabdf2cdf80071f69a0731c0e5fba4bc2496c932 | 902219ff2f827bdbdc371dd7eabdf2cdf80071f69a0731c0e5fba4bc2496c932 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 990f4764e587f96d3e9836017ace4f04328f098ba12df5e1caf7dc7fd55683b3 | 990f4764e587f96d3e9836017ace4f04328f098ba12df5e1caf7dc7fd55683b3 | 9e8140294a44f2003d1ffbfedcfa2f2ebf9e4c5eaf1e5999b699a791253175e3 | 9e8140294a44f2003d1ffbfedcfa2f2ebf9e4c5eaf1e5999b699a791253175e3 | no |
+| public/nodec/packages/nodexformc/manifest.json | 0a72ae3207afbd97cd49d648d704f393c1a314fed82ba04d83ea372084160240 | 0a72ae3207afbd97cd49d648d704f393c1a314fed82ba04d83ea372084160240 | 3b619518ed942ffe4ed18a881b8c20b266a10666b923edfd56293a377a52543c | 3b619518ed942ffe4ed18a881b8c20b266a10666b923edfd56293a377a52543c | no |
+
+## 25a6bd325ff623ac99926b377cb9957bdfa83ebc60a9473f87d74234cea0624e
+
+Message: Edit PNurbs cage edge creases by picking in the viewport
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | dbade40c8af22f653cf1f0a815b71ae8cab9ca37a3615abcb9f394044177483f | dbade40c8af22f653cf1f0a815b71ae8cab9ca37a3615abcb9f394044177483f | 735820f6c08c6e2a9307c7536a2ae69d367a3399890ae179a2b2144deb0ab9f2 | 735820f6c08c6e2a9307c7536a2ae69d367a3399890ae179a2b2144deb0ab9f2 | no |
+| public/nodec/NodeC.js | ac9127499096f82649dbfe71b2e920adc13af196b08d6c8e61e72434799c6eaf | ac9127499096f82649dbfe71b2e920adc13af196b08d6c8e61e72434799c6eaf | be413f5a3a736fef20bd570ec06539015c0bc68920ffe43f1ea0b24d13da382b | be413f5a3a736fef20bd570ec06539015c0bc68920ffe43f1ea0b24d13da382b | no |
+| public/nodec/NodeC.wasm | 902219ff2f827bdbdc371dd7eabdf2cdf80071f69a0731c0e5fba4bc2496c932 | 902219ff2f827bdbdc371dd7eabdf2cdf80071f69a0731c0e5fba4bc2496c932 | 5e11a79ea9f7ba997c19f7ecfba5e1eb11dbc68d207ceed905d9335fb5ba5580 | 5e11a79ea9f7ba997c19f7ecfba5e1eb11dbc68d207ceed905d9335fb5ba5580 | no |
+| src/DisplayPipeline.js | 1997d864f75d530c18b28d192ebbb5ec709be8b6949d65bf087ab3108747faff | 1997d864f75d530c18b28d192ebbb5ec709be8b6949d65bf087ab3108747faff | 03f5973119fcae5a13da45be5f8f86fb3d6b23c472ad060e332437efd598c2de | 03f5973119fcae5a13da45be5f8f86fb3d6b23c472ad060e332437efd598c2de | no |
+| src/composables/useEditorBridge.js | c9dc2221402073ef0d179ba49ac80e7209cc31ebb8ea10802f1a21c78fe0ee23 | c9dc2221402073ef0d179ba49ac80e7209cc31ebb8ea10802f1a21c78fe0ee23 | c841cddf726a700126752793cc6638ba72fa70ac45df4ae410827c39ecb9b24d | c841cddf726a700126752793cc6638ba72fa70ac45df4ae410827c39ecb9b24d | no |
+| src/display/SceneInteraction.js | adf2552de7fab882c93d4b32ffebe073e0b6d3e7146e2c12138fddbede00ba7b | adf2552de7fab882c93d4b32ffebe073e0b6d3e7146e2c12138fddbede00ba7b | 81edcc8aceb6786adaaff31b3938bd966ebef67226fb1b301eb88dd493518b2d | 81edcc8aceb6786adaaff31b3938bd966ebef67226fb1b301eb88dd493518b2d | no |
+| src/modeling/ControlPointController.js | 212e595ee25f9fc4586edd478afb4c61a28d41893f18f1db700fedf63da87690 | 212e595ee25f9fc4586edd478afb4c61a28d41893f18f1db700fedf63da87690 | e97f65deb52d3b2d3313a67c07e0324ffca3e82cb33006677738659c26189ee6 | e97f65deb52d3b2d3313a67c07e0324ffca3e82cb33006677738659c26189ee6 | no |
+| src/modeling/ControlPointSource.worker.js | 4207a1c16bc28c3010dbef4b1a4a75d29b7d613a9579998b77335cc9a62a2f53 | 4207a1c16bc28c3010dbef4b1a4a75d29b7d613a9579998b77335cc9a62a2f53 | d800ff0de8443d54911ccc94df2b70a193381c6d34d9cb19026ddefe1db2a71b | d800ff0de8443d54911ccc94df2b70a193381c6d34d9cb19026ddefe1db2a71b | no |
+
+## 9bbb1457be765a3bf7a9a9419e19089d1c15c4f41b98b7ad9fb65d722cf0fa8b
+
+Message: Expand PNurbs edge loops and rings in the viewport
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 735820f6c08c6e2a9307c7536a2ae69d367a3399890ae179a2b2144deb0ab9f2 | 735820f6c08c6e2a9307c7536a2ae69d367a3399890ae179a2b2144deb0ab9f2 | c0370551f49b0ff27350dfbf101cc150f703bd101b44924dffa1a319361eca86 | c0370551f49b0ff27350dfbf101cc150f703bd101b44924dffa1a319361eca86 | no |
+| public/nodec/NodeC.js | be413f5a3a736fef20bd570ec06539015c0bc68920ffe43f1ea0b24d13da382b | be413f5a3a736fef20bd570ec06539015c0bc68920ffe43f1ea0b24d13da382b | eb09651acecee4cbccaa6c199a290eb737281312c358f26f7bc0cc2b2c388bb9 | eb09651acecee4cbccaa6c199a290eb737281312c358f26f7bc0cc2b2c388bb9 | no |
+| public/nodec/NodeC.wasm | 5e11a79ea9f7ba997c19f7ecfba5e1eb11dbc68d207ceed905d9335fb5ba5580 | 5e11a79ea9f7ba997c19f7ecfba5e1eb11dbc68d207ceed905d9335fb5ba5580 | 728a7007fc521eb2ded42e78af2b6c4cbb71abba3e757ebda85690755e293161 | 728a7007fc521eb2ded42e78af2b6c4cbb71abba3e757ebda85690755e293161 | no |
+| src/DisplayPipeline.js | 03f5973119fcae5a13da45be5f8f86fb3d6b23c472ad060e332437efd598c2de | 03f5973119fcae5a13da45be5f8f86fb3d6b23c472ad060e332437efd598c2de | 865726d87ed68bc0e9dd4c4ff224d3d95317a32cbebcc244d850a06d0b993816 | 865726d87ed68bc0e9dd4c4ff224d3d95317a32cbebcc244d850a06d0b993816 | no |
+| src/composables/useEditorBridge.js | c841cddf726a700126752793cc6638ba72fa70ac45df4ae410827c39ecb9b24d | c841cddf726a700126752793cc6638ba72fa70ac45df4ae410827c39ecb9b24d | 3244f95112ea11ba2c62f721aa1f8b554c98c334cf44deff73de357f7a09cbfb | 3244f95112ea11ba2c62f721aa1f8b554c98c334cf44deff73de357f7a09cbfb | no |
+| src/modeling/ControlPointController.js | e97f65deb52d3b2d3313a67c07e0324ffca3e82cb33006677738659c26189ee6 | e97f65deb52d3b2d3313a67c07e0324ffca3e82cb33006677738659c26189ee6 | f9ed1eec767b186f4e47568f9deb992aac163843c577023f8124105645bbee67 | f9ed1eec767b186f4e47568f9deb992aac163843c577023f8124105645bbee67 | no |
+| src/modeling/ControlPointSource.worker.js | d800ff0de8443d54911ccc94df2b70a193381c6d34d9cb19026ddefe1db2a71b | d800ff0de8443d54911ccc94df2b70a193381c6d34d9cb19026ddefe1db2a71b | c90ac27182ba9a83c02301e5a5d4f4f6018b758d635e261e3d57714e60b6f862 | c90ac27182ba9a83c02301e5a5d4f4f6018b758d635e261e3d57714e60b6f862 | no |
+
+## 330298159321573ce82a834f9ce7cbac9c0a34e8de3583308ca7f52ea6516f6b
+
+Message: Enable rational local cubic PNurbs surface evaluation in NodeC
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | eb09651acecee4cbccaa6c199a290eb737281312c358f26f7bc0cc2b2c388bb9 | eb09651acecee4cbccaa6c199a290eb737281312c358f26f7bc0cc2b2c388bb9 | c0074c7e0422edc17f79918755961d56ec0302845cdf7bfdf09b4e58336d8725 | c0074c7e0422edc17f79918755961d56ec0302845cdf7bfdf09b4e58336d8725 | no |
+| public/nodec/NodeC.wasm | 728a7007fc521eb2ded42e78af2b6c4cbb71abba3e757ebda85690755e293161 | 728a7007fc521eb2ded42e78af2b6c4cbb71abba3e757ebda85690755e293161 | 5261141a98669d216d676730d9af369692861050be68d7590b743678495e4d4c | 5261141a98669d216d676730d9af369692861050be68d7590b743678495e4d4c | no |
+
+## f7a0ecd007af92a59d3708933ad91c1a992bfd486ac93f665117498acdcd7c61
+
+Message: Refine PNurbs rational cubic anchors by local knot insertion
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | c0074c7e0422edc17f79918755961d56ec0302845cdf7bfdf09b4e58336d8725 | c0074c7e0422edc17f79918755961d56ec0302845cdf7bfdf09b4e58336d8725 | e64d1ec247f5ce11fc98ec78fa21258a7a1d70a248e7bbce3541019c141cd08c | e64d1ec247f5ce11fc98ec78fa21258a7a1d70a248e7bbce3541019c141cd08c | no |
+| public/nodec/NodeC.wasm | 5261141a98669d216d676730d9af369692861050be68d7590b743678495e4d4c | 5261141a98669d216d676730d9af369692861050be68d7590b743678495e4d4c | ee9435c07533c8a566d3847cb41c520c1a1ffd0dc0dc8c56a4bb358d2d8fe479 | ee9435c07533c8a566d3847cb41c520c1a1ffd0dc0dc8c56a4bb358d2d8fe479 | no |
+
+## 5af87be8e11ef340469d50d3569dccfa4b8efde4984573b8cdcc5a0b2cef375f
+
+Message: Extract PNurbs anchors from OpenNURBS surfaces
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | e64d1ec247f5ce11fc98ec78fa21258a7a1d70a248e7bbce3541019c141cd08c | e64d1ec247f5ce11fc98ec78fa21258a7a1d70a248e7bbce3541019c141cd08c | 0678d0ac07b5c43d2b49f8a769703d61e6225d6a25ed41cc72afda3d1c4d43cc | 0678d0ac07b5c43d2b49f8a769703d61e6225d6a25ed41cc72afda3d1c4d43cc | no |
+| public/nodec/NodeC.wasm | ee9435c07533c8a566d3847cb41c520c1a1ffd0dc0dc8c56a4bb358d2d8fe479 | ee9435c07533c8a566d3847cb41c520c1a1ffd0dc0dc8c56a4bb358d2d8fe479 | 17d5fe0511b07fb577c9def9b10e525c60a9eec628a9dcf0b2ebc5ccfafd25ae | 17d5fe0511b07fb577c9def9b10e525c60a9eec628a9dcf0b2ebc5ccfafd25ae | no |
+
+## 46e3286280061e4b903a0ad240e4e2fe7793b3e1f4144c394df24c688aa34ffd
+
+Message: Extract rational bicubic NURBS patches from PNurbs anchors
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 0678d0ac07b5c43d2b49f8a769703d61e6225d6a25ed41cc72afda3d1c4d43cc | 0678d0ac07b5c43d2b49f8a769703d61e6225d6a25ed41cc72afda3d1c4d43cc | 0a6adab7351419ddbd25c7edf36fa58b8286861e19969e8615148a78816280cc | 0a6adab7351419ddbd25c7edf36fa58b8286861e19969e8615148a78816280cc | no |
+| public/nodec/NodeC.wasm | 17d5fe0511b07fb577c9def9b10e525c60a9eec628a9dcf0b2ebc5ccfafd25ae | 17d5fe0511b07fb577c9def9b10e525c60a9eec628a9dcf0b2ebc5ccfafd25ae | c1697090b28c0b539bb9ea77f61e79ca12c1e1646deaaebf0c16bcb5152d7894 | c1697090b28c0b539bb9ea77f61e79ca12c1e1646deaaebf0c16bcb5152d7894 | no |
+
+## 0d4e0f89a425ba185b44c4d5f260bb0e64d8defcfe3e906a5b0f7f822cdc3f04
+
+Message: Add editable segmented PNurbs Plane graph primitive
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 0a6adab7351419ddbd25c7edf36fa58b8286861e19969e8615148a78816280cc | 0a6adab7351419ddbd25c7edf36fa58b8286861e19969e8615148a78816280cc | 4e71a1e15b1a2499e5a8978206f97b8c9774232852e0a816c4568b01aec32858 | 4e71a1e15b1a2499e5a8978206f97b8c9774232852e0a816c4568b01aec32858 | no |
+| public/nodec/NodeC.wasm | c1697090b28c0b539bb9ea77f61e79ca12c1e1646deaaebf0c16bcb5152d7894 | c1697090b28c0b539bb9ea77f61e79ca12c1e1646deaaebf0c16bcb5152d7894 | 297c1b088aab4ad0d2ec2b5218cea2979351005d2b6c8d047126c778a407988d | 297c1b088aab4ad0d2ec2b5218cea2979351005d2b6c8d047126c778a407988d | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 9e8140294a44f2003d1ffbfedcfa2f2ebf9e4c5eaf1e5999b699a791253175e3 | 9e8140294a44f2003d1ffbfedcfa2f2ebf9e4c5eaf1e5999b699a791253175e3 | f09dd67afce98a8a6bb77a8173636cf69331875721d5eb35be3b077ed4f39606 | f09dd67afce98a8a6bb77a8173636cf69331875721d5eb35be3b077ed4f39606 | no |
+| public/nodec/packages/nodexformc/manifest.json | 3b619518ed942ffe4ed18a881b8c20b266a10666b923edfd56293a377a52543c | 3b619518ed942ffe4ed18a881b8c20b266a10666b923edfd56293a377a52543c | 68daa9ede0f7d6c273483beef6758b5cb33f6193d29851cd7b7ec37a76addd75 | 68daa9ede0f7d6c273483beef6758b5cb33f6193d29851cd7b7ec37a76addd75 | no |
+
+## fe9f49d227d1cb08fc1c73e2e117c889b8d89fc6cb2ebd808ccf632b346b0259
+
+Message: Add the segmented PNurbs box and show the PNurbs type in viewport selections
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 4e71a1e15b1a2499e5a8978206f97b8c9774232852e0a816c4568b01aec32858 | 4e71a1e15b1a2499e5a8978206f97b8c9774232852e0a816c4568b01aec32858 | c40aca018839357662ffd1c372d1d4e0e16935a811bd9fb90890ce0ca296b950 | c40aca018839357662ffd1c372d1d4e0e16935a811bd9fb90890ce0ca296b950 | no |
+| public/nodec/NodeC.wasm | 297c1b088aab4ad0d2ec2b5218cea2979351005d2b6c8d047126c778a407988d | 297c1b088aab4ad0d2ec2b5218cea2979351005d2b6c8d047126c778a407988d | c73e82d8568912c60c213eb05135674f7226e9d319c4d20ff1a72a46d8f31802 | c73e82d8568912c60c213eb05135674f7226e9d319c4d20ff1a72a46d8f31802 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | f09dd67afce98a8a6bb77a8173636cf69331875721d5eb35be3b077ed4f39606 | f09dd67afce98a8a6bb77a8173636cf69331875721d5eb35be3b077ed4f39606 | c516c8d03787b064de7f151f64d4577feee7c5285f6aa7f8908c1de3cca25573 | c516c8d03787b064de7f151f64d4577feee7c5285f6aa7f8908c1de3cca25573 | no |
+| public/nodec/packages/nodexformc/manifest.json | 68daa9ede0f7d6c273483beef6758b5cb33f6193d29851cd7b7ec37a76addd75 | 68daa9ede0f7d6c273483beef6758b5cb33f6193d29851cd7b7ec37a76addd75 | e15f753345721939f805cdd58b9cae8f8734a057ce0d8af417b8fea3cc4983fb | e15f753345721939f805cdd58b9cae8f8734a057ce0d8af417b8fea3cc4983fb | no |
+| src/display/SceneSelection.js | ec893a80fb4da59c10bb867d0d795ddc4ea481b9f2cae3f258e7cd48afc4bf4a | ec893a80fb4da59c10bb867d0d795ddc4ea481b9f2cae3f258e7cd48afc4bf4a | cd9eddbf9e42aa21806362da61b6359184607a2d0cc36d1e8c7b052506da002a | cd9eddbf9e42aa21806362da61b6359184607a2d0cc36d1e8c7b052506da002a | no |
+
+## d28eb4a9a07b16aa2094e03e61b2cb4d3a8c55509dcc738564c5ca84429af008
+
+Message: Add the PNurbs cylinder with limit radius and optional height
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/pandaui-wasm-packages.js | 5538ee682bc2bde69ead2eb904b407dddc554bf9136810797bb7c4de96197fbf | 5538ee682bc2bde69ead2eb904b407dddc554bf9136810797bb7c4de96197fbf | 08405ec5c83f8dd2be3aefee770b4358d759944c5d8587d727ace1a3f90e8e8d | 08405ec5c83f8dd2be3aefee770b4358d759944c5d8587d727ace1a3f90e8e8d | no |
+| public/nodec/NodeC.js | c40aca018839357662ffd1c372d1d4e0e16935a811bd9fb90890ce0ca296b950 | c40aca018839357662ffd1c372d1d4e0e16935a811bd9fb90890ce0ca296b950 | 7540f7155aaf5a66c793fd7bb0001ef6dd0fb7f5e5c785bfe6d565b07b4cd8b5 | 7540f7155aaf5a66c793fd7bb0001ef6dd0fb7f5e5c785bfe6d565b07b4cd8b5 | no |
+| public/nodec/NodeC.wasm | c73e82d8568912c60c213eb05135674f7226e9d319c4d20ff1a72a46d8f31802 | c73e82d8568912c60c213eb05135674f7226e9d319c4d20ff1a72a46d8f31802 | 1f0daf865fa473e1064c1dbfc8aceb9bf7637da8d03eed433e35a908021400c9 | 1f0daf865fa473e1064c1dbfc8aceb9bf7637da8d03eed433e35a908021400c9 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | c516c8d03787b064de7f151f64d4577feee7c5285f6aa7f8908c1de3cca25573 | c516c8d03787b064de7f151f64d4577feee7c5285f6aa7f8908c1de3cca25573 | c0b120c65f8c3dbb9be87bcc604b3afe9002c6448f153d21671ee4a854f9f812 | c0b120c65f8c3dbb9be87bcc604b3afe9002c6448f153d21671ee4a854f9f812 | no |
+| public/nodec/packages/nodexformc/manifest.json | e15f753345721939f805cdd58b9cae8f8734a057ce0d8af417b8fea3cc4983fb | e15f753345721939f805cdd58b9cae8f8734a057ce0d8af417b8fea3cc4983fb | fd1ce0f46ca1fa32e9962e14d6e45c578f93dadce44783307a107ea49669de70 | fd1ce0f46ca1fa32e9962e14d6e45c578f93dadce44783307a107ea49669de70 | no |
+
+## 1c64c29d5b909a7d1bd09fcf1a642b401291b8ac6ce34692b8601c417f2b3715
+
+Message: Add PNurbs cone singular-cage persistence and control-point editing
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/GeometryControlPoints.js | c353173bbc3fb6423ccf0132affee3751cde5d3be1fb7af0c2e4578541e6b1d0 | c353173bbc3fb6423ccf0132affee3751cde5d3be1fb7af0c2e4578541e6b1d0 | fda8bb7720b2d58c1671b6462676fdfe958f48faa17d9ae382c7feea6e668328 | fda8bb7720b2d58c1671b6462676fdfe958f48faa17d9ae382c7feea6e668328 | no |
+| public/nodec/NodeC.js | 7540f7155aaf5a66c793fd7bb0001ef6dd0fb7f5e5c785bfe6d565b07b4cd8b5 | 7540f7155aaf5a66c793fd7bb0001ef6dd0fb7f5e5c785bfe6d565b07b4cd8b5 | 587a169a7544cc5438c3e5da57af1a44fd583f80ad75d11c26e418c4adc6cf4c | 587a169a7544cc5438c3e5da57af1a44fd583f80ad75d11c26e418c4adc6cf4c | no |
+| public/nodec/NodeC.wasm | 1f0daf865fa473e1064c1dbfc8aceb9bf7637da8d03eed433e35a908021400c9 | 1f0daf865fa473e1064c1dbfc8aceb9bf7637da8d03eed433e35a908021400c9 | d2bc4ce67bee460f425700184dedac70acb7989b41bd2799db89c5a0ce474c0c | d2bc4ce67bee460f425700184dedac70acb7989b41bd2799db89c5a0ce474c0c | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | c0b120c65f8c3dbb9be87bcc604b3afe9002c6448f153d21671ee4a854f9f812 | c0b120c65f8c3dbb9be87bcc604b3afe9002c6448f153d21671ee4a854f9f812 | 0de149e69378557101a2924cfbc176b6866c1f50d5fe8b3e2e90b34a7336f578 | 0de149e69378557101a2924cfbc176b6866c1f50d5fe8b3e2e90b34a7336f578 | no |
+| public/nodec/packages/nodexformc/manifest.json | fd1ce0f46ca1fa32e9962e14d6e45c578f93dadce44783307a107ea49669de70 | fd1ce0f46ca1fa32e9962e14d6e45c578f93dadce44783307a107ea49669de70 | 78c741bc5ad5c2006df447764b0771f200d046e968b45df12db726b2a6e1e02a | 78c741bc5ad5c2006df447764b0771f200d046e968b45df12db726b2a6e1e02a | no |
+| src/modeling/ControlPointController.js | f9ed1eec767b186f4e47568f9deb992aac163843c577023f8124105645bbee67 | f9ed1eec767b186f4e47568f9deb992aac163843c577023f8124105645bbee67 | ae18769391cbb5e2f84f955aa2060e42237e9cf2f5a20f3b9f90edc70bc950e5 | ae18769391cbb5e2f84f955aa2060e42237e9cf2f5a20f3b9f90edc70bc950e5 | no |
+
+## d8589df6cd83bfe4e021536e23637190ffd9e00c5f91237c7f56df180b0f1239
+
+Message: Add PNurbs Sphere and cycle coincident cone and sphere grips
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 587a169a7544cc5438c3e5da57af1a44fd583f80ad75d11c26e418c4adc6cf4c | 587a169a7544cc5438c3e5da57af1a44fd583f80ad75d11c26e418c4adc6cf4c | 585208be320607350398f3c580afc427fab1bbd58b20c559a0b6c3620c8cec50 | 585208be320607350398f3c580afc427fab1bbd58b20c559a0b6c3620c8cec50 | no |
+| public/nodec/NodeC.wasm | d2bc4ce67bee460f425700184dedac70acb7989b41bd2799db89c5a0ce474c0c | d2bc4ce67bee460f425700184dedac70acb7989b41bd2799db89c5a0ce474c0c | 2d8ca62a0403063f2197e948c08905a14900d72f2be792185fb6319c47d5018d | 2d8ca62a0403063f2197e948c08905a14900d72f2be792185fb6319c47d5018d | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 0de149e69378557101a2924cfbc176b6866c1f50d5fe8b3e2e90b34a7336f578 | 0de149e69378557101a2924cfbc176b6866c1f50d5fe8b3e2e90b34a7336f578 | 856d4015c56d48a0b568f9a4f636f29c1fc3223656da78117a7544ea8f34f22b | 856d4015c56d48a0b568f9a4f636f29c1fc3223656da78117a7544ea8f34f22b | no |
+| public/nodec/packages/nodexformc/manifest.json | 78c741bc5ad5c2006df447764b0771f200d046e968b45df12db726b2a6e1e02a | 78c741bc5ad5c2006df447764b0771f200d046e968b45df12db726b2a6e1e02a | 940dc3b457f3477764113d9e3b976a31cda7e6ee7322b41f6d94f55b04f66640 | 940dc3b457f3477764113d9e3b976a31cda7e6ee7322b41f6d94f55b04f66640 | no |
+| src/modeling/ControlPointController.js | ae18769391cbb5e2f84f955aa2060e42237e9cf2f5a20f3b9f90edc70bc950e5 | ae18769391cbb5e2f84f955aa2060e42237e9cf2f5a20f3b9f90edc70bc950e5 | e03ae50b4a388842fc47882dbd68a01011e1a1077841fb75281f5f44c8bd0481 | e03ae50b4a388842fc47882dbd68a01011e1a1077841fb75281f5f44c8bd0481 | no |
+
+## c7eb3eb9daa655d76a913e4a62d4719ed9af61c059ff5c36aa2e82407f3540db
+
+Message: Preserve independent PNurbs boundary tangent grips and correct sphere poles
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 585208be320607350398f3c580afc427fab1bbd58b20c559a0b6c3620c8cec50 | 585208be320607350398f3c580afc427fab1bbd58b20c559a0b6c3620c8cec50 | aefbd3b59bf2b204a2de8339ec1aa25122ac17b1cc863b06f9213c447e9a87de | aefbd3b59bf2b204a2de8339ec1aa25122ac17b1cc863b06f9213c447e9a87de | no |
+| public/nodec/NodeC.wasm | 2d8ca62a0403063f2197e948c08905a14900d72f2be792185fb6319c47d5018d | 2d8ca62a0403063f2197e948c08905a14900d72f2be792185fb6319c47d5018d | 711e69dbd7af12dd1548e86df6e4016800f2ed43270d1e8547a3d96edf2216ff | 711e69dbd7af12dd1548e86df6e4016800f2ed43270d1e8547a3d96edf2216ff | no |
+
+## 7c38dfccd76f05116780151e7ab3d72019ce264f923e91fe8900ca7f568205bc
+
+Message: Expose PNurbs grip weights and normalize PNurbs context menu labels
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/PandaUI/GraphCanvas.js | 6eb1045fa957f040c2ab94146fc0fd3bc3453e1ad772fb4081775664be84c646 | 6eb1045fa957f040c2ab94146fc0fd3bc3453e1ad772fb4081775664be84c646 | e9e881839e53b3e8b2315c4cf6bafdf8fd576fcf4954c7c5ea563ab954dbde5b | e9e881839e53b3e8b2315c4cf6bafdf8fd576fcf4954c7c5ea563ab954dbde5b | no |
+| public/nodec/GeometryControlPoints.js | fda8bb7720b2d58c1671b6462676fdfe958f48faa17d9ae382c7feea6e668328 | fda8bb7720b2d58c1671b6462676fdfe958f48faa17d9ae382c7feea6e668328 | 6e2258710a6be281056b044af30b518fc83879c3bb786f1d04bb341dfe3d12d1 | 6e2258710a6be281056b044af30b518fc83879c3bb786f1d04bb341dfe3d12d1 | no |
+| public/nodec/NodeC.js | aefbd3b59bf2b204a2de8339ec1aa25122ac17b1cc863b06f9213c447e9a87de | aefbd3b59bf2b204a2de8339ec1aa25122ac17b1cc863b06f9213c447e9a87de | 2d248d4ada8d0bdab7ec13be86c8577ca53e732fe7a828e71a16e430a9f94e60 | 2d248d4ada8d0bdab7ec13be86c8577ca53e732fe7a828e71a16e430a9f94e60 | no |
+| public/nodec/NodeC.wasm | 711e69dbd7af12dd1548e86df6e4016800f2ed43270d1e8547a3d96edf2216ff | 711e69dbd7af12dd1548e86df6e4016800f2ed43270d1e8547a3d96edf2216ff | 3ef1505e6b14839678ff126dd70089872bb3f9cfd31884ff4cd1c1805add045b | 3ef1505e6b14839678ff126dd70089872bb3f9cfd31884ff4cd1c1805add045b | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 856d4015c56d48a0b568f9a4f636f29c1fc3223656da78117a7544ea8f34f22b | 856d4015c56d48a0b568f9a4f636f29c1fc3223656da78117a7544ea8f34f22b | 6f4541478ad39967af53e67184aa807616615d91b150709ea1ed28007fa22e6a | 6f4541478ad39967af53e67184aa807616615d91b150709ea1ed28007fa22e6a | no |
+| public/nodec/packages/nodexformc/manifest.json | 940dc3b457f3477764113d9e3b976a31cda7e6ee7322b41f6d94f55b04f66640 | 940dc3b457f3477764113d9e3b976a31cda7e6ee7322b41f6d94f55b04f66640 | 0d65ab6c95da2731694d75b294ec555bd6af93746fba209ebc51eba96342ed3e | 0d65ab6c95da2731694d75b294ec555bd6af93746fba209ebc51eba96342ed3e | no |
+
+## 392bd2ac33c7037a063816cede65c1ffec801ab9115fb969ca85d1f2c342e367
+
+Message: Edit selected PNurbs grip weights in the viewport with undo and redo
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | c0370551f49b0ff27350dfbf101cc150f703bd101b44924dffa1a319361eca86 | c0370551f49b0ff27350dfbf101cc150f703bd101b44924dffa1a319361eca86 | 47c855ac569f383a2328df10a9b98c4a6d1c36979e4c49710687557c43cf7700 | 47c855ac569f383a2328df10a9b98c4a6d1c36979e4c49710687557c43cf7700 | no |
+| public/nodec/GeometryControlPoints.js | 6e2258710a6be281056b044af30b518fc83879c3bb786f1d04bb341dfe3d12d1 | 6e2258710a6be281056b044af30b518fc83879c3bb786f1d04bb341dfe3d12d1 | 958de72b4cdc8aba30b5d0219777bf31a07e757fe774925e2981c6d9c3d55a10 | 958de72b4cdc8aba30b5d0219777bf31a07e757fe774925e2981c6d9c3d55a10 | no |
+| src/DisplayPipeline.js | 865726d87ed68bc0e9dd4c4ff224d3d95317a32cbebcc244d850a06d0b993816 | 865726d87ed68bc0e9dd4c4ff224d3d95317a32cbebcc244d850a06d0b993816 | 234fa728b698d3723bddc21b3f7fc20fefc70664249b9ca6f1b11da2758f179f | 234fa728b698d3723bddc21b3f7fc20fefc70664249b9ca6f1b11da2758f179f | no |
+| src/composables/useEditorBridge.js | 3244f95112ea11ba2c62f721aa1f8b554c98c334cf44deff73de357f7a09cbfb | 3244f95112ea11ba2c62f721aa1f8b554c98c334cf44deff73de357f7a09cbfb | b73acf70ad548feb1135146835cd5f67d4197d023346eb1bbfcf1cd76834cd7e | b73acf70ad548feb1135146835cd5f67d4197d023346eb1bbfcf1cd76834cd7e | no |
+| src/display/SceneInteraction.js | 81edcc8aceb6786adaaff31b3938bd966ebef67226fb1b301eb88dd493518b2d | 81edcc8aceb6786adaaff31b3938bd966ebef67226fb1b301eb88dd493518b2d | d42df72a1f8af2b5dd04f4da0453e9fe7a126b51c4f5dfc222a83975e049c90a | d42df72a1f8af2b5dd04f4da0453e9fe7a126b51c4f5dfc222a83975e049c90a | no |
+| src/modeling/ControlPointController.js | e03ae50b4a388842fc47882dbd68a01011e1a1077841fb75281f5f44c8bd0481 | e03ae50b4a388842fc47882dbd68a01011e1a1077841fb75281f5f44c8bd0481 | 5894099ef4285cc15abfb32b2d145f0381042b1ba6c19b8123c1341f41906413 | 5894099ef4285cc15abfb32b2d145f0381042b1ba6c19b8123c1341f41906413 | no |
+
+## bcdb201adcc5fc2f9e4f1bb5d297f580a662236950ab572c2fd8114665d8c8a9
+
+Message: Add editable doubly periodic PNurbs Torus with saved rational grip weights
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/GeometryControlPoints.js | 958de72b4cdc8aba30b5d0219777bf31a07e757fe774925e2981c6d9c3d55a10 | 958de72b4cdc8aba30b5d0219777bf31a07e757fe774925e2981c6d9c3d55a10 | 09cc36fb9f57e363f8f275828f27a87cc120d952c50d0bf26d856c193bde219c | 09cc36fb9f57e363f8f275828f27a87cc120d952c50d0bf26d856c193bde219c | no |
+| public/nodec/NodeC.js | 2d248d4ada8d0bdab7ec13be86c8577ca53e732fe7a828e71a16e430a9f94e60 | 2d248d4ada8d0bdab7ec13be86c8577ca53e732fe7a828e71a16e430a9f94e60 | 2ff26877738b4d86c729636fdb6a9988ccd119ed0561bfcbe916f78dac00f84c | 2ff26877738b4d86c729636fdb6a9988ccd119ed0561bfcbe916f78dac00f84c | no |
+| public/nodec/NodeC.wasm | 3ef1505e6b14839678ff126dd70089872bb3f9cfd31884ff4cd1c1805add045b | 3ef1505e6b14839678ff126dd70089872bb3f9cfd31884ff4cd1c1805add045b | 8a69d7b21e5f83b7bcd3c6c0982ed0c1c8726ffd87b26f9a4774364bc74a5df4 | 8a69d7b21e5f83b7bcd3c6c0982ed0c1c8726ffd87b26f9a4774364bc74a5df4 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 6f4541478ad39967af53e67184aa807616615d91b150709ea1ed28007fa22e6a | 6f4541478ad39967af53e67184aa807616615d91b150709ea1ed28007fa22e6a | c96e2d3815b7eafb18da0770ccae2ccc654c02b1ef094989575e3fb16a241113 | c96e2d3815b7eafb18da0770ccae2ccc654c02b1ef094989575e3fb16a241113 | no |
+| public/nodec/packages/nodexformc/manifest.json | 0d65ab6c95da2731694d75b294ec555bd6af93746fba209ebc51eba96342ed3e | 0d65ab6c95da2731694d75b294ec555bd6af93746fba209ebc51eba96342ed3e | e59bbd858535869c753103b07078d64126bb01c62392c4ebedbb7e1c9c3ff8d6 | e59bbd858535869c753103b07078d64126bb01c62392c4ebedbb7e1c9c3ff8d6 | no |
+| src/modeling/ControlPointController.js | 5894099ef4285cc15abfb32b2d145f0381042b1ba6c19b8123c1341f41906413 | 5894099ef4285cc15abfb32b2d145f0381042b1ba6c19b8123c1341f41906413 | 673d1159dd77e0ae22404875d17f6127739f28311fc452862924f278e6929433 | 673d1159dd77e0ae22404875d17f6127739f28311fc452862924f278e6929433 | no |
+
+## b263244688f6608f61807c006c8dd63315907b99d5037e3e0480accb38d9c8f2
+
+Message: Add PNurbs Quadball with spherical interpolation and welded editable cage
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 2ff26877738b4d86c729636fdb6a9988ccd119ed0561bfcbe916f78dac00f84c | 2ff26877738b4d86c729636fdb6a9988ccd119ed0561bfcbe916f78dac00f84c | 56b8dc1374424e1219e72adab10d3da3a4a2e46ff6f7bb7b2445962669f31be7 | 56b8dc1374424e1219e72adab10d3da3a4a2e46ff6f7bb7b2445962669f31be7 | no |
+| public/nodec/NodeC.wasm | 8a69d7b21e5f83b7bcd3c6c0982ed0c1c8726ffd87b26f9a4774364bc74a5df4 | 8a69d7b21e5f83b7bcd3c6c0982ed0c1c8726ffd87b26f9a4774364bc74a5df4 | b465f1d279e02c6d5ccb33091df6768c181b6e16934d7fa7305f626f96926b77 | b465f1d279e02c6d5ccb33091df6768c181b6e16934d7fa7305f626f96926b77 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | c96e2d3815b7eafb18da0770ccae2ccc654c02b1ef094989575e3fb16a241113 | c96e2d3815b7eafb18da0770ccae2ccc654c02b1ef094989575e3fb16a241113 | 8df5d9ded4777b2907144b398f536e93b3c1311ccf532a5326980e12022841ca | 8df5d9ded4777b2907144b398f536e93b3c1311ccf532a5326980e12022841ca | no |
+| public/nodec/packages/nodexformc/manifest.json | e59bbd858535869c753103b07078d64126bb01c62392c4ebedbb7e1c9c3ff8d6 | e59bbd858535869c753103b07078d64126bb01c62392c4ebedbb7e1c9c3ff8d6 | 0f2a3924c9fd1e18e80b40153a333617711578daf305966d5282fd664b566771 | 0f2a3924c9fd1e18e80b40153a333617711578daf305966d5282fd664b566771 | no |
+
+## 9db0cf0e90f2b50408d5b1c1c418e69503c7d634998671ebd4e55c8d4f9add53
+
+Message: Flip PNurbs orientations in the graph and viewport with persistent grip IDs
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 47c855ac569f383a2328df10a9b98c4a6d1c36979e4c49710687557c43cf7700 | 47c855ac569f383a2328df10a9b98c4a6d1c36979e4c49710687557c43cf7700 | 63013a5ec298fcc7c86ee689a7cf851d3505df51ea3243a4eccdeaed71ad0a17 | 63013a5ec298fcc7c86ee689a7cf851d3505df51ea3243a4eccdeaed71ad0a17 | no |
+| public/nodec/NodeC.js | 56b8dc1374424e1219e72adab10d3da3a4a2e46ff6f7bb7b2445962669f31be7 | 56b8dc1374424e1219e72adab10d3da3a4a2e46ff6f7bb7b2445962669f31be7 | faf3618f919567b77cbe79ffa9cfea1931d9fe4899c4b44e2e5cb0e4ec7be628 | faf3618f919567b77cbe79ffa9cfea1931d9fe4899c4b44e2e5cb0e4ec7be628 | no |
+| public/nodec/NodeC.wasm | b465f1d279e02c6d5ccb33091df6768c181b6e16934d7fa7305f626f96926b77 | b465f1d279e02c6d5ccb33091df6768c181b6e16934d7fa7305f626f96926b77 | 331bda0fac80117a3be6ee86eae05b92a8599f04159c9e4bc57181eef87b641d | 331bda0fac80117a3be6ee86eae05b92a8599f04159c9e4bc57181eef87b641d | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 8df5d9ded4777b2907144b398f536e93b3c1311ccf532a5326980e12022841ca | 8df5d9ded4777b2907144b398f536e93b3c1311ccf532a5326980e12022841ca | 2ed20e803295e36310c543a6df3ebaa8bd208f23f44523e651770d0271c02e76 | 2ed20e803295e36310c543a6df3ebaa8bd208f23f44523e651770d0271c02e76 | no |
+| public/nodec/packages/nodexformc/manifest.json | 0f2a3924c9fd1e18e80b40153a333617711578daf305966d5282fd664b566771 | 0f2a3924c9fd1e18e80b40153a333617711578daf305966d5282fd664b566771 | 1584229551e1f15957d48a62c86e1a042637c06340d8276bc66989e8751d2ac9 | 1584229551e1f15957d48a62c86e1a042637c06340d8276bc66989e8751d2ac9 | no |
+| src/DisplayPipeline.js | 234fa728b698d3723bddc21b3f7fc20fefc70664249b9ca6f1b11da2758f179f | 234fa728b698d3723bddc21b3f7fc20fefc70664249b9ca6f1b11da2758f179f | c57fbe11cc4a6ecbe80526cd9a26893f65777b3afc69f9a240b94bfc7e2dbcbc | c57fbe11cc4a6ecbe80526cd9a26893f65777b3afc69f9a240b94bfc7e2dbcbc | no |
+| src/composables/useEditorBridge.js | b73acf70ad548feb1135146835cd5f67d4197d023346eb1bbfcf1cd76834cd7e | b73acf70ad548feb1135146835cd5f67d4197d023346eb1bbfcf1cd76834cd7e | 20e8686c022e60df3171387361f71a125a142fc2260f92d0cb632fe02a785f4a | 20e8686c022e60df3171387361f71a125a142fc2260f92d0cb632fe02a785f4a | no |
+| src/modeling/ControlPointController.js | 673d1159dd77e0ae22404875d17f6127739f28311fc452862924f278e6929433 | 673d1159dd77e0ae22404875d17f6127739f28311fc452862924f278e6929433 | c5c163cd2b1faba431e0887f8ae188f95f7ed16d39cc47c92b429788e769458c | c5c163cd2b1faba431e0887f8ae188f95f7ed16d39cc47c92b429788e769458c | no |
+| src/modeling/ControlPointSource.worker.js | c90ac27182ba9a83c02301e5a5d4f4f6018b758d635e261e3d57714e60b6f862 | c90ac27182ba9a83c02301e5a5d4f4f6018b758d635e261e3d57714e60b6f862 | a31e9a280b88587b6b53238e2a2b7ca74f4d02519bba39dcfb1e79370449dd43 | a31e9a280b88587b6b53238e2a2b7ca74f4d02519bba39dcfb1e79370449dd43 | no |
+| src/operations/WorkspaceOperations.js | 7bfc1c838faa1d296cc468c6675e9678d162dc3ad8e6e8e2c7df139546b0ea8d | 7bfc1c838faa1d296cc468c6675e9678d162dc3ad8e6e8e2c7df139546b0ea8d | dbbebb826b83159fe7cc4726c7871b218d888e1761f9d83531f922cd0a221ab0 | dbbebb826b83159fe7cc4726c7871b218d888e1761f9d83531f922cd0a221ab0 | no |
+
+## 1a7ac12673bcdf92bc4af9c52a65a154f815f1a8d6c1b4fa3c089e547b92d8b7
+
+Message: Add PNurbs simple face subdivision with persistent shared edge midpoints
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | faf3618f919567b77cbe79ffa9cfea1931d9fe4899c4b44e2e5cb0e4ec7be628 | faf3618f919567b77cbe79ffa9cfea1931d9fe4899c4b44e2e5cb0e4ec7be628 | de205292f9c2b3db0eccad2c12d8418e640779831ab508592e2bbec2d35c514b | de205292f9c2b3db0eccad2c12d8418e640779831ab508592e2bbec2d35c514b | no |
+| public/nodec/NodeC.wasm | 331bda0fac80117a3be6ee86eae05b92a8599f04159c9e4bc57181eef87b641d | 331bda0fac80117a3be6ee86eae05b92a8599f04159c9e4bc57181eef87b641d | 8ffe7a67e9feb08521264ce788394f959bc7787e054e64d88763206150ce043a | 8ffe7a67e9feb08521264ce788394f959bc7787e054e64d88763206150ce043a | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 2ed20e803295e36310c543a6df3ebaa8bd208f23f44523e651770d0271c02e76 | 2ed20e803295e36310c543a6df3ebaa8bd208f23f44523e651770d0271c02e76 | 424f0361bd195d6e9816a35501a6a8b2c13567ec248b9ef95db1461fe979e5f2 | 424f0361bd195d6e9816a35501a6a8b2c13567ec248b9ef95db1461fe979e5f2 | no |
+| public/nodec/packages/nodexformc/manifest.json | 1584229551e1f15957d48a62c86e1a042637c06340d8276bc66989e8751d2ac9 | 1584229551e1f15957d48a62c86e1a042637c06340d8276bc66989e8751d2ac9 | 024670d3bc0babc6c3df45932886762ea9e8e3e6a96614c70fea48c4a04719e9 | 024670d3bc0babc6c3df45932886762ea9e8e3e6a96614c70fea48c4a04719e9 | no |
+
+## fca0eef0250271064258921aa15c4adb7277aea45d9e271c048d7f5bffc8adcc
+
+Message: Enable picking and subdividing PNurbs faces in the viewport
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 63013a5ec298fcc7c86ee689a7cf851d3505df51ea3243a4eccdeaed71ad0a17 | 63013a5ec298fcc7c86ee689a7cf851d3505df51ea3243a4eccdeaed71ad0a17 | 4bfeaed828f3d4e174765300e6eb728bb88005fbb0582026fadd086ec116b661 | 4bfeaed828f3d4e174765300e6eb728bb88005fbb0582026fadd086ec116b661 | no |
+| public/nodec/GeometryControlPoints.js | 09cc36fb9f57e363f8f275828f27a87cc120d952c50d0bf26d856c193bde219c | 09cc36fb9f57e363f8f275828f27a87cc120d952c50d0bf26d856c193bde219c | 99141d2ab9bd79424562a222eeea3857795b8444daf02c82c09163e152cd206a | 99141d2ab9bd79424562a222eeea3857795b8444daf02c82c09163e152cd206a | no |
+| public/nodec/NodeC.worker.js | 60fda60966fcdfd85d47eb15cf4a7b180593001122eacf547299acc5265f7f88 | 60fda60966fcdfd85d47eb15cf4a7b180593001122eacf547299acc5265f7f88 | db4de54b3b2dfcbc85ab2e4c6703b28607428885f21a18a97bb728e100c5f63f | db4de54b3b2dfcbc85ab2e4c6703b28607428885f21a18a97bb728e100c5f63f | no |
+| src/DisplayPipeline.js | c57fbe11cc4a6ecbe80526cd9a26893f65777b3afc69f9a240b94bfc7e2dbcbc | c57fbe11cc4a6ecbe80526cd9a26893f65777b3afc69f9a240b94bfc7e2dbcbc | 1eb9bf74238b611b76041365cb9ddcdb1657c1332d4cdcf9555b29d3b48a53ef | 1eb9bf74238b611b76041365cb9ddcdb1657c1332d4cdcf9555b29d3b48a53ef | no |
+| src/composables/useEditorBridge.js | 20e8686c022e60df3171387361f71a125a142fc2260f92d0cb632fe02a785f4a | 20e8686c022e60df3171387361f71a125a142fc2260f92d0cb632fe02a785f4a | fe78583d336d8685b300d797aeff9c79a1cd260ef6c30337cab534c5a89c6152 | fe78583d336d8685b300d797aeff9c79a1cd260ef6c30337cab534c5a89c6152 | no |
+| src/modeling/ControlPointController.js | c5c163cd2b1faba431e0887f8ae188f95f7ed16d39cc47c92b429788e769458c | c5c163cd2b1faba431e0887f8ae188f95f7ed16d39cc47c92b429788e769458c | 393e0359944f3e6f66e8b211980ec129e99a1099bb5336ec49bda661efa43e27 | 393e0359944f3e6f66e8b211980ec129e99a1099bb5336ec49bda661efa43e27 | no |
+| src/modeling/ControlPointSource.worker.js | a31e9a280b88587b6b53238e2a2b7ca74f4d02519bba39dcfb1e79370449dd43 | a31e9a280b88587b6b53238e2a2b7ca74f4d02519bba39dcfb1e79370449dd43 | 80ba3d032d155912b591459ed28e16b879321ec6e96608cb9b9b840826d336b4 | 80ba3d032d155912b591459ed28e16b879321ec6e96608cb9b9b840826d336b4 | no |
+
+## 641e90dc0bf86599af1887f06a8956acbebc7a408af5d1d2a887e0289120355f
+
+Message: Add plane tangent grips and shape-preserving PNurbs tensor subdivision
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/GeometryControlPoints.js | 99141d2ab9bd79424562a222eeea3857795b8444daf02c82c09163e152cd206a | 99141d2ab9bd79424562a222eeea3857795b8444daf02c82c09163e152cd206a | efe6fc82d72d0490ce7d96b1a99342ad3598de7810875cf757fb310466ead3de | efe6fc82d72d0490ce7d96b1a99342ad3598de7810875cf757fb310466ead3de | no |
+| public/nodec/NodeC.js | de205292f9c2b3db0eccad2c12d8418e640779831ab508592e2bbec2d35c514b | de205292f9c2b3db0eccad2c12d8418e640779831ab508592e2bbec2d35c514b | 41111b06dba18cbebcc660a3f76d66eebc37fb59007d268ba229ec7d811c9507 | 41111b06dba18cbebcc660a3f76d66eebc37fb59007d268ba229ec7d811c9507 | no |
+| public/nodec/NodeC.wasm | 8ffe7a67e9feb08521264ce788394f959bc7787e054e64d88763206150ce043a | 8ffe7a67e9feb08521264ce788394f959bc7787e054e64d88763206150ce043a | b2257f972e2ce4513b2e2b76973e0dbc276e6d54ee3130dc24de4f75e28ebbf8 | b2257f972e2ce4513b2e2b76973e0dbc276e6d54ee3130dc24de4f75e28ebbf8 | no |
+| public/nodec/NodePackageExecution.js | e73e6393c901bef8af705c0210f5fb28b11f8d55215bfa5bdebcf5a527499e26 | e73e6393c901bef8af705c0210f5fb28b11f8d55215bfa5bdebcf5a527499e26 | f20539f031d39f2230f89af15c30c04a18aeefdbf0943eb683923b50a5791adb | f20539f031d39f2230f89af15c30c04a18aeefdbf0943eb683923b50a5791adb | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 424f0361bd195d6e9816a35501a6a8b2c13567ec248b9ef95db1461fe979e5f2 | 424f0361bd195d6e9816a35501a6a8b2c13567ec248b9ef95db1461fe979e5f2 | 2190b177b6db1dbc27d2a749ce156a1b0507475e17c8cb88dfd3a1ffb17f8405 | 2190b177b6db1dbc27d2a749ce156a1b0507475e17c8cb88dfd3a1ffb17f8405 | no |
+| public/nodec/packages/nodexformc/manifest.json | 024670d3bc0babc6c3df45932886762ea9e8e3e6a96614c70fea48c4a04719e9 | 024670d3bc0babc6c3df45932886762ea9e8e3e6a96614c70fea48c4a04719e9 | 0fdda04c7d72709ef5dc5df38a88be4501f3091e72170b0e92fcb7ae6aa0e947 | 0fdda04c7d72709ef5dc5df38a88be4501f3091e72170b0e92fcb7ae6aa0e947 | no |
+
+## 08fa7b4e7609cdcf39922ad598fb5a92f8871bb4742ab7d4aad15f86e6ade519
+
+Message: Preserve local PNurbs basis functions and editable grips across exact face subdivision and 3DM saves
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/GeometryControlPoints.js | efe6fc82d72d0490ce7d96b1a99342ad3598de7810875cf757fb310466ead3de | efe6fc82d72d0490ce7d96b1a99342ad3598de7810875cf757fb310466ead3de | b18a19b10ea5218b2d46a6c3dbe43de40dbc64a442df48e9e6282a79f17221b2 | b18a19b10ea5218b2d46a6c3dbe43de40dbc64a442df48e9e6282a79f17221b2 | no |
+| public/nodec/NodeC.js | 41111b06dba18cbebcc660a3f76d66eebc37fb59007d268ba229ec7d811c9507 | 41111b06dba18cbebcc660a3f76d66eebc37fb59007d268ba229ec7d811c9507 | 95d6ca7b65d18d7054ba2a69dd18d187e4003aaa65320d0b11c4833ba005ee81 | 95d6ca7b65d18d7054ba2a69dd18d187e4003aaa65320d0b11c4833ba005ee81 | no |
+| public/nodec/NodeC.wasm | b2257f972e2ce4513b2e2b76973e0dbc276e6d54ee3130dc24de4f75e28ebbf8 | b2257f972e2ce4513b2e2b76973e0dbc276e6d54ee3130dc24de4f75e28ebbf8 | ca3e873a7dd08043859d7856dcbbee42d10c45682671d6859b62aca4954d8023 | ca3e873a7dd08043859d7856dcbbee42d10c45682671d6859b62aca4954d8023 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 2190b177b6db1dbc27d2a749ce156a1b0507475e17c8cb88dfd3a1ffb17f8405 | 2190b177b6db1dbc27d2a749ce156a1b0507475e17c8cb88dfd3a1ffb17f8405 | b0a97d14c9251d84b402645c9ae17bc8baf3c55d2dbc632edd934d1cb0969883 | b0a97d14c9251d84b402645c9ae17bc8baf3c55d2dbc632edd934d1cb0969883 | no |
+| public/nodec/packages/nodexformc/manifest.json | 0fdda04c7d72709ef5dc5df38a88be4501f3091e72170b0e92fcb7ae6aa0e947 | 0fdda04c7d72709ef5dc5df38a88be4501f3091e72170b0e92fcb7ae6aa0e947 | 6354bd7a6bc248d932ae74d7148302347f75fedd426458c03ef39794a8e4a839 | 6354bd7a6bc248d932ae74d7148302347f75fedd426458c03ef39794a8e4a839 | no |
+| src/modeling/ControlPointController.js | 393e0359944f3e6f66e8b211980ec129e99a1099bb5336ec49bda661efa43e27 | 393e0359944f3e6f66e8b211980ec129e99a1099bb5336ec49bda661efa43e27 | d87096d13c699962f24f8f330929c8d78b61633f5e6678c8103e3d64e866f7ea | d87096d13c699962f24f8f330929c8d78b61633f5e6678c8103e3d64e866f7ea | no |
+
+## a7e3ab0475594114952b416c165dffab57f58756d7d2ca07712c92270d7ef353
+
+Message: Pick PNurbs tensor and local faces for exact subdivision in the viewport
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 4bfeaed828f3d4e174765300e6eb728bb88005fbb0582026fadd086ec116b661 | 4bfeaed828f3d4e174765300e6eb728bb88005fbb0582026fadd086ec116b661 | 24da0bc1badf19069c51b8a7c99ee9c8e60d6a199603fa00999b3466f579a91b | 24da0bc1badf19069c51b8a7c99ee9c8e60d6a199603fa00999b3466f579a91b | no |
+| public/nodec/GeometryControlPoints.js | b18a19b10ea5218b2d46a6c3dbe43de40dbc64a442df48e9e6282a79f17221b2 | b18a19b10ea5218b2d46a6c3dbe43de40dbc64a442df48e9e6282a79f17221b2 | 4c1294202ebb7dec5feb8975d94f2091764bd76c4cae32ca4f3efd933e1c19aa | 4c1294202ebb7dec5feb8975d94f2091764bd76c4cae32ca4f3efd933e1c19aa | no |
+| public/nodec/NodeC.js | 95d6ca7b65d18d7054ba2a69dd18d187e4003aaa65320d0b11c4833ba005ee81 | 95d6ca7b65d18d7054ba2a69dd18d187e4003aaa65320d0b11c4833ba005ee81 | 28c784a251fb04caaeee48fadd424286e347d1b04998c660e4dd7af5846d05c8 | 28c784a251fb04caaeee48fadd424286e347d1b04998c660e4dd7af5846d05c8 | no |
+| public/nodec/NodeC.wasm | ca3e873a7dd08043859d7856dcbbee42d10c45682671d6859b62aca4954d8023 | ca3e873a7dd08043859d7856dcbbee42d10c45682671d6859b62aca4954d8023 | 4478eb7e46374c9c83e53416c7c7f4b2d293ae3fe4f6c4f3e4c7b7415b85c9a6 | 4478eb7e46374c9c83e53416c7c7f4b2d293ae3fe4f6c4f3e4c7b7415b85c9a6 | no |
+| src/DisplayPipeline.js | 1eb9bf74238b611b76041365cb9ddcdb1657c1332d4cdcf9555b29d3b48a53ef | 1eb9bf74238b611b76041365cb9ddcdb1657c1332d4cdcf9555b29d3b48a53ef | 1b8a24d5742273f781e0f980ca057eb795ff015e7e7f1a8c28f6e28787e1fb6a | 1b8a24d5742273f781e0f980ca057eb795ff015e7e7f1a8c28f6e28787e1fb6a | no |
+| src/composables/useEditorBridge.js | fe78583d336d8685b300d797aeff9c79a1cd260ef6c30337cab534c5a89c6152 | fe78583d336d8685b300d797aeff9c79a1cd260ef6c30337cab534c5a89c6152 | 584f3b12335b307c88f9885bbc15fb53cc4b1fb1fa590ad5c2ec7c97093ac58b | 584f3b12335b307c88f9885bbc15fb53cc4b1fb1fa590ad5c2ec7c97093ac58b | no |
+| src/modeling/ControlPointController.js | d87096d13c699962f24f8f330929c8d78b61633f5e6678c8103e3d64e866f7ea | d87096d13c699962f24f8f330929c8d78b61633f5e6678c8103e3d64e866f7ea | d3288f66b5b994793bd431001e7355d46d10b7d32ecfb7f896b55d85852687b1 | d3288f66b5b994793bd431001e7355d46d10b7d32ecfb7f896b55d85852687b1 | no |
+| src/modeling/ControlPointSource.worker.js | 80ba3d032d155912b591459ed28e16b879321ec6e96608cb9b9b840826d336b4 | 80ba3d032d155912b591459ed28e16b879321ec6e96608cb9b9b840826d336b4 | f079757d01d07baf712940454a2e2f96709c8d00df9fc93d921ad669adabf50a | f079757d01d07baf712940454a2e2f96709c8d00df9fc93d921ad669adabf50a | no |
+
+## adf5920f613ce726e8e70a0d54d4b17e9bea2308f817aa2cb56268c86829fd15
+
+Message: Follow PNurbs edge loops and rings through locally subdivided control faces
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 4478eb7e46374c9c83e53416c7c7f4b2d293ae3fe4f6c4f3e4c7b7415b85c9a6 | 4478eb7e46374c9c83e53416c7c7f4b2d293ae3fe4f6c4f3e4c7b7415b85c9a6 | 1e89654dfaf726b61ae4b3382b101760b53e585c7f1fcc92a56e27fc331a1c1d | 1e89654dfaf726b61ae4b3382b101760b53e585c7f1fcc92a56e27fc331a1c1d | no |
+
+## 14366fb4a35f842cfd79d04a4975b94139e384bb348b57de74b264b32e346eff
+
+Message: Expose exact PNurbs to NURBS Brep conversion for analytic surfaces and regular quad nets
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 28c784a251fb04caaeee48fadd424286e347d1b04998c660e4dd7af5846d05c8 | 28c784a251fb04caaeee48fadd424286e347d1b04998c660e4dd7af5846d05c8 | d09b56513c090edfa6c3d07927aaa904849b021e41b3118cd334840a027dd758 | d09b56513c090edfa6c3d07927aaa904849b021e41b3118cd334840a027dd758 | no |
+| public/nodec/NodeC.wasm | 1e89654dfaf726b61ae4b3382b101760b53e585c7f1fcc92a56e27fc331a1c1d | 1e89654dfaf726b61ae4b3382b101760b53e585c7f1fcc92a56e27fc331a1c1d | e06e76d601d337769a47d4ac5ab75248cb79b3db32bb08a050883503f6352885 | e06e76d601d337769a47d4ac5ab75248cb79b3db32bb08a050883503f6352885 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | b0a97d14c9251d84b402645c9ae17bc8baf3c55d2dbc632edd934d1cb0969883 | b0a97d14c9251d84b402645c9ae17bc8baf3c55d2dbc632edd934d1cb0969883 | ad5eccf0dcd5f90ac82932a5d8368aec236a843a5cc2b4049562ca9dfdf0fba8 | ad5eccf0dcd5f90ac82932a5d8368aec236a843a5cc2b4049562ca9dfdf0fba8 | no |
+| public/nodec/packages/nodexformc/manifest.json | 6354bd7a6bc248d932ae74d7148302347f75fedd426458c03ef39794a8e4a839 | 6354bd7a6bc248d932ae74d7148302347f75fedd426458c03ef39794a8e4a839 | 1bf7b68bc105b230a97e73cfa44e7b1773f570ef48377cbb8834d077fa3bb1ef | 1bf7b68bc105b230a97e73cfa44e7b1773f570ef48377cbb8834d077fa3bb1ef | no |
+
+## b3d8dbe0702f447dfab316ca9d9255e031d68882b6e9504f2ca0779bd4ca4786
+
+Message: Add PNurbs scene conversion with independent copies and undoable replacement
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 24da0bc1badf19069c51b8a7c99ee9c8e60d6a199603fa00999b3466f579a91b | 24da0bc1badf19069c51b8a7c99ee9c8e60d6a199603fa00999b3466f579a91b | a3e7c500cd632d944774c7bdf48ed82d5d29562b852aa19d0dba6a5754609d4e | a3e7c500cd632d944774c7bdf48ed82d5d29562b852aa19d0dba6a5754609d4e | no |
+| public/nodec/NodeC.js | d09b56513c090edfa6c3d07927aaa904849b021e41b3118cd334840a027dd758 | d09b56513c090edfa6c3d07927aaa904849b021e41b3118cd334840a027dd758 | 3f5c5c76399b3b6335ad33a89cfe4ceaf1ae236efc85fe5ebe5e7d0864e4cd29 | 3f5c5c76399b3b6335ad33a89cfe4ceaf1ae236efc85fe5ebe5e7d0864e4cd29 | no |
+| public/nodec/NodeC.wasm | e06e76d601d337769a47d4ac5ab75248cb79b3db32bb08a050883503f6352885 | e06e76d601d337769a47d4ac5ab75248cb79b3db32bb08a050883503f6352885 | 9bfd9280418364a57952e95ccc1c9abfa1f78768906350585b9845a9d37d1881 | 9bfd9280418364a57952e95ccc1c9abfa1f78768906350585b9845a9d37d1881 | no |
+| src/DisplayPipeline.js | 1b8a24d5742273f781e0f980ca057eb795ff015e7e7f1a8c28f6e28787e1fb6a | 1b8a24d5742273f781e0f980ca057eb795ff015e7e7f1a8c28f6e28787e1fb6a | e6a0d18cd969f1c84e0418f94a4543655f610b3176cbc8a72eee8b54f26b0efc | e6a0d18cd969f1c84e0418f94a4543655f610b3176cbc8a72eee8b54f26b0efc | no |
+| src/PandaUIDoc.js | ba9ddcf13a268906a069db7269fb6c7b873091daba2d67f113ca733c6a62f97e | ba9ddcf13a268906a069db7269fb6c7b873091daba2d67f113ca733c6a62f97e | bc198124ab0180580a2f937a6630fdc49d8dc721ed34685af1b7d8a1323b4b7d | bc198124ab0180580a2f937a6630fdc49d8dc721ed34685af1b7d8a1323b4b7d | no |
+| src/composables/useEditorBridge.js | 584f3b12335b307c88f9885bbc15fb53cc4b1fb1fa590ad5c2ec7c97093ac58b | 584f3b12335b307c88f9885bbc15fb53cc4b1fb1fa590ad5c2ec7c97093ac58b | bacb550cd09304d0839740a94ecc97ea0f79ea1aeb724505c648d6564cc1d163 | bacb550cd09304d0839740a94ecc97ea0f79ea1aeb724505c648d6564cc1d163 | no |
+| src/import/replaceImportedBrep.js | 7efcc0e5b1b4ebce9ee9a30685a3576d5ac161b736d85f45dc3960759d0045e5 | 7efcc0e5b1b4ebce9ee9a30685a3576d5ac161b736d85f45dc3960759d0045e5 | 43d027fd536e69b154b581d76055f9e9f8bc03a847c1f2bf3969a48549191d08 | 43d027fd536e69b154b581d76055f9e9f8bc03a847c1f2bf3969a48549191d08 | no |
+| src/modeling/ControlPointController.js | d3288f66b5b994793bd431001e7355d46d10b7d32ecfb7f896b55d85852687b1 | d3288f66b5b994793bd431001e7355d46d10b7d32ecfb7f896b55d85852687b1 | aeea3ddee94f0de5ee8c0478b3fb8502104dab960e6319183da85437c2b5b943 | aeea3ddee94f0de5ee8c0478b3fb8502104dab960e6319183da85437c2b5b943 | no |
+| src/modeling/ControlPointGeometrySource.js | 5954a349ad63565183fcd914750fa8f8367676989b68a10e999ec11c8d683b7e | 5954a349ad63565183fcd914750fa8f8367676989b68a10e999ec11c8d683b7e | 4b2ca15dca233cc72a33ce06a9751d0bb1c572d13197376ef9b55260bacdd269 | 4b2ca15dca233cc72a33ce06a9751d0bb1c572d13197376ef9b55260bacdd269 | no |
+| src/modeling/ControlPointSource.worker.js | f079757d01d07baf712940454a2e2f96709c8d00df9fc93d921ad669adabf50a | f079757d01d07baf712940454a2e2f96709c8d00df9fc93d921ad669adabf50a | c8b6828aac3e362a57aa4db45f278ffd93d6040f9b1569f5b869a04545de306b | c8b6828aac3e362a57aa4db45f278ffd93d6040f9b1569f5b869a04545de306b | no |
+| src/operations/WorkspaceOperations.js | dbbebb826b83159fe7cc4726c7871b218d888e1761f9d83531f922cd0a221ab0 | dbbebb826b83159fe7cc4726c7871b218d888e1761f9d83531f922cd0a221ab0 | 62bafe5d82edfd6d7219254e724ea95c850756de8031eb57cee0eff1314c8ff8 | 62bafe5d82edfd6d7219254e724ea95c850756de8031eb57cee0eff1314c8ff8 | no |
+
+## 850174f57664e4d046691b1eb2400cc80fd8b83c31ae757ecb19291ea2aa398e
+
+Message: Extract PNurbs control polygon edges and count collapsed pole edges
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 3f5c5c76399b3b6335ad33a89cfe4ceaf1ae236efc85fe5ebe5e7d0864e4cd29 | 3f5c5c76399b3b6335ad33a89cfe4ceaf1ae236efc85fe5ebe5e7d0864e4cd29 | a827aa35b2c2c024d29e7b9b85eb49d2f3976b0192d747ffa774d16cdc76c396 | a827aa35b2c2c024d29e7b9b85eb49d2f3976b0192d747ffa774d16cdc76c396 | no |
+| public/nodec/NodeC.wasm | 9bfd9280418364a57952e95ccc1c9abfa1f78768906350585b9845a9d37d1881 | 9bfd9280418364a57952e95ccc1c9abfa1f78768906350585b9845a9d37d1881 | 653ecb6251e9d0653f1e88923fcdf13aaa9cb2b9c270874d0d343e1c55e251e4 | 653ecb6251e9d0653f1e88923fcdf13aaa9cb2b9c270874d0d343e1c55e251e4 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | ad5eccf0dcd5f90ac82932a5d8368aec236a843a5cc2b4049562ca9dfdf0fba8 | ad5eccf0dcd5f90ac82932a5d8368aec236a843a5cc2b4049562ca9dfdf0fba8 | 6d51760022ebc6e34553fdf94743cbe8c7dc8a1c633da9d2814ff2d4adb4fbce | 6d51760022ebc6e34553fdf94743cbe8c7dc8a1c633da9d2814ff2d4adb4fbce | no |
+| public/nodec/packages/nodexformc/manifest.json | 1bf7b68bc105b230a97e73cfa44e7b1773f570ef48377cbb8834d077fa3bb1ef | 1bf7b68bc105b230a97e73cfa44e7b1773f570ef48377cbb8834d077fa3bb1ef | 4527c5a98ced5b4c30992ed119ab51cab174680a27f4c74d2e8bdb6ca461fa22 | 4527c5a98ced5b4c30992ed119ab51cab174680a27f4c74d2e8bdb6ca461fa22 | no |
+
+## d85f671d40b8fa7f51707c471d5007a00a60a6ee7c9b29c7a6228495fdc65f39
+
+Message: Extract editable PNurbs control curves into the document with grouped undo
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | a3e7c500cd632d944774c7bdf48ed82d5d29562b852aa19d0dba6a5754609d4e | a3e7c500cd632d944774c7bdf48ed82d5d29562b852aa19d0dba6a5754609d4e | e0a1c10b36269b662e11c443b3b31f84da1ea5e19d98e298f4da923fd30e81ae | e0a1c10b36269b662e11c443b3b31f84da1ea5e19d98e298f4da923fd30e81ae | no |
+| public/nodec/NodeC.js | a827aa35b2c2c024d29e7b9b85eb49d2f3976b0192d747ffa774d16cdc76c396 | a827aa35b2c2c024d29e7b9b85eb49d2f3976b0192d747ffa774d16cdc76c396 | ef5c7d1da42807ca14434eaf791530548958d770606d420fc447f99842365269 | ef5c7d1da42807ca14434eaf791530548958d770606d420fc447f99842365269 | no |
+| public/nodec/NodeC.wasm | 653ecb6251e9d0653f1e88923fcdf13aaa9cb2b9c270874d0d343e1c55e251e4 | 653ecb6251e9d0653f1e88923fcdf13aaa9cb2b9c270874d0d343e1c55e251e4 | 21949e2fffb5c69f4ad0d53325f484e82cbe7cfa27b534310eb6d8acf6feac8e | 21949e2fffb5c69f4ad0d53325f484e82cbe7cfa27b534310eb6d8acf6feac8e | no |
+| src/DisplayPipeline.js | e6a0d18cd969f1c84e0418f94a4543655f610b3176cbc8a72eee8b54f26b0efc | e6a0d18cd969f1c84e0418f94a4543655f610b3176cbc8a72eee8b54f26b0efc | a06d55f07913e8bba781f29cf0b089e65aed8644161aa0f6b27b4fd7e2ede1c3 | a06d55f07913e8bba781f29cf0b089e65aed8644161aa0f6b27b4fd7e2ede1c3 | no |
+| src/DocumentObjectMoves.js | db35fcc21ec41a4208e92cac9b96fc39d39fcd5f6608df82874e781bd813034f | db35fcc21ec41a4208e92cac9b96fc39d39fcd5f6608df82874e781bd813034f | c318823306d97361ccc46a68986bc2d8b90079dc47e4fa4a2129f75c6b99fbed | c318823306d97361ccc46a68986bc2d8b90079dc47e4fa4a2129f75c6b99fbed | no |
+| src/composables/useEditorBridge.js | bacb550cd09304d0839740a94ecc97ea0f79ea1aeb724505c648d6564cc1d163 | bacb550cd09304d0839740a94ecc97ea0f79ea1aeb724505c648d6564cc1d163 | 2b254cbf78be64ac4947c2ed8a0dfcb1da5ceac0e02c16c23a0c73ad072831d7 | 2b254cbf78be64ac4947c2ed8a0dfcb1da5ceac0e02c16c23a0c73ad072831d7 | no |
+| src/modeling/ControlPointController.js | aeea3ddee94f0de5ee8c0478b3fb8502104dab960e6319183da85437c2b5b943 | aeea3ddee94f0de5ee8c0478b3fb8502104dab960e6319183da85437c2b5b943 | eb56df0d52ea90151c0b80a444f0ee038f5e46becbc8164c956b2c97c3d3a834 | eb56df0d52ea90151c0b80a444f0ee038f5e46becbc8164c956b2c97c3d3a834 | no |
+| src/modeling/ControlPointGeometrySource.js | 4b2ca15dca233cc72a33ce06a9751d0bb1c572d13197376ef9b55260bacdd269 | 4b2ca15dca233cc72a33ce06a9751d0bb1c572d13197376ef9b55260bacdd269 | 5cebb2127615fb80e506ae0b2c0869e1c0babdb9252415ffa35c309dcfc9e625 | 5cebb2127615fb80e506ae0b2c0869e1c0babdb9252415ffa35c309dcfc9e625 | no |
+| src/modeling/ControlPointSource.worker.js | c8b6828aac3e362a57aa4db45f278ffd93d6040f9b1569f5b869a04545de306b | c8b6828aac3e362a57aa4db45f278ffd93d6040f9b1569f5b869a04545de306b | c76d5b558eaef0253ffbaff16a5fdbfcccfae7df1e221fd6ae8189a1607688de | c76d5b558eaef0253ffbaff16a5fdbfcccfae7df1e221fd6ae8189a1607688de | no |
+| src/operations/WorkspaceOperations.js | 62bafe5d82edfd6d7219254e724ea95c850756de8031eb57cee0eff1314c8ff8 | 62bafe5d82edfd6d7219254e724ea95c850756de8031eb57cee0eff1314c8ff8 | 9a0794b00f3004bab7f58d1cb801d8be59493c7c699ae52f824f941eb874db59 | 9a0794b00f3004bab7f58d1cb801d8be59493c7c699ae52f824f941eb874db59 | no |
+
+## b550fd6629f8ddcfdda449f65525612e75de3ab57a5d45035e94dc9355302334
+
+Message: Use PNurbs node paths and migrate saved SubD graph connections
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/pandaui-wasm-packages.js | 08405ec5c83f8dd2be3aefee770b4358d759944c5d8587d727ace1a3f90e8e8d | 08405ec5c83f8dd2be3aefee770b4358d759944c5d8587d727ace1a3f90e8e8d | 91f49c4213a6edda12534718a26ea4a248293f37a77962312f7a0f4f3c1abdc5 | 91f49c4213a6edda12534718a26ea4a248293f37a77962312f7a0f4f3c1abdc5 | no |
+
+## ce93f6b93cf2f80cbc1d39bf7ec6431cd0c60ec3025d9c1f40d8157f88b461c7
+
+Message: Add PNurbs Flatten Points solver with fitted and explicit projection planes
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | ef5c7d1da42807ca14434eaf791530548958d770606d420fc447f99842365269 | ef5c7d1da42807ca14434eaf791530548958d770606d420fc447f99842365269 | 504c9251a747491f7f91733595cfd6d0cb13adf9d1d7e648d52d49aa52a4f277 | 504c9251a747491f7f91733595cfd6d0cb13adf9d1d7e648d52d49aa52a4f277 | no |
+| public/nodec/NodeC.wasm | 21949e2fffb5c69f4ad0d53325f484e82cbe7cfa27b534310eb6d8acf6feac8e | 21949e2fffb5c69f4ad0d53325f484e82cbe7cfa27b534310eb6d8acf6feac8e | 4c2abcf8840b5e37f8e70fa94ebb93b11a34b1ab5d98a8b2c0869d43256d0255 | 4c2abcf8840b5e37f8e70fa94ebb93b11a34b1ab5d98a8b2c0869d43256d0255 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 6d51760022ebc6e34553fdf94743cbe8c7dc8a1c633da9d2814ff2d4adb4fbce | 6d51760022ebc6e34553fdf94743cbe8c7dc8a1c633da9d2814ff2d4adb4fbce | d786f65515429298018d9eaebd60216c3888d0f7475631d9f44c9296279b831c | d786f65515429298018d9eaebd60216c3888d0f7475631d9f44c9296279b831c | no |
+| public/nodec/packages/nodexformc/manifest.json | 4527c5a98ced5b4c30992ed119ab51cab174680a27f4c74d2e8bdb6ca461fa22 | 4527c5a98ced5b4c30992ed119ab51cab174680a27f4c74d2e8bdb6ca461fa22 | 900b1fe9f84369c28eb2ecdd22bf56bb17228f651ed9fe5fbd16ec5996cbc397 | 900b1fe9f84369c28eb2ecdd22bf56bb17228f651ed9fe5fbd16ec5996cbc397 | no |
+
+## 11b59e95c789735ba9634ad3fb320766acabfe1272a8cce554737d0ae1fc8a89
+
+Message: Flatten selected PNurbs grips across scene placements in one undoable operation
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | e0a1c10b36269b662e11c443b3b31f84da1ea5e19d98e298f4da923fd30e81ae | e0a1c10b36269b662e11c443b3b31f84da1ea5e19d98e298f4da923fd30e81ae | 3b2e1795ac8560f7ee47b24086db0de020bdb384370546dbcacdcfcee910331e | 3b2e1795ac8560f7ee47b24086db0de020bdb384370546dbcacdcfcee910331e | no |
+| public/nodec/NodeC.js | 504c9251a747491f7f91733595cfd6d0cb13adf9d1d7e648d52d49aa52a4f277 | 504c9251a747491f7f91733595cfd6d0cb13adf9d1d7e648d52d49aa52a4f277 | 0bb4901ebe5701effa80da03ba95b5cae21ed664a92415e56a6a80aff3f6c04f | 0bb4901ebe5701effa80da03ba95b5cae21ed664a92415e56a6a80aff3f6c04f | no |
+| public/nodec/NodeC.wasm | 4c2abcf8840b5e37f8e70fa94ebb93b11a34b1ab5d98a8b2c0869d43256d0255 | 4c2abcf8840b5e37f8e70fa94ebb93b11a34b1ab5d98a8b2c0869d43256d0255 | b10acecc2ee5c78a51da7bedf6d906a38d60a1b159924df49333df085332a6b2 | b10acecc2ee5c78a51da7bedf6d906a38d60a1b159924df49333df085332a6b2 | no |
+| src/DisplayPipeline.js | a06d55f07913e8bba781f29cf0b089e65aed8644161aa0f6b27b4fd7e2ede1c3 | a06d55f07913e8bba781f29cf0b089e65aed8644161aa0f6b27b4fd7e2ede1c3 | acf44b5e698831c11dcf394ba96422fde64e3feb3e31fa466bf7084694cca37e | acf44b5e698831c11dcf394ba96422fde64e3feb3e31fa466bf7084694cca37e | no |
+| src/composables/useEditorBridge.js | 2b254cbf78be64ac4947c2ed8a0dfcb1da5ceac0e02c16c23a0c73ad072831d7 | 2b254cbf78be64ac4947c2ed8a0dfcb1da5ceac0e02c16c23a0c73ad072831d7 | 0ec44871f0bd15391b621030f125da313cbe50b1eeaea2756ae8495eac9e1022 | 0ec44871f0bd15391b621030f125da313cbe50b1eeaea2756ae8495eac9e1022 | no |
+| src/modeling/ControlPointController.js | eb56df0d52ea90151c0b80a444f0ee038f5e46becbc8164c956b2c97c3d3a834 | eb56df0d52ea90151c0b80a444f0ee038f5e46becbc8164c956b2c97c3d3a834 | 467e552db61fd11f0c08d1962553542c85cfd9b2e7e238056e25ec579596d10a | 467e552db61fd11f0c08d1962553542c85cfd9b2e7e238056e25ec579596d10a | no |
+| src/modeling/ControlPointSource.worker.js | c76d5b558eaef0253ffbaff16a5fdbfcccfae7df1e221fd6ae8189a1607688de | c76d5b558eaef0253ffbaff16a5fdbfcccfae7df1e221fd6ae8189a1607688de | 155e96e2340b0e7b470fabced7e6b4565bdd52811a2e1f695944e74b0b421e00 | 155e96e2340b0e7b470fabced7e6b4565bdd52811a2e1f695944e74b0b421e00 | no |
+
+## e49e7ff74364aa7d35357bda0580f24a103c002786568aa25fd043587a617141
+
+Message: Add PNurbs Slide for open bicubic control cages
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 0bb4901ebe5701effa80da03ba95b5cae21ed664a92415e56a6a80aff3f6c04f | 0bb4901ebe5701effa80da03ba95b5cae21ed664a92415e56a6a80aff3f6c04f | fc14621abea233b73959ca2826798b54b110b28f1ff29a3a02d54ad232a69957 | fc14621abea233b73959ca2826798b54b110b28f1ff29a3a02d54ad232a69957 | no |
+| public/nodec/NodeC.wasm | b10acecc2ee5c78a51da7bedf6d906a38d60a1b159924df49333df085332a6b2 | b10acecc2ee5c78a51da7bedf6d906a38d60a1b159924df49333df085332a6b2 | 45e115a3a8f837a8eb809684618a823274a5d6a34a42c80c3d8203a7e465a803 | 45e115a3a8f837a8eb809684618a823274a5d6a34a42c80c3d8203a7e465a803 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | d786f65515429298018d9eaebd60216c3888d0f7475631d9f44c9296279b831c | d786f65515429298018d9eaebd60216c3888d0f7475631d9f44c9296279b831c | a3f6b4f9ae8cc7ab7638b61941972536c7da11df0439021bd569555bce5ac695 | a3f6b4f9ae8cc7ab7638b61941972536c7da11df0439021bd569555bce5ac695 | no |
+| public/nodec/packages/nodexformc/manifest.json | 900b1fe9f84369c28eb2ecdd22bf56bb17228f651ed9fe5fbd16ec5996cbc397 | 900b1fe9f84369c28eb2ecdd22bf56bb17228f651ed9fe5fbd16ec5996cbc397 | 807406e6d2b3d76dc85b3d238ab4612558e2074d5a36d3172974dc2e03a78c1a | 807406e6d2b3d76dc85b3d238ab4612558e2074d5a36d3172974dc2e03a78c1a | no |
+| scripts/test-native-node-solvers.cjs | e3d98a08b1a86d26230321d4badd4f3bdbf287eb5e518a9e1cfc5bf076138d33 | e3d98a08b1a86d26230321d4badd4f3bdbf287eb5e518a9e1cfc5bf076138d33 | 0de67d96be188b505913cc00b252b122a7e827efa3032995ed6aaa0e331ada8f | 0de67d96be188b505913cc00b252b122a7e827efa3032995ed6aaa0e331ada8f | no |
+
+## bbc9327ce2080a0abed1223595fd8f2763a8edd2f147d523df96bfe8b8a37413
+
+Message: Edit PNurbs tensor edges in the viewport with undo and persistence
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 3b2e1795ac8560f7ee47b24086db0de020bdb384370546dbcacdcfcee910331e | 3b2e1795ac8560f7ee47b24086db0de020bdb384370546dbcacdcfcee910331e | 0627b313107603d22aef80579afa20cf67c6c25e6e839de2294ab5b900ed9c37 | 0627b313107603d22aef80579afa20cf67c6c25e6e839de2294ab5b900ed9c37 | no |
+| public/nodec/GeometryControlPoints.js | 4c1294202ebb7dec5feb8975d94f2091764bd76c4cae32ca4f3efd933e1c19aa | 4c1294202ebb7dec5feb8975d94f2091764bd76c4cae32ca4f3efd933e1c19aa | 335ce8a2cef3f5085265bf395270e90d6ebcf436369e5fe99803754e3ece4231 | 335ce8a2cef3f5085265bf395270e90d6ebcf436369e5fe99803754e3ece4231 | no |
+| public/nodec/NodeC.js | fc14621abea233b73959ca2826798b54b110b28f1ff29a3a02d54ad232a69957 | fc14621abea233b73959ca2826798b54b110b28f1ff29a3a02d54ad232a69957 | 16a1afdf38d7b9e8a48ed3142d985d563a9ce73e6badce48e7ddd45a179ad0a4 | 16a1afdf38d7b9e8a48ed3142d985d563a9ce73e6badce48e7ddd45a179ad0a4 | no |
+| public/nodec/NodeC.wasm | 45e115a3a8f837a8eb809684618a823274a5d6a34a42c80c3d8203a7e465a803 | 45e115a3a8f837a8eb809684618a823274a5d6a34a42c80c3d8203a7e465a803 | 8286aa34628ca553b1cd9f4f7f0633777726b8f59fe991e5e5e0b5a7beea7456 | 8286aa34628ca553b1cd9f4f7f0633777726b8f59fe991e5e5e0b5a7beea7456 | no |
+| public/nodec/NodeC.worker.js | db4de54b3b2dfcbc85ab2e4c6703b28607428885f21a18a97bb728e100c5f63f | db4de54b3b2dfcbc85ab2e4c6703b28607428885f21a18a97bb728e100c5f63f | b01ff160827ce2d69b701d4fd307d3954c71357389e3a79d603e88dc9bc40cb2 | b01ff160827ce2d69b701d4fd307d3954c71357389e3a79d603e88dc9bc40cb2 | no |
+| src/DisplayPipeline.js | acf44b5e698831c11dcf394ba96422fde64e3feb3e31fa466bf7084694cca37e | acf44b5e698831c11dcf394ba96422fde64e3feb3e31fa466bf7084694cca37e | 37f9b4f0ab1c32b547f3bcc900938bd36e07e1a2d212bc58bc5f1e7a62dcc4de | 37f9b4f0ab1c32b547f3bcc900938bd36e07e1a2d212bc58bc5f1e7a62dcc4de | no |
+| src/composables/useEditorBridge.js | 0ec44871f0bd15391b621030f125da313cbe50b1eeaea2756ae8495eac9e1022 | 0ec44871f0bd15391b621030f125da313cbe50b1eeaea2756ae8495eac9e1022 | 66bae4bfb368519a2986f3551e4626d95a6563d88aeded31b84c82b977a8775f | 66bae4bfb368519a2986f3551e4626d95a6563d88aeded31b84c82b977a8775f | no |
+| src/modeling/ControlPointController.js | 467e552db61fd11f0c08d1962553542c85cfd9b2e7e238056e25ec579596d10a | 467e552db61fd11f0c08d1962553542c85cfd9b2e7e238056e25ec579596d10a | 8a499f621c1a7f022f822e6e6c0ba79de06e034dd3e56c9bdb52c6103f6e5833 | 8a499f621c1a7f022f822e6e6c0ba79de06e034dd3e56c9bdb52c6103f6e5833 | no |
+| src/modeling/ControlPointSource.worker.js | 155e96e2340b0e7b470fabced7e6b4565bdd52811a2e1f695944e74b0b421e00 | 155e96e2340b0e7b470fabced7e6b4565bdd52811a2e1f695944e74b0b421e00 | 7fa3c9a933b3266d75f86d6a23734dfae91129918fb8681c9e71299e9410dc81 | 7fa3c9a933b3266d75f86d6a23734dfae91129918fb8681c9e71299e9410dc81 | no |
+
+## 6a64d75efd988dadf38a1e133a246b74b31c8deaadd13179d06b514009f68e61
+
+Message: Support edge slide across locally refined PNurbs faces
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 16a1afdf38d7b9e8a48ed3142d985d563a9ce73e6badce48e7ddd45a179ad0a4 | 16a1afdf38d7b9e8a48ed3142d985d563a9ce73e6badce48e7ddd45a179ad0a4 | c6bfccdf00271c4d4f7428d95d905fd1715d20fa9fdfb7fb3054b8e4a78acf20 | c6bfccdf00271c4d4f7428d95d905fd1715d20fa9fdfb7fb3054b8e4a78acf20 | no |
+| public/nodec/NodeC.wasm | 8286aa34628ca553b1cd9f4f7f0633777726b8f59fe991e5e5e0b5a7beea7456 | 8286aa34628ca553b1cd9f4f7f0633777726b8f59fe991e5e5e0b5a7beea7456 | 9f12daba2a3653affe4d3faf9c1128f40cb58087baa6d6684d5696f142dfa77a | 9f12daba2a3653affe4d3faf9c1128f40cb58087baa6d6684d5696f142dfa77a | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | a3f6b4f9ae8cc7ab7638b61941972536c7da11df0439021bd569555bce5ac695 | a3f6b4f9ae8cc7ab7638b61941972536c7da11df0439021bd569555bce5ac695 | dbc26c54d6982e8753a20d74bac6cacf2b378f909adc645297a6fc6955759979 | dbc26c54d6982e8753a20d74bac6cacf2b378f909adc645297a6fc6955759979 | no |
+| public/nodec/packages/nodexformc/manifest.json | 807406e6d2b3d76dc85b3d238ab4612558e2074d5a36d3172974dc2e03a78c1a | 807406e6d2b3d76dc85b3d238ab4612558e2074d5a36d3172974dc2e03a78c1a | c06b12ab20dc6f2ac4768b792368407e3cbaebf0cd07ffbf89fc0460fefa8b30 | c06b12ab20dc6f2ac4768b792368407e3cbaebf0cd07ffbf89fc0460fefa8b30 | no |
+| scripts/test-native-node-solvers.cjs | 0de67d96be188b505913cc00b252b122a7e827efa3032995ed6aaa0e331ada8f | 0de67d96be188b505913cc00b252b122a7e827efa3032995ed6aaa0e331ada8f | b9781ee5aaf8a7e76ee03cced0bcd482e1e307d4ecd8845b379bcc4ef710945c | b9781ee5aaf8a7e76ee03cced0bcd482e1e307d4ecd8845b379bcc4ef710945c | no |
+| src/modeling/ControlPointSource.worker.js | 7fa3c9a933b3266d75f86d6a23734dfae91129918fb8681c9e71299e9410dc81 | 7fa3c9a933b3266d75f86d6a23734dfae91129918fb8681c9e71299e9410dc81 | e04d6ba116df6df0120aaa373e7b93ebe8e1bbc7c5979b0978fc49d57f3bdf3f | e04d6ba116df6df0120aaa373e7b93ebe8e1bbc7c5979b0978fc49d57f3bdf3f | no |
+
+## 37b303dc7cdb383c593f7da1ce573f4463884e14dc90c74ba0f142a3936e8520
+
+Message: Resolve PNurbs slide directions across selected control edge chains
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 9f12daba2a3653affe4d3faf9c1128f40cb58087baa6d6684d5696f142dfa77a | 9f12daba2a3653affe4d3faf9c1128f40cb58087baa6d6684d5696f142dfa77a | 80b7f38d491240ec5a67aa8c5f1d0dc079cc49ad3f85476977595fad4f05dc66 | 80b7f38d491240ec5a67aa8c5f1d0dc079cc49ad3f85476977595fad4f05dc66 | no |
+| scripts/test-native-node-solvers.cjs | b9781ee5aaf8a7e76ee03cced0bcd482e1e307d4ecd8845b379bcc4ef710945c | b9781ee5aaf8a7e76ee03cced0bcd482e1e307d4ecd8845b379bcc4ef710945c | c4cc8ca7f235612255892eb773d6e5148708f7573c60abc469d71bd75022a84f | c4cc8ca7f235612255892eb773d6e5148708f7573c60abc469d71bd75022a84f | no |
+
+## c7f74400a882ef6bac2a67502a96670803d2e3f87bedeaf5ed079612eb6f8806
+
+Message: Support periodic PNurbs torus edge slide and seam selection
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/GeometryControlPoints.js | 335ce8a2cef3f5085265bf395270e90d6ebcf436369e5fe99803754e3ece4231 | 335ce8a2cef3f5085265bf395270e90d6ebcf436369e5fe99803754e3ece4231 | f542105fb9834f432743cc1689bd054e5adc990d9b05b1f99e38633131e1f3cf | f542105fb9834f432743cc1689bd054e5adc990d9b05b1f99e38633131e1f3cf | no |
+| public/nodec/NodeC.js | c6bfccdf00271c4d4f7428d95d905fd1715d20fa9fdfb7fb3054b8e4a78acf20 | c6bfccdf00271c4d4f7428d95d905fd1715d20fa9fdfb7fb3054b8e4a78acf20 | 9a6f4358d73d1f480f07c543fbe9f01c2c27d342b1c15309e2987041aa98f571 | 9a6f4358d73d1f480f07c543fbe9f01c2c27d342b1c15309e2987041aa98f571 | no |
+| public/nodec/NodeC.wasm | 80b7f38d491240ec5a67aa8c5f1d0dc079cc49ad3f85476977595fad4f05dc66 | 80b7f38d491240ec5a67aa8c5f1d0dc079cc49ad3f85476977595fad4f05dc66 | 5034b026132416e832ed3426d20e43670187d55f42176b581dd66dc815297066 | 5034b026132416e832ed3426d20e43670187d55f42176b581dd66dc815297066 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | dbc26c54d6982e8753a20d74bac6cacf2b378f909adc645297a6fc6955759979 | dbc26c54d6982e8753a20d74bac6cacf2b378f909adc645297a6fc6955759979 | d422e55bee75ee445721c79f68ee5af524686b45d38cdb8a2e8d08935dfb7797 | d422e55bee75ee445721c79f68ee5af524686b45d38cdb8a2e8d08935dfb7797 | no |
+| public/nodec/packages/nodexformc/manifest.json | c06b12ab20dc6f2ac4768b792368407e3cbaebf0cd07ffbf89fc0460fefa8b30 | c06b12ab20dc6f2ac4768b792368407e3cbaebf0cd07ffbf89fc0460fefa8b30 | 1e311c128b0acb41ec44e13ecc317f476b6e63028649bff3edda5e682e6a7e50 | 1e311c128b0acb41ec44e13ecc317f476b6e63028649bff3edda5e682e6a7e50 | no |
+| scripts/test-native-node-solvers.cjs | c4cc8ca7f235612255892eb773d6e5148708f7573c60abc469d71bd75022a84f | c4cc8ca7f235612255892eb773d6e5148708f7573c60abc469d71bd75022a84f | 6a39915784bc85434d9814e647046b66fcdd5033ea13b7194278ce0927810d28 | 6a39915784bc85434d9814e647046b66fcdd5033ea13b7194278ce0927810d28 | no |
+| src/modeling/ControlPointSource.worker.js | e04d6ba116df6df0120aaa373e7b93ebe8e1bbc7c5979b0978fc49d57f3bdf3f | e04d6ba116df6df0120aaa373e7b93ebe8e1bbc7c5979b0978fc49d57f3bdf3f | 0a76152d1c8a5bd40c4330230d36af8b95f1b35ef07c0caf1c8dced8e1f4c4f8 | 0a76152d1c8a5bd40c4330230d36af8b95f1b35ef07c0caf1c8dced8e1f4c4f8 | no |
+
+## 33e7e5b68e918236d4d3b4d14743b8918c61f62bb2218f5fc5cbf788e8954b63
+
+Message: Slide open PNurbs ring boundaries with their tangent grips
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/GeometryControlPoints.js | f542105fb9834f432743cc1689bd054e5adc990d9b05b1f99e38633131e1f3cf | f542105fb9834f432743cc1689bd054e5adc990d9b05b1f99e38633131e1f3cf | 807d494eae5c53c2538bc6adb1720704f7094aad7da0e29c46d3d74f27e51f67 | 807d494eae5c53c2538bc6adb1720704f7094aad7da0e29c46d3d74f27e51f67 | no |
+| public/nodec/NodeC.js | 9a6f4358d73d1f480f07c543fbe9f01c2c27d342b1c15309e2987041aa98f571 | 9a6f4358d73d1f480f07c543fbe9f01c2c27d342b1c15309e2987041aa98f571 | 87f3e81e5a6546c077c58f0b931456468acc345a0ec4a6fab14ea632ccec0599 | 87f3e81e5a6546c077c58f0b931456468acc345a0ec4a6fab14ea632ccec0599 | no |
+| public/nodec/NodeC.wasm | 5034b026132416e832ed3426d20e43670187d55f42176b581dd66dc815297066 | 5034b026132416e832ed3426d20e43670187d55f42176b581dd66dc815297066 | c7b6dbba99f8c8684ae6430ac3fe351d8a9fa7702cad3c968c94fbdd85918db4 | c7b6dbba99f8c8684ae6430ac3fe351d8a9fa7702cad3c968c94fbdd85918db4 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | d422e55bee75ee445721c79f68ee5af524686b45d38cdb8a2e8d08935dfb7797 | d422e55bee75ee445721c79f68ee5af524686b45d38cdb8a2e8d08935dfb7797 | 66de442b4f57e651d9526315fad833249a16447f99be2a27d1932728d39c34ed | 66de442b4f57e651d9526315fad833249a16447f99be2a27d1932728d39c34ed | no |
+| public/nodec/packages/nodexformc/manifest.json | 1e311c128b0acb41ec44e13ecc317f476b6e63028649bff3edda5e682e6a7e50 | 1e311c128b0acb41ec44e13ecc317f476b6e63028649bff3edda5e682e6a7e50 | 25fc7cde9f7bc2a00f93761d1a0d3db8c8f23285ead4fc1e969d5f4f18f510fa | 25fc7cde9f7bc2a00f93761d1a0d3db8c8f23285ead4fc1e969d5f4f18f510fa | no |
+| scripts/test-native-node-solvers.cjs | 6a39915784bc85434d9814e647046b66fcdd5033ea13b7194278ce0927810d28 | 6a39915784bc85434d9814e647046b66fcdd5033ea13b7194278ce0927810d28 | 20ba88eacbb82cb78a510fa8923c75275291512e9b525e1b8cdb8226de936ab2 | 20ba88eacbb82cb78a510fa8923c75275291512e9b525e1b8cdb8226de936ab2 | no |
+| src/modeling/ControlPointSource.worker.js | 0a76152d1c8a5bd40c4330230d36af8b95f1b35ef07c0caf1c8dced8e1f4c4f8 | 0a76152d1c8a5bd40c4330230d36af8b95f1b35ef07c0caf1c8dced8e1f4c4f8 | 3722bade286ad2079a5f03ea73734fbd40298f9bfb2e2dee03d9efb2b54c3dac | 3722bade286ad2079a5f03ea73734fbd40298f9bfb2e2dee03d9efb2b54c3dac | no |
+
+## f703030f089b25f2c84689edc5f13aa3e12bc7ee1cf62168982d4beda0a9e8b7
+
+Message: Support PNurbs cylinder edge slides in scene editing and the shared node runtime
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 87f3e81e5a6546c077c58f0b931456468acc345a0ec4a6fab14ea632ccec0599 | 87f3e81e5a6546c077c58f0b931456468acc345a0ec4a6fab14ea632ccec0599 | 98f9aeb51fa24d9e13713bee46aefa75aa984fa4ef012cb72ed97777ac0d5d5b | 98f9aeb51fa24d9e13713bee46aefa75aa984fa4ef012cb72ed97777ac0d5d5b | no |
+| public/nodec/NodeC.wasm | c7b6dbba99f8c8684ae6430ac3fe351d8a9fa7702cad3c968c94fbdd85918db4 | c7b6dbba99f8c8684ae6430ac3fe351d8a9fa7702cad3c968c94fbdd85918db4 | 7884115cefdfa8da891317b78abdfa36b13c3aa1d09ad0f5a5d4bcdeb18c3542 | 7884115cefdfa8da891317b78abdfa36b13c3aa1d09ad0f5a5d4bcdeb18c3542 | no |
+| src/modeling/ControlPointSource.worker.js | 3722bade286ad2079a5f03ea73734fbd40298f9bfb2e2dee03d9efb2b54c3dac | 3722bade286ad2079a5f03ea73734fbd40298f9bfb2e2dee03d9efb2b54c3dac | 6da1e1de5bdee717a2f95e64654d4cdc4d775585c1950f0c26846c44c00e6a7b | 6da1e1de5bdee717a2f95e64654d4cdc4d775585c1950f0c26846c44c00e6a7b | no |
+
+## a80511b07a8fac8a73cf02f4b600ccb5a4bd9f897780d1216c159b631e383db1
+
+Message: Add editable PNurbs face copies with connected component outputs
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 98f9aeb51fa24d9e13713bee46aefa75aa984fa4ef012cb72ed97777ac0d5d5b | 98f9aeb51fa24d9e13713bee46aefa75aa984fa4ef012cb72ed97777ac0d5d5b | 124e32722a9d033d5868f701e3cb28da513844ce0dd56bb9782507fc9deeef91 | 124e32722a9d033d5868f701e3cb28da513844ce0dd56bb9782507fc9deeef91 | no |
+| public/nodec/NodeC.wasm | 7884115cefdfa8da891317b78abdfa36b13c3aa1d09ad0f5a5d4bcdeb18c3542 | 7884115cefdfa8da891317b78abdfa36b13c3aa1d09ad0f5a5d4bcdeb18c3542 | 530d057d05b6c359349c28d25085348a8ac0207634fb599c8724275d1af77dfd | 530d057d05b6c359349c28d25085348a8ac0207634fb599c8724275d1af77dfd | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 66de442b4f57e651d9526315fad833249a16447f99be2a27d1932728d39c34ed | 66de442b4f57e651d9526315fad833249a16447f99be2a27d1932728d39c34ed | ab646f9a9971d6493fb3230dd85050f8a1b78784b1fb4895116ce8fb30313849 | ab646f9a9971d6493fb3230dd85050f8a1b78784b1fb4895116ce8fb30313849 | no |
+| public/nodec/packages/nodexformc/manifest.json | 25fc7cde9f7bc2a00f93761d1a0d3db8c8f23285ead4fc1e969d5f4f18f510fa | 25fc7cde9f7bc2a00f93761d1a0d3db8c8f23285ead4fc1e969d5f4f18f510fa | fc1c4c1de639ae18cf988c4914bd812f9657df77b186e19daa5c72206704fe2f | fc1c4c1de639ae18cf988c4914bd812f9657df77b186e19daa5c72206704fe2f | no |
+
+## 4ffd5f3b2b4561f891248cfc71b1055727b4ecd47e5def91396a568c794559ec
+
+Message: Duplicate selected PNurbs faces in the viewport with grouped undo and editable archives
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 0627b313107603d22aef80579afa20cf67c6c25e6e839de2294ab5b900ed9c37 | 0627b313107603d22aef80579afa20cf67c6c25e6e839de2294ab5b900ed9c37 | 75bbd7991b4df65e5a7472157f29b1eefd710492d8476f2db467224d30d51446 | 75bbd7991b4df65e5a7472157f29b1eefd710492d8476f2db467224d30d51446 | no |
+| public/nodec/NodeC.js | 124e32722a9d033d5868f701e3cb28da513844ce0dd56bb9782507fc9deeef91 | 124e32722a9d033d5868f701e3cb28da513844ce0dd56bb9782507fc9deeef91 | 1daa7b01a312e6f57e91bad7fd31dc4a33dfb01273177dc1faffe88e5cfa760e | 1daa7b01a312e6f57e91bad7fd31dc4a33dfb01273177dc1faffe88e5cfa760e | no |
+| public/nodec/NodeC.wasm | 530d057d05b6c359349c28d25085348a8ac0207634fb599c8724275d1af77dfd | 530d057d05b6c359349c28d25085348a8ac0207634fb599c8724275d1af77dfd | 718d31436c89a090c32a65b66e89b4ab73fefedc99287f0ae4e83661c7844ede | 718d31436c89a090c32a65b66e89b4ab73fefedc99287f0ae4e83661c7844ede | no |
+| src/DisplayPipeline.js | 37f9b4f0ab1c32b547f3bcc900938bd36e07e1a2d212bc58bc5f1e7a62dcc4de | 37f9b4f0ab1c32b547f3bcc900938bd36e07e1a2d212bc58bc5f1e7a62dcc4de | 08f7a41940fd8de03ed58dfb1c02bd7b69a53a72779c6035470cf122579edff6 | 08f7a41940fd8de03ed58dfb1c02bd7b69a53a72779c6035470cf122579edff6 | no |
+| src/composables/useEditorBridge.js | 66bae4bfb368519a2986f3551e4626d95a6563d88aeded31b84c82b977a8775f | 66bae4bfb368519a2986f3551e4626d95a6563d88aeded31b84c82b977a8775f | 67e60c38fc574a07ebba6dfad6d9fd7366e1c1666227ae6b8626b0e9efc45493 | 67e60c38fc574a07ebba6dfad6d9fd7366e1c1666227ae6b8626b0e9efc45493 | no |
+| src/modeling/ControlPointController.js | 8a499f621c1a7f022f822e6e6c0ba79de06e034dd3e56c9bdb52c6103f6e5833 | 8a499f621c1a7f022f822e6e6c0ba79de06e034dd3e56c9bdb52c6103f6e5833 | fa82e00349b2088b22dc08f3100d3bb320feebf61e47b4821844fe58c4f051c6 | fa82e00349b2088b22dc08f3100d3bb320feebf61e47b4821844fe58c4f051c6 | no |
+| src/modeling/ControlPointGeometrySource.js | 5cebb2127615fb80e506ae0b2c0869e1c0babdb9252415ffa35c309dcfc9e625 | 5cebb2127615fb80e506ae0b2c0869e1c0babdb9252415ffa35c309dcfc9e625 | 43c7fa059275ec4a5f438413e98eaea821b5e53eb7b40eb3124eaea6f5c01118 | 43c7fa059275ec4a5f438413e98eaea821b5e53eb7b40eb3124eaea6f5c01118 | no |
+| src/modeling/ControlPointSource.worker.js | 6da1e1de5bdee717a2f95e64654d4cdc4d775585c1950f0c26846c44c00e6a7b | 6da1e1de5bdee717a2f95e64654d4cdc4d775585c1950f0c26846c44c00e6a7b | 5196c0148222180039940571fd3d636a5e86b0ef1d21fa2cfc6c928531f440fb | 5196c0148222180039940571fd3d636a5e86b0ef1d21fa2cfc6c928531f440fb | no |
+
+## 3480ac36fea21172095e7f5a5a9b9d1be80867535e770e3c8fcc0d75c226a2df
+
+Message: Reduce memory and copy time when extracting disjoint PNurbs faces
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 718d31436c89a090c32a65b66e89b4ab73fefedc99287f0ae4e83661c7844ede | 718d31436c89a090c32a65b66e89b4ab73fefedc99287f0ae4e83661c7844ede | 0da38c961eac7d2e4160de50bacf68811f401911217d62680c459cf371c73f12 | 0da38c961eac7d2e4160de50bacf68811f401911217d62680c459cf371c73f12 | no |
+
+## f0e3a1e4bd787923c821c89f7494d1d20b33aa1a66a635a651176f6d97dd9477
+
+Message: Duplicate isolated rational PNurbs patch faces with boundary tangent weights
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 1daa7b01a312e6f57e91bad7fd31dc4a33dfb01273177dc1faffe88e5cfa760e | 1daa7b01a312e6f57e91bad7fd31dc4a33dfb01273177dc1faffe88e5cfa760e | 0011d52070b88d33e3f027ed3c0b07875bd0e779043212e47fd6bdaf871095e1 | 0011d52070b88d33e3f027ed3c0b07875bd0e779043212e47fd6bdaf871095e1 | no |
+| public/nodec/NodeC.wasm | 0da38c961eac7d2e4160de50bacf68811f401911217d62680c459cf371c73f12 | 0da38c961eac7d2e4160de50bacf68811f401911217d62680c459cf371c73f12 | 3f0d1c7d7769ce4873348c4aabc14d6f8982c8ce0bdf7eff1d2d16d05b4d1fa4 | 3f0d1c7d7769ce4873348c4aabc14d6f8982c8ce0bdf7eff1d2d16d05b4d1fa4 | no |
+| src/modeling/ControlPointSource.worker.js | 5196c0148222180039940571fd3d636a5e86b0ef1d21fa2cfc6c928531f440fb | 5196c0148222180039940571fd3d636a5e86b0ef1d21fa2cfc6c928531f440fb | 98a49592a48197318f8a5361759a09719fb5dc2b74e21ae96b89755a4e4930be | 98a49592a48197318f8a5361759a09719fb5dc2b74e21ae96b89755a4e4930be | no |
+
+## ef3756a747ece6fc4ec23669b5c0feaef73fcffe748211138a4f55b97ae282f3
+
+Message: Preserve connected rectangular PNurbs face copies and their knot domains
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 0011d52070b88d33e3f027ed3c0b07875bd0e779043212e47fd6bdaf871095e1 | 0011d52070b88d33e3f027ed3c0b07875bd0e779043212e47fd6bdaf871095e1 | 6be36971bef67f2363f7190ce3ab0d472d78771db4baacc7374b471364c796d6 | 6be36971bef67f2363f7190ce3ab0d472d78771db4baacc7374b471364c796d6 | no |
+| public/nodec/NodeC.wasm | 3f0d1c7d7769ce4873348c4aabc14d6f8982c8ce0bdf7eff1d2d16d05b4d1fa4 | 3f0d1c7d7769ce4873348c4aabc14d6f8982c8ce0bdf7eff1d2d16d05b4d1fa4 | 0d7975ff334bd712f1ae5154ab331a7e25a9b9672dec665dfcb6cf782b5531dc | 0d7975ff334bd712f1ae5154ab331a7e25a9b9672dec665dfcb6cf782b5531dc | no |
+
+## 9db197306cf1ff37555e58e0511ec97eea778e700927c68ada6a95b448b66ead
+
+Message: Clarify rectangular face selection in the PNurbs node and viewport
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 6be36971bef67f2363f7190ce3ab0d472d78771db4baacc7374b471364c796d6 | 6be36971bef67f2363f7190ce3ab0d472d78771db4baacc7374b471364c796d6 | d09984cb15ada2fd80913eb663da06481da43baa1d41f35f516dead328d84892 | d09984cb15ada2fd80913eb663da06481da43baa1d41f35f516dead328d84892 | no |
+| public/nodec/NodeC.wasm | 0d7975ff334bd712f1ae5154ab331a7e25a9b9672dec665dfcb6cf782b5531dc | 0d7975ff334bd712f1ae5154ab331a7e25a9b9672dec665dfcb6cf782b5531dc | 71e1e18e46604a308a247f90db07a68037af72bc67dec6341c3394bcdaefe8cb | 71e1e18e46604a308a247f90db07a68037af72bc67dec6341c3394bcdaefe8cb | no |
+| src/modeling/ControlPointSource.worker.js | 98a49592a48197318f8a5361759a09719fb5dc2b74e21ae96b89755a4e4930be | 98a49592a48197318f8a5361759a09719fb5dc2b74e21ae96b89755a4e4930be | 173cd9d4054c69e97f4eae74969985fc00ca4a065beea5d72ed2a23a0845d754 | 173cd9d4054c69e97f4eae74969985fc00ca4a065beea5d72ed2a23a0845d754 | no |
+
+## aad4e5a57e2ec4477c3883dc5364aaa1de6d39b23e11c035d488af67517c2197
+
+Message: Copy locally refined PNurbs cages and preserve UV orientation on interior face groups
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | d09984cb15ada2fd80913eb663da06481da43baa1d41f35f516dead328d84892 | d09984cb15ada2fd80913eb663da06481da43baa1d41f35f516dead328d84892 | 71efa52ffa6e30b20277239d9542be208046330738996c649017461b2ffe9755 | 71efa52ffa6e30b20277239d9542be208046330738996c649017461b2ffe9755 | no |
+| public/nodec/NodeC.wasm | 71e1e18e46604a308a247f90db07a68037af72bc67dec6341c3394bcdaefe8cb | 71e1e18e46604a308a247f90db07a68037af72bc67dec6341c3394bcdaefe8cb | 3d89e74f8882819e7f4e6986677431c476b2722cb9946d518f3bed540a1fff04 | 3d89e74f8882819e7f4e6986677431c476b2722cb9946d518f3bed540a1fff04 | no |
+| src/modeling/ControlPointSource.worker.js | 173cd9d4054c69e97f4eae74969985fc00ca4a065beea5d72ed2a23a0845d754 | 173cd9d4054c69e97f4eae74969985fc00ca4a065beea5d72ed2a23a0845d754 | 681feee6483a70b633d2f2d550b4b779c11058f08d99b62f772cfaed5f777785 | 681feee6483a70b633d2f2d550b4b779c11058f08d99b62f772cfaed5f777785 | no |
+
+## c86b5bb70c7b18f8cc91c72af4c2ef246a0eb58e4734ca278f115c87798e7c98
+
+Message: Add PNurbs Append for editable polygonal control nets
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 71efa52ffa6e30b20277239d9542be208046330738996c649017461b2ffe9755 | 71efa52ffa6e30b20277239d9542be208046330738996c649017461b2ffe9755 | 31b28e70dbdeb83c72c31c8ecc2bcf087e9a12cb8c7bc0ba965fc53374906274 | 31b28e70dbdeb83c72c31c8ecc2bcf087e9a12cb8c7bc0ba965fc53374906274 | no |
+| public/nodec/NodeC.wasm | 3d89e74f8882819e7f4e6986677431c476b2722cb9946d518f3bed540a1fff04 | 3d89e74f8882819e7f4e6986677431c476b2722cb9946d518f3bed540a1fff04 | 339f572ab36905f472e3721413629d917ae95c4eab9c5769e1ee7d2d51ce2af8 | 339f572ab36905f472e3721413629d917ae95c4eab9c5769e1ee7d2d51ce2af8 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | ab646f9a9971d6493fb3230dd85050f8a1b78784b1fb4895116ce8fb30313849 | ab646f9a9971d6493fb3230dd85050f8a1b78784b1fb4895116ce8fb30313849 | 32adc4d0a8b9e180e134936ba712b44d4f63e0f2411e85c9e3dd942ecca6f090 | 32adc4d0a8b9e180e134936ba712b44d4f63e0f2411e85c9e3dd942ecca6f090 | no |
+| public/nodec/packages/nodexformc/manifest.json | fc1c4c1de639ae18cf988c4914bd812f9657df77b186e19daa5c72206704fe2f | fc1c4c1de639ae18cf988c4914bd812f9657df77b186e19daa5c72206704fe2f | 5abcda0f5fb9a4587db0970009f64baf4346e9066bceec2c579813f032bf9293 | 5abcda0f5fb9a4587db0970009f64baf4346e9066bceec2c579813f032bf9293 | no |
+
+## 0247ffe7110a5432015e944febba46316346f3f29f80b0ef3c0b6e96171cb60f
+
+Message: Fill PNurbs boundary loops from the node graph and viewport
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 75bbd7991b4df65e5a7472157f29b1eefd710492d8476f2db467224d30d51446 | 75bbd7991b4df65e5a7472157f29b1eefd710492d8476f2db467224d30d51446 | 4aaf85bfc18934a07a4903467086ea7a03b581af4e81445423ad07cbda23a399 | 4aaf85bfc18934a07a4903467086ea7a03b581af4e81445423ad07cbda23a399 | no |
+| public/nodec/NodeC.js | 31b28e70dbdeb83c72c31c8ecc2bcf087e9a12cb8c7bc0ba965fc53374906274 | 31b28e70dbdeb83c72c31c8ecc2bcf087e9a12cb8c7bc0ba965fc53374906274 | b5acd8728af15b462ed4b7cd90310c8e299d815c5f37e1fad285b321fe4dbfe6 | b5acd8728af15b462ed4b7cd90310c8e299d815c5f37e1fad285b321fe4dbfe6 | no |
+| public/nodec/NodeC.wasm | 339f572ab36905f472e3721413629d917ae95c4eab9c5769e1ee7d2d51ce2af8 | 339f572ab36905f472e3721413629d917ae95c4eab9c5769e1ee7d2d51ce2af8 | e0607c4e52bace4aa070a8c5f007b102bedd85d3614cfd92ab2b89953b1d01ef | e0607c4e52bace4aa070a8c5f007b102bedd85d3614cfd92ab2b89953b1d01ef | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 32adc4d0a8b9e180e134936ba712b44d4f63e0f2411e85c9e3dd942ecca6f090 | 32adc4d0a8b9e180e134936ba712b44d4f63e0f2411e85c9e3dd942ecca6f090 | 97439a904e723eb609eec66054bca5424061cb5a8d54172360ffca434a57ed01 | 97439a904e723eb609eec66054bca5424061cb5a8d54172360ffca434a57ed01 | no |
+| public/nodec/packages/nodexformc/manifest.json | 5abcda0f5fb9a4587db0970009f64baf4346e9066bceec2c579813f032bf9293 | 5abcda0f5fb9a4587db0970009f64baf4346e9066bceec2c579813f032bf9293 | 7f7e7d04e59ec757675736ea51cd28ce76acfed3826e53b5d434ae7a018e2038 | 7f7e7d04e59ec757675736ea51cd28ce76acfed3826e53b5d434ae7a018e2038 | no |
+| src/DisplayPipeline.js | 08f7a41940fd8de03ed58dfb1c02bd7b69a53a72779c6035470cf122579edff6 | 08f7a41940fd8de03ed58dfb1c02bd7b69a53a72779c6035470cf122579edff6 | 1bc51551c605f084ab8d49b29ad06054b61e5856eacabf39d586cebadc28d073 | 1bc51551c605f084ab8d49b29ad06054b61e5856eacabf39d586cebadc28d073 | no |
+| src/composables/useEditorBridge.js | 67e60c38fc574a07ebba6dfad6d9fd7366e1c1666227ae6b8626b0e9efc45493 | 67e60c38fc574a07ebba6dfad6d9fd7366e1c1666227ae6b8626b0e9efc45493 | 4b020fe634fc92fdd086e059201ee62879fe9bf0a64febac914afaf2eb0dde07 | 4b020fe634fc92fdd086e059201ee62879fe9bf0a64febac914afaf2eb0dde07 | no |
+| src/modeling/ControlPointController.js | fa82e00349b2088b22dc08f3100d3bb320feebf61e47b4821844fe58c4f051c6 | fa82e00349b2088b22dc08f3100d3bb320feebf61e47b4821844fe58c4f051c6 | 3c05bc7cd7e7ccb629615636da0ccd3ae5c65d04ed856c9678ac65aeace11f21 | 3c05bc7cd7e7ccb629615636da0ccd3ae5c65d04ed856c9678ac65aeace11f21 | no |
+| src/modeling/ControlPointSource.worker.js | 681feee6483a70b633d2f2d550b4b779c11058f08d99b62f772cfaed5f777785 | 681feee6483a70b633d2f2d550b4b779c11058f08d99b62f772cfaed5f777785 | d7f6f4f3df17e027525b4dd2128efd924c19790dd195b4f1f36fb58225bcb143 | d7f6f4f3df17e027525b4dd2128efd924c19790dd195b4f1f36fb58225bcb143 | no |
+
+## 225fadfd69b9387dec1606caa46199cc5af6d388e97bc5865c717119d0129bf5
+
+Message: Match PNurbs hole face loops on segmented rectangular boundaries
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | b5acd8728af15b462ed4b7cd90310c8e299d815c5f37e1fad285b321fe4dbfe6 | b5acd8728af15b462ed4b7cd90310c8e299d815c5f37e1fad285b321fe4dbfe6 | 106b066b77dd111f82d6aa5c5362df867725ebb97d8f3117916632c955edae0a | 106b066b77dd111f82d6aa5c5362df867725ebb97d8f3117916632c955edae0a | no |
+| public/nodec/NodeC.wasm | e0607c4e52bace4aa070a8c5f007b102bedd85d3614cfd92ab2b89953b1d01ef | e0607c4e52bace4aa070a8c5f007b102bedd85d3614cfd92ab2b89953b1d01ef | 8404b3351621a3aced76cdadfa28f9efcf85a14e5ebd77ed57e3a94ff8c58bb3 | 8404b3351621a3aced76cdadfa28f9efcf85a14e5ebd77ed57e3a94ff8c58bb3 | no |
+
+## 0c2fab2802c97223c26d71d63196987be7324093c41be9f81cf4e44f9591fc94
+
+Message: Expose PNurbs cubic edge curves from crease chains and regular patches
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 106b066b77dd111f82d6aa5c5362df867725ebb97d8f3117916632c955edae0a | 106b066b77dd111f82d6aa5c5362df867725ebb97d8f3117916632c955edae0a | 8255a1838107adacabcda041b95107b8d06bb029cd916616c9706e80ca8a75e6 | 8255a1838107adacabcda041b95107b8d06bb029cd916616c9706e80ca8a75e6 | no |
+| public/nodec/NodeC.wasm | 8404b3351621a3aced76cdadfa28f9efcf85a14e5ebd77ed57e3a94ff8c58bb3 | 8404b3351621a3aced76cdadfa28f9efcf85a14e5ebd77ed57e3a94ff8c58bb3 | ad357f77fdb6a648af0c746e74e7dbf0c05d6fdb54964c721909e46b0a3142a5 | ad357f77fdb6a648af0c746e74e7dbf0c05d6fdb54964c721909e46b0a3142a5 | no |
+
+## 27f17bd523cf71c7fc9dcd197242fc5b16efa8b926982e2e8b86cf6c1ec795e3
+
+Message: Add persisted PNurbs surface layout edge sets to NodeXformC
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 8255a1838107adacabcda041b95107b8d06bb029cd916616c9706e80ca8a75e6 | 8255a1838107adacabcda041b95107b8d06bb029cd916616c9706e80ca8a75e6 | c93c9c6d8ebd3491cf902a44116d844c1e3c6eea66009341312e2a9367072a9d | c93c9c6d8ebd3491cf902a44116d844c1e3c6eea66009341312e2a9367072a9d | no |
+| public/nodec/NodeC.wasm | ad357f77fdb6a648af0c746e74e7dbf0c05d6fdb54964c721909e46b0a3142a5 | ad357f77fdb6a648af0c746e74e7dbf0c05d6fdb54964c721909e46b0a3142a5 | 6e9b94d5c766657a97936492d625598dd0dc813268d22f3f77c1a20466728475 | 6e9b94d5c766657a97936492d625598dd0dc813268d22f3f77c1a20466728475 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 97439a904e723eb609eec66054bca5424061cb5a8d54172360ffca434a57ed01 | 97439a904e723eb609eec66054bca5424061cb5a8d54172360ffca434a57ed01 | 1bde433ee1736eea6d529910098a52b7281b4d2058bd18d60b19b49989108905 | 1bde433ee1736eea6d529910098a52b7281b4d2058bd18d60b19b49989108905 | no |
+| public/nodec/packages/nodexformc/manifest.json | 7f7e7d04e59ec757675736ea51cd28ce76acfed3826e53b5d434ae7a018e2038 | 7f7e7d04e59ec757675736ea51cd28ce76acfed3826e53b5d434ae7a018e2038 | 202eead57bbff9fa9fee1f0931a75881af22c4a793122586788750bb17a87002 | 202eead57bbff9fa9fee1f0931a75881af22c4a793122586788750bb17a87002 | no |
+
+## 70a028a80269e7aed70c3f698199c7e7148164ee1a3c138e025bf23e0e136c2f
+
+Message: Pick and recall persisted PNurbs surface layout edges in the viewport
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 4aaf85bfc18934a07a4903467086ea7a03b581af4e81445423ad07cbda23a399 | 4aaf85bfc18934a07a4903467086ea7a03b581af4e81445423ad07cbda23a399 | bbde172fbb345c8267dd09acd7b1a3c6848ba1f48c5156fcd2ac693c53512594 | bbde172fbb345c8267dd09acd7b1a3c6848ba1f48c5156fcd2ac693c53512594 | no |
+| public/nodec/NodeC.js | c93c9c6d8ebd3491cf902a44116d844c1e3c6eea66009341312e2a9367072a9d | c93c9c6d8ebd3491cf902a44116d844c1e3c6eea66009341312e2a9367072a9d | 740798a401cfd786ceaa4fad33ec5173ce46e01ba6708aece453d7395297bd2a | 740798a401cfd786ceaa4fad33ec5173ce46e01ba6708aece453d7395297bd2a | no |
+| public/nodec/NodeC.wasm | 6e9b94d5c766657a97936492d625598dd0dc813268d22f3f77c1a20466728475 | 6e9b94d5c766657a97936492d625598dd0dc813268d22f3f77c1a20466728475 | c813f768f8f0676b7b508cfd36fc8da6133ce1dca6ca50375604df7bb584c616 | c813f768f8f0676b7b508cfd36fc8da6133ce1dca6ca50375604df7bb584c616 | no |
+| src/DisplayPipeline.js | 1bc51551c605f084ab8d49b29ad06054b61e5856eacabf39d586cebadc28d073 | 1bc51551c605f084ab8d49b29ad06054b61e5856eacabf39d586cebadc28d073 | 02a264f4a7a352d837aab82ac089f9411f4715127bf9f213c4386156bc3bbe37 | 02a264f4a7a352d837aab82ac089f9411f4715127bf9f213c4386156bc3bbe37 | no |
+| src/composables/useEditorBridge.js | 4b020fe634fc92fdd086e059201ee62879fe9bf0a64febac914afaf2eb0dde07 | 4b020fe634fc92fdd086e059201ee62879fe9bf0a64febac914afaf2eb0dde07 | a7d89731410958895e48d1176e47c58ee137b5eaefaddbd54812a7b1308c7ec2 | a7d89731410958895e48d1176e47c58ee137b5eaefaddbd54812a7b1308c7ec2 | no |
+| src/modeling/ControlPointController.js | 3c05bc7cd7e7ccb629615636da0ccd3ae5c65d04ed856c9678ac65aeace11f21 | 3c05bc7cd7e7ccb629615636da0ccd3ae5c65d04ed856c9678ac65aeace11f21 | e8e2e32cf36f55564fe11ef928a253a4e7554589668829819d9beb05242f7c6d | e8e2e32cf36f55564fe11ef928a253a4e7554589668829819d9beb05242f7c6d | no |
+| src/modeling/ControlPointSource.worker.js | d7f6f4f3df17e027525b4dd2128efd924c19790dd195b4f1f36fb58225bcb143 | d7f6f4f3df17e027525b4dd2128efd924c19790dd195b4f1f36fb58225bcb143 | 3d1a856f9424d5041b13f743a967aa848274242f06f5898463c608b45ebc20c3 | 3d1a856f9424d5041b13f743a967aa848274242f06f5898463c608b45ebc20c3 | no |
+
+## 1e3dbc6f5b35ad08e910be6d2df2df216736d05e5a661cf00c4a74f063b6ceee
+
+Message: Extract connected NURBS faces from PNurbs tensor and local surface layouts
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | c813f768f8f0676b7b508cfd36fc8da6133ce1dca6ca50375604df7bb584c616 | c813f768f8f0676b7b508cfd36fc8da6133ce1dca6ca50375604df7bb584c616 | f84836eeb5f6d5a8abc25c7ff7cf20166f49355bcd064540f6feb7bf61cb43c7 | f84836eeb5f6d5a8abc25c7ff7cf20166f49355bcd064540f6feb7bf61cb43c7 | no |
+
+## 1fb346fc67d6d6d81d719dcd2ce858cc5607ddb1d6a9411123ecca4818b5ea15
+
+Message: Add PNurbs control vertex interpolation for tensor and locally refined surfaces
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 740798a401cfd786ceaa4fad33ec5173ce46e01ba6708aece453d7395297bd2a | 740798a401cfd786ceaa4fad33ec5173ce46e01ba6708aece453d7395297bd2a | d81f4ddd2e278275e2fe22783169ee46d3ba5e329f1d05a449b6902281791ed9 | d81f4ddd2e278275e2fe22783169ee46d3ba5e329f1d05a449b6902281791ed9 | no |
+| public/nodec/NodeC.wasm | f84836eeb5f6d5a8abc25c7ff7cf20166f49355bcd064540f6feb7bf61cb43c7 | f84836eeb5f6d5a8abc25c7ff7cf20166f49355bcd064540f6feb7bf61cb43c7 | fc0e3874cc5584e0809d5650413216f65c7d663cce7c99ec0cb409aa07478aaf | fc0e3874cc5584e0809d5650413216f65c7d663cce7c99ec0cb409aa07478aaf | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 1bde433ee1736eea6d529910098a52b7281b4d2058bd18d60b19b49989108905 | 1bde433ee1736eea6d529910098a52b7281b4d2058bd18d60b19b49989108905 | d6f478d64beb4dbfb2e1eb50cdf472e81328d8d9bb3200bca89cf1a190610a53 | d6f478d64beb4dbfb2e1eb50cdf472e81328d8d9bb3200bca89cf1a190610a53 | no |
+| public/nodec/packages/nodexformc/manifest.json | 202eead57bbff9fa9fee1f0931a75881af22c4a793122586788750bb17a87002 | 202eead57bbff9fa9fee1f0931a75881af22c4a793122586788750bb17a87002 | 6e424dfe40596ded9941dd3d56c00a9f9a74db87f41d6f0b2bebe94dfaadfa22 | 6e424dfe40596ded9941dd3d56c00a9f9a74db87f41d6f0b2bebe94dfaadfa22 | no |
+
+## 657a4135cade82b99798cd00267c3dbf1f5d1001ab863915b2c3aa7671df6fb1
+
+Message: Interpolate periodic PNurbs charts and preserve open cylinder layout edges
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | d81f4ddd2e278275e2fe22783169ee46d3ba5e329f1d05a449b6902281791ed9 | d81f4ddd2e278275e2fe22783169ee46d3ba5e329f1d05a449b6902281791ed9 | 5907e14d8eb1b8141f5c984e91773e18d259b0f7ffbb33734ce4b01c56c63679 | 5907e14d8eb1b8141f5c984e91773e18d259b0f7ffbb33734ce4b01c56c63679 | no |
+| public/nodec/NodeC.wasm | fc0e3874cc5584e0809d5650413216f65c7d663cce7c99ec0cb409aa07478aaf | fc0e3874cc5584e0809d5650413216f65c7d663cce7c99ec0cb409aa07478aaf | 8b6e93251fe1c9e65f37e4ab876b0defb17dc9e0e49b3d0bcf84b855e418a4d2 | 8b6e93251fe1c9e65f37e4ab876b0defb17dc9e0e49b3d0bcf84b855e418a4d2 | no |
+
+## 7601a7e4bbd0a9b658a90fe986074a74864a75ae913ba966f96410241781d46d
+
+Message: Add PNurbs Pull with weighted control-grip groups and closest geometry targets
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 5907e14d8eb1b8141f5c984e91773e18d259b0f7ffbb33734ce4b01c56c63679 | 5907e14d8eb1b8141f5c984e91773e18d259b0f7ffbb33734ce4b01c56c63679 | ecc922453f2b95a13b1226d772527e180a4077a454d102d76995c9bb65433630 | ecc922453f2b95a13b1226d772527e180a4077a454d102d76995c9bb65433630 | no |
+| public/nodec/NodeC.wasm | 8b6e93251fe1c9e65f37e4ab876b0defb17dc9e0e49b3d0bcf84b855e418a4d2 | 8b6e93251fe1c9e65f37e4ab876b0defb17dc9e0e49b3d0bcf84b855e418a4d2 | 3cd7c60c8d10f827d035c59450be5e209c01ecc743183476243856426a9064e7 | 3cd7c60c8d10f827d035c59450be5e209c01ecc743183476243856426a9064e7 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | d6f478d64beb4dbfb2e1eb50cdf472e81328d8d9bb3200bca89cf1a190610a53 | d6f478d64beb4dbfb2e1eb50cdf472e81328d8d9bb3200bca89cf1a190610a53 | b06f82e7f36999ef519784eb72359345eed10fc98c6bb18e654a1d7966e2db1b | b06f82e7f36999ef519784eb72359345eed10fc98c6bb18e654a1d7966e2db1b | no |
+| public/nodec/packages/nodexformc/manifest.json | 6e424dfe40596ded9941dd3d56c00a9f9a74db87f41d6f0b2bebe94dfaadfa22 | 6e424dfe40596ded9941dd3d56c00a9f9a74db87f41d6f0b2bebe94dfaadfa22 | 0d868cf18569aade715ac7573edfea8a5769d5043dd83eb761f8b958e9498b29 | 0d868cf18569aade715ac7573edfea8a5769d5043dd83eb761f8b958e9498b29 | no |
+
+## 82d332bbafde91f74ab2e981da20f8a75a2a58b4afb3e05382bfa28321dffcd5
+
+Message: Support picking PNurbs grips and pull targets in the viewport with world-space closest points and undo
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | bbde172fbb345c8267dd09acd7b1a3c6848ba1f48c5156fcd2ac693c53512594 | bbde172fbb345c8267dd09acd7b1a3c6848ba1f48c5156fcd2ac693c53512594 | cb9b8660666da94a29bf98c3dbbc8f1274abd0918ccf693f834c327709ac624b | cb9b8660666da94a29bf98c3dbbc8f1274abd0918ccf693f834c327709ac624b | no |
+| public/nodec/NodeC.js | ecc922453f2b95a13b1226d772527e180a4077a454d102d76995c9bb65433630 | ecc922453f2b95a13b1226d772527e180a4077a454d102d76995c9bb65433630 | cfdfc1f54bbc04dcbbf059c414e91a29b3093ad3ae138a5bd28e06b8f96110b8 | cfdfc1f54bbc04dcbbf059c414e91a29b3093ad3ae138a5bd28e06b8f96110b8 | no |
+| public/nodec/NodeC.wasm | 3cd7c60c8d10f827d035c59450be5e209c01ecc743183476243856426a9064e7 | 3cd7c60c8d10f827d035c59450be5e209c01ecc743183476243856426a9064e7 | 5540d706081457c356a7a818fc77a1ca6832cd31b5ffc102d5b56aa06e18989a | 5540d706081457c356a7a818fc77a1ca6832cd31b5ffc102d5b56aa06e18989a | no |
+| src/DisplayPipeline.js | 02a264f4a7a352d837aab82ac089f9411f4715127bf9f213c4386156bc3bbe37 | 02a264f4a7a352d837aab82ac089f9411f4715127bf9f213c4386156bc3bbe37 | 7ca6c8133267aa31232ac997ed513d42bda27f637493fd56516cb50841b81e33 | 7ca6c8133267aa31232ac997ed513d42bda27f637493fd56516cb50841b81e33 | no |
+| src/composables/useEditorBridge.js | a7d89731410958895e48d1176e47c58ee137b5eaefaddbd54812a7b1308c7ec2 | a7d89731410958895e48d1176e47c58ee137b5eaefaddbd54812a7b1308c7ec2 | 5abd8fdf118ec74fb7f100224887b4ac3114c98c38ede88ca092a245e1b373fc | 5abd8fdf118ec74fb7f100224887b4ac3114c98c38ede88ca092a245e1b373fc | no |
+| src/display/SceneInteraction.js | d42df72a1f8af2b5dd04f4da0453e9fe7a126b51c4f5dfc222a83975e049c90a | d42df72a1f8af2b5dd04f4da0453e9fe7a126b51c4f5dfc222a83975e049c90a | ce0a21967661d098fc3319bd7a35147aaec007ef960fde6bcfbebc5a15a6f98b | ce0a21967661d098fc3319bd7a35147aaec007ef960fde6bcfbebc5a15a6f98b | no |
+| src/modeling/ControlPointController.js | e8e2e32cf36f55564fe11ef928a253a4e7554589668829819d9beb05242f7c6d | e8e2e32cf36f55564fe11ef928a253a4e7554589668829819d9beb05242f7c6d | 482098cea4ba2b08f2a3be7773b1f8612360505cd067ebf1b7335318be4caeeb | 482098cea4ba2b08f2a3be7773b1f8612360505cd067ebf1b7335318be4caeeb | no |
+| src/modeling/ControlPointSource.worker.js | 3d1a856f9424d5041b13f743a967aa848274242f06f5898463c608b45ebc20c3 | 3d1a856f9424d5041b13f743a967aa848274242f06f5898463c608b45ebc20c3 | 484328146c95f320d5f4bcd1ae141136275d47dee68b296d9ca54894695b9cdc | 484328146c95f320d5f4bcd1ae141136275d47dee68b296d9ca54894695b9cdc | no |
+
+## 1f2ab1117c4c67c41d019df2d64217efabe7a10514ad91b287ac4c3e475fa120
+
+Message: Support point cloud geometry as a PNurbs Pull target in the graph and viewport
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | cfdfc1f54bbc04dcbbf059c414e91a29b3093ad3ae138a5bd28e06b8f96110b8 | cfdfc1f54bbc04dcbbf059c414e91a29b3093ad3ae138a5bd28e06b8f96110b8 | cd34bb4c85a2ae61f23006fd0799652181cf1c5a1665274e88b9339a60ef2d1a | cd34bb4c85a2ae61f23006fd0799652181cf1c5a1665274e88b9339a60ef2d1a | no |
+| public/nodec/NodeC.wasm | 5540d706081457c356a7a818fc77a1ca6832cd31b5ffc102d5b56aa06e18989a | 5540d706081457c356a7a818fc77a1ca6832cd31b5ffc102d5b56aa06e18989a | db2c4d469610a4609151f05d78ea36df13bcc5b9e791e1a2b8bf53e476578191 | db2c4d469610a4609151f05d78ea36df13bcc5b9e791e1a2b8bf53e476578191 | no |
+| public/nodec/NodePackageExecution.js | f20539f031d39f2230f89af15c30c04a18aeefdbf0943eb683923b50a5791adb | f20539f031d39f2230f89af15c30c04a18aeefdbf0943eb683923b50a5791adb | 4365b100b91433417d6ab013cbc952c463eb92228e1c63168b54c50150af7fcd | 4365b100b91433417d6ab013cbc952c463eb92228e1c63168b54c50150af7fcd | no |
+| src/SceneUtilities.js | 6f71d9f32caa546fc5ff6f2d8cc46eeb82a69db6000fce15fda04868dce26ac5 | 6f71d9f32caa546fc5ff6f2d8cc46eeb82a69db6000fce15fda04868dce26ac5 | ca7c863fe36a6f8b323e6107aefc934966a733f3e30dcb406f4a66a712aa4246 | ca7c863fe36a6f8b323e6107aefc934966a733f3e30dcb406f4a66a712aa4246 | no |
+| src/modeling/ControlPointController.js | 482098cea4ba2b08f2a3be7773b1f8612360505cd067ebf1b7335318be4caeeb | 482098cea4ba2b08f2a3be7773b1f8612360505cd067ebf1b7335318be4caeeb | 2338cfad5b4669551ffd0341d473efa52b21fb21f5f5b56cdf9932ed1016429a | 2338cfad5b4669551ffd0341d473efa52b21fb21f5f5b56cdf9932ed1016429a | no |
+
+## c3450964fe30262e6eab9f1042788ee8cbfb8b313cd78f16131705d3860991f4
+
+Message: Interpolate smooth closed PNurbs quad cages and pull their surface vertices
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | cd34bb4c85a2ae61f23006fd0799652181cf1c5a1665274e88b9339a60ef2d1a | cd34bb4c85a2ae61f23006fd0799652181cf1c5a1665274e88b9339a60ef2d1a | 5268844d73e89cba194faa00708e315e5a5dd73481a6981d1d78d1eae1dd54b9 | 5268844d73e89cba194faa00708e315e5a5dd73481a6981d1d78d1eae1dd54b9 | no |
+| public/nodec/NodeC.wasm | db2c4d469610a4609151f05d78ea36df13bcc5b9e791e1a2b8bf53e476578191 | db2c4d469610a4609151f05d78ea36df13bcc5b9e791e1a2b8bf53e476578191 | febb25e406ed57f2dacd66001ed0f0e7dad63813620fdec755d75ecd193e6904 | febb25e406ed57f2dacd66001ed0f0e7dad63813620fdec755d75ecd193e6904 | no |
+
+## d0f377b8c9994135afa0bf2ee4b760526bc767e7ad4ce3464c6ec09c52035501
+
+Message: Solve coincident PNurbs surface pull constraints before validating the final cage
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 5268844d73e89cba194faa00708e315e5a5dd73481a6981d1d78d1eae1dd54b9 | 5268844d73e89cba194faa00708e315e5a5dd73481a6981d1d78d1eae1dd54b9 | ebd77bbc08385c3543bc1083718dc2b9fbff5a7bfb58b21350e284bdb4c98c1e | ebd77bbc08385c3543bc1083718dc2b9fbff5a7bfb58b21350e284bdb4c98c1e | no |
+| public/nodec/NodeC.wasm | febb25e406ed57f2dacd66001ed0f0e7dad63813620fdec755d75ecd193e6904 | febb25e406ed57f2dacd66001ed0f0e7dad63813620fdec755d75ecd193e6904 | c3c0705f07b6682c992d5e747d307b38a3f7285d4c170c66f5a5a97d16d9d015 | c3c0705f07b6682c992d5e747d307b38a3f7285d4c170c66f5a5a97d16d9d015 | no |
+
+## 59cf393195031d18905f0f6219429f46eae3eacc72be414afe5717323d6b00ae
+
+Message: Preserve crease chains and corners in closed PNurbs interpolation and surface pull
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | c3c0705f07b6682c992d5e747d307b38a3f7285d4c170c66f5a5a97d16d9d015 | c3c0705f07b6682c992d5e747d307b38a3f7285d4c170c66f5a5a97d16d9d015 | 872355e46cc0dbd8638b54bd6641a6a3c24eb5f52b6711a0b374456b6f8c83d0 | 872355e46cc0dbd8638b54bd6641a6a3c24eb5f52b6711a0b374456b6f8c83d0 | no |
+
+## 9803485adbf082c5966843319c4da1755dcb7876fc8acef3605fb8a53513aa70
+
+Message: Fit PNurbs crossing and branching creases and refresh edited corner sectors
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 872355e46cc0dbd8638b54bd6641a6a3c24eb5f52b6711a0b374456b6f8c83d0 | 872355e46cc0dbd8638b54bd6641a6a3c24eb5f52b6711a0b374456b6f8c83d0 | e3d2b7cb389dc51ab59a3c5f7e17b027bc56764eaf74868672e3c03c33e4a252 | e3d2b7cb389dc51ab59a3c5f7e17b027bc56764eaf74868672e3c03c33e4a252 | no |
+
+## e17d3df0c053547c1e976f7bb1a42799361c3061c3277247ccda9d7bcfc61b8c
+
+Message: Interpolate and pull PNurbs surface points at trivalent crease ends
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | e3d2b7cb389dc51ab59a3c5f7e17b027bc56764eaf74868672e3c03c33e4a252 | e3d2b7cb389dc51ab59a3c5f7e17b027bc56764eaf74868672e3c03c33e4a252 | 23f626ef3d2e2b247d52db940952ec6f12975f3380b3feb909f815406f37d473 | 23f626ef3d2e2b247d52db940952ec6f12975f3380b3feb909f815406f37d473 | no |
+
+## 99d6331ebd290415568c73f80f3530dd6108b631682b68f4fc2491ef66782177
+
+Message: Extrude PNurbs control faces and boundary edges in the browser
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | ebd77bbc08385c3543bc1083718dc2b9fbff5a7bfb58b21350e284bdb4c98c1e | ebd77bbc08385c3543bc1083718dc2b9fbff5a7bfb58b21350e284bdb4c98c1e | aae3df7c348a1619c2bafecb39689b641a3ce14be99a4f88fe6bb59caa8606cc | aae3df7c348a1619c2bafecb39689b641a3ce14be99a4f88fe6bb59caa8606cc | no |
+| public/nodec/NodeC.wasm | 23f626ef3d2e2b247d52db940952ec6f12975f3380b3feb909f815406f37d473 | 23f626ef3d2e2b247d52db940952ec6f12975f3380b3feb909f815406f37d473 | 7721d13bcd762703af59491d259bc6c67d7bb3db84d7bdfe0b62c06788b5c190 | 7721d13bcd762703af59491d259bc6c67d7bb3db84d7bdfe0b62c06788b5c190 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | b06f82e7f36999ef519784eb72359345eed10fc98c6bb18e654a1d7966e2db1b | b06f82e7f36999ef519784eb72359345eed10fc98c6bb18e654a1d7966e2db1b | 77e31d19c3ed10476002d3e46aa7d07e746231b5c002eef3a1695e8e8ede44d1 | 77e31d19c3ed10476002d3e46aa7d07e746231b5c002eef3a1695e8e8ede44d1 | no |
+| public/nodec/packages/nodexformc/manifest.json | 0d868cf18569aade715ac7573edfea8a5769d5043dd83eb761f8b958e9498b29 | 0d868cf18569aade715ac7573edfea8a5769d5043dd83eb761f8b958e9498b29 | 3f0b9afdf4e68ce11f7efea6eb7d6c89e16b620bf4e218d779447007dbea5d51 | 3f0b9afdf4e68ce11f7efea6eb7d6c89e16b620bf4e218d779447007dbea5d51 | no |
+
+## 9bef6c1660058e230655db78f96bc1f9adaf80e4f8a0b05bdfcfd4749497d92a
+
+Message: Sweep PNurbs faces and boundary edges along a curve
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | aae3df7c348a1619c2bafecb39689b641a3ce14be99a4f88fe6bb59caa8606cc | aae3df7c348a1619c2bafecb39689b641a3ce14be99a4f88fe6bb59caa8606cc | 522a645d853baf0146047732ba13d824d1188e1bbb82a07675c6e2abec429eca | 522a645d853baf0146047732ba13d824d1188e1bbb82a07675c6e2abec429eca | no |
+| public/nodec/NodeC.wasm | 7721d13bcd762703af59491d259bc6c67d7bb3db84d7bdfe0b62c06788b5c190 | 7721d13bcd762703af59491d259bc6c67d7bb3db84d7bdfe0b62c06788b5c190 | f1c8d0030897fb92360e92385c1ae9db6877fc17bb56185fabc836e96f4f0edd | f1c8d0030897fb92360e92385c1ae9db6877fc17bb56185fabc836e96f4f0edd | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 77e31d19c3ed10476002d3e46aa7d07e746231b5c002eef3a1695e8e8ede44d1 | 77e31d19c3ed10476002d3e46aa7d07e746231b5c002eef3a1695e8e8ede44d1 | efd97d0efaa438fecbc5beecebddac06aee4f3092474a3f795cbd24b0dd793f6 | efd97d0efaa438fecbc5beecebddac06aee4f3092474a3f795cbd24b0dd793f6 | no |
+| public/nodec/packages/nodexformc/manifest.json | 3f0b9afdf4e68ce11f7efea6eb7d6c89e16b620bf4e218d779447007dbea5d51 | 3f0b9afdf4e68ce11f7efea6eb7d6c89e16b620bf4e218d779447007dbea5d51 | 916cd86b5128f14bbb9125e5392d0e19f6697493374ebed0b6b8801aae89300e | 916cd86b5128f14bbb9125e5392d0e19f6697493374ebed0b6b8801aae89300e | no |
+
+## 42908d203c0d7a77cf71a379d16023b42030ad1ad40b2833edfaf6a968c21c0e
+
+Message: Extrude selected PNurbs components from two viewport points
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | cb9b8660666da94a29bf98c3dbbc8f1274abd0918ccf693f834c327709ac624b | cb9b8660666da94a29bf98c3dbbc8f1274abd0918ccf693f834c327709ac624b | db6f92220a3206ac9d43a6f9a6208e5477039454e264a029f697d20a8ad68255 | db6f92220a3206ac9d43a6f9a6208e5477039454e264a029f697d20a8ad68255 | no |
+| public/nodec/NodeC.js | 522a645d853baf0146047732ba13d824d1188e1bbb82a07675c6e2abec429eca | 522a645d853baf0146047732ba13d824d1188e1bbb82a07675c6e2abec429eca | 43aa6f0c4cd08d621a0f661ce61c2869b974912c1761fad4e7a1f1e3a340b8f7 | 43aa6f0c4cd08d621a0f661ce61c2869b974912c1761fad4e7a1f1e3a340b8f7 | no |
+| public/nodec/NodeC.wasm | f1c8d0030897fb92360e92385c1ae9db6877fc17bb56185fabc836e96f4f0edd | f1c8d0030897fb92360e92385c1ae9db6877fc17bb56185fabc836e96f4f0edd | 5532c7450b155bd92a6d42cdf69b00b2d9618fae8a4982de7df317af9143e083 | 5532c7450b155bd92a6d42cdf69b00b2d9618fae8a4982de7df317af9143e083 | no |
+| src/DisplayPipeline.js | 7ca6c8133267aa31232ac997ed513d42bda27f637493fd56516cb50841b81e33 | 7ca6c8133267aa31232ac997ed513d42bda27f637493fd56516cb50841b81e33 | f5f7e2561d85f0f8eac08c8e6b948b4759933276ef1c4120d388c6dbafb05d86 | f5f7e2561d85f0f8eac08c8e6b948b4759933276ef1c4120d388c6dbafb05d86 | no |
+| src/composables/useEditorBridge.js | 5abd8fdf118ec74fb7f100224887b4ac3114c98c38ede88ca092a245e1b373fc | 5abd8fdf118ec74fb7f100224887b4ac3114c98c38ede88ca092a245e1b373fc | 4c5dfe32fe89ff4adcef8edc711ab5be53a9857c9b73aed59631bafc58c5688f | 4c5dfe32fe89ff4adcef8edc711ab5be53a9857c9b73aed59631bafc58c5688f | no |
+| src/display/SceneInteraction.js | ce0a21967661d098fc3319bd7a35147aaec007ef960fde6bcfbebc5a15a6f98b | ce0a21967661d098fc3319bd7a35147aaec007ef960fde6bcfbebc5a15a6f98b | 3e72c16b8809e8e6df0d20b2e3e9130a01882cbd10b97eddecbb6b0f4f50da15 | 3e72c16b8809e8e6df0d20b2e3e9130a01882cbd10b97eddecbb6b0f4f50da15 | no |
+| src/modeling/ControlPointController.js | 2338cfad5b4669551ffd0341d473efa52b21fb21f5f5b56cdf9932ed1016429a | 2338cfad5b4669551ffd0341d473efa52b21fb21f5f5b56cdf9932ed1016429a | 11fb6a805cca949f4c547f35b8a689024720a84b749e9c678168e35bb3cff2da | 11fb6a805cca949f4c547f35b8a689024720a84b749e9c678168e35bb3cff2da | no |
+| src/modeling/ControlPointSource.worker.js | 484328146c95f320d5f4bcd1ae141136275d47dee68b296d9ca54894695b9cdc | 484328146c95f320d5f4bcd1ae141136275d47dee68b296d9ca54894695b9cdc | 127ebd4a3c0be5634f5f371d40fc0098cd4d34fd7a09cc6b4b195621d681487f | 127ebd4a3c0be5634f5f371d40fc0098cd4d34fd7a09cc6b4b195621d681487f | no |
+
+## ee12003cf992853bdc807feb9a2084f0fc11643a1c02ca281bdb58d68f1f2534
+
+Message: Pick placed path curves for PNurbs viewport extrusion
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | db6f92220a3206ac9d43a6f9a6208e5477039454e264a029f697d20a8ad68255 | db6f92220a3206ac9d43a6f9a6208e5477039454e264a029f697d20a8ad68255 | 469be56a3bbbe1db6bfcecc4976a2818e4cbda67b418d0ee64e6a9449721fb6e | 469be56a3bbbe1db6bfcecc4976a2818e4cbda67b418d0ee64e6a9449721fb6e | no |
+| public/nodec/NodeC.js | 43aa6f0c4cd08d621a0f661ce61c2869b974912c1761fad4e7a1f1e3a340b8f7 | 43aa6f0c4cd08d621a0f661ce61c2869b974912c1761fad4e7a1f1e3a340b8f7 | 7af50d4aa8fada3568f4ae904817c476c4aa7394635d927fe81e29574a60793c | 7af50d4aa8fada3568f4ae904817c476c4aa7394635d927fe81e29574a60793c | no |
+| public/nodec/NodeC.wasm | 5532c7450b155bd92a6d42cdf69b00b2d9618fae8a4982de7df317af9143e083 | 5532c7450b155bd92a6d42cdf69b00b2d9618fae8a4982de7df317af9143e083 | 49fd1350f90910481bc57aad4d0f8a76cc7081a80975b1bcbadc51e987ee0bc6 | 49fd1350f90910481bc57aad4d0f8a76cc7081a80975b1bcbadc51e987ee0bc6 | no |
+| src/DisplayPipeline.js | f5f7e2561d85f0f8eac08c8e6b948b4759933276ef1c4120d388c6dbafb05d86 | f5f7e2561d85f0f8eac08c8e6b948b4759933276ef1c4120d388c6dbafb05d86 | 75166e001ff8b15f34c8b1afaf4a88a93c04363d5b34b5590c44344703327c59 | 75166e001ff8b15f34c8b1afaf4a88a93c04363d5b34b5590c44344703327c59 | no |
+| src/composables/useEditorBridge.js | 4c5dfe32fe89ff4adcef8edc711ab5be53a9857c9b73aed59631bafc58c5688f | 4c5dfe32fe89ff4adcef8edc711ab5be53a9857c9b73aed59631bafc58c5688f | 66f06aaae966baf2ee39dcc52987cd10a1fd895d95138366f5eaaaf0475597e3 | 66f06aaae966baf2ee39dcc52987cd10a1fd895d95138366f5eaaaf0475597e3 | no |
+| src/display/SceneInteraction.js | 3e72c16b8809e8e6df0d20b2e3e9130a01882cbd10b97eddecbb6b0f4f50da15 | 3e72c16b8809e8e6df0d20b2e3e9130a01882cbd10b97eddecbb6b0f4f50da15 | 748764e1926962116c6d7e22860e5af19b81214cf551bb58488d985ed99b86e3 | 748764e1926962116c6d7e22860e5af19b81214cf551bb58488d985ed99b86e3 | no |
+| src/modeling/ControlPointController.js | 11fb6a805cca949f4c547f35b8a689024720a84b749e9c678168e35bb3cff2da | 11fb6a805cca949f4c547f35b8a689024720a84b749e9c678168e35bb3cff2da | 8f0bf187bc2e0280bf62653b0febab10207514516f3f9073f541b24d0fa83cc3 | 8f0bf187bc2e0280bf62653b0febab10207514516f3f9073f541b24d0fa83cc3 | no |
+| src/modeling/ControlPointSource.worker.js | 127ebd4a3c0be5634f5f371d40fc0098cd4d34fd7a09cc6b4b195621d681487f | 127ebd4a3c0be5634f5f371d40fc0098cd4d34fd7a09cc6b4b195621d681487f | 0f8fcda3b7a3653bf41fc4384f2b4f62e307361979fee9b50bb71325aeeda127 | 0f8fcda3b7a3653bf41fc4384f2b4f62e307361979fee9b50bb71325aeeda127 | no |
+
+## 38a0822a0bf9e98e17d2f423d2312c364074a8ae34e193db388108124361d8c5
+
+Message: Extract unique profile extrusion edge curves in the PNurbs package
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 7af50d4aa8fada3568f4ae904817c476c4aa7394635d927fe81e29574a60793c | 7af50d4aa8fada3568f4ae904817c476c4aa7394635d927fe81e29574a60793c | 6a1a2d7b4b4539f784275fa351997323dc8a945d7e1ce58072af937382e76215 | 6a1a2d7b4b4539f784275fa351997323dc8a945d7e1ce58072af937382e76215 | no |
+| public/nodec/NodeC.wasm | 49fd1350f90910481bc57aad4d0f8a76cc7081a80975b1bcbadc51e987ee0bc6 | 49fd1350f90910481bc57aad4d0f8a76cc7081a80975b1bcbadc51e987ee0bc6 | 2f5330ea89495d081fc0aaf03de89594ed237a40e6986f3fc1464d253f34bd53 | 2f5330ea89495d081fc0aaf03de89594ed237a40e6986f3fc1464d253f34bd53 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | efd97d0efaa438fecbc5beecebddac06aee4f3092474a3f795cbd24b0dd793f6 | efd97d0efaa438fecbc5beecebddac06aee4f3092474a3f795cbd24b0dd793f6 | c7b962d2aeb83ce16aeb90378b8dd986dc6641fee029268cf51f095fcda1f5c0 | c7b962d2aeb83ce16aeb90378b8dd986dc6641fee029268cf51f095fcda1f5c0 | no |
+| public/nodec/packages/nodexformc/manifest.json | 916cd86b5128f14bbb9125e5392d0e19f6697493374ebed0b6b8801aae89300e | 916cd86b5128f14bbb9125e5392d0e19f6697493374ebed0b6b8801aae89300e | 87bf0b37163cae42a581954651d68e3229d5fb31ce0b29ed1c5dafb29684e8de | 87bf0b37163cae42a581954651d68e3229d5fb31ce0b29ed1c5dafb29684e8de | no |
+
+## 8f3e3d87a8be92794e1cbce50bc6cdd19a4cfe3e798ccae23733a653b718fa2f
+
+Message: Thicken PNurbs cages and tensor patches with three boundary treatments
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 6a1a2d7b4b4539f784275fa351997323dc8a945d7e1ce58072af937382e76215 | 6a1a2d7b4b4539f784275fa351997323dc8a945d7e1ce58072af937382e76215 | 558085fd6dd87048ee2f5415d05d2571080379a8bc305824c069198d4aa5cc1f | 558085fd6dd87048ee2f5415d05d2571080379a8bc305824c069198d4aa5cc1f | no |
+| public/nodec/NodeC.wasm | 2f5330ea89495d081fc0aaf03de89594ed237a40e6986f3fc1464d253f34bd53 | 2f5330ea89495d081fc0aaf03de89594ed237a40e6986f3fc1464d253f34bd53 | a1f1303340776ec9b54817a0b35096f058054cd9462407f5f20469a2d383b8ad | a1f1303340776ec9b54817a0b35096f058054cd9462407f5f20469a2d383b8ad | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | c7b962d2aeb83ce16aeb90378b8dd986dc6641fee029268cf51f095fcda1f5c0 | c7b962d2aeb83ce16aeb90378b8dd986dc6641fee029268cf51f095fcda1f5c0 | 9d51b8565b49e30c97d7fd09f4d2f1c94738012cd4c97075b4e3126a94741750 | 9d51b8565b49e30c97d7fd09f4d2f1c94738012cd4c97075b4e3126a94741750 | no |
+| public/nodec/packages/nodexformc/manifest.json | 87bf0b37163cae42a581954651d68e3229d5fb31ce0b29ed1c5dafb29684e8de | 87bf0b37163cae42a581954651d68e3229d5fb31ce0b29ed1c5dafb29684e8de | e5c0bfb0f9ce80264cc552465d453cf9f192c57c589cca38e4b0201de33e67f3 | e5c0bfb0f9ce80264cc552465d453cf9f192c57c589cca38e4b0201de33e67f3 | no |
+
+## 8442756ea3292dfa16c0e4070deee1df39e7617ab08b9e6d34455fe2228ae44c
+
+Message: Thicken selected PNurbs placements in the viewport
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 469be56a3bbbe1db6bfcecc4976a2818e4cbda67b418d0ee64e6a9449721fb6e | 469be56a3bbbe1db6bfcecc4976a2818e4cbda67b418d0ee64e6a9449721fb6e | 5ca90d1441fbbd84b24703f7bf86a3146abcac46d08daf223f074f0c417b17f9 | 5ca90d1441fbbd84b24703f7bf86a3146abcac46d08daf223f074f0c417b17f9 | no |
+| public/nodec/NodeC.js | 558085fd6dd87048ee2f5415d05d2571080379a8bc305824c069198d4aa5cc1f | 558085fd6dd87048ee2f5415d05d2571080379a8bc305824c069198d4aa5cc1f | 89e7a71f70e9155d8533105ecccda9e50634ed0ac49e73986d23c911b3770e48 | 89e7a71f70e9155d8533105ecccda9e50634ed0ac49e73986d23c911b3770e48 | no |
+| public/nodec/NodeC.wasm | a1f1303340776ec9b54817a0b35096f058054cd9462407f5f20469a2d383b8ad | a1f1303340776ec9b54817a0b35096f058054cd9462407f5f20469a2d383b8ad | 34fc0655df12dbcde3926620f467a929076d73bee1207bbb36b7efaf386cd20e | 34fc0655df12dbcde3926620f467a929076d73bee1207bbb36b7efaf386cd20e | no |
+| src/DisplayPipeline.js | 75166e001ff8b15f34c8b1afaf4a88a93c04363d5b34b5590c44344703327c59 | 75166e001ff8b15f34c8b1afaf4a88a93c04363d5b34b5590c44344703327c59 | e06d7d4e7502b5e479d6c83e4481a7a97833d8e5053ec00730b14094ff477a88 | e06d7d4e7502b5e479d6c83e4481a7a97833d8e5053ec00730b14094ff477a88 | no |
+| src/composables/useEditorBridge.js | 66f06aaae966baf2ee39dcc52987cd10a1fd895d95138366f5eaaaf0475597e3 | 66f06aaae966baf2ee39dcc52987cd10a1fd895d95138366f5eaaaf0475597e3 | fda1fe42d2d0f2c548bb2b708fe981af916901178febdf2301c421527d0655c5 | fda1fe42d2d0f2c548bb2b708fe981af916901178febdf2301c421527d0655c5 | no |
+| src/modeling/ControlPointController.js | 8f0bf187bc2e0280bf62653b0febab10207514516f3f9073f541b24d0fa83cc3 | 8f0bf187bc2e0280bf62653b0febab10207514516f3f9073f541b24d0fa83cc3 | 9c95472d56de4bd5d6271ae78f7425ee27b41de28b7a6f431f2412172cf858d1 | 9c95472d56de4bd5d6271ae78f7425ee27b41de28b7a6f431f2412172cf858d1 | no |
+| src/modeling/ControlPointSource.worker.js | 0f8fcda3b7a3653bf41fc4384f2b4f62e307361979fee9b50bb71325aeeda127 | 0f8fcda3b7a3653bf41fc4384f2b4f62e307361979fee9b50bb71325aeeda127 | 64fa6d0adacf752e2fe10df6f9e8aadf5f493680022ef30ad1686c3a430b326d | 64fa6d0adacf752e2fe10df6f9e8aadf5f493680022ef30ad1686c3a430b326d | no |
+
+## ef8d59a4431b68ae7643219e00a2d7754fdc29511bc43dd32e607b1cafa46dee
+
+Message: Create grouped exact extrusion curves from viewport profiles
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 5ca90d1441fbbd84b24703f7bf86a3146abcac46d08daf223f074f0c417b17f9 | 5ca90d1441fbbd84b24703f7bf86a3146abcac46d08daf223f074f0c417b17f9 | 029ddab81d74d4558381c720a86e2376d8993221708ecb5620626191f4b41458 | 029ddab81d74d4558381c720a86e2376d8993221708ecb5620626191f4b41458 | no |
+| public/nodec/NodeC.js | 89e7a71f70e9155d8533105ecccda9e50634ed0ac49e73986d23c911b3770e48 | 89e7a71f70e9155d8533105ecccda9e50634ed0ac49e73986d23c911b3770e48 | c7e51376b50f030de0074d0708454f7e01e2f2bc1c903543f1ba8472b6b6fabe | c7e51376b50f030de0074d0708454f7e01e2f2bc1c903543f1ba8472b6b6fabe | no |
+| public/nodec/NodeC.wasm | 34fc0655df12dbcde3926620f467a929076d73bee1207bbb36b7efaf386cd20e | 34fc0655df12dbcde3926620f467a929076d73bee1207bbb36b7efaf386cd20e | 3d7e32b79cfc04363afcb1a7121d4fd4e23df7fe4bc75e57a5b73b2e0145508c | 3d7e32b79cfc04363afcb1a7121d4fd4e23df7fe4bc75e57a5b73b2e0145508c | no |
+| src/DisplayPipeline.js | e06d7d4e7502b5e479d6c83e4481a7a97833d8e5053ec00730b14094ff477a88 | e06d7d4e7502b5e479d6c83e4481a7a97833d8e5053ec00730b14094ff477a88 | c1def8628dabb37e4143acb24bee2265c148cece69a82c5733902a60f2f8f4d9 | c1def8628dabb37e4143acb24bee2265c148cece69a82c5733902a60f2f8f4d9 | no |
+| src/collaboration/SceneDisplayPacket.js | 61fb94690f14be9b7fff6fb2550913e00c64a2a3ffc7505cf0b43dadc5f64b9c | 61fb94690f14be9b7fff6fb2550913e00c64a2a3ffc7505cf0b43dadc5f64b9c | 879c4be12c049be0907aba0391ca1cb5c02bb0c2408df89ccb6f80c7e7682ba7 | 879c4be12c049be0907aba0391ca1cb5c02bb0c2408df89ccb6f80c7e7682ba7 | no |
+| src/composables/useEditorBridge.js | fda1fe42d2d0f2c548bb2b708fe981af916901178febdf2301c421527d0655c5 | fda1fe42d2d0f2c548bb2b708fe981af916901178febdf2301c421527d0655c5 | 40e881a0f4c1bf4cc6768a7ee6644568da04ae49e0af39112b3cfc200fc73cce | 40e881a0f4c1bf4cc6768a7ee6644568da04ae49e0af39112b3cfc200fc73cce | no |
+| src/display/GraphPreviewRegistry.js | 1328db2ad0ff457c588b21b734d2fcba7db76124181cb76b5e1328bef934c3a8 | 1328db2ad0ff457c588b21b734d2fcba7db76124181cb76b5e1328bef934c3a8 | 1e7084035b2b0b39e4149b037907ee5468529f53eea2ddb9c212be1dd917df4b | 1e7084035b2b0b39e4149b037907ee5468529f53eea2ddb9c212be1dd917df4b | no |
+| src/modeling/ControlPointController.js | 9c95472d56de4bd5d6271ae78f7425ee27b41de28b7a6f431f2412172cf858d1 | 9c95472d56de4bd5d6271ae78f7425ee27b41de28b7a6f431f2412172cf858d1 | 2358dd249fe754811ba21085c34994033484aa813cfea6a49d576951bae715dd | 2358dd249fe754811ba21085c34994033484aa813cfea6a49d576951bae715dd | no |
+| src/modeling/ControlPointGeometrySource.js | 43c7fa059275ec4a5f438413e98eaea821b5e53eb7b40eb3124eaea6f5c01118 | 43c7fa059275ec4a5f438413e98eaea821b5e53eb7b40eb3124eaea6f5c01118 | 83aa53434ee45c7f6bb76de69d04f2bed49872ad337b4e952367d589e8440f51 | 83aa53434ee45c7f6bb76de69d04f2bed49872ad337b4e952367d589e8440f51 | no |
+| src/modeling/ControlPointSource.worker.js | 64fa6d0adacf752e2fe10df6f9e8aadf5f493680022ef30ad1686c3a430b326d | 64fa6d0adacf752e2fe10df6f9e8aadf5f493680022ef30ad1686c3a430b326d | c48ff705c58b73d4b1f983e69a6d554d6c8c7a3448ce99726e74e63cd83e3fb3 | c48ff705c58b73d4b1f983e69a6d554d6c8c7a3448ce99726e74e63cd83e3fb3 | no |
+
+## 56a13f8d5f3f23d18fa9a36c8cc1b085e51f744422a79e1a0d07a228605b75f9
+
+Message: Expose PNurbs boundary and face bridging in NodeXformC
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | c7e51376b50f030de0074d0708454f7e01e2f2bc1c903543f1ba8472b6b6fabe | c7e51376b50f030de0074d0708454f7e01e2f2bc1c903543f1ba8472b6b6fabe | 1285a5eb539278221fef29d89eeb942f7a926146f65529c5831214fd68905cae | 1285a5eb539278221fef29d89eeb942f7a926146f65529c5831214fd68905cae | no |
+| public/nodec/NodeC.wasm | 3d7e32b79cfc04363afcb1a7121d4fd4e23df7fe4bc75e57a5b73b2e0145508c | 3d7e32b79cfc04363afcb1a7121d4fd4e23df7fe4bc75e57a5b73b2e0145508c | a3f8913bcbb39247ad425b690a764cd4fcf829667af285e2448803298cd4fa76 | a3f8913bcbb39247ad425b690a764cd4fcf829667af285e2448803298cd4fa76 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 9d51b8565b49e30c97d7fd09f4d2f1c94738012cd4c97075b4e3126a94741750 | 9d51b8565b49e30c97d7fd09f4d2f1c94738012cd4c97075b4e3126a94741750 | 9b1d432562a1a1dcbba5fd3a18937c51554740d6caeb9db8c7dd6668c94fa016 | 9b1d432562a1a1dcbba5fd3a18937c51554740d6caeb9db8c7dd6668c94fa016 | no |
+| public/nodec/packages/nodexformc/manifest.json | e5c0bfb0f9ce80264cc552465d453cf9f192c57c589cca38e4b0201de33e67f3 | e5c0bfb0f9ce80264cc552465d453cf9f192c57c589cca38e4b0201de33e67f3 | 7a2b7873c5fe4209b09d4426ac412fed3de46831506aaa6503487536e7da2b0e | 7a2b7873c5fe4209b09d4426ac412fed3de46831506aaa6503487536e7da2b0e | no |
+
+## 4aad29c73b8d56b50584d8039ea3d0672b230870832d462f5747d033838438c7
+
+Message: Bridge open PNurbs chains with integral edge count ratios
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | a3f8913bcbb39247ad425b690a764cd4fcf829667af285e2448803298cd4fa76 | a3f8913bcbb39247ad425b690a764cd4fcf829667af285e2448803298cd4fa76 | b15c5ecf088bb1fddd91a815b38a840391885b0cbb1f593286a6a7f933540723 | b15c5ecf088bb1fddd91a815b38a840391885b0cbb1f593286a6a7f933540723 | no |
+
+## 36165eec36ec74a7e555db517ae0a01c9b971a150ea87f2c73ae101d614295d5
+
+Message: Bridge two picked PNurbs component groups in the viewport
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 029ddab81d74d4558381c720a86e2376d8993221708ecb5620626191f4b41458 | 029ddab81d74d4558381c720a86e2376d8993221708ecb5620626191f4b41458 | 28a5758593dcb3619e2896fcd95dafe340b9fb9377b34b15efbd5c8795155da7 | 28a5758593dcb3619e2896fcd95dafe340b9fb9377b34b15efbd5c8795155da7 | no |
+| public/nodec/NodeC.js | 1285a5eb539278221fef29d89eeb942f7a926146f65529c5831214fd68905cae | 1285a5eb539278221fef29d89eeb942f7a926146f65529c5831214fd68905cae | 13551ef9b07956e9085e1f3005515caf9807bc6c6c43ad29d32e8f69b8a516a2 | 13551ef9b07956e9085e1f3005515caf9807bc6c6c43ad29d32e8f69b8a516a2 | no |
+| public/nodec/NodeC.wasm | b15c5ecf088bb1fddd91a815b38a840391885b0cbb1f593286a6a7f933540723 | b15c5ecf088bb1fddd91a815b38a840391885b0cbb1f593286a6a7f933540723 | c6f64c0f7bc7699023c40a8ef3a0bbb790863dccea3f20e4daf47b9e83035a72 | c6f64c0f7bc7699023c40a8ef3a0bbb790863dccea3f20e4daf47b9e83035a72 | no |
+| src/DisplayPipeline.js | c1def8628dabb37e4143acb24bee2265c148cece69a82c5733902a60f2f8f4d9 | c1def8628dabb37e4143acb24bee2265c148cece69a82c5733902a60f2f8f4d9 | deadbbde903bdf9931601c2ac4b76c8fe02018b5fadfe5df38dd61522a7768de | deadbbde903bdf9931601c2ac4b76c8fe02018b5fadfe5df38dd61522a7768de | no |
+| src/composables/useEditorBridge.js | 40e881a0f4c1bf4cc6768a7ee6644568da04ae49e0af39112b3cfc200fc73cce | 40e881a0f4c1bf4cc6768a7ee6644568da04ae49e0af39112b3cfc200fc73cce | 0ce242613af6c13ff5c15e71cbf3c1f762bb9d9c5e5ade84bdff8f1716907d0c | 0ce242613af6c13ff5c15e71cbf3c1f762bb9d9c5e5ade84bdff8f1716907d0c | no |
+| src/modeling/ControlPointController.js | 2358dd249fe754811ba21085c34994033484aa813cfea6a49d576951bae715dd | 2358dd249fe754811ba21085c34994033484aa813cfea6a49d576951bae715dd | 9a86da3b4d1f735e1ef0d7175f36c18868acd187b460eb530b44c276f3cfb405 | 9a86da3b4d1f735e1ef0d7175f36c18868acd187b460eb530b44c276f3cfb405 | no |
+| src/modeling/ControlPointSource.worker.js | c48ff705c58b73d4b1f983e69a6d554d6c8c7a3448ce99726e74e63cd83e3fb3 | c48ff705c58b73d4b1f983e69a6d554d6c8c7a3448ce99726e74e63cd83e3fb3 | 630deb4ae223834c208cf627c19f17e5beb129b69d3556c6e661666a8265266d | 630deb4ae223834c208cf627c19f17e5beb129b69d3556c6e661666a8265266d | no |
+
+## 188033c583e78b23a33f031e3add5b548423b6111ddaf4619583d7fc28154a5c
+
+Message: Align closed PNurbs bridge rims at their nearest control vertices and support unequal loop sizes
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | c6f64c0f7bc7699023c40a8ef3a0bbb790863dccea3f20e4daf47b9e83035a72 | c6f64c0f7bc7699023c40a8ef3a0bbb790863dccea3f20e4daf47b9e83035a72 | 3c4f91e7e72cc25a659fce22d5d421a6727819e33efc0703ecb6e0b2bc132280 | 3c4f91e7e72cc25a659fce22d5d421a6727819e33efc0703ecb6e0b2bc132280 | no |
+
+## 06f411998c2318f3dbc5804a71e4a5f502f6ce166643e368aad16330ab88b8a4
+
+Message: Preserve shared PNurbs rims through bridge construction and collapse stationary columns
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 3c4f91e7e72cc25a659fce22d5d421a6727819e33efc0703ecb6e0b2bc132280 | 3c4f91e7e72cc25a659fce22d5d421a6727819e33efc0703ecb6e0b2bc132280 | 03b206fe27944d8a2a5bacdea8d846ff65d1c718ee70678317a55c76c3a8ed3a | 03b206fe27944d8a2a5bacdea8d846ff65d1c718ee70678317a55c76c3a8ed3a | no |
+
+## b9dc27ce75cd6fb2312dda5ff2536466403351ede838b72f69909c7de228873d
+
+Message: Preserve occupied cage edges in single-segment PNurbs bridges
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 13551ef9b07956e9085e1f3005515caf9807bc6c6c43ad29d32e8f69b8a516a2 | 13551ef9b07956e9085e1f3005515caf9807bc6c6c43ad29d32e8f69b8a516a2 | 475b210f1320cce02911abc7f52c945d3ecab930bad73c3600a811f8f2582bf3 | 475b210f1320cce02911abc7f52c945d3ecab930bad73c3600a811f8f2582bf3 | no |
+| public/nodec/NodeC.wasm | 03b206fe27944d8a2a5bacdea8d846ff65d1c718ee70678317a55c76c3a8ed3a | 03b206fe27944d8a2a5bacdea8d846ff65d1c718ee70678317a55c76c3a8ed3a | ad704945fb14fe7e5bedc13f7b4a3b04ead8bb3468e631161b571ea6893068db | ad704945fb14fe7e5bedc13f7b4a3b04ead8bb3468e631161b571ea6893068db | no |
+
+## 075252af0730290d8988491f1f2f65bba2fef46f0bfa4cdb610ffe711482e422
+
+Message: Prevent collapsed middle edges in closed PNurbs bridges
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | ad704945fb14fe7e5bedc13f7b4a3b04ead8bb3468e631161b571ea6893068db | ad704945fb14fe7e5bedc13f7b4a3b04ead8bb3468e631161b571ea6893068db | 8e5d057521edbf947ede461ed7de6cdb7eb2d27b8166840c340e1b1edbda609e | 8e5d057521edbf947ede461ed7de6cdb7eb2d27b8166840c340e1b1edbda609e | no |
+
+## a85302f6a34cbf822b64f78beaf6ff96c0e617f444bafe02864fb3d3ddec4a63
+
+Message: Add the PNurbs Bevel native solver and frontend graph node
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 475b210f1320cce02911abc7f52c945d3ecab930bad73c3600a811f8f2582bf3 | 475b210f1320cce02911abc7f52c945d3ecab930bad73c3600a811f8f2582bf3 | 747d51752bd96bf3ce1cd6414635ecae1002ef2cafa76b331b8e6a54ebb597d6 | 747d51752bd96bf3ce1cd6414635ecae1002ef2cafa76b331b8e6a54ebb597d6 | no |
+| public/nodec/NodeC.wasm | 8e5d057521edbf947ede461ed7de6cdb7eb2d27b8166840c340e1b1edbda609e | 8e5d057521edbf947ede461ed7de6cdb7eb2d27b8166840c340e1b1edbda609e | 504206f26f1203f0b2c0d9eff66bb979ae4362a599cb72430dce8f5f3eb48cfa | 504206f26f1203f0b2c0d9eff66bb979ae4362a599cb72430dce8f5f3eb48cfa | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 9b1d432562a1a1dcbba5fd3a18937c51554740d6caeb9db8c7dd6668c94fa016 | 9b1d432562a1a1dcbba5fd3a18937c51554740d6caeb9db8c7dd6668c94fa016 | 9c77fb5d1c21ea108f38aa447a1991bde955d6f10c9d1f7f1d6b898269d2b6c1 | 9c77fb5d1c21ea108f38aa447a1991bde955d6f10c9d1f7f1d6b898269d2b6c1 | no |
+| public/nodec/packages/nodexformc/manifest.json | 7a2b7873c5fe4209b09d4426ac412fed3de46831506aaa6503487536e7da2b0e | 7a2b7873c5fe4209b09d4426ac412fed3de46831506aaa6503487536e7da2b0e | 1d49524cf44f626746fcdc027f5e3cc3c4576a4cc43b187335899d186e29575b | 1d49524cf44f626746fcdc027f5e3cc3c4576a4cc43b187335899d186e29575b | no |
+
+## 52122150ece36ee8034c4e0685e8d007db8647c5798731f82de4993faba3912b
+
+Message: Add world-space PNurbs bevel to viewport edge editing
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 28a5758593dcb3619e2896fcd95dafe340b9fb9377b34b15efbd5c8795155da7 | 28a5758593dcb3619e2896fcd95dafe340b9fb9377b34b15efbd5c8795155da7 | d82b1773f01c4107f0fc094cf3d93623eed4fa3786446184df8aaeb11177db6f | d82b1773f01c4107f0fc094cf3d93623eed4fa3786446184df8aaeb11177db6f | no |
+| public/nodec/NodeC.js | 747d51752bd96bf3ce1cd6414635ecae1002ef2cafa76b331b8e6a54ebb597d6 | 747d51752bd96bf3ce1cd6414635ecae1002ef2cafa76b331b8e6a54ebb597d6 | aa7ea42bedfeac8a2ea5d2a3b386edc79fee39362cd2fbb8debb2f204144be98 | aa7ea42bedfeac8a2ea5d2a3b386edc79fee39362cd2fbb8debb2f204144be98 | no |
+| public/nodec/NodeC.wasm | 504206f26f1203f0b2c0d9eff66bb979ae4362a599cb72430dce8f5f3eb48cfa | 504206f26f1203f0b2c0d9eff66bb979ae4362a599cb72430dce8f5f3eb48cfa | 56db9d9c2cd1dee8afee875ebc88c9b63eb6a070472bd5811c7591d29c1b9db2 | 56db9d9c2cd1dee8afee875ebc88c9b63eb6a070472bd5811c7591d29c1b9db2 | no |
+| src/DisplayPipeline.js | deadbbde903bdf9931601c2ac4b76c8fe02018b5fadfe5df38dd61522a7768de | deadbbde903bdf9931601c2ac4b76c8fe02018b5fadfe5df38dd61522a7768de | b3d2fdc59828e58ae7a223b9f47d03b7a9276a1b4143923d034cda415833db94 | b3d2fdc59828e58ae7a223b9f47d03b7a9276a1b4143923d034cda415833db94 | no |
+| src/composables/useEditorBridge.js | 0ce242613af6c13ff5c15e71cbf3c1f762bb9d9c5e5ade84bdff8f1716907d0c | 0ce242613af6c13ff5c15e71cbf3c1f762bb9d9c5e5ade84bdff8f1716907d0c | c99cce8b4040ab64fec7d9c8698f82505ad381307ba3cfc3a02920c3516e51fb | c99cce8b4040ab64fec7d9c8698f82505ad381307ba3cfc3a02920c3516e51fb | no |
+| src/modeling/ControlPointController.js | 9a86da3b4d1f735e1ef0d7175f36c18868acd187b460eb530b44c276f3cfb405 | 9a86da3b4d1f735e1ef0d7175f36c18868acd187b460eb530b44c276f3cfb405 | db504fb61185299181c8314a2152df5a332c39d8df1bf55ffa3199f26e213c31 | db504fb61185299181c8314a2152df5a332c39d8df1bf55ffa3199f26e213c31 | no |
+| src/modeling/ControlPointSource.worker.js | 630deb4ae223834c208cf627c19f17e5beb129b69d3556c6e661666a8265266d | 630deb4ae223834c208cf627c19f17e5beb129b69d3556c6e661666a8265266d | 634006e273f6bf732a99216a2e0432af71386802c6e0ec273d8b3a02dbce3b96 | 634006e273f6bf732a99216a2e0432af71386802c6e0ec273d8b3a02dbce3b96 | no |
+
+## 567a3b03d1d76aa3bb6f47d26581aec53b1e0a130cfe5ac6c0634274a89aee3a
+
+Message: Support PNurbs bevel at control-edge turns and junctions
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | aa7ea42bedfeac8a2ea5d2a3b386edc79fee39362cd2fbb8debb2f204144be98 | aa7ea42bedfeac8a2ea5d2a3b386edc79fee39362cd2fbb8debb2f204144be98 | 5c21174bfc71f75f72bb5508754aa046d380f6077a952f650256ae386071fd87 | 5c21174bfc71f75f72bb5508754aa046d380f6077a952f650256ae386071fd87 | no |
+| public/nodec/NodeC.wasm | 56db9d9c2cd1dee8afee875ebc88c9b63eb6a070472bd5811c7591d29c1b9db2 | 56db9d9c2cd1dee8afee875ebc88c9b63eb6a070472bd5811c7591d29c1b9db2 | ec3a5fd55fdda67fc1c90d4448eedc047f84d0d564bb8da54c92138dc5338c2c | ec3a5fd55fdda67fc1c90d4448eedc047f84d0d564bb8da54c92138dc5338c2c | no |
+| src/modeling/ControlPointSource.worker.js | 634006e273f6bf732a99216a2e0432af71386802c6e0ec273d8b3a02dbce3b96 | 634006e273f6bf732a99216a2e0432af71386802c6e0ec273d8b3a02dbce3b96 | 3d5c68f8ce5fa50c58bd8d8cf10650c975ca094e10a60453f494a5746885bad7 | 3d5c68f8ce5fa50c58bd8d8cf10650c975ca094e10a60453f494a5746885bad7 | no |
+
+## 443403e8e11eab1aa524aa6630d2cd506a0c23567f014da8c37b837a53e8b699
+
+Message: Carry control-edge creases through PNurbs bevel
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | ec3a5fd55fdda67fc1c90d4448eedc047f84d0d564bb8da54c92138dc5338c2c | ec3a5fd55fdda67fc1c90d4448eedc047f84d0d564bb8da54c92138dc5338c2c | 3fcc55d25328af3d47102f0955985c28b332914d71b2d76dfbbdcdaaeee95dca | 3fcc55d25328af3d47102f0955985c28b332914d71b2d76dfbbdcdaaeee95dca | no |
+
+## faefddb977a14992a74f63fe8c39f5805b8100c9c83b8a7205db43c99214865c
+
+Message: Create editable PNurbs control nets from line networks
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 5c21174bfc71f75f72bb5508754aa046d380f6077a952f650256ae386071fd87 | 5c21174bfc71f75f72bb5508754aa046d380f6077a952f650256ae386071fd87 | be3c8d33d15b7c0250f808dc908369e1d96ced3b51d46f7e48d9e5ae4de38b17 | be3c8d33d15b7c0250f808dc908369e1d96ced3b51d46f7e48d9e5ae4de38b17 | no |
+| public/nodec/NodeC.wasm | 3fcc55d25328af3d47102f0955985c28b332914d71b2d76dfbbdcdaaeee95dca | 3fcc55d25328af3d47102f0955985c28b332914d71b2d76dfbbdcdaaeee95dca | 20848fb8d468412d1a2ab0a6dd2c43f3fda6a8c5e122b9240609093ff6170ab6 | 20848fb8d468412d1a2ab0a6dd2c43f3fda6a8c5e122b9240609093ff6170ab6 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 9c77fb5d1c21ea108f38aa447a1991bde955d6f10c9d1f7f1d6b898269d2b6c1 | 9c77fb5d1c21ea108f38aa447a1991bde955d6f10c9d1f7f1d6b898269d2b6c1 | 57f594930cf5101db4f27c317b96aa024f587e71c65dcb6f84af151403116c95 | 57f594930cf5101db4f27c317b96aa024f587e71c65dcb6f84af151403116c95 | no |
+| public/nodec/packages/nodexformc/manifest.json | 1d49524cf44f626746fcdc027f5e3cc3c4576a4cc43b187335899d186e29575b | 1d49524cf44f626746fcdc027f5e3cc3c4576a4cc43b187335899d186e29575b | 8b9210d9cac8aa258c8ce2db1d0a24facff246cba6c92749d7b1c6b3eb054d23 | 8b9210d9cac8aa258c8ce2db1d0a24facff246cba6c92749d7b1c6b3eb054d23 | no |
+
+## e9f18434561fc00b6bd28ffa1fd78a09b655c1d5226407a8b8670b9151967ad0
+
+Message: Expose canonical PNurbs WASM types and build editable scene surfaces from selected line networks
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | d82b1773f01c4107f0fc094cf3d93623eed4fa3786446184df8aaeb11177db6f | d82b1773f01c4107f0fc094cf3d93623eed4fa3786446184df8aaeb11177db6f | 1bf42abf27a6ccf9bb600fbf8578e72d262c8dda9777f21165e29b84d7dab6d5 | 1bf42abf27a6ccf9bb600fbf8578e72d262c8dda9777f21165e29b84d7dab6d5 | no |
+| public/nodec/NodeC.js | be3c8d33d15b7c0250f808dc908369e1d96ced3b51d46f7e48d9e5ae4de38b17 | be3c8d33d15b7c0250f808dc908369e1d96ced3b51d46f7e48d9e5ae4de38b17 | 78d7c3cb836996501e5723a33e28581301c60470c94aa0c1852c1205cb6a83c2 | 78d7c3cb836996501e5723a33e28581301c60470c94aa0c1852c1205cb6a83c2 | no |
+| public/nodec/NodeC.wasm | 20848fb8d468412d1a2ab0a6dd2c43f3fda6a8c5e122b9240609093ff6170ab6 | 20848fb8d468412d1a2ab0a6dd2c43f3fda6a8c5e122b9240609093ff6170ab6 | ac17e1389ab3b7fb099eab56e89dfd02a0d0dc761e45de01ee1a5c0b79cf4c0c | ac17e1389ab3b7fb099eab56e89dfd02a0d0dc761e45de01ee1a5c0b79cf4c0c | no |
+| src/DisplayPipeline.js | b3d2fdc59828e58ae7a223b9f47d03b7a9276a1b4143923d034cda415833db94 | b3d2fdc59828e58ae7a223b9f47d03b7a9276a1b4143923d034cda415833db94 | 802f8485afcc9a2d5dd6448d1207b0fa36c1935906c33b6d61985d510202bb89 | 802f8485afcc9a2d5dd6448d1207b0fa36c1935906c33b6d61985d510202bb89 | no |
+| src/composables/useEditorBridge.js | c99cce8b4040ab64fec7d9c8698f82505ad381307ba3cfc3a02920c3516e51fb | c99cce8b4040ab64fec7d9c8698f82505ad381307ba3cfc3a02920c3516e51fb | 1467758702b4e3f03633d63aa35b3fdd71fed2c00da2e58f885bcf12db51d0e8 | 1467758702b4e3f03633d63aa35b3fdd71fed2c00da2e58f885bcf12db51d0e8 | no |
+| src/modeling/ControlPointController.js | db504fb61185299181c8314a2152df5a332c39d8df1bf55ffa3199f26e213c31 | db504fb61185299181c8314a2152df5a332c39d8df1bf55ffa3199f26e213c31 | 04ceeeb374b71911f248a1e4b1b52f2c8735cf78e92e1cb40fd64141b8578857 | 04ceeeb374b71911f248a1e4b1b52f2c8735cf78e92e1cb40fd64141b8578857 | no |
+| src/modeling/ControlPointGeometrySource.js | 83aa53434ee45c7f6bb76de69d04f2bed49872ad337b4e952367d589e8440f51 | 83aa53434ee45c7f6bb76de69d04f2bed49872ad337b4e952367d589e8440f51 | cc39b92794ba1173b730ca555c9d7bf4d7869b287923ebf287a869fbf9848a22 | cc39b92794ba1173b730ca555c9d7bf4d7869b287923ebf287a869fbf9848a22 | no |
+| src/modeling/ControlPointSource.worker.js | 3d5c68f8ce5fa50c58bd8d8cf10650c975ca094e10a60453f494a5746885bad7 | 3d5c68f8ce5fa50c58bd8d8cf10650c975ca094e10a60453f494a5746885bad7 | d6f9ea7853039bb7be3f273e9b7a8783c71121b7257d4f3237c9c84fea89e424 | d6f9ea7853039bb7be3f273e9b7a8783c71121b7257d4f3237c9c84fea89e424 | no |
+
+## d689a2a707a8e42a146b703cbbfa3e8dbe4f5e1727ee9c86ae65c801959ec3c1
+
+Message: Publish PNurbs mesh and grip APIs with SubD compatibility
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 78d7c3cb836996501e5723a33e28581301c60470c94aa0c1852c1205cb6a83c2 | 78d7c3cb836996501e5723a33e28581301c60470c94aa0c1852c1205cb6a83c2 | c8cb941f58773ac84c47f577c7aab3ba058c79c1276aac9c8648638ec5cf935c | c8cb941f58773ac84c47f577c7aab3ba058c79c1276aac9c8648638ec5cf935c | no |
+| public/nodec/NodeC.wasm | ac17e1389ab3b7fb099eab56e89dfd02a0d0dc761e45de01ee1a5c0b79cf4c0c | ac17e1389ab3b7fb099eab56e89dfd02a0d0dc761e45de01ee1a5c0b79cf4c0c | 650589648faa5a6a460f38357c1bd105ed168849017c71be3a9aefa3a8da76e9 | 650589648faa5a6a460f38357c1bd105ed168849017c71be3a9aefa3a8da76e9 | no |
+
+## 8ea5d8f57846750180e2dda7b0f311e430da33b6b5618ac3683cc99998702a7b
+
+Message: Add PNurbs Skin solver and editable viewport curve network skinning
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 1bf42abf27a6ccf9bb600fbf8578e72d262c8dda9777f21165e29b84d7dab6d5 | 1bf42abf27a6ccf9bb600fbf8578e72d262c8dda9777f21165e29b84d7dab6d5 | 62c937f7b86a77e7e0290ccd5e607a46757f1119f07e69ea3814b5676c4ca686 | 62c937f7b86a77e7e0290ccd5e607a46757f1119f07e69ea3814b5676c4ca686 | no |
+| public/nodec/NodeC.js | c8cb941f58773ac84c47f577c7aab3ba058c79c1276aac9c8648638ec5cf935c | c8cb941f58773ac84c47f577c7aab3ba058c79c1276aac9c8648638ec5cf935c | 1977012379710a3cb14826ab2da3de9522a65ee87560b7db8d6f9281c912e9a2 | 1977012379710a3cb14826ab2da3de9522a65ee87560b7db8d6f9281c912e9a2 | no |
+| public/nodec/NodeC.wasm | 650589648faa5a6a460f38357c1bd105ed168849017c71be3a9aefa3a8da76e9 | 650589648faa5a6a460f38357c1bd105ed168849017c71be3a9aefa3a8da76e9 | a3db6d32102cc8169c0ca58fec0131920a428868a76dc48e6cfb67c162a0229d | a3db6d32102cc8169c0ca58fec0131920a428868a76dc48e6cfb67c162a0229d | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 57f594930cf5101db4f27c317b96aa024f587e71c65dcb6f84af151403116c95 | 57f594930cf5101db4f27c317b96aa024f587e71c65dcb6f84af151403116c95 | 06c723eb41619553d21ab0cbabe4272000d9615a4f28a6563d290fa2bf58c60d | 06c723eb41619553d21ab0cbabe4272000d9615a4f28a6563d290fa2bf58c60d | no |
+| public/nodec/packages/nodexformc/manifest.json | 8b9210d9cac8aa258c8ce2db1d0a24facff246cba6c92749d7b1c6b3eb054d23 | 8b9210d9cac8aa258c8ce2db1d0a24facff246cba6c92749d7b1c6b3eb054d23 | bb6e85db269746abe8d981a7f4b895b6a353cd94b97d6923514b58dd28d9e200 | bb6e85db269746abe8d981a7f4b895b6a353cd94b97d6923514b58dd28d9e200 | no |
+| src/DisplayPipeline.js | 802f8485afcc9a2d5dd6448d1207b0fa36c1935906c33b6d61985d510202bb89 | 802f8485afcc9a2d5dd6448d1207b0fa36c1935906c33b6d61985d510202bb89 | 708be75e8e529fe20abf081696d88a02df31b69c05f64fe9174658f2249f0994 | 708be75e8e529fe20abf081696d88a02df31b69c05f64fe9174658f2249f0994 | no |
+| src/composables/useEditorBridge.js | 1467758702b4e3f03633d63aa35b3fdd71fed2c00da2e58f885bcf12db51d0e8 | 1467758702b4e3f03633d63aa35b3fdd71fed2c00da2e58f885bcf12db51d0e8 | 9cc8c13749d2a383f3b5e1793454ccb5288fcc7a0716de483250e742e9334827 | 9cc8c13749d2a383f3b5e1793454ccb5288fcc7a0716de483250e742e9334827 | no |
+| src/modeling/ControlPointController.js | 04ceeeb374b71911f248a1e4b1b52f2c8735cf78e92e1cb40fd64141b8578857 | 04ceeeb374b71911f248a1e4b1b52f2c8735cf78e92e1cb40fd64141b8578857 | f4db97b76a34bd303189d5abb410e2319e216a94fa09554a16276cb71aba49e5 | f4db97b76a34bd303189d5abb410e2319e216a94fa09554a16276cb71aba49e5 | no |
+| src/modeling/ControlPointSource.worker.js | d6f9ea7853039bb7be3f273e9b7a8783c71121b7257d4f3237c9c84fea89e424 | d6f9ea7853039bb7be3f273e9b7a8783c71121b7257d4f3237c9c84fea89e424 | afbb5f85e92981790cf587fd43cfa62e28527dd30b799e0e7173aa56c91f647b | afbb5f85e92981790cf587fd43cfa62e28527dd30b799e0e7173aa56c91f647b | no |
+
+## 6790ba4b877f00540aa4e4769452e3fc121e9317231d3954c7e769d79daac26c
+
+Message: Fit PNurbs skin boundaries using arc-length displacements and shared junction constraints
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 1977012379710a3cb14826ab2da3de9522a65ee87560b7db8d6f9281c912e9a2 | 1977012379710a3cb14826ab2da3de9522a65ee87560b7db8d6f9281c912e9a2 | 6756a62028ee94645ecd2aa1e8dbef627a840c2284219db2a4505403f64db060 | 6756a62028ee94645ecd2aa1e8dbef627a840c2284219db2a4505403f64db060 | no |
+| public/nodec/NodeC.wasm | a3db6d32102cc8169c0ca58fec0131920a428868a76dc48e6cfb67c162a0229d | a3db6d32102cc8169c0ca58fec0131920a428868a76dc48e6cfb67c162a0229d | a70c3454c25615b81497a910e16dcb3febae0ff8685beafe780ae2725a402bd9 | a70c3454c25615b81497a910e16dcb3febae0ff8685beafe780ae2725a402bd9 | no |
+
+## 0909dd188ec1658e171bd6f67f1873a938d1f1c8fb96414740a654e6083195dc
+
+Message: Convert regular open PNurbs skin nets to bicubic NURBS surfaces
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | a70c3454c25615b81497a910e16dcb3febae0ff8685beafe780ae2725a402bd9 | a70c3454c25615b81497a910e16dcb3febae0ff8685beafe780ae2725a402bd9 | 4d99514e7bf902b80b24274635876d595c1c3403356a74c819b7696dc0bba192 | 4d99514e7bf902b80b24274635876d595c1c3403356a74c819b7696dc0bba192 | no |
+
+## b279d6613d78e646ac0828ec1c01b8130e02675d1d54fcdd95726ce91f0641a7
+
+Message: Fit and persist chord-length PNurbs Skin surfaces and share their smooth evaluator
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 6756a62028ee94645ecd2aa1e8dbef627a840c2284219db2a4505403f64db060 | 6756a62028ee94645ecd2aa1e8dbef627a840c2284219db2a4505403f64db060 | 5ded468579b61d778ebcc5475e868450d8bb430478625def219676a23f200d85 | 5ded468579b61d778ebcc5475e868450d8bb430478625def219676a23f200d85 | no |
+| public/nodec/NodeC.wasm | 4d99514e7bf902b80b24274635876d595c1c3403356a74c819b7696dc0bba192 | 4d99514e7bf902b80b24274635876d595c1c3403356a74c819b7696dc0bba192 | bfbbd8f35cb1eb1bb5059a3cedf7a626b7e79689890ec91a5e5ed96bb178b57e | bfbbd8f35cb1eb1bb5059a3cedf7a626b7e79689890ec91a5e5ed96bb178b57e | no |
+
+## e928537443102df5b16e6e16208fb05ebbdc1f5f693a02f8083044e1bc15f078
+
+Message: Evaluate PNurbs Skin edges and limit vertices on the fitted nonuniform surface
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 5ded468579b61d778ebcc5475e868450d8bb430478625def219676a23f200d85 | 5ded468579b61d778ebcc5475e868450d8bb430478625def219676a23f200d85 | 71eca0a101a77f917332fc79690962f5720bacfd2fdab7d066c296495fc928e7 | 71eca0a101a77f917332fc79690962f5720bacfd2fdab7d066c296495fc928e7 | no |
+| public/nodec/NodeC.wasm | bfbbd8f35cb1eb1bb5059a3cedf7a626b7e79689890ec91a5e5ed96bb178b57e | bfbbd8f35cb1eb1bb5059a3cedf7a626b7e79689890ec91a5e5ed96bb178b57e | 606a44ea189f2338987fd611f1c53d5c2b77c9996f597c0f7590c0922dd3b5a6 | 606a44ea189f2338987fd611f1c53d5c2b77c9996f597c0f7590c0922dd3b5a6 | no |
+
+## 5545349bafdae3cfd0b68355912b71c9552de43390a8ad46af7a4ebe95983ba9
+
+Message: Refine a complete rectangular PNurbs Skin through the graph and viewport
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 71eca0a101a77f917332fc79690962f5720bacfd2fdab7d066c296495fc928e7 | 71eca0a101a77f917332fc79690962f5720bacfd2fdab7d066c296495fc928e7 | b6b7d3d2f49bab4f2cbd35f2fbbb37fb8651d34fb9893b9cbe7bceb2e6001b94 | b6b7d3d2f49bab4f2cbd35f2fbbb37fb8651d34fb9893b9cbe7bceb2e6001b94 | no |
+| public/nodec/NodeC.wasm | 606a44ea189f2338987fd611f1c53d5c2b77c9996f597c0f7590c0922dd3b5a6 | 606a44ea189f2338987fd611f1c53d5c2b77c9996f597c0f7590c0922dd3b5a6 | 2762568f046e935bf2790b83774ea7a5cdf03a8e5ff899dbbc97e88b5aab9434 | 2762568f046e935bf2790b83774ea7a5cdf03a8e5ff899dbbc97e88b5aab9434 | no |
+| src/modeling/ControlPointController.js | f4db97b76a34bd303189d5abb410e2319e216a94fa09554a16276cb71aba49e5 | f4db97b76a34bd303189d5abb410e2319e216a94fa09554a16276cb71aba49e5 | 3a5cca8ba289d4f8b845d1c73aeebcfa39de53af18d4ef38addf4cf3efb64a09 | 3a5cca8ba289d4f8b845d1c73aeebcfa39de53af18d4ef38addf4cf3efb64a09 | no |
+| src/modeling/ControlPointSource.worker.js | afbb5f85e92981790cf587fd43cfa62e28527dd30b799e0e7173aa56c91f647b | afbb5f85e92981790cf587fd43cfa62e28527dd30b799e0e7173aa56c91f647b | 59256b9e5b2fb013fa4b1e4e8986be24e54859fc523aff7269b5e15556ede0af | 59256b9e5b2fb013fa4b1e4e8986be24e54859fc523aff7269b5e15556ede0af | no |
+
+## 11e54405ea003246097694cff9603fdb0f6e60488fae5446c14333f3748f943c
+
+Message: Support editable local refinement of nonuniform PNurbs skins
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | b6b7d3d2f49bab4f2cbd35f2fbbb37fb8651d34fb9893b9cbe7bceb2e6001b94 | b6b7d3d2f49bab4f2cbd35f2fbbb37fb8651d34fb9893b9cbe7bceb2e6001b94 | 74acaae38d87e6c2a8a44c444ad6b8301cb7f7251630c36d8a750b549be3a1fb | 74acaae38d87e6c2a8a44c444ad6b8301cb7f7251630c36d8a750b549be3a1fb | no |
+| public/nodec/NodeC.wasm | 2762568f046e935bf2790b83774ea7a5cdf03a8e5ff899dbbc97e88b5aab9434 | 2762568f046e935bf2790b83774ea7a5cdf03a8e5ff899dbbc97e88b5aab9434 | ae526a9bd1986ac262a250cd29ab533113abb5108c5643031957133e9a382b56 | ae526a9bd1986ac262a250cd29ab533113abb5108c5643031957133e9a382b56 | no |
+| src/modeling/ControlPointSource.worker.js | 59256b9e5b2fb013fa4b1e4e8986be24e54859fc523aff7269b5e15556ede0af | 59256b9e5b2fb013fa4b1e4e8986be24e54859fc523aff7269b5e15556ede0af | 9d071889795c766fa6ff8110b6dd003a9d0fd99276b387d4327a0573b55e2967 | 9d071889795c766fa6ff8110b6dd003a9d0fd99276b387d4327a0573b55e2967 | no |
+
+## 658fb68ba3b53c3d3a4fee7516f122443471dbf2561097b704accf181ea5ba7e
+
+Message: Preserve PNurbs face refinement order and local edge knot intervals
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 74acaae38d87e6c2a8a44c444ad6b8301cb7f7251630c36d8a750b549be3a1fb | 74acaae38d87e6c2a8a44c444ad6b8301cb7f7251630c36d8a750b549be3a1fb | a8407a2f6b95dacb1825fc7587fc9f0c8ddb3e49ceb303ef0596ca7b642ceea4 | a8407a2f6b95dacb1825fc7587fc9f0c8ddb3e49ceb303ef0596ca7b642ceea4 | no |
+| public/nodec/NodeC.wasm | ae526a9bd1986ac262a250cd29ab533113abb5108c5643031957133e9a382b56 | ae526a9bd1986ac262a250cd29ab533113abb5108c5643031957133e9a382b56 | 8231bb138980bcd593079cb33316596159425c2558f26b9bc719ea22bac9d6a6 | 8231bb138980bcd593079cb33316596159425c2558f26b9bc719ea22bac9d6a6 | no |
+
+## 4f118cb98f437e3eef3eba43fbc9f36e5f14ec8932c3b7fd5a5e5e027032f19d
+
+Message: Add editable PNurbs loft from ordered curves in the graph and viewport
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 62c937f7b86a77e7e0290ccd5e607a46757f1119f07e69ea3814b5676c4ca686 | 62c937f7b86a77e7e0290ccd5e607a46757f1119f07e69ea3814b5676c4ca686 | 957e5602d8dc50af5a4bdf3543ff41f4b40b50b813e667e6986b24a90bb6f198 | 957e5602d8dc50af5a4bdf3543ff41f4b40b50b813e667e6986b24a90bb6f198 | no |
+| public/nodec/NodeC.js | a8407a2f6b95dacb1825fc7587fc9f0c8ddb3e49ceb303ef0596ca7b642ceea4 | a8407a2f6b95dacb1825fc7587fc9f0c8ddb3e49ceb303ef0596ca7b642ceea4 | 931e5a3bda24d09ceef8f4b5dea4bba6a535c5fbb06123474100beac001e9de5 | 931e5a3bda24d09ceef8f4b5dea4bba6a535c5fbb06123474100beac001e9de5 | no |
+| public/nodec/NodeC.wasm | 8231bb138980bcd593079cb33316596159425c2558f26b9bc719ea22bac9d6a6 | 8231bb138980bcd593079cb33316596159425c2558f26b9bc719ea22bac9d6a6 | 33d33e98bb3fd8bf9cf5c8f56bf55018ca64d75488281599622bdbff42d76eb0 | 33d33e98bb3fd8bf9cf5c8f56bf55018ca64d75488281599622bdbff42d76eb0 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 06c723eb41619553d21ab0cbabe4272000d9615a4f28a6563d290fa2bf58c60d | 06c723eb41619553d21ab0cbabe4272000d9615a4f28a6563d290fa2bf58c60d | 4e7a1f2ee1d1a09e65cfb9dc9ab81bc55264916ccd11775a14cd0460b44611fa | 4e7a1f2ee1d1a09e65cfb9dc9ab81bc55264916ccd11775a14cd0460b44611fa | no |
+| public/nodec/packages/nodexformc/manifest.json | bb6e85db269746abe8d981a7f4b895b6a353cd94b97d6923514b58dd28d9e200 | bb6e85db269746abe8d981a7f4b895b6a353cd94b97d6923514b58dd28d9e200 | 76ad75adb552f744bb83409915086329596ee4b395862bc0ccff801800f4b8b2 | 76ad75adb552f744bb83409915086329596ee4b395862bc0ccff801800f4b8b2 | no |
+| src/DisplayPipeline.js | 708be75e8e529fe20abf081696d88a02df31b69c05f64fe9174658f2249f0994 | 708be75e8e529fe20abf081696d88a02df31b69c05f64fe9174658f2249f0994 | 9f6c4be778d3405435608f6bb92541e600a1e79c86b3a57269372717812de9b9 | 9f6c4be778d3405435608f6bb92541e600a1e79c86b3a57269372717812de9b9 | no |
+| src/composables/useEditorBridge.js | 9cc8c13749d2a383f3b5e1793454ccb5288fcc7a0716de483250e742e9334827 | 9cc8c13749d2a383f3b5e1793454ccb5288fcc7a0716de483250e742e9334827 | ce6197119e4f471729292b8e0108a4cd67cbafbca8f7681c5159f4d0ca2a6797 | ce6197119e4f471729292b8e0108a4cd67cbafbca8f7681c5159f4d0ca2a6797 | no |
+| src/modeling/ControlPointController.js | 3a5cca8ba289d4f8b845d1c73aeebcfa39de53af18d4ef38addf4cf3efb64a09 | 3a5cca8ba289d4f8b845d1c73aeebcfa39de53af18d4ef38addf4cf3efb64a09 | 469b757f1c64bd4a5b902d58e1d86b0cc29242036d0cf983d38fa33b3ab07cbe | 469b757f1c64bd4a5b902d58e1d86b0cc29242036d0cf983d38fa33b3ab07cbe | no |
+| src/modeling/ControlPointSource.worker.js | 9d071889795c766fa6ff8110b6dd003a9d0fd99276b387d4327a0573b55e2967 | 9d071889795c766fa6ff8110b6dd003a9d0fd99276b387d4327a0573b55e2967 | 703e1ec56f5331b6750b04452882dabcfdeaa2faa8fd7a5f8dda0f98300d5b73 | 703e1ec56f5331b6750b04452882dabcfdeaa2faa8fd7a5f8dda0f98300d5b73 | no |
+
+## d40b6f71cb99bc6039fa65e0b8a32fbd6a0da7a9eaeadb3c85851363239172ba
+
+Message: Preserve periodic PNurbs loft seams during control point edits
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/GeometryControlPoints.js | 807d494eae5c53c2538bc6adb1720704f7094aad7da0e29c46d3d74f27e51f67 | 807d494eae5c53c2538bc6adb1720704f7094aad7da0e29c46d3d74f27e51f67 | 4a3c60c7eba3d00cbbf700fb5544134c79f6fac7e81c66253a18685cb8f47109 | 4a3c60c7eba3d00cbbf700fb5544134c79f6fac7e81c66253a18685cb8f47109 | no |
+| public/nodec/NodeC.js | 931e5a3bda24d09ceef8f4b5dea4bba6a535c5fbb06123474100beac001e9de5 | 931e5a3bda24d09ceef8f4b5dea4bba6a535c5fbb06123474100beac001e9de5 | d73f094c1790bffbccca95975474d597ae74ba3c9ab658b9c01059425b8145c3 | d73f094c1790bffbccca95975474d597ae74ba3c9ab658b9c01059425b8145c3 | no |
+| public/nodec/NodeC.wasm | 33d33e98bb3fd8bf9cf5c8f56bf55018ca64d75488281599622bdbff42d76eb0 | 33d33e98bb3fd8bf9cf5c8f56bf55018ca64d75488281599622bdbff42d76eb0 | b9081f8461c14f2007f8f729454e6147285609680d40bf0a64b67d53feb62f71 | b9081f8461c14f2007f8f729454e6147285609680d40bf0a64b67d53feb62f71 | no |
+| src/modeling/ControlPointController.js | 469b757f1c64bd4a5b902d58e1d86b0cc29242036d0cf983d38fa33b3ab07cbe | 469b757f1c64bd4a5b902d58e1d86b0cc29242036d0cf983d38fa33b3ab07cbe | 6126ddb8499e9e9d843525ff1858f8632d0affe1e8f0b54dc5d924189993b259 | 6126ddb8499e9e9d843525ff1858f8632d0affe1e8f0b54dc5d924189993b259 | no |
+| src/modeling/ControlPointSource.worker.js | 703e1ec56f5331b6750b04452882dabcfdeaa2faa8fd7a5f8dda0f98300d5b73 | 703e1ec56f5331b6750b04452882dabcfdeaa2faa8fd7a5f8dda0f98300d5b73 | 64b6d4acc5ed264d80edbc02acac8475e14d5da4d1900f0dd74cbc516bc6708a | 64b6d4acc5ed264d80edbc02acac8475e14d5da4d1900f0dd74cbc516bc6708a | no |
+
+## 6403e32c50e41193337d657fc6c7aded863a08aa69a2b4d4458a06fc315f028b
+
+Message: Join refined PNurbs face rings at periodic seams
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | b9081f8461c14f2007f8f729454e6147285609680d40bf0a64b67d53feb62f71 | b9081f8461c14f2007f8f729454e6147285609680d40bf0a64b67d53feb62f71 | b5dad0a3792fe67d08e066cf1e7e6a600f4f352c7a1723e697c412fd0b4eb9f3 | b5dad0a3792fe67d08e066cf1e7e6a600f4f352c7a1723e697c412fd0b4eb9f3 | no |
+
+## 425cc2dc6f5e5b3a1118122b3d51395afa2c52a6ade05886da6d393f1a38b919
+
+Message: Edit independent PNurbs grips across locally refined periodic seams
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | d73f094c1790bffbccca95975474d597ae74ba3c9ab658b9c01059425b8145c3 | d73f094c1790bffbccca95975474d597ae74ba3c9ab658b9c01059425b8145c3 | 140c5307ebfc5e880b011c0aaecc042b616b8a9aced9b4af32f1979561753c4d | 140c5307ebfc5e880b011c0aaecc042b616b8a9aced9b4af32f1979561753c4d | no |
+| public/nodec/NodeC.wasm | b5dad0a3792fe67d08e066cf1e7e6a600f4f352c7a1723e697c412fd0b4eb9f3 | b5dad0a3792fe67d08e066cf1e7e6a600f4f352c7a1723e697c412fd0b4eb9f3 | dc4f97b6fd575f2e30453c2c426ed1a88f4f8491ed0ba5de2a4b938c67c22248 | dc4f97b6fd575f2e30453c2c426ed1a88f4f8491ed0ba5de2a4b938c67c22248 | no |
+
+## e5a4ed53721c79a80eb7acaf3c936a3c813b60834fb09a647c4fd71bc089a193
+
+Message: Preserve reference face IDs across repeated periodic refinement
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | dc4f97b6fd575f2e30453c2c426ed1a88f4f8491ed0ba5de2a4b938c67c22248 | dc4f97b6fd575f2e30453c2c426ed1a88f4f8491ed0ba5de2a4b938c67c22248 | 12b56545b362f4ec781afbc9b0e94ae98fa78deb0cc3045d9282f63694f402e3 | 12b56545b362f4ec781afbc9b0e94ae98fa78deb0cc3045d9282f63694f402e3 | no |
+
+## 8b7a243cd9d8301ba380dce147949375efe8313a287092497f1f3bfc2b1c0021
+
+Message: Persist joined T-junctions in periodic PNurbs face refinement
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 140c5307ebfc5e880b011c0aaecc042b616b8a9aced9b4af32f1979561753c4d | 140c5307ebfc5e880b011c0aaecc042b616b8a9aced9b4af32f1979561753c4d | f14da32d1d01e97bf227df3d0fced7ed214e39a6729701817f0d4a9f2814fee0 | f14da32d1d01e97bf227df3d0fced7ed214e39a6729701817f0d4a9f2814fee0 | no |
+| public/nodec/NodeC.wasm | 12b56545b362f4ec781afbc9b0e94ae98fa78deb0cc3045d9282f63694f402e3 | 12b56545b362f4ec781afbc9b0e94ae98fa78deb0cc3045d9282f63694f402e3 | e22b6472487a1f125618f779264735b9000c42f7049b40aadd548be06a4d75fd | e22b6472487a1f125618f779264735b9000c42f7049b40aadd548be06a4d75fd | no |
+
+## e72b494ccffb84a4b6bd4afb1d82025329efd568565a4991f5c8be1d7793ed94
+
+Message: Enable PNurbs Weight on open tensor surfaces and verify grip numbering
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | f14da32d1d01e97bf227df3d0fced7ed214e39a6729701817f0d4a9f2814fee0 | f14da32d1d01e97bf227df3d0fced7ed214e39a6729701817f0d4a9f2814fee0 | e95c71b50c14f256465e2279c341157a9271ec0671cd64fe83a26239feba5b88 | e95c71b50c14f256465e2279c341157a9271ec0671cd64fe83a26239feba5b88 | no |
+| public/nodec/NodeC.wasm | e22b6472487a1f125618f779264735b9000c42f7049b40aadd548be06a4d75fd | e22b6472487a1f125618f779264735b9000c42f7049b40aadd548be06a4d75fd | a92f9272fff449213dd438aa150737f429de8cc945ea36295617ede75408fa00 | a92f9272fff449213dd438aa150737f429de8cc945ea36295617ede75408fa00 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 4e7a1f2ee1d1a09e65cfb9dc9ab81bc55264916ccd11775a14cd0460b44611fa | 4e7a1f2ee1d1a09e65cfb9dc9ab81bc55264916ccd11775a14cd0460b44611fa | 19ce558048eb55ff00abf014c5ad0da8c992071db924a4489a82e84b7e03c307 | 19ce558048eb55ff00abf014c5ad0da8c992071db924a4489a82e84b7e03c307 | no |
+| public/nodec/packages/nodexformc/manifest.json | 76ad75adb552f744bb83409915086329596ee4b395862bc0ccff801800f4b8b2 | 76ad75adb552f744bb83409915086329596ee4b395862bc0ccff801800f4b8b2 | 5ca1af5e7b91209b2c62dfcfdb255f5c892b9d335bdfb04fe67604de0e45ecfd | 5ca1af5e7b91209b2c62dfcfdb255f5c892b9d335bdfb04fe67604de0e45ecfd | no |
+| scripts/test-native-node-solvers.cjs | 20ba88eacbb82cb78a510fa8923c75275291512e9b525e1b8cdb8226de936ab2 | 20ba88eacbb82cb78a510fa8923c75275291512e9b525e1b8cdb8226de936ab2 | bad056d974b53331c3c7a70d2818f0be38cc8703c4fd5db95e266b25109a3b3a | bad056d974b53331c3c7a70d2818f0be38cc8703c4fd5db95e266b25109a3b3a | no |
+
+## dc7dc1e25bf5fd4b0b0db51d5b189e169679c11015c0a46c84777736130ccb1a
+
+Message: Refine open PNurbs Skin cells using their persisted parameter coordinates
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | a92f9272fff449213dd438aa150737f429de8cc945ea36295617ede75408fa00 | a92f9272fff449213dd438aa150737f429de8cc945ea36295617ede75408fa00 | 3bbbdb21daf07b6f709525b00fb385446ac512a8c21bc41f00d8197690de09cc | 3bbbdb21daf07b6f709525b00fb385446ac512a8c21bc41f00d8197690de09cc | no |
+| scripts/test-native-node-solvers.cjs | bad056d974b53331c3c7a70d2818f0be38cc8703c4fd5db95e266b25109a3b3a | bad056d974b53331c3c7a70d2818f0be38cc8703c4fd5db95e266b25109a3b3a | 20849311174c6af4dccd2569e09f2df522b3cfbcfb480a49a5e03fc3e5e2da72 | 20849311174c6af4dccd2569e09f2df522b3cfbcfb480a49a5e03fc3e5e2da72 | no |
+
+## 11a014b86469fc4538dae9cd7c007a1a8379a4f09d8a276486b9016e93b2e464
+
+Message: Repair cubic T-junction edge extensions during repeated exact Skin subdivision
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 3bbbdb21daf07b6f709525b00fb385446ac512a8c21bc41f00d8197690de09cc | 3bbbdb21daf07b6f709525b00fb385446ac512a8c21bc41f00d8197690de09cc | c723b7eb75c13a1c64e691705f116d597419b546b3c45303229d45671cdb4725 | c723b7eb75c13a1c64e691705f116d597419b546b3c45303229d45671cdb4725 | no |
+| scripts/test-native-node-solvers.cjs | 20849311174c6af4dccd2569e09f2df522b3cfbcfb480a49a5e03fc3e5e2da72 | 20849311174c6af4dccd2569e09f2df522b3cfbcfb480a49a5e03fc3e5e2da72 | 64fb08608a7a57f0bcb6dde3cc46f299b98d5cd36dba0a9c2286ddb6518f5e3b | 64fb08608a7a57f0bcb6dde3cc46f299b98d5cd36dba0a9c2286ddb6518f5e3b | no |
+
+## 760dfb1982aa2f88dc27eb12bf749791d7c35b24afab6bf150e13ea266b0f44e
+
+Message: Add the PNurbs Unweld node for editable polygonal control nets
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | e95c71b50c14f256465e2279c341157a9271ec0671cd64fe83a26239feba5b88 | e95c71b50c14f256465e2279c341157a9271ec0671cd64fe83a26239feba5b88 | dca1960c7eb497ab84639ded51211bffe3c14c49697add9a01afe38a0d4febc2 | dca1960c7eb497ab84639ded51211bffe3c14c49697add9a01afe38a0d4febc2 | no |
+| public/nodec/NodeC.wasm | c723b7eb75c13a1c64e691705f116d597419b546b3c45303229d45671cdb4725 | c723b7eb75c13a1c64e691705f116d597419b546b3c45303229d45671cdb4725 | 364a08856e7873fe97beb3ac1153a89ca6c87b9fce2b43cbad0502ad74690500 | 364a08856e7873fe97beb3ac1153a89ca6c87b9fce2b43cbad0502ad74690500 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 19ce558048eb55ff00abf014c5ad0da8c992071db924a4489a82e84b7e03c307 | 19ce558048eb55ff00abf014c5ad0da8c992071db924a4489a82e84b7e03c307 | 2d80b5418f6b30b49c10860c48bf9a1da897ca02c976be9ee22e7e1e6909de49 | 2d80b5418f6b30b49c10860c48bf9a1da897ca02c976be9ee22e7e1e6909de49 | no |
+| public/nodec/packages/nodexformc/manifest.json | 5ca1af5e7b91209b2c62dfcfdb255f5c892b9d335bdfb04fe67604de0e45ecfd | 5ca1af5e7b91209b2c62dfcfdb255f5c892b9d335bdfb04fe67604de0e45ecfd | e8fff532c28249644f5ec0bff94a47454d0ba4407b272e762c24aa893a7794e9 | e8fff532c28249644f5ec0bff94a47454d0ba4407b272e762c24aa893a7794e9 | no |
+| scripts/test-native-node-solvers.cjs | 64fb08608a7a57f0bcb6dde3cc46f299b98d5cd36dba0a9c2286ddb6518f5e3b | 64fb08608a7a57f0bcb6dde3cc46f299b98d5cd36dba0a9c2286ddb6518f5e3b | dd079c0cead95fb09754713096092c12a84c3b909cb005b921d7b94ef6dc3f5b | dd079c0cead95fb09754713096092c12a84c3b909cb005b921d7b94ef6dc3f5b | no |
+
+## abea1456d6edb2bb0704831032fdeecd7a87a851ade5e402d1323ef266856d8e
+
+Message: Support PNurbs Unweld in scene edge editing with grouped undo
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 957e5602d8dc50af5a4bdf3543ff41f4b40b50b813e667e6986b24a90bb6f198 | 957e5602d8dc50af5a4bdf3543ff41f4b40b50b813e667e6986b24a90bb6f198 | c0683dd21eafe12d08b10fd69e7d46e522a8c1098246f070b5faa971abe50694 | c0683dd21eafe12d08b10fd69e7d46e522a8c1098246f070b5faa971abe50694 | no |
+| public/nodec/NodeC.js | dca1960c7eb497ab84639ded51211bffe3c14c49697add9a01afe38a0d4febc2 | dca1960c7eb497ab84639ded51211bffe3c14c49697add9a01afe38a0d4febc2 | 2a140ca3193426282e724970eacfa7e22e519e644b097dc3e0d1ef2fe48412f3 | 2a140ca3193426282e724970eacfa7e22e519e644b097dc3e0d1ef2fe48412f3 | no |
+| public/nodec/NodeC.wasm | 364a08856e7873fe97beb3ac1153a89ca6c87b9fce2b43cbad0502ad74690500 | 364a08856e7873fe97beb3ac1153a89ca6c87b9fce2b43cbad0502ad74690500 | 29f36b72ba733b56213354bce90afd6c94a16c2ce1b795d83d6a3492e48f26f7 | 29f36b72ba733b56213354bce90afd6c94a16c2ce1b795d83d6a3492e48f26f7 | no |
+| src/DisplayPipeline.js | 9f6c4be778d3405435608f6bb92541e600a1e79c86b3a57269372717812de9b9 | 9f6c4be778d3405435608f6bb92541e600a1e79c86b3a57269372717812de9b9 | efefc5c32a4bbf3ad2cd651ce4aa7866635e1b7c879c7c072db56257fc122262 | efefc5c32a4bbf3ad2cd651ce4aa7866635e1b7c879c7c072db56257fc122262 | no |
+| src/composables/useEditorBridge.js | ce6197119e4f471729292b8e0108a4cd67cbafbca8f7681c5159f4d0ca2a6797 | ce6197119e4f471729292b8e0108a4cd67cbafbca8f7681c5159f4d0ca2a6797 | 56318e048e2e032e58e7f53eecf7b39b5b3f938ced9e9e5834fafa6e9d28267d | 56318e048e2e032e58e7f53eecf7b39b5b3f938ced9e9e5834fafa6e9d28267d | no |
+| src/modeling/ControlPointController.js | 6126ddb8499e9e9d843525ff1858f8632d0affe1e8f0b54dc5d924189993b259 | 6126ddb8499e9e9d843525ff1858f8632d0affe1e8f0b54dc5d924189993b259 | 97941e353bdbcd17d1802ea9c94c12d424fa6b25f133a8a3395d7665866fab2e | 97941e353bdbcd17d1802ea9c94c12d424fa6b25f133a8a3395d7665866fab2e | no |
+| src/modeling/ControlPointSource.worker.js | 64b6d4acc5ed264d80edbc02acac8475e14d5da4d1900f0dd74cbc516bc6708a | 64b6d4acc5ed264d80edbc02acac8475e14d5da4d1900f0dd74cbc516bc6708a | 88efa16c881fcd4007680628568e71d4ec8567952bd398d8eafb791f3ca58152 | 88efa16c881fcd4007680628568e71d4ec8567952bd398d8eafb791f3ca58152 | no |
+
+## 62e10752f472048baca84c939d77e2ce49ee18de0f966b51915e214eed183582
+
+Message: Retain fitted Skin knot intervals when unwelding rectangular PNurbs regions
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 2a140ca3193426282e724970eacfa7e22e519e644b097dc3e0d1ef2fe48412f3 | 2a140ca3193426282e724970eacfa7e22e519e644b097dc3e0d1ef2fe48412f3 | d8131e8c2e02438a423b3eddf86ead8a5d3d8bea5300ed149c514ea416119c4f | d8131e8c2e02438a423b3eddf86ead8a5d3d8bea5300ed149c514ea416119c4f | no |
+| public/nodec/NodeC.wasm | 29f36b72ba733b56213354bce90afd6c94a16c2ce1b795d83d6a3492e48f26f7 | 29f36b72ba733b56213354bce90afd6c94a16c2ce1b795d83d6a3492e48f26f7 | 322dbec939a1492ce47dbaf0d12cee64fc2e86c3df6bdd1d31f17815f69fcab3 | 322dbec939a1492ce47dbaf0d12cee64fc2e86c3df6bdd1d31f17815f69fcab3 | no |
+| scripts/test-native-node-solvers.cjs | dd079c0cead95fb09754713096092c12a84c3b909cb005b921d7b94ef6dc3f5b | dd079c0cead95fb09754713096092c12a84c3b909cb005b921d7b94ef6dc3f5b | c98ab7e8cdf450b39e78b8501f21dea0710c24bf271da2c4315818b30ee4a36f | c98ab7e8cdf450b39e78b8501f21dea0710c24bf271da2c4315818b30ee4a36f | no |
+
+## 6442f94b2f43b5038e93451b5261693304a98bf603432a5fb0057bc05daa9256
+
+Message: Interpolate Skin seam corners across unequal knot intervals
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 322dbec939a1492ce47dbaf0d12cee64fc2e86c3df6bdd1d31f17815f69fcab3 | 322dbec939a1492ce47dbaf0d12cee64fc2e86c3df6bdd1d31f17815f69fcab3 | 4157fbdc7d50041cdfe742296d389b428fb5a65081d1c973158894aa48d3dd92 | 4157fbdc7d50041cdfe742296d389b428fb5a65081d1c973158894aa48d3dd92 | no |
+| scripts/test-native-node-solvers.cjs | c98ab7e8cdf450b39e78b8501f21dea0710c24bf271da2c4315818b30ee4a36f | c98ab7e8cdf450b39e78b8501f21dea0710c24bf271da2c4315818b30ee4a36f | ba6e04a5e5bf5ab9ee337e29083556070292137846d509aa8096175ed594200c | ba6e04a5e5bf5ab9ee337e29083556070292137846d509aa8096175ed594200c | no |
+
+## 75f7710f0ff95c08bd5c0514567081308041abee0fa8b09c43c646968ac01794
+
+Message: Fix Tensor PNurbs Unweld regression edge selection
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| scripts/test-native-node-solvers.cjs | ba6e04a5e5bf5ab9ee337e29083556070292137846d509aa8096175ed594200c | ba6e04a5e5bf5ab9ee337e29083556070292137846d509aa8096175ed594200c | 37e1ea4f83b8894ebd7a206ef5ce4f2f4427d8f997eb4e7ccd91d90f439cf6bc | 37e1ea4f83b8894ebd7a206ef5ce4f2f4427d8f997eb4e7ccd91d90f439cf6bc | no |
+
+## cb8d0bcc7d2e994542f02fd8d9770907ab33ae90c7da0c624763df9fffd7be05
+
+Message: Export PNurbs regression fixture and seam test
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| scripts/helpers/subd-fixture.cjs | absent | absent | bc19fad3b0e4b51b9d644e915aa0bdcdef60bcddb7c83702e2c90a94bfc6e8ed | bc19fad3b0e4b51b9d644e915aa0bdcdef60bcddb7c83702e2c90a94bfc6e8ed | no |
+| scripts/sync-frontend-export.cjs | 933dcff37eaa080cf2e7760e2d4de037663fd2131030e2989cddc098b52b6dc1 | 933dcff37eaa080cf2e7760e2d4de037663fd2131030e2989cddc098b52b6dc1 | 3bb6bb9a002b25cea44e4c4783a7e4140fe02f6993fed2ee2928a250a05cfa70 | 3bb6bb9a002b25cea44e4c4783a7e4140fe02f6993fed2ee2928a250a05cfa70 | no |
+
+## 9e31cf1f5f217d3ca69c23bdf58685c7a73e8c6e67963f4f51e6cdf7b9ea238f
+
+Message: Synchronize PNurbs NodeC runtime
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | d8131e8c2e02438a423b3eddf86ead8a5d3d8bea5300ed149c514ea416119c4f | d8131e8c2e02438a423b3eddf86ead8a5d3d8bea5300ed149c514ea416119c4f | 98a80cde9a342f7b565be3e161b628c124425ccdc1bbe99e5e4c93841699304c | 98a80cde9a342f7b565be3e161b628c124425ccdc1bbe99e5e4c93841699304c | no |
+| public/nodec/NodeC.wasm | 4157fbdc7d50041cdfe742296d389b428fb5a65081d1c973158894aa48d3dd92 | 4157fbdc7d50041cdfe742296d389b428fb5a65081d1c973158894aa48d3dd92 | 575430cdaa8e6601a90bcc0c006e13ed896836ca915b0b50abbcdc0f31c3a1e0 | 575430cdaa8e6601a90bcc0c006e13ed896836ca915b0b50abbcdc0f31c3a1e0 | no |
+
+## 3008b328352e1ff8b9ef7f46dd75e46ec5c2a56bf49449c1b84890880b3b138d
+
+Message: Export PNurbs synthetic hole fixture
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| scripts/helpers/pnurbs-hole-fixture.cjs | absent | absent | d17f5fb17b65bdae28fd055ad8d5c04bf95c01cb9c9b845cf9ec9ccef9c39e91 | d17f5fb17b65bdae28fd055ad8d5c04bf95c01cb9c9b845cf9ec9ccef9c39e91 | no |
+| scripts/sync-frontend-export.cjs | 3bb6bb9a002b25cea44e4c4783a7e4140fe02f6993fed2ee2928a250a05cfa70 | 3bb6bb9a002b25cea44e4c4783a7e4140fe02f6993fed2ee2928a250a05cfa70 | c55b4cd5b755a756d1f32f6e371240492a514e2ae4d209961f1f93d7aa2b4c53 | c55b4cd5b755a756d1f32f6e371240492a514e2ae4d209961f1f93d7aa2b4c53 | no |
+
+## 1311b7a3fde04be57c514beb8e54a2038ca92f2fabc54e6dc120d71a56ca2b6c
+
+Message: Synchronize PNurbs runtime and package
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 98a80cde9a342f7b565be3e161b628c124425ccdc1bbe99e5e4c93841699304c | 98a80cde9a342f7b565be3e161b628c124425ccdc1bbe99e5e4c93841699304c | 2ebcf473210cb8e686e2d195a05393317ad1fd03586864a2ffb6e46531f56fed | 2ebcf473210cb8e686e2d195a05393317ad1fd03586864a2ffb6e46531f56fed | no |
+| public/nodec/NodeC.wasm | 575430cdaa8e6601a90bcc0c006e13ed896836ca915b0b50abbcdc0f31c3a1e0 | 575430cdaa8e6601a90bcc0c006e13ed896836ca915b0b50abbcdc0f31c3a1e0 | 4f7005d0b627d12c7eacbaa2ca6415f7243b1e4979d36585cc7b1af18c738991 | 4f7005d0b627d12c7eacbaa2ca6415f7243b1e4979d36585cc7b1af18c738991 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 2d80b5418f6b30b49c10860c48bf9a1da897ca02c976be9ee22e7e1e6909de49 | 2d80b5418f6b30b49c10860c48bf9a1da897ca02c976be9ee22e7e1e6909de49 | 2a9b068d93db682affbedbf64556279224ff267f5c3bee39fdc8792069a5dde9 | 2a9b068d93db682affbedbf64556279224ff267f5c3bee39fdc8792069a5dde9 | no |
+| public/nodec/packages/nodexformc/manifest.json | e8fff532c28249644f5ec0bff94a47454d0ba4407b272e762c24aa893a7794e9 | e8fff532c28249644f5ec0bff94a47454d0ba4407b272e762c24aa893a7794e9 | d306c116cbd2c99c44f3d28dab6b235cad1d5205c93befb0963aced7e9e3045a | d306c116cbd2c99c44f3d28dab6b235cad1d5205c93befb0963aced7e9e3045a | no |
+
+## b4d335acb0790de56d8056dd506286f6c7d8b44801fbfd6e4d5ae2d827f19a3d
+
+Message: Rename the public SubD geometry layer to PNurbs
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/GeometryControlPoints.js | 4a3c60c7eba3d00cbbf700fb5544134c79f6fac7e81c66253a18685cb8f47109 | 4a3c60c7eba3d00cbbf700fb5544134c79f6fac7e81c66253a18685cb8f47109 | 67a0c3e9982bf476ebb5282badac9ab060eaf7035cd03318c3827024a19ce8fb | 67a0c3e9982bf476ebb5282badac9ab060eaf7035cd03318c3827024a19ce8fb | no |
+| public/nodec/NodeC.js | 2ebcf473210cb8e686e2d195a05393317ad1fd03586864a2ffb6e46531f56fed | 2ebcf473210cb8e686e2d195a05393317ad1fd03586864a2ffb6e46531f56fed | 00e608b69dd6ffda1163dbaee0703ee7713cfb7c1618af610002c166794bf852 | 00e608b69dd6ffda1163dbaee0703ee7713cfb7c1618af610002c166794bf852 | no |
+| public/nodec/NodeC.wasm | 4f7005d0b627d12c7eacbaa2ca6415f7243b1e4979d36585cc7b1af18c738991 | 4f7005d0b627d12c7eacbaa2ca6415f7243b1e4979d36585cc7b1af18c738991 | bc07e0328d7520f3674b5a1130f83e1bf969f84c95ee1a0cab56cce5ef4d1d4a | bc07e0328d7520f3674b5a1130f83e1bf969f84c95ee1a0cab56cce5ef4d1d4a | no |
+| src/DisplayPipeline.js | efefc5c32a4bbf3ad2cd651ce4aa7866635e1b7c879c7c072db56257fc122262 | efefc5c32a4bbf3ad2cd651ce4aa7866635e1b7c879c7c072db56257fc122262 | a62dbb143368d024aff727f5f8a24b05992e3dc8fb88bda104a2be7694cebada | a62dbb143368d024aff727f5f8a24b05992e3dc8fb88bda104a2be7694cebada | no |
+| src/PandaUIDoc.js | bc198124ab0180580a2f937a6630fdc49d8dc721ed34685af1b7d8a1323b4b7d | bc198124ab0180580a2f937a6630fdc49d8dc721ed34685af1b7d8a1323b4b7d | 802be88d3f5eeee83aabf7fc2e97d5d0de37b745d69aac9f734342e35c2e1c34 | 802be88d3f5eeee83aabf7fc2e97d5d0de37b745d69aac9f734342e35c2e1c34 | no |
+| src/RhinoGeometryConverter.js | 46f58a5e38b25d588c0096ae47dd3c68fae198b378d4dc0a7b29a4332e862a60 | 46f58a5e38b25d588c0096ae47dd3c68fae198b378d4dc0a7b29a4332e862a60 | f5de1f0ece3f9c9906e08719756330558ed81a5071e14ace74e8a2a7cab771a4 | f5de1f0ece3f9c9906e08719756330558ed81a5071e14ace74e8a2a7cab771a4 | no |
+| src/SceneUtilities.js | ca7c863fe36a6f8b323e6107aefc934966a733f3e30dcb406f4a66a712aa4246 | ca7c863fe36a6f8b323e6107aefc934966a733f3e30dcb406f4a66a712aa4246 | d0245e93d66c20a3909653fbe188aff514cedecd9bc44be441f860fac779e9ab | d0245e93d66c20a3909653fbe188aff514cedecd9bc44be441f860fac779e9ab | no |
+| src/composables/useEditorBridge.js | 56318e048e2e032e58e7f53eecf7b39b5b3f938ced9e9e5834fafa6e9d28267d | 56318e048e2e032e58e7f53eecf7b39b5b3f938ced9e9e5834fafa6e9d28267d | ae0927c1258d776a60ddf023d70ec72aa6b414746ac05dbaa1fbd112596dd2a2 | ae0927c1258d776a60ddf023d70ec72aa6b414746ac05dbaa1fbd112596dd2a2 | no |
+| src/import/DisplayRecord.js | 3c37ce1b6811fe925e1833f3a8b009def26e928c4a08696dd921e2ac2b788692 | 3c37ce1b6811fe925e1833f3a8b009def26e928c4a08696dd921e2ac2b788692 | 92c4851c74737c269b597ad32ad366066e23a12bf29b0a3229b2b179663b895c | 92c4851c74737c269b597ad32ad366066e23a12bf29b0a3229b2b179663b895c | no |
+| src/import/prepareBrepImportRecord.js | d61b10ced3b83245917603f09ab7f2f7bb751af530ae0a3f246ea188ed23e674 | d61b10ced3b83245917603f09ab7f2f7bb751af530ae0a3f246ea188ed23e674 | 99c0fcc833e556a3b9ccb6188491cb0af4810417e9328e5916a15fbc0fbc4a16 | 99c0fcc833e556a3b9ccb6188491cb0af4810417e9328e5916a15fbc0fbc4a16 | no |
+| src/modeling/ControlPointController.js | 97941e353bdbcd17d1802ea9c94c12d424fa6b25f133a8a3395d7665866fab2e | 97941e353bdbcd17d1802ea9c94c12d424fa6b25f133a8a3395d7665866fab2e | a41c0ac612264539c6ff75aac98be33a7bdac6c2d4131f08afa1a1342ae12a13 | a41c0ac612264539c6ff75aac98be33a7bdac6c2d4131f08afa1a1342ae12a13 | no |
+| src/modeling/ControlPointSource.worker.js | 88efa16c881fcd4007680628568e71d4ec8567952bd398d8eafb791f3ca58152 | 88efa16c881fcd4007680628568e71d4ec8567952bd398d8eafb791f3ca58152 | 4b7936dc755bf73d3fc20fff0105c9d150e38eaccef53263bc1ae5d8177a8870 | 4b7936dc755bf73d3fc20fff0105c9d150e38eaccef53263bc1ae5d8177a8870 | no |
+| src/modeling/PNurbsDisplayController.js | absent | absent | 3a3f06f3da279f23d0a09a122f1a29edc26af5a920e4f438034bab81470f60d2 | 3a3f06f3da279f23d0a09a122f1a29edc26af5a920e4f438034bab81470f60d2 | no |
+
+## c87d53e1277e69285f5a17374a541abf329a5e458c303d15c266a2d2c2f15048
+
+Message: Preserve PNurbs packet types and cached geometry, migrate saved SubD graph paths and protect original geometry during saves
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/pandaui-wasm-packages.js | 91f49c4213a6edda12534718a26ea4a248293f37a77962312f7a0f4f3c1abdc5 | 91f49c4213a6edda12534718a26ea4a248293f37a77962312f7a0f4f3c1abdc5 | cd331c1d266f1f9cd21f40493a44555ea153aa390048decd267658ea9963ea81 | cd331c1d266f1f9cd21f40493a44555ea153aa390048decd267658ea9963ea81 | no |
+| public/nodec/NodeC.js | 00e608b69dd6ffda1163dbaee0703ee7713cfb7c1618af610002c166794bf852 | 00e608b69dd6ffda1163dbaee0703ee7713cfb7c1618af610002c166794bf852 | 5b0cae8a7fae231c99e3a49b41ef1281899ca661c9f2b9658d968990af73cd7a | 5b0cae8a7fae231c99e3a49b41ef1281899ca661c9f2b9658d968990af73cd7a | no |
+| public/nodec/NodeC.wasm | bc07e0328d7520f3674b5a1130f83e1bf969f84c95ee1a0cab56cce5ef4d1d4a | bc07e0328d7520f3674b5a1130f83e1bf969f84c95ee1a0cab56cce5ef4d1d4a | ac9141cfb71eb20eff67395991333d01b8195c93db19a98e088ae30a00fe9f01 | ac9141cfb71eb20eff67395991333d01b8195c93db19a98e088ae30a00fe9f01 | no |
+| public/nodec/NodePackageExecution.js | 4365b100b91433417d6ab013cbc952c463eb92228e1c63168b54c50150af7fcd | 4365b100b91433417d6ab013cbc952c463eb92228e1c63168b54c50150af7fcd | 73fb1d1a81a5e3d47c1b666cda4328942c91839699f53bc890cd2e474c5c0cbc | 73fb1d1a81a5e3d47c1b666cda4328942c91839699f53bc890cd2e474c5c0cbc | no |
+| public/nodec/NodePackageLoader.mjs | 6de75345a08e2398c773ed3212012611e9b48c7c20721fdf40d2c89d26b1ce9d | 6de75345a08e2398c773ed3212012611e9b48c7c20721fdf40d2c89d26b1ce9d | 4f0de22d4724576d50a869bede6f3c0048b2af507d1b584f56ed6b11e28b388c | 4f0de22d4724576d50a869bede6f3c0048b2af507d1b584f56ed6b11e28b388c | no |
+| src/storage/LocalDocumentArchive.js | 60917dcd2a3a61dda8d2d217a7b9543e44f4c12622fff3aa5491bf803232f289 | 60917dcd2a3a61dda8d2d217a7b9543e44f4c12622fff3aa5491bf803232f289 | 5431563922c9dabf5ca70f2243d1661758b806dd777648679f89e055ee86f055 | 5431563922c9dabf5ca70f2243d1661758b806dd777648679f89e055ee86f055 | no |
+
+## 9bfbad8e18c174a12103bd0b6ca9771f479f0a690975c158607bdd0f15d15ffe
+
+Message: Restore PNurbs viewport grip, subdivision and topology commands after the cage kind rename
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/modeling/ControlPointController.js | a41c0ac612264539c6ff75aac98be33a7bdac6c2d4131f08afa1a1342ae12a13 | a41c0ac612264539c6ff75aac98be33a7bdac6c2d4131f08afa1a1342ae12a13 | 59e0de46c4af42123cdcae8116a963917dbbe03f137fb4a74fa2053e29888419 | 59e0de46c4af42123cdcae8116a963917dbbe03f137fb4a74fa2053e29888419 | no |
+
+## 7573098e4debac28631fe0a9eff06e18009b25d7d39cf5f038126cf53015f364
+
+Message: Expose the current PNurbs Vertices in the palette and verify its three outputs and package ABI
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/pandaui-wasm-packages.js | cd331c1d266f1f9cd21f40493a44555ea153aa390048decd267658ea9963ea81 | cd331c1d266f1f9cd21f40493a44555ea153aa390048decd267658ea9963ea81 | ffbe6243b9c01cf6010483108290bba97dcc36f8abb069971e4efb8f44d34569 | ffbe6243b9c01cf6010483108290bba97dcc36f8abb069971e4efb8f44d34569 | no |
+| scripts/test-native-node-solvers.cjs | 37e1ea4f83b8894ebd7a206ef5ce4f2f4427d8f997eb4e7ccd91d90f439cf6bc | 37e1ea4f83b8894ebd7a206ef5ce4f2f4427d8f997eb4e7ccd91d90f439cf6bc | 233f4c9b3819566f07ca303b9dfd81f612c53d471da5f89b0a7aef6d5f98b80c | 233f4c9b3819566f07ca303b9dfd81f612c53d471da5f89b0a7aef6d5f98b80c | no |
+| scripts/test-node-packages.cjs | 0fdca43bc7ee87570039b8deeacfb8fc4a466895f5fc6614b37357a20e7987a8 | 0fdca43bc7ee87570039b8deeacfb8fc4a466895f5fc6614b37357a20e7987a8 | edccf4048fed32bfd7ad9b9b89da0c6c6d29cac307a9779699ae42035bb508f7 | edccf4048fed32bfd7ad9b9b89da0c6c6d29cac307a9779699ae42035bb508f7 | no |
+
+## 1838c4d69b7b76fdce06dab10d31bb81bc018438b39430f5fa9f29523ceacb07
+
+Message: Add PNurbs control-face deletion in graph and viewport
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | c0683dd21eafe12d08b10fd69e7d46e522a8c1098246f070b5faa971abe50694 | c0683dd21eafe12d08b10fd69e7d46e522a8c1098246f070b5faa971abe50694 | 293037298396b301bc0c3caed39884b52174c0712de1cfa376e0a2255ddd3af1 | 293037298396b301bc0c3caed39884b52174c0712de1cfa376e0a2255ddd3af1 | no |
+| public/nodec/NodeC.js | 5b0cae8a7fae231c99e3a49b41ef1281899ca661c9f2b9658d968990af73cd7a | 5b0cae8a7fae231c99e3a49b41ef1281899ca661c9f2b9658d968990af73cd7a | 6713846386da54cfcf25d4d82e574c446c46f85af12b254519d18e1654647306 | 6713846386da54cfcf25d4d82e574c446c46f85af12b254519d18e1654647306 | no |
+| public/nodec/NodeC.wasm | ac9141cfb71eb20eff67395991333d01b8195c93db19a98e088ae30a00fe9f01 | ac9141cfb71eb20eff67395991333d01b8195c93db19a98e088ae30a00fe9f01 | 5fda2bf9e72b2cf11b981a7782e7f82a3b200b49b5b2a9c2e91acc2db1ffa6c5 | 5fda2bf9e72b2cf11b981a7782e7f82a3b200b49b5b2a9c2e91acc2db1ffa6c5 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 2a9b068d93db682affbedbf64556279224ff267f5c3bee39fdc8792069a5dde9 | 2a9b068d93db682affbedbf64556279224ff267f5c3bee39fdc8792069a5dde9 | 4c04033498e1899deed8406d4c10a92efe40a61d13f5273852e90bf446dd135e | 4c04033498e1899deed8406d4c10a92efe40a61d13f5273852e90bf446dd135e | no |
+| public/nodec/packages/nodexformc/manifest.json | d306c116cbd2c99c44f3d28dab6b235cad1d5205c93befb0963aced7e9e3045a | d306c116cbd2c99c44f3d28dab6b235cad1d5205c93befb0963aced7e9e3045a | bceb5f296d657d560dcbee0b1968426f3ca0c399a1a93400d34a61b82a32c50d | bceb5f296d657d560dcbee0b1968426f3ca0c399a1a93400d34a61b82a32c50d | no |
+| scripts/test-native-node-solvers.cjs | 233f4c9b3819566f07ca303b9dfd81f612c53d471da5f89b0a7aef6d5f98b80c | 233f4c9b3819566f07ca303b9dfd81f612c53d471da5f89b0a7aef6d5f98b80c | 3fdf871782488fb557732c14fcf81f4e8b192dc6db47d3feaba0b56cc0dcc52e | 3fdf871782488fb557732c14fcf81f4e8b192dc6db47d3feaba0b56cc0dcc52e | no |
+| scripts/test-node-packages.cjs | edccf4048fed32bfd7ad9b9b89da0c6c6d29cac307a9779699ae42035bb508f7 | edccf4048fed32bfd7ad9b9b89da0c6c6d29cac307a9779699ae42035bb508f7 | 6ef192a38bbeb04f8a0eddb03652502ade915356b5ea0d8f6127e22719cb18c4 | 6ef192a38bbeb04f8a0eddb03652502ade915356b5ea0d8f6127e22719cb18c4 | no |
+| src/DisplayPipeline.js | a62dbb143368d024aff727f5f8a24b05992e3dc8fb88bda104a2be7694cebada | a62dbb143368d024aff727f5f8a24b05992e3dc8fb88bda104a2be7694cebada | d3a73e7315a29cafb19c528472c6a0ce363b403680112606514f95c9d2b756a9 | d3a73e7315a29cafb19c528472c6a0ce363b403680112606514f95c9d2b756a9 | no |
+| src/composables/useEditorBridge.js | ae0927c1258d776a60ddf023d70ec72aa6b414746ac05dbaa1fbd112596dd2a2 | ae0927c1258d776a60ddf023d70ec72aa6b414746ac05dbaa1fbd112596dd2a2 | cf5b09ae2d022c28d2cb4b7ceecd59442047458ccd111368ec98b98396285886 | cf5b09ae2d022c28d2cb4b7ceecd59442047458ccd111368ec98b98396285886 | no |
+| src/modeling/ControlPointController.js | 59e0de46c4af42123cdcae8116a963917dbbe03f137fb4a74fa2053e29888419 | 59e0de46c4af42123cdcae8116a963917dbbe03f137fb4a74fa2053e29888419 | 3e86223bc44fa215a61e7e36a74348432920c2a3e394cdef700bde4b4c1cbce8 | 3e86223bc44fa215a61e7e36a74348432920c2a3e394cdef700bde4b4c1cbce8 | no |
+| src/modeling/ControlPointSource.worker.js | 4b7936dc755bf73d3fc20fff0105c9d150e38eaccef53263bc1ae5d8177a8870 | 4b7936dc755bf73d3fc20fff0105c9d150e38eaccef53263bc1ae5d8177a8870 | 0833bfd71e0604256d8817a4e73b8d3be383de51e6dd4e906035895fbfbc8689 | 0833bfd71e0604256d8817a4e73b8d3be383de51e6dd4e906035895fbfbc8689 | no |
+
+## 3e838297132abf39fdc58acb017f5369e6c65aac27aa2b9555af335d5696f85a
+
+Message: Preserve fitted PNurbs Skin intervals when deleting face strips
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 6713846386da54cfcf25d4d82e574c446c46f85af12b254519d18e1654647306 | 6713846386da54cfcf25d4d82e574c446c46f85af12b254519d18e1654647306 | 12e34fc9b0dd61e4907feeae3e737fe8f1c5447139a1f262faf8c0973d159e64 | 12e34fc9b0dd61e4907feeae3e737fe8f1c5447139a1f262faf8c0973d159e64 | no |
+| public/nodec/NodeC.wasm | 5fda2bf9e72b2cf11b981a7782e7f82a3b200b49b5b2a9c2e91acc2db1ffa6c5 | 5fda2bf9e72b2cf11b981a7782e7f82a3b200b49b5b2a9c2e91acc2db1ffa6c5 | f50550903f2cae350bbe00ea47be665fef7db3c94112a6a334a673422a590e77 | f50550903f2cae350bbe00ea47be665fef7db3c94112a6a334a673422a590e77 | no |
+| scripts/test-native-node-solvers.cjs | 3fdf871782488fb557732c14fcf81f4e8b192dc6db47d3feaba0b56cc0dcc52e | 3fdf871782488fb557732c14fcf81f4e8b192dc6db47d3feaba0b56cc0dcc52e | 25e758efe96619dcea37eb6a0f39923f0d98d3fd810c19367f879c3bbd23746c | 25e758efe96619dcea37eb6a0f39923f0d98d3fd810c19367f879c3bbd23746c | no |
+| src/modeling/ControlPointSource.worker.js | 0833bfd71e0604256d8817a4e73b8d3be383de51e6dd4e906035895fbfbc8689 | 0833bfd71e0604256d8817a4e73b8d3be383de51e6dd4e906035895fbfbc8689 | 86e46254157246a30f94531362e7b984c2afd6d1ea5bcbd9d655887925c0d2bb | 86e46254157246a30f94531362e7b984c2afd6d1ea5bcbd9d655887925c0d2bb | no |
+
+## 73c82c1dab75aa55d82ffd8dbe3da8833a819b344b2cbc456c943847880d18a2
+
+Message: Add PNurbs boundary edge deletion and interior edge dissolve
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 293037298396b301bc0c3caed39884b52174c0712de1cfa376e0a2255ddd3af1 | 293037298396b301bc0c3caed39884b52174c0712de1cfa376e0a2255ddd3af1 | cf7f47589902de3b681cd1f19f70ca4a94073aad93c9414bac42114859d94c5f | cf7f47589902de3b681cd1f19f70ca4a94073aad93c9414bac42114859d94c5f | no |
+| public/nodec/NodeC.js | 12e34fc9b0dd61e4907feeae3e737fe8f1c5447139a1f262faf8c0973d159e64 | 12e34fc9b0dd61e4907feeae3e737fe8f1c5447139a1f262faf8c0973d159e64 | a65462053df563024d4a509df2cdba3733691ca78d270afbc47865d116ff1986 | a65462053df563024d4a509df2cdba3733691ca78d270afbc47865d116ff1986 | no |
+| public/nodec/NodeC.wasm | f50550903f2cae350bbe00ea47be665fef7db3c94112a6a334a673422a590e77 | f50550903f2cae350bbe00ea47be665fef7db3c94112a6a334a673422a590e77 | 152728a32be37fc29fc9c7d13634a75982f22d454153372a65c16ffb2d5961ac | 152728a32be37fc29fc9c7d13634a75982f22d454153372a65c16ffb2d5961ac | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 4c04033498e1899deed8406d4c10a92efe40a61d13f5273852e90bf446dd135e | 4c04033498e1899deed8406d4c10a92efe40a61d13f5273852e90bf446dd135e | 935e87686046e4b0ab1215411c36c58957c072881a2ff851d7a9a8637f11e295 | 935e87686046e4b0ab1215411c36c58957c072881a2ff851d7a9a8637f11e295 | no |
+| public/nodec/packages/nodexformc/manifest.json | bceb5f296d657d560dcbee0b1968426f3ca0c399a1a93400d34a61b82a32c50d | bceb5f296d657d560dcbee0b1968426f3ca0c399a1a93400d34a61b82a32c50d | 323f9481ad9ca779a0371f1f2db1815ea5827c373c54e958fcf39b1f3a7eb8ad | 323f9481ad9ca779a0371f1f2db1815ea5827c373c54e958fcf39b1f3a7eb8ad | no |
+| scripts/test-native-node-solvers.cjs | 25e758efe96619dcea37eb6a0f39923f0d98d3fd810c19367f879c3bbd23746c | 25e758efe96619dcea37eb6a0f39923f0d98d3fd810c19367f879c3bbd23746c | 73f553449bbb818c31da2ab45f9380b781d560feeabe4e4c64563d7614e0c322 | 73f553449bbb818c31da2ab45f9380b781d560feeabe4e4c64563d7614e0c322 | no |
+| scripts/test-node-packages.cjs | 6ef192a38bbeb04f8a0eddb03652502ade915356b5ea0d8f6127e22719cb18c4 | 6ef192a38bbeb04f8a0eddb03652502ade915356b5ea0d8f6127e22719cb18c4 | 292920bdd306d41508b89f768ec868b25dca8f1bbe47876f7d5921125b983817 | 292920bdd306d41508b89f768ec868b25dca8f1bbe47876f7d5921125b983817 | no |
+| src/DisplayPipeline.js | d3a73e7315a29cafb19c528472c6a0ce363b403680112606514f95c9d2b756a9 | d3a73e7315a29cafb19c528472c6a0ce363b403680112606514f95c9d2b756a9 | 4b9eb0bf4d1508b8b01d16c156eebeb1511eb35462ca884e5056c636493d2d59 | 4b9eb0bf4d1508b8b01d16c156eebeb1511eb35462ca884e5056c636493d2d59 | no |
+| src/composables/useEditorBridge.js | cf5b09ae2d022c28d2cb4b7ceecd59442047458ccd111368ec98b98396285886 | cf5b09ae2d022c28d2cb4b7ceecd59442047458ccd111368ec98b98396285886 | c19c18b083c2fb90c5640b94d51c7f304e373e1c9b15d9a9b34ac8d0b6178f5c | c19c18b083c2fb90c5640b94d51c7f304e373e1c9b15d9a9b34ac8d0b6178f5c | no |
+| src/modeling/ControlPointController.js | 3e86223bc44fa215a61e7e36a74348432920c2a3e394cdef700bde4b4c1cbce8 | 3e86223bc44fa215a61e7e36a74348432920c2a3e394cdef700bde4b4c1cbce8 | a433abae9daff1f489585d1b45f0c0af9a25821cb73f2eae54f2ca1ded56236e | a433abae9daff1f489585d1b45f0c0af9a25821cb73f2eae54f2ca1ded56236e | no |
+| src/modeling/ControlPointSource.worker.js | 86e46254157246a30f94531362e7b984c2afd6d1ea5bcbd9d655887925c0d2bb | 86e46254157246a30f94531362e7b984c2afd6d1ea5bcbd9d655887925c0d2bb | 5c84d03b32e69f2576153f10cea4c8c24dbe3c2d611a3ac062f291f61b8f36f1 | 5c84d03b32e69f2576153f10cea4c8c24dbe3c2d611a3ac062f291f61b8f36f1 | no |
+
+## 12b8ff97dce1e0cf101aa12964800cb984043e2ba04f99a8ebe9431a3510aa08
+
+Message: Extract stitched cubic NURBS patches from extraordinary PNurbs control nets
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | a65462053df563024d4a509df2cdba3733691ca78d270afbc47865d116ff1986 | a65462053df563024d4a509df2cdba3733691ca78d270afbc47865d116ff1986 | 4dc3f8a391c125b620e94007b7aa897f317797f54768b7fae9c88e08ce837ef7 | 4dc3f8a391c125b620e94007b7aa897f317797f54768b7fae9c88e08ce837ef7 | no |
+| public/nodec/NodeC.wasm | 152728a32be37fc29fc9c7d13634a75982f22d454153372a65c16ffb2d5961ac | 152728a32be37fc29fc9c7d13634a75982f22d454153372a65c16ffb2d5961ac | 8b732a62e2c30b511bec854864ff6b50558a170ea72e61f7b8a7097490597d1b | 8b732a62e2c30b511bec854864ff6b50558a170ea72e61f7b8a7097490597d1b | no |
+| scripts/test-native-node-solvers.cjs | 73f553449bbb818c31da2ab45f9380b781d560feeabe4e4c64563d7614e0c322 | 73f553449bbb818c31da2ab45f9380b781d560feeabe4e4c64563d7614e0c322 | c57deb0fb9927357b4a0bca6beb84a77a02bf10ff096078358f0ba49d823fd7d | c57deb0fb9927357b4a0bca6beb84a77a02bf10ff096078358f0ba49d823fd7d | no |
+| src/modeling/ControlPointSource.worker.js | 5c84d03b32e69f2576153f10cea4c8c24dbe3c2d611a3ac062f291f61b8f36f1 | 5c84d03b32e69f2576153f10cea4c8c24dbe3c2d611a3ac062f291f61b8f36f1 | 92afabfbfe101df33d18cde314be9e3b72eaa45dcac562e2d8a020760c2a1d6f | 92afabfbfe101df33d18cde314be9e3b72eaa45dcac562e2d8a020760c2a1d6f | no |
+
+## 3586ca47f7f37aadf5936f3628b764f49a2413cca804c9dcbc68bd7d4cacc3da
+
+Message: Fit PNurbs extraordinary caps with shared limit derivatives
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 4dc3f8a391c125b620e94007b7aa897f317797f54768b7fae9c88e08ce837ef7 | 4dc3f8a391c125b620e94007b7aa897f317797f54768b7fae9c88e08ce837ef7 | 375400eb9f682858bea1ae7d6e49935c477f6221eae4cdbe0042b8b3ba0cb018 | 375400eb9f682858bea1ae7d6e49935c477f6221eae4cdbe0042b8b3ba0cb018 | no |
+| public/nodec/NodeC.wasm | 8b732a62e2c30b511bec854864ff6b50558a170ea72e61f7b8a7097490597d1b | 8b732a62e2c30b511bec854864ff6b50558a170ea72e61f7b8a7097490597d1b | 3c9385fe32828bc4bd96b45a27343005c86ee317c9ae3e6ed64f6dfa5b2a782b | 3c9385fe32828bc4bd96b45a27343005c86ee317c9ae3e6ed64f6dfa5b2a782b | no |
+| scripts/test-native-node-solvers.cjs | c57deb0fb9927357b4a0bca6beb84a77a02bf10ff096078358f0ba49d823fd7d | c57deb0fb9927357b4a0bca6beb84a77a02bf10ff096078358f0ba49d823fd7d | c57858aea4f353b12ba544a870af93de68d7d1414ff9ad19fb7d23cdbdbb831b | c57858aea4f353b12ba544a870af93de68d7d1414ff9ad19fb7d23cdbdbb831b | no |
+
+## 2641c94042e0e355780d96bcef508b25de8415d64a5fd5ab9549546141e0824d
+
+Message: Connect two PNurbs control vertices in the active view
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | cf7f47589902de3b681cd1f19f70ca4a94073aad93c9414bac42114859d94c5f | cf7f47589902de3b681cd1f19f70ca4a94073aad93c9414bac42114859d94c5f | fc4f9994f2c173c0d272984e4250fa4abda340510a0f0cd5cff10b8f1ae61543 | fc4f9994f2c173c0d272984e4250fa4abda340510a0f0cd5cff10b8f1ae61543 | no |
+| public/nodec/NodeC.js | 375400eb9f682858bea1ae7d6e49935c477f6221eae4cdbe0042b8b3ba0cb018 | 375400eb9f682858bea1ae7d6e49935c477f6221eae4cdbe0042b8b3ba0cb018 | 00ee46d538d778a7c3417353d91deb1243442ecad2524e7934f15743e6684361 | 00ee46d538d778a7c3417353d91deb1243442ecad2524e7934f15743e6684361 | no |
+| public/nodec/NodeC.wasm | 3c9385fe32828bc4bd96b45a27343005c86ee317c9ae3e6ed64f6dfa5b2a782b | 3c9385fe32828bc4bd96b45a27343005c86ee317c9ae3e6ed64f6dfa5b2a782b | d783cb369d34e91b36c5c810ac7209d795005c4d30abbb7fa48913f69fa12eba | d783cb369d34e91b36c5c810ac7209d795005c4d30abbb7fa48913f69fa12eba | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 935e87686046e4b0ab1215411c36c58957c072881a2ff851d7a9a8637f11e295 | 935e87686046e4b0ab1215411c36c58957c072881a2ff851d7a9a8637f11e295 | 812cf95d7da5327be4a4b6fc35718c881f3faad9c222ce397ae2a7600b4ed783 | 812cf95d7da5327be4a4b6fc35718c881f3faad9c222ce397ae2a7600b4ed783 | no |
+| public/nodec/packages/nodexformc/manifest.json | 323f9481ad9ca779a0371f1f2db1815ea5827c373c54e958fcf39b1f3a7eb8ad | 323f9481ad9ca779a0371f1f2db1815ea5827c373c54e958fcf39b1f3a7eb8ad | fda31337df74f0ec78fca986d68ecc55f9f85afbb5ea7cd72559b9cd1ca89f7d | fda31337df74f0ec78fca986d68ecc55f9f85afbb5ea7cd72559b9cd1ca89f7d | no |
+| scripts/test-native-node-solvers.cjs | c57858aea4f353b12ba544a870af93de68d7d1414ff9ad19fb7d23cdbdbb831b | c57858aea4f353b12ba544a870af93de68d7d1414ff9ad19fb7d23cdbdbb831b | eb70ff0d8f7ce71e402e00165a6a5d417ce6f614ccb10166ae7644d9d68839f5 | eb70ff0d8f7ce71e402e00165a6a5d417ce6f614ccb10166ae7644d9d68839f5 | no |
+| scripts/test-node-packages.cjs | 292920bdd306d41508b89f768ec868b25dca8f1bbe47876f7d5921125b983817 | 292920bdd306d41508b89f768ec868b25dca8f1bbe47876f7d5921125b983817 | e5d84d63bf63745302e94f74f4f59d3be8be5161aad326e280222bd65b498092 | e5d84d63bf63745302e94f74f4f59d3be8be5161aad326e280222bd65b498092 | no |
+| src/DisplayPipeline.js | 4b9eb0bf4d1508b8b01d16c156eebeb1511eb35462ca884e5056c636493d2d59 | 4b9eb0bf4d1508b8b01d16c156eebeb1511eb35462ca884e5056c636493d2d59 | 31c451e7d6ea45ae351994492d24aea26ef0c41972cde301df4a84300795731a | 31c451e7d6ea45ae351994492d24aea26ef0c41972cde301df4a84300795731a | no |
+| src/composables/useEditorBridge.js | c19c18b083c2fb90c5640b94d51c7f304e373e1c9b15d9a9b34ac8d0b6178f5c | c19c18b083c2fb90c5640b94d51c7f304e373e1c9b15d9a9b34ac8d0b6178f5c | f142c342258c336c8df2607b71a8ce231f3bbb7ec449003298a08443f4f42dff | f142c342258c336c8df2607b71a8ce231f3bbb7ec449003298a08443f4f42dff | no |
+| src/modeling/ControlPointController.js | a433abae9daff1f489585d1b45f0c0af9a25821cb73f2eae54f2ca1ded56236e | a433abae9daff1f489585d1b45f0c0af9a25821cb73f2eae54f2ca1ded56236e | c140c94af5dc8d24e828a35ef669f1155615b7d515472f88fcc9704ea604a35d | c140c94af5dc8d24e828a35ef669f1155615b7d515472f88fcc9704ea604a35d | no |
+| src/modeling/ControlPointSource.worker.js | 92afabfbfe101df33d18cde314be9e3b72eaa45dcac562e2d8a020760c2a1d6f | 92afabfbfe101df33d18cde314be9e3b72eaa45dcac562e2d8a020760c2a1d6f | 03242b129f7a63638bde317fac91806041a701bab88d11e06d51efe297f0ef8b | 03242b129f7a63638bde317fac91806041a701bab88d11e06d51efe297f0ef8b | no |
+
+## 90477ff4df967303f4caf9900e279a351632f2b890e387a2ba1e3e222a2cc8bd
+
+Message: Insert exact PNurbs control points on selected edges
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | fc4f9994f2c173c0d272984e4250fa4abda340510a0f0cd5cff10b8f1ae61543 | fc4f9994f2c173c0d272984e4250fa4abda340510a0f0cd5cff10b8f1ae61543 | 49c184a1d60200916cc03e58d94e5f45ce55a7e3ea5d433f29ca332f1fee272a | 49c184a1d60200916cc03e58d94e5f45ce55a7e3ea5d433f29ca332f1fee272a | no |
+| public/nodec/NodeC.js | 00ee46d538d778a7c3417353d91deb1243442ecad2524e7934f15743e6684361 | 00ee46d538d778a7c3417353d91deb1243442ecad2524e7934f15743e6684361 | 81f1457d5cf1b0b02057681abefffa56582618f310b67571ee676014ad51c378 | 81f1457d5cf1b0b02057681abefffa56582618f310b67571ee676014ad51c378 | no |
+| public/nodec/NodeC.wasm | d783cb369d34e91b36c5c810ac7209d795005c4d30abbb7fa48913f69fa12eba | d783cb369d34e91b36c5c810ac7209d795005c4d30abbb7fa48913f69fa12eba | 1859bb439dc7f6fde9acaf064ae37dbd4252d1926be6dfba3aca70c6c76341e5 | 1859bb439dc7f6fde9acaf064ae37dbd4252d1926be6dfba3aca70c6c76341e5 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 812cf95d7da5327be4a4b6fc35718c881f3faad9c222ce397ae2a7600b4ed783 | 812cf95d7da5327be4a4b6fc35718c881f3faad9c222ce397ae2a7600b4ed783 | 82e930b7c2cbbc3d6d732e14a878b1bc7f1f2ad4770a4091d2a30ed32293d7b5 | 82e930b7c2cbbc3d6d732e14a878b1bc7f1f2ad4770a4091d2a30ed32293d7b5 | no |
+| public/nodec/packages/nodexformc/manifest.json | fda31337df74f0ec78fca986d68ecc55f9f85afbb5ea7cd72559b9cd1ca89f7d | fda31337df74f0ec78fca986d68ecc55f9f85afbb5ea7cd72559b9cd1ca89f7d | 902c0c6efe26e99046117b1643528a2d47ef87b5c8160de2bdf3bea3d45639ac | 902c0c6efe26e99046117b1643528a2d47ef87b5c8160de2bdf3bea3d45639ac | no |
+| scripts/test-native-node-solvers.cjs | eb70ff0d8f7ce71e402e00165a6a5d417ce6f614ccb10166ae7644d9d68839f5 | eb70ff0d8f7ce71e402e00165a6a5d417ce6f614ccb10166ae7644d9d68839f5 | 63eb1db1e74cdf63d4360ea5365afc85c1de6f35ac66c7e3193dfe1ccf47f6c6 | 63eb1db1e74cdf63d4360ea5365afc85c1de6f35ac66c7e3193dfe1ccf47f6c6 | no |
+| scripts/test-node-packages.cjs | e5d84d63bf63745302e94f74f4f59d3be8be5161aad326e280222bd65b498092 | e5d84d63bf63745302e94f74f4f59d3be8be5161aad326e280222bd65b498092 | 615e7f7ccee713d9c31556598132e8ece0b4f4dd3d114d85af50f1a78b8e085f | 615e7f7ccee713d9c31556598132e8ece0b4f4dd3d114d85af50f1a78b8e085f | no |
+| src/DisplayPipeline.js | 31c451e7d6ea45ae351994492d24aea26ef0c41972cde301df4a84300795731a | 31c451e7d6ea45ae351994492d24aea26ef0c41972cde301df4a84300795731a | 2771492cf39675889fecf91ef8f8ce10f3949684aa08aef42747bcdf95b10ef8 | 2771492cf39675889fecf91ef8f8ce10f3949684aa08aef42747bcdf95b10ef8 | no |
+| src/composables/useEditorBridge.js | f142c342258c336c8df2607b71a8ce231f3bbb7ec449003298a08443f4f42dff | f142c342258c336c8df2607b71a8ce231f3bbb7ec449003298a08443f4f42dff | 7af8d8f293474028143ec5f884f58eadff6fa54f86e4de25c411e718445bd2a9 | 7af8d8f293474028143ec5f884f58eadff6fa54f86e4de25c411e718445bd2a9 | no |
+| src/modeling/ControlPointController.js | c140c94af5dc8d24e828a35ef669f1155615b7d515472f88fcc9704ea604a35d | c140c94af5dc8d24e828a35ef669f1155615b7d515472f88fcc9704ea604a35d | f0e56b66bb253d99209a2f4992416d75c9d5f2745aed89797647ab083cea3204 | f0e56b66bb253d99209a2f4992416d75c9d5f2745aed89797647ab083cea3204 | no |
+| src/modeling/ControlPointSource.worker.js | 03242b129f7a63638bde317fac91806041a701bab88d11e06d51efe297f0ef8b | 03242b129f7a63638bde317fac91806041a701bab88d11e06d51efe297f0ef8b | 2624802b98784adc8a83f4903dcea7c9fd12428e0cc7a1d5f6581797507c15d2 | 2624802b98784adc8a83f4903dcea7c9fd12428e0cc7a1d5f6581797507c15d2 | no |
+
+## 88052589c9c4b7fc1ba42d84ba7825870821d5e80e228e1dadaa53ed0481cd69
+
+Message: Cover exact PNurbs insertion on a fitted curved Skin
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| scripts/test-native-node-solvers.cjs | 63eb1db1e74cdf63d4360ea5365afc85c1de6f35ac66c7e3193dfe1ccf47f6c6 | 63eb1db1e74cdf63d4360ea5365afc85c1de6f35ac66c7e3193dfe1ccf47f6c6 | f8217afc995ba3462945761b3d4016bdf025fbef7823683c83cf591717782bf9 | f8217afc995ba3462945761b3d4016bdf025fbef7823683c83cf591717782bf9 | no |
+
+## 548f29f0f70293c877da61bcc17abbc0a4cbef48beffc810777edfd5174b0e55
+
+Message: Insert exact control edges through PNurbs loops and face strips
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 49c184a1d60200916cc03e58d94e5f45ce55a7e3ea5d433f29ca332f1fee272a | 49c184a1d60200916cc03e58d94e5f45ce55a7e3ea5d433f29ca332f1fee272a | 7939f58fee0f2ce2d180d8bc84bf26a3c5bef0f3c4f289f80f0dbe4786d7655a | 7939f58fee0f2ce2d180d8bc84bf26a3c5bef0f3c4f289f80f0dbe4786d7655a | no |
+| public/nodec/NodeC.js | 81f1457d5cf1b0b02057681abefffa56582618f310b67571ee676014ad51c378 | 81f1457d5cf1b0b02057681abefffa56582618f310b67571ee676014ad51c378 | c0363a4c7fd9a309a59786ee540c3313df31837fc12108a1ad198eed054462b0 | c0363a4c7fd9a309a59786ee540c3313df31837fc12108a1ad198eed054462b0 | no |
+| public/nodec/NodeC.wasm | 1859bb439dc7f6fde9acaf064ae37dbd4252d1926be6dfba3aca70c6c76341e5 | 1859bb439dc7f6fde9acaf064ae37dbd4252d1926be6dfba3aca70c6c76341e5 | ea523a6b84b8ec5f24f93d32220ec48ddcd5bb254bb3b3b5f4d4928a3ffaac36 | ea523a6b84b8ec5f24f93d32220ec48ddcd5bb254bb3b3b5f4d4928a3ffaac36 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 82e930b7c2cbbc3d6d732e14a878b1bc7f1f2ad4770a4091d2a30ed32293d7b5 | 82e930b7c2cbbc3d6d732e14a878b1bc7f1f2ad4770a4091d2a30ed32293d7b5 | 4f877af32fd99bd968eb781732d373e61b031a89a1670138efdd1c02fe3c128f | 4f877af32fd99bd968eb781732d373e61b031a89a1670138efdd1c02fe3c128f | no |
+| public/nodec/packages/nodexformc/manifest.json | 902c0c6efe26e99046117b1643528a2d47ef87b5c8160de2bdf3bea3d45639ac | 902c0c6efe26e99046117b1643528a2d47ef87b5c8160de2bdf3bea3d45639ac | c2ca2055c02f459f17fed86d71463c53647a575aa320d32cb00da77c68704bfc | c2ca2055c02f459f17fed86d71463c53647a575aa320d32cb00da77c68704bfc | no |
+| scripts/test-native-node-solvers.cjs | f8217afc995ba3462945761b3d4016bdf025fbef7823683c83cf591717782bf9 | f8217afc995ba3462945761b3d4016bdf025fbef7823683c83cf591717782bf9 | 3c34e0da65ae545c93cc33c496a533d10e9238ffbf8db5094c19c23e0de48519 | 3c34e0da65ae545c93cc33c496a533d10e9238ffbf8db5094c19c23e0de48519 | no |
+| scripts/test-node-packages.cjs | 615e7f7ccee713d9c31556598132e8ece0b4f4dd3d114d85af50f1a78b8e085f | 615e7f7ccee713d9c31556598132e8ece0b4f4dd3d114d85af50f1a78b8e085f | 786822a04be7dbc9f6c3d2dc99c7899397875a3236204281f6ff713aa426497b | 786822a04be7dbc9f6c3d2dc99c7899397875a3236204281f6ff713aa426497b | no |
+| src/DisplayPipeline.js | 2771492cf39675889fecf91ef8f8ce10f3949684aa08aef42747bcdf95b10ef8 | 2771492cf39675889fecf91ef8f8ce10f3949684aa08aef42747bcdf95b10ef8 | fc84d916e19b76ab652a597cf15bdeaa8efd535875b5a1dc21a45459cf557685 | fc84d916e19b76ab652a597cf15bdeaa8efd535875b5a1dc21a45459cf557685 | no |
+| src/composables/useEditorBridge.js | 7af8d8f293474028143ec5f884f58eadff6fa54f86e4de25c411e718445bd2a9 | 7af8d8f293474028143ec5f884f58eadff6fa54f86e4de25c411e718445bd2a9 | 539b152fad1d3aa284d9461d5181116a305c62e460709a131d6a8c2a26b69a03 | 539b152fad1d3aa284d9461d5181116a305c62e460709a131d6a8c2a26b69a03 | no |
+| src/modeling/ControlPointController.js | f0e56b66bb253d99209a2f4992416d75c9d5f2745aed89797647ab083cea3204 | f0e56b66bb253d99209a2f4992416d75c9d5f2745aed89797647ab083cea3204 | ee5cca4e833fb029c040b61baa3e0fa6b51b8f54149b9a736e47ce3fc8a5238b | ee5cca4e833fb029c040b61baa3e0fa6b51b8f54149b9a736e47ce3fc8a5238b | no |
+| src/modeling/ControlPointSource.worker.js | 2624802b98784adc8a83f4903dcea7c9fd12428e0cc7a1d5f6581797507c15d2 | 2624802b98784adc8a83f4903dcea7c9fd12428e0cc7a1d5f6581797507c15d2 | 9962274f5c8b6d41f0e4ec176cbe8013c95a7aa8473b5eec7e2d6166cce6e91c | 9962274f5c8b6d41f0e4ec176cbe8013c95a7aa8473b5eec7e2d6166cce6e91c | no |
+
+## 56a28115639dfcc75736272f9e23f28e9da685ccff6063d8bd5c912d7d57acec
+
+Message: Support PNurbs Simple and general edge insertion with independently editable coincident grips, local surface continuation and 3DM persistence
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 7939f58fee0f2ce2d180d8bc84bf26a3c5bef0f3c4f289f80f0dbe4786d7655a | 7939f58fee0f2ce2d180d8bc84bf26a3c5bef0f3c4f289f80f0dbe4786d7655a | b432fc44b3f9e36aca0082aa682c9e026fc87510e5b90397e0bf31030bfa87ce | b432fc44b3f9e36aca0082aa682c9e026fc87510e5b90397e0bf31030bfa87ce | no |
+| public/nodec/NodeC.js | c0363a4c7fd9a309a59786ee540c3313df31837fc12108a1ad198eed054462b0 | c0363a4c7fd9a309a59786ee540c3313df31837fc12108a1ad198eed054462b0 | 9422d534e30aba7e57da931a25de8f3a2a4062042aa53b707ed8244d6f7cad44 | 9422d534e30aba7e57da931a25de8f3a2a4062042aa53b707ed8244d6f7cad44 | no |
+| public/nodec/NodeC.wasm | ea523a6b84b8ec5f24f93d32220ec48ddcd5bb254bb3b3b5f4d4928a3ffaac36 | ea523a6b84b8ec5f24f93d32220ec48ddcd5bb254bb3b3b5f4d4928a3ffaac36 | 7c818c3e2c8148135c95af80abe968d426400dbef72cd11b57518c379b9655d7 | 7c818c3e2c8148135c95af80abe968d426400dbef72cd11b57518c379b9655d7 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 4f877af32fd99bd968eb781732d373e61b031a89a1670138efdd1c02fe3c128f | 4f877af32fd99bd968eb781732d373e61b031a89a1670138efdd1c02fe3c128f | b201c3961f10274e7e8245e1c15d8a7d13a1f6fa3094fb43dd828df28a9488b8 | b201c3961f10274e7e8245e1c15d8a7d13a1f6fa3094fb43dd828df28a9488b8 | no |
+| public/nodec/packages/nodexformc/manifest.json | c2ca2055c02f459f17fed86d71463c53647a575aa320d32cb00da77c68704bfc | c2ca2055c02f459f17fed86d71463c53647a575aa320d32cb00da77c68704bfc | b2ff3d3cada9b1f33f980806c3bccbd31d2f9bf3417e7f831ca3931042f4719f | b2ff3d3cada9b1f33f980806c3bccbd31d2f9bf3417e7f831ca3931042f4719f | no |
+| scripts/test-native-node-solvers.cjs | 3c34e0da65ae545c93cc33c496a533d10e9238ffbf8db5094c19c23e0de48519 | 3c34e0da65ae545c93cc33c496a533d10e9238ffbf8db5094c19c23e0de48519 | 2a75af7f87642060a0eaeaff55afbd8026faeb501a577159a563f1ca7bbe5c2a | 2a75af7f87642060a0eaeaff55afbd8026faeb501a577159a563f1ca7bbe5c2a | no |
+| scripts/test-node-packages.cjs | 786822a04be7dbc9f6c3d2dc99c7899397875a3236204281f6ff713aa426497b | 786822a04be7dbc9f6c3d2dc99c7899397875a3236204281f6ff713aa426497b | 9ddc15d3e635d84119ed607a89f0a2c6e522f1b1cd4edb935998df8bc887f4b4 | 9ddc15d3e635d84119ed607a89f0a2c6e522f1b1cd4edb935998df8bc887f4b4 | no |
+| src/DisplayPipeline.js | fc84d916e19b76ab652a597cf15bdeaa8efd535875b5a1dc21a45459cf557685 | fc84d916e19b76ab652a597cf15bdeaa8efd535875b5a1dc21a45459cf557685 | 48dc9b90b6a31fc9ed3f14ff3853c0302acc59cb4a0f54d1d6de2160bcb621a3 | 48dc9b90b6a31fc9ed3f14ff3853c0302acc59cb4a0f54d1d6de2160bcb621a3 | no |
+| src/composables/useEditorBridge.js | 539b152fad1d3aa284d9461d5181116a305c62e460709a131d6a8c2a26b69a03 | 539b152fad1d3aa284d9461d5181116a305c62e460709a131d6a8c2a26b69a03 | 5d17bc739e5f73da63fa63b57ef03fb45be4c93359c2d53a855426f3b2fcee5b | 5d17bc739e5f73da63fa63b57ef03fb45be4c93359c2d53a855426f3b2fcee5b | no |
+| src/modeling/ControlPointController.js | ee5cca4e833fb029c040b61baa3e0fa6b51b8f54149b9a736e47ce3fc8a5238b | ee5cca4e833fb029c040b61baa3e0fa6b51b8f54149b9a736e47ce3fc8a5238b | 02e6b6928e4ff1733d53e7508dd085a0070beb500fe9b7ac396aa48163e4b31b | 02e6b6928e4ff1733d53e7508dd085a0070beb500fe9b7ac396aa48163e4b31b | no |
+| src/modeling/ControlPointSource.worker.js | 9962274f5c8b6d41f0e4ec176cbe8013c95a7aa8473b5eec7e2d6166cce6e91c | 9962274f5c8b6d41f0e4ec176cbe8013c95a7aa8473b5eec7e2d6166cce6e91c | 99b21a9e6b3ad74adcd11da081f70d0296113e1469f26adac2eab37d94d62e1d | 99b21a9e6b3ad74adcd11da081f70d0296113e1469f26adac2eab37d94d62e1d | no |
+
+## 5789001cb3b405d7646bdaf15b26ae2f991dc32520ce524022d9ed4a46c36796
+
+Message: Evaluate local PNurbs display meshes per knot span after coincident-grip edits
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 9422d534e30aba7e57da931a25de8f3a2a4062042aa53b707ed8244d6f7cad44 | 9422d534e30aba7e57da931a25de8f3a2a4062042aa53b707ed8244d6f7cad44 | 5ad065f21c7c8991585efb9de4619a907aa638ed90165e9021785ca08456091b | 5ad065f21c7c8991585efb9de4619a907aa638ed90165e9021785ca08456091b | no |
+| public/nodec/NodeC.wasm | 7c818c3e2c8148135c95af80abe968d426400dbef72cd11b57518c379b9655d7 | 7c818c3e2c8148135c95af80abe968d426400dbef72cd11b57518c379b9655d7 | 8bf9359f3aabd5da181be06657a7f9a15d8d64e6a8d38ca3bed59c6f47c31a56 | 8bf9359f3aabd5da181be06657a7f9a15d8d64e6a8d38ca3bed59c6f47c31a56 | no |
+| src/modeling/ControlPointSource.worker.js | 99b21a9e6b3ad74adcd11da081f70d0296113e1469f26adac2eab37d94d62e1d | 99b21a9e6b3ad74adcd11da081f70d0296113e1469f26adac2eab37d94d62e1d | 884072057d45ae0e4c538e98436ac86b491d2c7daa95768e5128c9ca137f2a16 | 884072057d45ae0e4c538e98436ac86b491d2c7daa95768e5128c9ca137f2a16 | no |
+
+## 7c3536c96d263f7d5245ac1be9ab5c13cb2b57b0eb225ff86a6ee05016ba457f
+
+Message: Retain sparse Skin topology and permit Simple insertion at T tips and boundary edges
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 5ad065f21c7c8991585efb9de4619a907aa638ed90165e9021785ca08456091b | 5ad065f21c7c8991585efb9de4619a907aa638ed90165e9021785ca08456091b | 3aef21aeea7df3754edd372187c02ba963eba0dad65c5a2e893eeae1db746ac4 | 3aef21aeea7df3754edd372187c02ba963eba0dad65c5a2e893eeae1db746ac4 | no |
+| public/nodec/NodeC.wasm | 8bf9359f3aabd5da181be06657a7f9a15d8d64e6a8d38ca3bed59c6f47c31a56 | 8bf9359f3aabd5da181be06657a7f9a15d8d64e6a8d38ca3bed59c6f47c31a56 | af8e59540b68d457f16e49dd5d6fac7a2f868af9e021b81cd615aff1d21f1e39 | af8e59540b68d457f16e49dd5d6fac7a2f868af9e021b81cd615aff1d21f1e39 | no |
+| scripts/test-native-node-solvers.cjs | 2a75af7f87642060a0eaeaff55afbd8026faeb501a577159a563f1ca7bbe5c2a | 2a75af7f87642060a0eaeaff55afbd8026faeb501a577159a563f1ca7bbe5c2a | ed0b01002906e0396eb4161ba5bb766c916e74e1c54791aa64f8cbf01ff0b5d7 | ed0b01002906e0396eb4161ba5bb766c916e74e1c54791aa64f8cbf01ff0b5d7 | no |
+
+## 43f77300cde4ed70a193bd35ef5bfe0a915c80a211c5414139db82cc3723c305
+
+Message: Preserve fitted Skin primary grips while reconstructing clamped local bases
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | af8e59540b68d457f16e49dd5d6fac7a2f868af9e021b81cd615aff1d21f1e39 | af8e59540b68d457f16e49dd5d6fac7a2f868af9e021b81cd615aff1d21f1e39 | 679f05c2fc562c9857ede4f9d7af8b5bcfc01fc1275cfaf086ad4b1696ff83bb | 679f05c2fc562c9857ede4f9d7af8b5bcfc01fc1275cfaf086ad4b1696ff83bb | no |
+| scripts/test-native-node-solvers.cjs | ed0b01002906e0396eb4161ba5bb766c916e74e1c54791aa64f8cbf01ff0b5d7 | ed0b01002906e0396eb4161ba5bb766c916e74e1c54791aa64f8cbf01ff0b5d7 | f52ac6055b35eace7f7861a82e7fb575093715276169f3f22bbd196a16b373a5 | f52ac6055b35eace7f7861a82e7fb575093715276169f3f22bbd196a16b373a5 | no |
+
+## 8ae975fecfd5a5a51d89d1002da7afd658e5052741cab69f00d42f5325ad5fe2
+
+Message: Preserve independent PNurbs grips and boundary tangents during Simple edge insertion
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 679f05c2fc562c9857ede4f9d7af8b5bcfc01fc1275cfaf086ad4b1696ff83bb | 679f05c2fc562c9857ede4f9d7af8b5bcfc01fc1275cfaf086ad4b1696ff83bb | 7ce4b3fd308f1286776015f31f8d3dc34d2a351f4b4f263163437e9cf4cd2c3e | 7ce4b3fd308f1286776015f31f8d3dc34d2a351f4b4f263163437e9cf4cd2c3e | no |
+| scripts/test-native-node-solvers.cjs | f52ac6055b35eace7f7861a82e7fb575093715276169f3f22bbd196a16b373a5 | f52ac6055b35eace7f7861a82e7fb575093715276169f3f22bbd196a16b373a5 | ec5c974e6cc9b69bc88a3fa4e0fa3806086183c5ea51084d9645384cf13e9232 | ec5c974e6cc9b69bc88a3fa4e0fa3806086183c5ea51084d9645384cf13e9232 | no |
+
+## 17d649889fa16198a4f3d589cae961a93cdd4599af5fc4eefbb2c81d268d7001
+
+Message: Support periodic PNurbs loft edge insertion across the seam
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 3aef21aeea7df3754edd372187c02ba963eba0dad65c5a2e893eeae1db746ac4 | 3aef21aeea7df3754edd372187c02ba963eba0dad65c5a2e893eeae1db746ac4 | 28262f7bd4cba1f60a1137b87601c3ee8d383319bd90071661235fe953ca0893 | 28262f7bd4cba1f60a1137b87601c3ee8d383319bd90071661235fe953ca0893 | no |
+| public/nodec/NodeC.wasm | 7ce4b3fd308f1286776015f31f8d3dc34d2a351f4b4f263163437e9cf4cd2c3e | 7ce4b3fd308f1286776015f31f8d3dc34d2a351f4b4f263163437e9cf4cd2c3e | d2e6bb4da2eec8d85a331728aecf648d7504dc85fa26d51164576912205e7b21 | d2e6bb4da2eec8d85a331728aecf648d7504dc85fa26d51164576912205e7b21 | no |
+| scripts/test-native-node-solvers.cjs | ec5c974e6cc9b69bc88a3fa4e0fa3806086183c5ea51084d9645384cf13e9232 | ec5c974e6cc9b69bc88a3fa4e0fa3806086183c5ea51084d9645384cf13e9232 | 1082a8a8f72bf708fbd56455ff92c44ebd8f61a6384117207a5de7c9d36108a1 | 1082a8a8f72bf708fbd56455ff92c44ebd8f61a6384117207a5de7c9d36108a1 | no |
+
+## cbc91333c7f86caead7aa3e1e5cbccf539567fbece2f4d8ad0c7d563eb1bf23a
+
+Message: Enable Exact midpoint insertion on closed PNurbs extraordinary sectors
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | d2e6bb4da2eec8d85a331728aecf648d7504dc85fa26d51164576912205e7b21 | d2e6bb4da2eec8d85a331728aecf648d7504dc85fa26d51164576912205e7b21 | 3c70764161259fec7d6e337655b5b59a1f675713cd8a3ed1eba55d78379a88ac | 3c70764161259fec7d6e337655b5b59a1f675713cd8a3ed1eba55d78379a88ac | no |
+| scripts/test-native-node-solvers.cjs | 1082a8a8f72bf708fbd56455ff92c44ebd8f61a6384117207a5de7c9d36108a1 | 1082a8a8f72bf708fbd56455ff92c44ebd8f61a6384117207a5de7c9d36108a1 | 856112e0f2941b5e2252a11efda23c0776a32c98493ed8d38aa64ac7ad46772f | 856112e0f2941b5e2252a11efda23c0776a32c98493ed8d38aa64ac7ad46772f | no |
+
+## c3556e0968782ab634a45ec529285815738bf2c63208721a84a50b5533f139b9
+
+Message: Fit homogeneous PNurbs controls on locally refined closed quad cages
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 28262f7bd4cba1f60a1137b87601c3ee8d383319bd90071661235fe953ca0893 | 28262f7bd4cba1f60a1137b87601c3ee8d383319bd90071661235fe953ca0893 | 6dd68712513e1073c9cdaca05016d38b00fdf28be8c1a625982c9a957a9ee640 | 6dd68712513e1073c9cdaca05016d38b00fdf28be8c1a625982c9a957a9ee640 | no |
+| public/nodec/NodeC.wasm | 3c70764161259fec7d6e337655b5b59a1f675713cd8a3ed1eba55d78379a88ac | 3c70764161259fec7d6e337655b5b59a1f675713cd8a3ed1eba55d78379a88ac | 462ba0f9710f2133f7fd7c35e975b8fc162698fd5d69bd59a2a8c17562c3793c | 462ba0f9710f2133f7fd7c35e975b8fc162698fd5d69bd59a2a8c17562c3793c | no |
+| scripts/test-native-node-solvers.cjs | 856112e0f2941b5e2252a11efda23c0776a32c98493ed8d38aa64ac7ad46772f | 856112e0f2941b5e2252a11efda23c0776a32c98493ed8d38aa64ac7ad46772f | 432c184f0435b2853bc04b1eaa017ad8e2957d97a9bd0b8ba1af98884f258741 | 432c184f0435b2853bc04b1eaa017ad8e2957d97a9bd0b8ba1af98884f258741 | no |
+
+## 1e15e937a0bf595074174c97dec145529c2e3a94b18f88bd1731ae07601d5fa6
+
+Message: Expose oriented faces of the adaptive PNurbs editing cage
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 6dd68712513e1073c9cdaca05016d38b00fdf28be8c1a625982c9a957a9ee640 | 6dd68712513e1073c9cdaca05016d38b00fdf28be8c1a625982c9a957a9ee640 | f53d6a6330544e243ac64ceba0d9fb9171b74f69a515b9b2e023187141a7f1bb | f53d6a6330544e243ac64ceba0d9fb9171b74f69a515b9b2e023187141a7f1bb | no |
+| public/nodec/NodeC.wasm | 462ba0f9710f2133f7fd7c35e975b8fc162698fd5d69bd59a2a8c17562c3793c | 462ba0f9710f2133f7fd7c35e975b8fc162698fd5d69bd59a2a8c17562c3793c | b815b1feb7fdf8dfac49c18e404ede17a571a933355b7227eb189c265348537a | b815b1feb7fdf8dfac49c18e404ede17a571a933355b7227eb189c265348537a | no |
+| scripts/test-native-node-solvers.cjs | 432c184f0435b2853bc04b1eaa017ad8e2957d97a9bd0b8ba1af98884f258741 | 432c184f0435b2853bc04b1eaa017ad8e2957d97a9bd0b8ba1af98884f258741 | 0db08dadd177b3851bcfe1ec27725e1b84406b5aa8ee62eefba6a135de40dada | 0db08dadd177b3851bcfe1ec27725e1b84406b5aa8ee62eefba6a135de40dada | no |
+
+## 70695a2224f1820c1bfebc2fa2b0ea1b4ca2836fe52297c14e74cc83b9571e76
+
+Message: Enable editable and archivable exact PNurbs corner insertions
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | f53d6a6330544e243ac64ceba0d9fb9171b74f69a515b9b2e023187141a7f1bb | f53d6a6330544e243ac64ceba0d9fb9171b74f69a515b9b2e023187141a7f1bb | f70e5b79243251ba210ec12e25dff48906da24898657468c91eb78d8eab2ec3c | f70e5b79243251ba210ec12e25dff48906da24898657468c91eb78d8eab2ec3c | no |
+| public/nodec/NodeC.wasm | b815b1feb7fdf8dfac49c18e404ede17a571a933355b7227eb189c265348537a | b815b1feb7fdf8dfac49c18e404ede17a571a933355b7227eb189c265348537a | c8c6fed9d460adff6cf865098d47072c54fdd2020432e2433880895711c7be25 | c8c6fed9d460adff6cf865098d47072c54fdd2020432e2433880895711c7be25 | no |
+| scripts/test-native-node-solvers.cjs | 0db08dadd177b3851bcfe1ec27725e1b84406b5aa8ee62eefba6a135de40dada | 0db08dadd177b3851bcfe1ec27725e1b84406b5aa8ee62eefba6a135de40dada | 20c3b03bb11ee9d2cfd95904cd8d32620b3b6b42ef52e6bebb07e3862bbffd49 | 20c3b03bb11ee9d2cfd95904cd8d32620b3b6b42ef52e6bebb07e3862bbffd49 | no |
+
+## ebbf0fa69443ef8d89e11b3aa6e2a2880275dbaf7f7339134066aa19e35ebca3
+
+Message: Plan precise midpoint insertion from a directed PNurbs control edge
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | c8c6fed9d460adff6cf865098d47072c54fdd2020432e2433880895711c7be25 | c8c6fed9d460adff6cf865098d47072c54fdd2020432e2433880895711c7be25 | c45b51c8b90290eb9699d0ddc83ea0817145606b4e982b3f59902c5bac1b4718 | c45b51c8b90290eb9699d0ddc83ea0817145606b4e982b3f59902c5bac1b4718 | no |
+| scripts/test-native-node-solvers.cjs | 20c3b03bb11ee9d2cfd95904cd8d32620b3b6b42ef52e6bebb07e3862bbffd49 | 20c3b03bb11ee9d2cfd95904cd8d32620b3b6b42ef52e6bebb07e3862bbffd49 | f927375b39f00e2eba9cc2e2d6479104a2e2b70a464f7757393541557be7f258 | f927375b39f00e2eba9cc2e2d6479104a2e2b70a464f7757393541557be7f258 | no |
+
+## cc20f234cf1b927abce5eafd59dc9091b1ea2038d6d8f84a67b187d0afc77c3c
+
+Message: Support exact midpoint insertion along connected PNurbs face and edge strips
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | c45b51c8b90290eb9699d0ddc83ea0817145606b4e982b3f59902c5bac1b4718 | c45b51c8b90290eb9699d0ddc83ea0817145606b4e982b3f59902c5bac1b4718 | 515860ef384785d4a8a972858b09ae88b25c5962c94995b3f35a1022a4364611 | 515860ef384785d4a8a972858b09ae88b25c5962c94995b3f35a1022a4364611 | no |
+| scripts/test-native-node-solvers.cjs | f927375b39f00e2eba9cc2e2d6479104a2e2b70a464f7757393541557be7f258 | f927375b39f00e2eba9cc2e2d6479104a2e2b70a464f7757393541557be7f258 | daecb25839ac95505909a7da58f3a259d4ae1f4bff29585e347bfa8ddbe67d91 | daecb25839ac95505909a7da58f3a259d4ae1f4bff29585e347bfa8ddbe67d91 | no |
+
+## 050a3c914095c54995fe62628f1811447489940ef2672bfc42a33677cf6cc0a3
+
+Message: Fit and persist two-level PNurbs midpoint cages and expose fitted grip weights
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/GeometryControlPoints.js | 67a0c3e9982bf476ebb5282badac9ab060eaf7035cd03318c3827024a19ce8fb | 67a0c3e9982bf476ebb5282badac9ab060eaf7035cd03318c3827024a19ce8fb | 7f7206fb9cdbbb45890a7ad8479c66b3f9b2992982ec7f38450e09c5db686b85 | 7f7206fb9cdbbb45890a7ad8479c66b3f9b2992982ec7f38450e09c5db686b85 | no |
+| public/nodec/NodeC.js | f70e5b79243251ba210ec12e25dff48906da24898657468c91eb78d8eab2ec3c | f70e5b79243251ba210ec12e25dff48906da24898657468c91eb78d8eab2ec3c | bf95b8f52f2e8084fb8575220d211af88e80320678a86514f6c0aaa0981b5c7a | bf95b8f52f2e8084fb8575220d211af88e80320678a86514f6c0aaa0981b5c7a | no |
+| public/nodec/NodeC.wasm | 515860ef384785d4a8a972858b09ae88b25c5962c94995b3f35a1022a4364611 | 515860ef384785d4a8a972858b09ae88b25c5962c94995b3f35a1022a4364611 | 2dc3d46cec13d669e2322d12a88fb35d93eeb471da234410dfb4632efed812d5 | 2dc3d46cec13d669e2322d12a88fb35d93eeb471da234410dfb4632efed812d5 | no |
+| scripts/test-native-node-solvers.cjs | daecb25839ac95505909a7da58f3a259d4ae1f4bff29585e347bfa8ddbe67d91 | daecb25839ac95505909a7da58f3a259d4ae1f4bff29585e347bfa8ddbe67d91 | fb842e50ef2d6dca12cffe3ff8bb7bcdd1dc8726785c9b08ee8a029c384e5448 | fb842e50ef2d6dca12cffe3ff8bb7bcdd1dc8726785c9b08ee8a029c384e5448 | no |
+
+## 32de16ff984c31a513881c0434aacf8859f5ffc09bdb5177cbfea5d7625f71b1
+
+Message: Edit rational PNurbs control weights on adaptive cages in the viewport and graph
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/GeometryControlPoints.js | 7f7206fb9cdbbb45890a7ad8479c66b3f9b2992982ec7f38450e09c5db686b85 | 7f7206fb9cdbbb45890a7ad8479c66b3f9b2992982ec7f38450e09c5db686b85 | d39c3dc61d9bd850ddbf421ded0e78c5902e2ddbbec52c915c277d0354e7f638 | d39c3dc61d9bd850ddbf421ded0e78c5902e2ddbbec52c915c277d0354e7f638 | no |
+| public/nodec/NodeC.js | bf95b8f52f2e8084fb8575220d211af88e80320678a86514f6c0aaa0981b5c7a | bf95b8f52f2e8084fb8575220d211af88e80320678a86514f6c0aaa0981b5c7a | 22b573fe622ff26d2370d1910361e7785c827847f9e772e350634d6cf6937e24 | 22b573fe622ff26d2370d1910361e7785c827847f9e772e350634d6cf6937e24 | no |
+| public/nodec/NodeC.wasm | 2dc3d46cec13d669e2322d12a88fb35d93eeb471da234410dfb4632efed812d5 | 2dc3d46cec13d669e2322d12a88fb35d93eeb471da234410dfb4632efed812d5 | 6c182aa6ea637e7f4828eced08e32625947dc0116a1c60bbe9c8c8ffc9dda277 | 6c182aa6ea637e7f4828eced08e32625947dc0116a1c60bbe9c8c8ffc9dda277 | no |
+| scripts/test-native-node-solvers.cjs | fb842e50ef2d6dca12cffe3ff8bb7bcdd1dc8726785c9b08ee8a029c384e5448 | fb842e50ef2d6dca12cffe3ff8bb7bcdd1dc8726785c9b08ee8a029c384e5448 | e23600580b6f35bc4572e91a6145f6e8f81baf5c07b976d803cbd59fe8d67e8a | e23600580b6f35bc4572e91a6145f6e8f81baf5c07b976d803cbd59fe8d67e8a | no |
+| src/modeling/ControlPointController.js | 02e6b6928e4ff1733d53e7508dd085a0070beb500fe9b7ac396aa48163e4b31b | 02e6b6928e4ff1733d53e7508dd085a0070beb500fe9b7ac396aa48163e4b31b | 1939d622059e857dc5b097bc0e6716db2763a6b19b8009aaa2d9c30a8d0bfa7d | 1939d622059e857dc5b097bc0e6716db2763a6b19b8009aaa2d9c30a8d0bfa7d | no |
+
+## 3f574b9ce59073674dd1b330e9dac6d97219300d7c05337245fa654f577281d7
+
+Message: Support ordinary PNurbs cage weights including open borders and creases
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 22b573fe622ff26d2370d1910361e7785c827847f9e772e350634d6cf6937e24 | 22b573fe622ff26d2370d1910361e7785c827847f9e772e350634d6cf6937e24 | a76b229ec050a0e1cd8bd90078adf1d22bc66cc5f7160108575fee42b2c0296c | a76b229ec050a0e1cd8bd90078adf1d22bc66cc5f7160108575fee42b2c0296c | no |
+| public/nodec/NodeC.wasm | 6c182aa6ea637e7f4828eced08e32625947dc0116a1c60bbe9c8c8ffc9dda277 | 6c182aa6ea637e7f4828eced08e32625947dc0116a1c60bbe9c8c8ffc9dda277 | a439c543c68fa9bcb30ce23478811a13aad369280c7f615a4caa8ebdc84ccfd9 | a439c543c68fa9bcb30ce23478811a13aad369280c7f615a4caa8ebdc84ccfd9 | no |
+| scripts/test-native-node-solvers.cjs | e23600580b6f35bc4572e91a6145f6e8f81baf5c07b976d803cbd59fe8d67e8a | e23600580b6f35bc4572e91a6145f6e8f81baf5c07b976d803cbd59fe8d67e8a | 32934ea5b828065dfa64fe4bcbf88bd5d6c926ae088d9cd8c682210be22d2d3c | 32934ea5b828065dfa64fe4bcbf88bd5d6c926ae088d9cd8c682210be22d2d3c | no |
+
+## 7fd386b7dd92266c99c911b7846d31d855d6179fcef447c2e9ee9a226dd149eb
+
+Message: Preserve homogeneous weights during exact PNurbs midpoint insertion
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | a76b229ec050a0e1cd8bd90078adf1d22bc66cc5f7160108575fee42b2c0296c | a76b229ec050a0e1cd8bd90078adf1d22bc66cc5f7160108575fee42b2c0296c | 533c6329a8e1889faae8b954c20cbc7f1a64e5cc6469241cc51cda13fbad0035 | 533c6329a8e1889faae8b954c20cbc7f1a64e5cc6469241cc51cda13fbad0035 | no |
+| public/nodec/NodeC.wasm | a439c543c68fa9bcb30ce23478811a13aad369280c7f615a4caa8ebdc84ccfd9 | a439c543c68fa9bcb30ce23478811a13aad369280c7f615a4caa8ebdc84ccfd9 | e1c26e8fea9dca67e984d0b11c7c064fb99c831303a059d5c998650262011059 | e1c26e8fea9dca67e984d0b11c7c064fb99c831303a059d5c998650262011059 | no |
+| scripts/test-native-node-solvers.cjs | 32934ea5b828065dfa64fe4bcbf88bd5d6c926ae088d9cd8c682210be22d2d3c | 32934ea5b828065dfa64fe4bcbf88bd5d6c926ae088d9cd8c682210be22d2d3c | 423234e22f4c85df7994b6124df0cbe4cbebbe0d35e9f76fe7038cced3abe2d0 | 423234e22f4c85df7994b6124df0cbe4cbebbe0d35e9f76fe7038cced3abe2d0 | no |
+
+## 12d1c9ad46d268201fd1106befbb4e8f97a663e20a4696590f0b6a3162e80994
+
+Message: Expose the PNurbs object type with legacy 3DM enum identity
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 533c6329a8e1889faae8b954c20cbc7f1a64e5cc6469241cc51cda13fbad0035 | 533c6329a8e1889faae8b954c20cbc7f1a64e5cc6469241cc51cda13fbad0035 | b6fd5dd594ebbd94b0e3276c5bde61e1679bb85b5c3ec21315e77f960d6a5933 | b6fd5dd594ebbd94b0e3276c5bde61e1679bb85b5c3ec21315e77f960d6a5933 | no |
+| public/nodec/NodeC.wasm | e1c26e8fea9dca67e984d0b11c7c064fb99c831303a059d5c998650262011059 | e1c26e8fea9dca67e984d0b11c7c064fb99c831303a059d5c998650262011059 | f356c9d79f37abac9a1b5ac8cafe9a8ec846110abf0921b022b0f61874bc3530 | f356c9d79f37abac9a1b5ac8cafe9a8ec846110abf0921b022b0f61874bc3530 | no |
+| src/SceneUtilities.js | d0245e93d66c20a3909653fbe188aff514cedecd9bc44be441f860fac779e9ab | d0245e93d66c20a3909653fbe188aff514cedecd9bc44be441f860fac779e9ab | b5c8c1e62277a6502db236c83ffcbf5f2746df69ae9f0429ccbe12a1ca78dc8b | b5c8c1e62277a6502db236c83ffcbf5f2746df69ae9f0429ccbe12a1ca78dc8b | no |
+| src/import/DisplayRecord.js | 92c4851c74737c269b597ad32ad366066e23a12bf29b0a3229b2b179663b895c | 92c4851c74737c269b597ad32ad366066e23a12bf29b0a3229b2b179663b895c | 2ae29b9af095fe46775fa73b81e553194c4111debb31d3f2296cfa17a3ecfa0d | 2ae29b9af095fe46775fa73b81e553194c4111debb31d3f2296cfa17a3ecfa0d | no |
+
+## 32a86d9a1fc7be75c910269df53a64dbcbe898200be25030f910f23f1e82f52c
+
+Message: Add editable PNurbs Pipe networks to the graph and viewport
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | b432fc44b3f9e36aca0082aa682c9e026fc87510e5b90397e0bf31030bfa87ce | b432fc44b3f9e36aca0082aa682c9e026fc87510e5b90397e0bf31030bfa87ce | 159af4a1e977edc8f922f283b0df463ebfe744c28548de0b05f4cb1bd55ec09f | 159af4a1e977edc8f922f283b0df463ebfe744c28548de0b05f4cb1bd55ec09f | no |
+| public/nodec/NodeC.js | b6fd5dd594ebbd94b0e3276c5bde61e1679bb85b5c3ec21315e77f960d6a5933 | b6fd5dd594ebbd94b0e3276c5bde61e1679bb85b5c3ec21315e77f960d6a5933 | 8633613c186632a5cf67075a9a6c901dd911303a639ea96176245cbaf8612033 | 8633613c186632a5cf67075a9a6c901dd911303a639ea96176245cbaf8612033 | no |
+| public/nodec/NodeC.wasm | f356c9d79f37abac9a1b5ac8cafe9a8ec846110abf0921b022b0f61874bc3530 | f356c9d79f37abac9a1b5ac8cafe9a8ec846110abf0921b022b0f61874bc3530 | 1aa14a35be9da33ca3e9884dbda5111d49281dd4a9ab0fb74778e9b9fff68e7c | 1aa14a35be9da33ca3e9884dbda5111d49281dd4a9ab0fb74778e9b9fff68e7c | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | b201c3961f10274e7e8245e1c15d8a7d13a1f6fa3094fb43dd828df28a9488b8 | b201c3961f10274e7e8245e1c15d8a7d13a1f6fa3094fb43dd828df28a9488b8 | a8a478a5a9b68ab63f96c0b9b4549b66a48057e0da7a5f35f3f52f1ca531d7f5 | a8a478a5a9b68ab63f96c0b9b4549b66a48057e0da7a5f35f3f52f1ca531d7f5 | no |
+| public/nodec/packages/nodexformc/manifest.json | b2ff3d3cada9b1f33f980806c3bccbd31d2f9bf3417e7f831ca3931042f4719f | b2ff3d3cada9b1f33f980806c3bccbd31d2f9bf3417e7f831ca3931042f4719f | 4964e7aa546e09cfc358ac5351d5006e13cbd09192e9e3cabbe0bc4a4c2b3122 | 4964e7aa546e09cfc358ac5351d5006e13cbd09192e9e3cabbe0bc4a4c2b3122 | no |
+| scripts/test-native-node-solvers.cjs | 423234e22f4c85df7994b6124df0cbe4cbebbe0d35e9f76fe7038cced3abe2d0 | 423234e22f4c85df7994b6124df0cbe4cbebbe0d35e9f76fe7038cced3abe2d0 | 6be3413b4b85d96e5dc1a7e3bcf15e067d65d4c622f80628c0c1bc988eb75044 | 6be3413b4b85d96e5dc1a7e3bcf15e067d65d4c622f80628c0c1bc988eb75044 | no |
+| src/DisplayPipeline.js | 48dc9b90b6a31fc9ed3f14ff3853c0302acc59cb4a0f54d1d6de2160bcb621a3 | 48dc9b90b6a31fc9ed3f14ff3853c0302acc59cb4a0f54d1d6de2160bcb621a3 | c80bee1088e188155e6f4b5903d1b24d16fe6555e105812ee2ebbced656b0aef | c80bee1088e188155e6f4b5903d1b24d16fe6555e105812ee2ebbced656b0aef | no |
+| src/composables/useEditorBridge.js | 5d17bc739e5f73da63fa63b57ef03fb45be4c93359c2d53a855426f3b2fcee5b | 5d17bc739e5f73da63fa63b57ef03fb45be4c93359c2d53a855426f3b2fcee5b | 6b1aaa7604daf43c4f05d86506110904ff069e055537afb4b6c51146cbcd2bb2 | 6b1aaa7604daf43c4f05d86506110904ff069e055537afb4b6c51146cbcd2bb2 | no |
+| src/modeling/ControlPointController.js | 1939d622059e857dc5b097bc0e6716db2763a6b19b8009aaa2d9c30a8d0bfa7d | 1939d622059e857dc5b097bc0e6716db2763a6b19b8009aaa2d9c30a8d0bfa7d | 4a8f375de2dcf90a2cd953b4b739d78a466473e83e413be0951ac7036cc0d5a1 | 4a8f375de2dcf90a2cd953b4b739d78a466473e83e413be0951ac7036cc0d5a1 | no |
+| src/modeling/ControlPointSource.worker.js | 884072057d45ae0e4c538e98436ac86b491d2c7daa95768e5128c9ca137f2a16 | 884072057d45ae0e4c538e98436ac86b491d2c7daa95768e5128c9ca137f2a16 | 2e1372137ee36cbd901dacc880e5c231331c2b5965f9a3eedaf10204f00c5bee | 2e1372137ee36cbd901dacc880e5c231331c2b5965f9a3eedaf10204f00c5bee | no |
+
+## 6ee4df023a11014331204c56bd135c68a953c728f884eff125f48acd04f862fb
+
+Message: Fit curved PNurbs pipe caps at the measured rail crossing
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 8633613c186632a5cf67075a9a6c901dd911303a639ea96176245cbaf8612033 | 8633613c186632a5cf67075a9a6c901dd911303a639ea96176245cbaf8612033 | 2fac864bd6ab3667cc5df67b910519b3644ea904a6e470fb6014d6b6958190ef | 2fac864bd6ab3667cc5df67b910519b3644ea904a6e470fb6014d6b6958190ef | no |
+| public/nodec/NodeC.wasm | 1aa14a35be9da33ca3e9884dbda5111d49281dd4a9ab0fb74778e9b9fff68e7c | 1aa14a35be9da33ca3e9884dbda5111d49281dd4a9ab0fb74778e9b9fff68e7c | 31e76e4f55421e72c27a799c306d2d7da2fae0c7bcc07464b5ef4885aae24d8e | 31e76e4f55421e72c27a799c306d2d7da2fae0c7bcc07464b5ef4885aae24d8e | no |
+
+## b3f17a4c972a9a1d0f7d983c2d48c5f6d02d91f80ded73a26d0dcb5ff39be18d
+
+Message: Support planar radial PNurbs pipe junctions and short rails
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 2fac864bd6ab3667cc5df67b910519b3644ea904a6e470fb6014d6b6958190ef | 2fac864bd6ab3667cc5df67b910519b3644ea904a6e470fb6014d6b6958190ef | 33c6cd85492b6c52c0197734a4d8d7634272e13d2caca3b9f06c1c9e1871bd58 | 33c6cd85492b6c52c0197734a4d8d7634272e13d2caca3b9f06c1c9e1871bd58 | no |
+| public/nodec/NodeC.wasm | 31e76e4f55421e72c27a799c306d2d7da2fae0c7bcc07464b5ef4885aae24d8e | 31e76e4f55421e72c27a799c306d2d7da2fae0c7bcc07464b5ef4885aae24d8e | cbd222cf26f810c2c5806b8a31ed63e7a4cb06102223f4cd549b30e3c799d8f6 | cbd222cf26f810c2c5806b8a31ed63e7a4cb06102223f4cd549b30e3c799d8f6 | no |
+| scripts/test-native-node-solvers.cjs | 6be3413b4b85d96e5dc1a7e3bcf15e067d65d4c622f80628c0c1bc988eb75044 | 6be3413b4b85d96e5dc1a7e3bcf15e067d65d4c622f80628c0c1bc988eb75044 | c99526ddbc407f216d62ca5fdeda50da9bb1fc69e22619942878c595f8bfafe0 | c99526ddbc407f216d62ca5fdeda50da9bb1fc69e22619942878c595f8bfafe0 | no |
+
+## 28a0b215ed05fdd6ba7e99bb68e954fc6b81927cc873a59ca3dae8ddbecb768e
+
+Message: Build five- and six-arm planar PNurbs pipe fittings
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | cbd222cf26f810c2c5806b8a31ed63e7a4cb06102223f4cd549b30e3c799d8f6 | cbd222cf26f810c2c5806b8a31ed63e7a4cb06102223f4cd549b30e3c799d8f6 | 3659edc9585bce45d75e2d14d562a5bc4876ff256a5bb690d23580d0809486c6 | 3659edc9585bce45d75e2d14d562a5bc4876ff256a5bb690d23580d0809486c6 | no |
+| scripts/test-native-node-solvers.cjs | c99526ddbc407f216d62ca5fdeda50da9bb1fc69e22619942878c595f8bfafe0 | c99526ddbc407f216d62ca5fdeda50da9bb1fc69e22619942878c595f8bfafe0 | 7ab65107ffa636d8b077617928031f4f1e11c9b5378f2f9ec12b2050d9ed85c2 | 7ab65107ffa636d8b077617928031f4f1e11c9b5378f2f9ec12b2050d9ed85c2 | no |
+
+## 1907aa4736a221feadebd0d2167995d3dc4d6f6acd24bf31b1c8741c7e4f7c3c
+
+Message: Join crossing PNurbs pipe rails at their original curve parameters
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 33c6cd85492b6c52c0197734a4d8d7634272e13d2caca3b9f06c1c9e1871bd58 | 33c6cd85492b6c52c0197734a4d8d7634272e13d2caca3b9f06c1c9e1871bd58 | a879d35a0a7d689c7172b7776bacff18e4c3017d050b4aef7fe6806a619dca2b | a879d35a0a7d689c7172b7776bacff18e4c3017d050b4aef7fe6806a619dca2b | no |
+| public/nodec/NodeC.wasm | 3659edc9585bce45d75e2d14d562a5bc4876ff256a5bb690d23580d0809486c6 | 3659edc9585bce45d75e2d14d562a5bc4876ff256a5bb690d23580d0809486c6 | fb071c3d7c7c4869b4ca928540d57797d9367dc4ddc05a5f2d452a0acbd297dd | fb071c3d7c7c4869b4ca928540d57797d9367dc4ddc05a5f2d452a0acbd297dd | no |
+| scripts/test-native-node-solvers.cjs | 7ab65107ffa636d8b077617928031f4f1e11c9b5378f2f9ec12b2050d9ed85c2 | 7ab65107ffa636d8b077617928031f4f1e11c9b5378f2f9ec12b2050d9ed85c2 | f6869e1a3db3cf4eabfb9b8353080fb8fc1699770246127db30d742b01ccbe9e | f6869e1a3db3cf4eabfb9b8353080fb8fc1699770246127db30d742b01ccbe9e | no |
+
+## 07dff0fd6671ae985c1be48b8014fa1a592e63538e536acb4c6fc15da781a986
+
+Message: Recognize PNurbs geometry ports and suppress tessellated mesh feature edges for PNurbs
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/Kuka_Robot.js | c05ef89b8e359b18a0d61fa9ac17b6fc936805fa40ff692cc5151740dc50c593 | c05ef89b8e359b18a0d61fa9ac17b6fc936805fa40ff692cc5151740dc50c593 | 03f237c8bfbdc3653e7d9f4a9ede89f9f736fe6dcfaf5447d824afe123b814b5 | 03f237c8bfbdc3653e7d9f4a9ede89f9f736fe6dcfaf5447d824afe123b814b5 | no |
+| public/editor/plugins/TTransform.js | f8ce76a75f510a976f55824670817691e7d0b704affd4b1085edfa3b2d62a382 | f8ce76a75f510a976f55824670817691e7d0b704affd4b1085edfa3b2d62a382 | 9eb7a1394d2f4104700e392b4cde3620116dac1a6ee204de70c9aac91f4ecad1 | 9eb7a1394d2f4104700e392b4cde3620116dac1a6ee204de70c9aac91f4ecad1 | no |
+| public/editor/src/PandaUI/GraphCanvas.js | e9e881839e53b3e8b2315c4cf6bafdf8fd576fcf4954c7c5ea563ab954dbde5b | e9e881839e53b3e8b2315c4cf6bafdf8fd576fcf4954c7c5ea563ab954dbde5b | 8750184977d19e2dd16717a6c831e5898e826ac35a6faff07463443e91844757 | 8750184977d19e2dd16717a6c831e5898e826ac35a6faff07463443e91844757 | no |
+| public/editor/src/pandaui-plugins.js | e9030755e87a407b4195dba0d1b7adb289e224fa70ba57e647b458148e7a5365 | e9030755e87a407b4195dba0d1b7adb289e224fa70ba57e647b458148e7a5365 | 92b647ebba653a2baa4fc1223e13db2e4fe66a9189879a4b849f431bac4c510c | 92b647ebba653a2baa4fc1223e13db2e4fe66a9189879a4b849f431bac4c510c | no |
+| src/display/MeshFeatureEdges.js | ad50bce4728407b1c0067fd277120abe2a75ba335b6a1c4ddd3e2987de17cdf2 | ad50bce4728407b1c0067fd277120abe2a75ba335b6a1c4ddd3e2987de17cdf2 | e1198e80c6bad33ef875358b8e1cc52ebd72f1567fe4c74a0caa529ea4295586 | e1198e80c6bad33ef875358b8e1cc52ebd72f1567fe4c74a0caa529ea4295586 | no |
+
+## 0c1d52184345e4bf022e62ad96bcc65ab9f4f91ed3eb0ac2dbaa06ed9fab24e7
+
+Message: Add PNurbs Weld graph solver for editable polygon cages and verify cross-object vertex remapping
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | a879d35a0a7d689c7172b7776bacff18e4c3017d050b4aef7fe6806a619dca2b | a879d35a0a7d689c7172b7776bacff18e4c3017d050b4aef7fe6806a619dca2b | 3b245f440a73bb3dc77dc20a73f5f94c4b6bff5d0d3f2da37cc393ca1756ec4d | 3b245f440a73bb3dc77dc20a73f5f94c4b6bff5d0d3f2da37cc393ca1756ec4d | no |
+| public/nodec/NodeC.wasm | fb071c3d7c7c4869b4ca928540d57797d9367dc4ddc05a5f2d452a0acbd297dd | fb071c3d7c7c4869b4ca928540d57797d9367dc4ddc05a5f2d452a0acbd297dd | 26c044906aac36a824850519b27409b771fb38f8fd0502b8ad6a8938aa56af76 | 26c044906aac36a824850519b27409b771fb38f8fd0502b8ad6a8938aa56af76 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | a8a478a5a9b68ab63f96c0b9b4549b66a48057e0da7a5f35f3f52f1ca531d7f5 | a8a478a5a9b68ab63f96c0b9b4549b66a48057e0da7a5f35f3f52f1ca531d7f5 | 220164bb3a260fcda055568fb9e15318f7c37ccc2e8dcfcdfb571381f5424589 | 220164bb3a260fcda055568fb9e15318f7c37ccc2e8dcfcdfb571381f5424589 | no |
+| public/nodec/packages/nodexformc/manifest.json | 4964e7aa546e09cfc358ac5351d5006e13cbd09192e9e3cabbe0bc4a4c2b3122 | 4964e7aa546e09cfc358ac5351d5006e13cbd09192e9e3cabbe0bc4a4c2b3122 | bff3dc57a50112c46b03145dde580ae641efc6a014eda4ee2a37ea3ffac83289 | bff3dc57a50112c46b03145dde580ae641efc6a014eda4ee2a37ea3ffac83289 | no |
+| scripts/test-native-node-solvers.cjs | f6869e1a3db3cf4eabfb9b8353080fb8fc1699770246127db30d742b01ccbe9e | f6869e1a3db3cf4eabfb9b8353080fb8fc1699770246127db30d742b01ccbe9e | dd411c99eb022e51975009a41d7621e14a1ddb25f2f199476b7fc4981975b7a6 | dd411c99eb022e51975009a41d7621e14a1ddb25f2f199476b7fc4981975b7a6 | no |
+
+## 0f480036ae3f5af26e2544da84008969172cae01783c1333d228cb1754f5f511
+
+Message: Weld PNurbs control vertices in the viewport and restore edited geometry across undo and document reopen
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 159af4a1e977edc8f922f283b0df463ebfe744c28548de0b05f4cb1bd55ec09f | 159af4a1e977edc8f922f283b0df463ebfe744c28548de0b05f4cb1bd55ec09f | 1136d940e0b2cfbc353c0c7a05050b05230905dadef5f6ca67419a5f548a7fd9 | 1136d940e0b2cfbc353c0c7a05050b05230905dadef5f6ca67419a5f548a7fd9 | no |
+| public/nodec/NodeC.js | 3b245f440a73bb3dc77dc20a73f5f94c4b6bff5d0d3f2da37cc393ca1756ec4d | 3b245f440a73bb3dc77dc20a73f5f94c4b6bff5d0d3f2da37cc393ca1756ec4d | 7eb127a69c625439dac93f7091612e1d7c037b851d0f4dcdf62fa20b7a40d0e0 | 7eb127a69c625439dac93f7091612e1d7c037b851d0f4dcdf62fa20b7a40d0e0 | no |
+| public/nodec/NodeC.wasm | 26c044906aac36a824850519b27409b771fb38f8fd0502b8ad6a8938aa56af76 | 26c044906aac36a824850519b27409b771fb38f8fd0502b8ad6a8938aa56af76 | d82a5d325b6a3805d3e0e3995c04107da1effa71bf8b624c9d046f78d0ea7836 | d82a5d325b6a3805d3e0e3995c04107da1effa71bf8b624c9d046f78d0ea7836 | no |
+| src/DisplayPipeline.js | c80bee1088e188155e6f4b5903d1b24d16fe6555e105812ee2ebbced656b0aef | c80bee1088e188155e6f4b5903d1b24d16fe6555e105812ee2ebbced656b0aef | fe7aae76b5c7a48b8ec53e7502adec5fe5cc5d1676582065a281f6622aece1a3 | fe7aae76b5c7a48b8ec53e7502adec5fe5cc5d1676582065a281f6622aece1a3 | no |
+| src/composables/useEditorBridge.js | 6b1aaa7604daf43c4f05d86506110904ff069e055537afb4b6c51146cbcd2bb2 | 6b1aaa7604daf43c4f05d86506110904ff069e055537afb4b6c51146cbcd2bb2 | 05ed210f7683f8383a1af6defad772583bd208c6047b6b90ac7e5801bafc3c03 | 05ed210f7683f8383a1af6defad772583bd208c6047b6b90ac7e5801bafc3c03 | no |
+| src/modeling/ControlPointController.js | 4a8f375de2dcf90a2cd953b4b739d78a466473e83e413be0951ac7036cc0d5a1 | 4a8f375de2dcf90a2cd953b4b739d78a466473e83e413be0951ac7036cc0d5a1 | a04e74b82c00a2431d463b2caf1022811c0e354e9e5ab64d31e6770b19a57ce6 | a04e74b82c00a2431d463b2caf1022811c0e354e9e5ab64d31e6770b19a57ce6 | no |
+| src/modeling/ControlPointSource.worker.js | 2e1372137ee36cbd901dacc880e5c231331c2b5965f9a3eedaf10204f00c5bee | 2e1372137ee36cbd901dacc880e5c231331c2b5965f9a3eedaf10204f00c5bee | 096b7653e9aa7b186405f765fed4d9fd2e9f012f4cb0413f79146e0503ae4c65 | 096b7653e9aa7b186405f765fed4d9fd2e9f012f4cb0413f79146e0503ae4c65 | no |
+
+## 6f63439ea29422c90bb4595073a818fcf47e82f993513ac06ea8a7b3f4ed0358
+
+Message: Support multi-object PNurbs viewport weld and undo
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 1136d940e0b2cfbc353c0c7a05050b05230905dadef5f6ca67419a5f548a7fd9 | 1136d940e0b2cfbc353c0c7a05050b05230905dadef5f6ca67419a5f548a7fd9 | e2b9280b086762804bbce65fed49f40d146c732ea12b976a74f138a8cf38b3b9 | e2b9280b086762804bbce65fed49f40d146c732ea12b976a74f138a8cf38b3b9 | no |
+| public/nodec/NodeC.js | 7eb127a69c625439dac93f7091612e1d7c037b851d0f4dcdf62fa20b7a40d0e0 | 7eb127a69c625439dac93f7091612e1d7c037b851d0f4dcdf62fa20b7a40d0e0 | d6e9b282d3c667f5c44e44c833b0bd202a143f6a6c68ec2755136c891c8a4625 | d6e9b282d3c667f5c44e44c833b0bd202a143f6a6c68ec2755136c891c8a4625 | no |
+| public/nodec/NodeC.wasm | d82a5d325b6a3805d3e0e3995c04107da1effa71bf8b624c9d046f78d0ea7836 | d82a5d325b6a3805d3e0e3995c04107da1effa71bf8b624c9d046f78d0ea7836 | 8086e69a695783f02a6c61675840a19a96448480fa42d183f160625756e21cc7 | 8086e69a695783f02a6c61675840a19a96448480fa42d183f160625756e21cc7 | no |
+| src/DisplayPipeline.js | fe7aae76b5c7a48b8ec53e7502adec5fe5cc5d1676582065a281f6622aece1a3 | fe7aae76b5c7a48b8ec53e7502adec5fe5cc5d1676582065a281f6622aece1a3 | 6d95f7ad63784a4444ce68c33572ced5185265e71bc3dd82531f99108e0f2f42 | 6d95f7ad63784a4444ce68c33572ced5185265e71bc3dd82531f99108e0f2f42 | no |
+| src/DocumentObjectMoves.js | c318823306d97361ccc46a68986bc2d8b90079dc47e4fa4a2129f75c6b99fbed | c318823306d97361ccc46a68986bc2d8b90079dc47e4fa4a2129f75c6b99fbed | dfdc4f3a2d1c15001952f7d6b470a62fdecbf31b777216d272015fd392cf7096 | dfdc4f3a2d1c15001952f7d6b470a62fdecbf31b777216d272015fd392cf7096 | no |
+| src/collaboration/SceneDisplayPacket.js | 879c4be12c049be0907aba0391ca1cb5c02bb0c2408df89ccb6f80c7e7682ba7 | 879c4be12c049be0907aba0391ca1cb5c02bb0c2408df89ccb6f80c7e7682ba7 | 484d400198d16cbc6c0a58509a01b072dc67a0e5d0efbe3bd408b0b8e4f2273f | 484d400198d16cbc6c0a58509a01b072dc67a0e5d0efbe3bd408b0b8e4f2273f | no |
+| src/modeling/ControlPointController.js | a04e74b82c00a2431d463b2caf1022811c0e354e9e5ab64d31e6770b19a57ce6 | a04e74b82c00a2431d463b2caf1022811c0e354e9e5ab64d31e6770b19a57ce6 | 66e0c18ed96410294cadc1354305b8e889ebbce287ab2f647c61076b6030a7f1 | 66e0c18ed96410294cadc1354305b8e889ebbce287ab2f647c61076b6030a7f1 | no |
+| src/modeling/ControlPointSource.worker.js | 096b7653e9aa7b186405f765fed4d9fd2e9f012f4cb0413f79146e0503ae4c65 | 096b7653e9aa7b186405f765fed4d9fd2e9f012f4cb0413f79146e0503ae4c65 | 675c4ba9a2e222a9ac7b9ca695126413280b139803e8f49bc54a483f51b44ebe | 675c4ba9a2e222a9ac7b9ca695126413280b139803e8f49bc54a483f51b44ebe | no |
+| src/operations/WorkspaceOperations.js | 9a0794b00f3004bab7f58d1cb801d8be59493c7c699ae52f824f941eb874db59 | 9a0794b00f3004bab7f58d1cb801d8be59493c7c699ae52f824f941eb874db59 | ab8444e1b98d781067546d194380e0b2068e5481c0fd79a35eaf46d28ebc278c | ab8444e1b98d781067546d194380e0b2068e5481c0fd79a35eaf46d28ebc278c | no |
+
+## 787b2ab71f79fe6c9cc825b660deb8bd318deb68832e897c995fdf0515c2ca61
+
+Message: Clean internal PNurbs weld walls and restore legacy weld ports
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | e2b9280b086762804bbce65fed49f40d146c732ea12b976a74f138a8cf38b3b9 | e2b9280b086762804bbce65fed49f40d146c732ea12b976a74f138a8cf38b3b9 | 1bb40b4e8bef61f1c7e95550411dbbe36c8b00539c94769be0732b916e720e62 | 1bb40b4e8bef61f1c7e95550411dbbe36c8b00539c94769be0732b916e720e62 | no |
+| public/editor/src/pandaui-wasm-packages.js | ffbe6243b9c01cf6010483108290bba97dcc36f8abb069971e4efb8f44d34569 | ffbe6243b9c01cf6010483108290bba97dcc36f8abb069971e4efb8f44d34569 | 677b0d3ff58b346c1b7a5b2257ce7ad00151e309162a9c83fa66ee0a641cf75a | 677b0d3ff58b346c1b7a5b2257ce7ad00151e309162a9c83fa66ee0a641cf75a | no |
+| public/nodec/NodeC.js | d6e9b282d3c667f5c44e44c833b0bd202a143f6a6c68ec2755136c891c8a4625 | d6e9b282d3c667f5c44e44c833b0bd202a143f6a6c68ec2755136c891c8a4625 | 56d3f30b3807a77934efba5b297b653ce11a3abbe98a2be25199bd41a818d4cb | 56d3f30b3807a77934efba5b297b653ce11a3abbe98a2be25199bd41a818d4cb | no |
+| public/nodec/NodeC.wasm | 8086e69a695783f02a6c61675840a19a96448480fa42d183f160625756e21cc7 | 8086e69a695783f02a6c61675840a19a96448480fa42d183f160625756e21cc7 | b2d0a6da4490954cc212bec967f1f1892ccb8560d7f3b08f6d471c2c0aca4ce9 | b2d0a6da4490954cc212bec967f1f1892ccb8560d7f3b08f6d471c2c0aca4ce9 | no |
+| public/nodec/NodePackageExecution.js | 73fb1d1a81a5e3d47c1b666cda4328942c91839699f53bc890cd2e474c5c0cbc | 73fb1d1a81a5e3d47c1b666cda4328942c91839699f53bc890cd2e474c5c0cbc | e1ce02c4681ac8c9bb75d70a275fdf3b3abfdbcbb61483fbd6df478ee7721c70 | e1ce02c4681ac8c9bb75d70a275fdf3b3abfdbcbb61483fbd6df478ee7721c70 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 220164bb3a260fcda055568fb9e15318f7c37ccc2e8dcfcdfb571381f5424589 | 220164bb3a260fcda055568fb9e15318f7c37ccc2e8dcfcdfb571381f5424589 | 65f63d276b3ff5a11861e1c1ae25191406b77b36c5cc26b51ca228c6ce20cb87 | 65f63d276b3ff5a11861e1c1ae25191406b77b36c5cc26b51ca228c6ce20cb87 | no |
+| public/nodec/packages/nodexformc/manifest.json | bff3dc57a50112c46b03145dde580ae641efc6a014eda4ee2a37ea3ffac83289 | bff3dc57a50112c46b03145dde580ae641efc6a014eda4ee2a37ea3ffac83289 | 1a7ef4f846d211b02eba511d0beaa006ba09bb185d34e1a95340d9f8a1585220 | 1a7ef4f846d211b02eba511d0beaa006ba09bb185d34e1a95340d9f8a1585220 | no |
+| scripts/test-native-node-solvers.cjs | dd411c99eb022e51975009a41d7621e14a1ddb25f2f199476b7fc4981975b7a6 | dd411c99eb022e51975009a41d7621e14a1ddb25f2f199476b7fc4981975b7a6 | 605325776fa3efbe2a617e007c2f909d6221cc6191a7469bf5c3e7e6dae9a84f | 605325776fa3efbe2a617e007c2f909d6221cc6191a7469bf5c3e7e6dae9a84f | no |
+| src/modeling/ControlPointController.js | 66e0c18ed96410294cadc1354305b8e889ebbce287ab2f647c61076b6030a7f1 | 66e0c18ed96410294cadc1354305b8e889ebbce287ab2f647c61076b6030a7f1 | b41094e4afda0a82660a01837a2d430ed381088c7eea095e7cbfb4fed9975ba3 | b41094e4afda0a82660a01837a2d430ed381088c7eea095e7cbfb4fed9975ba3 | no |
+| src/modeling/ControlPointSource.worker.js | 675c4ba9a2e222a9ac7b9ca695126413280b139803e8f49bc54a483f51b44ebe | 675c4ba9a2e222a9ac7b9ca695126413280b139803e8f49bc54a483f51b44ebe | 3c6fe4a9ccfafe2b7756855cb9617cdc95c2642eb4cb44bd65597491a4ab8656 | 3c6fe4a9ccfafe2b7756855cb9617cdc95c2642eb4cb44bd65597491a4ab8656 | no |
+
+## d9c0a3248b869414f53f55d5c9ca35a9a593244a5e381c1790680aa0775f90a2
+
+Message: Preserve explicit PNurbs subdivision creases during weld
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 1bb40b4e8bef61f1c7e95550411dbbe36c8b00539c94769be0732b916e720e62 | 1bb40b4e8bef61f1c7e95550411dbbe36c8b00539c94769be0732b916e720e62 | 022391114776025cfd869de603c4307fa055e4c15076dfb9a4c414c6a24327f0 | 022391114776025cfd869de603c4307fa055e4c15076dfb9a4c414c6a24327f0 | no |
+| public/editor/src/pandaui-wasm-packages.js | 677b0d3ff58b346c1b7a5b2257ce7ad00151e309162a9c83fa66ee0a641cf75a | 677b0d3ff58b346c1b7a5b2257ce7ad00151e309162a9c83fa66ee0a641cf75a | 58175852921d174756a56dc3bbe71916f8805bd46ea8eef82363b98661cc287d | 58175852921d174756a56dc3bbe71916f8805bd46ea8eef82363b98661cc287d | no |
+| public/nodec/NodeC.js | 56d3f30b3807a77934efba5b297b653ce11a3abbe98a2be25199bd41a818d4cb | 56d3f30b3807a77934efba5b297b653ce11a3abbe98a2be25199bd41a818d4cb | 7875227aceb5942dc90d20f9c5c7da7bc9c8dcf017d6226e1be189a62f416725 | 7875227aceb5942dc90d20f9c5c7da7bc9c8dcf017d6226e1be189a62f416725 | no |
+| public/nodec/NodeC.wasm | b2d0a6da4490954cc212bec967f1f1892ccb8560d7f3b08f6d471c2c0aca4ce9 | b2d0a6da4490954cc212bec967f1f1892ccb8560d7f3b08f6d471c2c0aca4ce9 | 95803ac14c1a53bc6d4397dfad135c52431069143672769d9979f1410eaa8764 | 95803ac14c1a53bc6d4397dfad135c52431069143672769d9979f1410eaa8764 | no |
+| public/nodec/NodePackageExecution.js | e1ce02c4681ac8c9bb75d70a275fdf3b3abfdbcbb61483fbd6df478ee7721c70 | e1ce02c4681ac8c9bb75d70a275fdf3b3abfdbcbb61483fbd6df478ee7721c70 | 77a10d9308857f1284c4a90a4e723f7a71c8dbfa6a0ed7b4f29c6902552bba27 | 77a10d9308857f1284c4a90a4e723f7a71c8dbfa6a0ed7b4f29c6902552bba27 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 65f63d276b3ff5a11861e1c1ae25191406b77b36c5cc26b51ca228c6ce20cb87 | 65f63d276b3ff5a11861e1c1ae25191406b77b36c5cc26b51ca228c6ce20cb87 | 09fd349bf2619ca8107c1cf065494b0593a4e02e20103f478a48a22927bcdcfd | 09fd349bf2619ca8107c1cf065494b0593a4e02e20103f478a48a22927bcdcfd | no |
+| public/nodec/packages/nodexformc/manifest.json | 1a7ef4f846d211b02eba511d0beaa006ba09bb185d34e1a95340d9f8a1585220 | 1a7ef4f846d211b02eba511d0beaa006ba09bb185d34e1a95340d9f8a1585220 | cc1922b1fb0a61b0231dd1f311323b3e090a6bbb8380d731821104c55aae3f75 | cc1922b1fb0a61b0231dd1f311323b3e090a6bbb8380d731821104c55aae3f75 | no |
+| scripts/test-native-node-solvers.cjs | 605325776fa3efbe2a617e007c2f909d6221cc6191a7469bf5c3e7e6dae9a84f | 605325776fa3efbe2a617e007c2f909d6221cc6191a7469bf5c3e7e6dae9a84f | d2abf273ab3a7e3b5bc9fa698084f2783ca221e53c5d53f9231f19204d55a33d | d2abf273ab3a7e3b5bc9fa698084f2783ca221e53c5d53f9231f19204d55a33d | no |
+| src/modeling/ControlPointController.js | b41094e4afda0a82660a01837a2d430ed381088c7eea095e7cbfb4fed9975ba3 | b41094e4afda0a82660a01837a2d430ed381088c7eea095e7cbfb4fed9975ba3 | e3d076656325c38b23b3f04b1d495bd93b8d486448955eea94202f00e4a00b0e | e3d076656325c38b23b3f04b1d495bd93b8d486448955eea94202f00e4a00b0e | no |
+| src/modeling/ControlPointSource.worker.js | 3c6fe4a9ccfafe2b7756855cb9617cdc95c2642eb4cb44bd65597491a4ab8656 | 3c6fe4a9ccfafe2b7756855cb9617cdc95c2642eb4cb44bd65597491a4ab8656 | e59ec812663a88408df1440802eac67c8ae470d24654f1bdc6a7fb4832c6d7ee | e59ec812663a88408df1440802eac67c8ae470d24654f1bdc6a7fb4832c6d7ee | no |
+
+## 67d45505b0c6426e4db2fb88f8cc2656d296397fed4c9f607042a19181c68328
+
+Message: Weld coincident bicubic PNurbs seams with compound tangent grips
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 022391114776025cfd869de603c4307fa055e4c15076dfb9a4c414c6a24327f0 | 022391114776025cfd869de603c4307fa055e4c15076dfb9a4c414c6a24327f0 | d14f969b8251c5e96069683212244c36310c459d383ccf09fc95bb7a4dca332a | d14f969b8251c5e96069683212244c36310c459d383ccf09fc95bb7a4dca332a | no |
+| public/nodec/NodeC.js | 7875227aceb5942dc90d20f9c5c7da7bc9c8dcf017d6226e1be189a62f416725 | 7875227aceb5942dc90d20f9c5c7da7bc9c8dcf017d6226e1be189a62f416725 | e45a55c9d0603064ebd3bd34162e00cef62c423e49107bcc243d8bc4aeb3eca4 | e45a55c9d0603064ebd3bd34162e00cef62c423e49107bcc243d8bc4aeb3eca4 | no |
+| public/nodec/NodeC.wasm | 95803ac14c1a53bc6d4397dfad135c52431069143672769d9979f1410eaa8764 | 95803ac14c1a53bc6d4397dfad135c52431069143672769d9979f1410eaa8764 | c1cf50d5763da70e8be6802d6f71cfda727c66b7c341382c1d65a2550d2b613c | c1cf50d5763da70e8be6802d6f71cfda727c66b7c341382c1d65a2550d2b613c | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 09fd349bf2619ca8107c1cf065494b0593a4e02e20103f478a48a22927bcdcfd | 09fd349bf2619ca8107c1cf065494b0593a4e02e20103f478a48a22927bcdcfd | 9d234ee2f179114355407519a2e8cf62943ce3939e20502e479aef2fdb53f6c1 | 9d234ee2f179114355407519a2e8cf62943ce3939e20502e479aef2fdb53f6c1 | no |
+| public/nodec/packages/nodexformc/manifest.json | cc1922b1fb0a61b0231dd1f311323b3e090a6bbb8380d731821104c55aae3f75 | cc1922b1fb0a61b0231dd1f311323b3e090a6bbb8380d731821104c55aae3f75 | b153e77f2abd982d3dbfd72503d72f6808167c21c221ae18d0581c2d96947e6e | b153e77f2abd982d3dbfd72503d72f6808167c21c221ae18d0581c2d96947e6e | no |
+| scripts/test-native-node-solvers.cjs | d2abf273ab3a7e3b5bc9fa698084f2783ca221e53c5d53f9231f19204d55a33d | d2abf273ab3a7e3b5bc9fa698084f2783ca221e53c5d53f9231f19204d55a33d | 1742246b7af34b08edf4050217d31ec0217ac3f85b26e0455f66cbd21570ff80 | 1742246b7af34b08edf4050217d31ec0217ac3f85b26e0455f66cbd21570ff80 | no |
+| src/modeling/ControlPointSource.worker.js | e59ec812663a88408df1440802eac67c8ae470d24654f1bdc6a7fb4832c6d7ee | e59ec812663a88408df1440802eac67c8ae470d24654f1bdc6a7fb4832c6d7ee | bead23abecae66b7e6036b33f5e9ef3ad37a3879c7f180190d12c3ed3c447e46 | bead23abecae66b7e6036b33f5e9ef3ad37a3879c7f180190d12c3ed3c447e46 | no |
+
+## 97980fe5043f6f404fa8183da1bee7c1f6240dae72d4478bb03d4d55683d9dd1
+
+Message: Support smooth PNurbs welding across a full bicubic patch edge
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | d14f969b8251c5e96069683212244c36310c459d383ccf09fc95bb7a4dca332a | d14f969b8251c5e96069683212244c36310c459d383ccf09fc95bb7a4dca332a | 64f00532cbf707336e6dc05a6ad1abab23e2983c2431d4e5893015b453ed48b0 | 64f00532cbf707336e6dc05a6ad1abab23e2983c2431d4e5893015b453ed48b0 | no |
+| public/nodec/NodeC.js | e45a55c9d0603064ebd3bd34162e00cef62c423e49107bcc243d8bc4aeb3eca4 | e45a55c9d0603064ebd3bd34162e00cef62c423e49107bcc243d8bc4aeb3eca4 | 9d098d9b968b2e80c048f48fe93838c5ac4f231993c5dd69bbee0ca63ca1a253 | 9d098d9b968b2e80c048f48fe93838c5ac4f231993c5dd69bbee0ca63ca1a253 | no |
+| public/nodec/NodeC.wasm | c1cf50d5763da70e8be6802d6f71cfda727c66b7c341382c1d65a2550d2b613c | c1cf50d5763da70e8be6802d6f71cfda727c66b7c341382c1d65a2550d2b613c | d5ad5a34d51d19ddd8529e8ec9049b488d7578f72eb361b52fad6956f3d78f0a | d5ad5a34d51d19ddd8529e8ec9049b488d7578f72eb361b52fad6956f3d78f0a | no |
+| scripts/test-native-node-solvers.cjs | 1742246b7af34b08edf4050217d31ec0217ac3f85b26e0455f66cbd21570ff80 | 1742246b7af34b08edf4050217d31ec0217ac3f85b26e0455f66cbd21570ff80 | fbc01e57ede1da9764a17f6c8418aa120079a49d3c6433b61dad4ce35a3b07a7 | fbc01e57ede1da9764a17f6c8418aa120079a49d3c6433b61dad4ce35a3b07a7 | no |
+| src/modeling/ControlPointSource.worker.js | bead23abecae66b7e6036b33f5e9ef3ad37a3879c7f180190d12c3ed3c447e46 | bead23abecae66b7e6036b33f5e9ef3ad37a3879c7f180190d12c3ed3c447e46 | d73539e4357c4127bb71ede448c202b80df0e2f90d38d336a11333f5bf37b01d | d73539e4357c4127bb71ede448c202b80df0e2f90d38d336a11333f5bf37b01d | no |
+
+## d62fd9acd9ebc5c14564f4c1eb6af65e4bb60133bb7b54555acc6183c7dec79d
+
+Message: Resolve manual bicubic edge weld picks to PNurbs anchors
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 64f00532cbf707336e6dc05a6ad1abab23e2983c2431d4e5893015b453ed48b0 | 64f00532cbf707336e6dc05a6ad1abab23e2983c2431d4e5893015b453ed48b0 | 444c9da90972797f8e9cb969bb5704bf259ee1fead606778ae3d04f1983bf6ff | 444c9da90972797f8e9cb969bb5704bf259ee1fead606778ae3d04f1983bf6ff | no |
+| public/nodec/NodeC.js | 9d098d9b968b2e80c048f48fe93838c5ac4f231993c5dd69bbee0ca63ca1a253 | 9d098d9b968b2e80c048f48fe93838c5ac4f231993c5dd69bbee0ca63ca1a253 | 418c084382ced342670626a3b1bcbeb0aa843d110cc5f08da2d552db8a0a4d0e | 418c084382ced342670626a3b1bcbeb0aa843d110cc5f08da2d552db8a0a4d0e | no |
+| public/nodec/NodeC.wasm | d5ad5a34d51d19ddd8529e8ec9049b488d7578f72eb361b52fad6956f3d78f0a | d5ad5a34d51d19ddd8529e8ec9049b488d7578f72eb361b52fad6956f3d78f0a | ef17d7a6f4dac321cfce3996a8c491d5229438eae4a23a16239cd214b855f641 | ef17d7a6f4dac321cfce3996a8c491d5229438eae4a23a16239cd214b855f641 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 9d234ee2f179114355407519a2e8cf62943ce3939e20502e479aef2fdb53f6c1 | 9d234ee2f179114355407519a2e8cf62943ce3939e20502e479aef2fdb53f6c1 | f47c32d5d6f6a0430325f26d306080ba5996825c18010e6a72713ff13d459fff | f47c32d5d6f6a0430325f26d306080ba5996825c18010e6a72713ff13d459fff | no |
+| public/nodec/packages/nodexformc/manifest.json | b153e77f2abd982d3dbfd72503d72f6808167c21c221ae18d0581c2d96947e6e | b153e77f2abd982d3dbfd72503d72f6808167c21c221ae18d0581c2d96947e6e | 88fa3079844b4adbcadcae3470571f1bf556fbad4a94967abf55c8ab10a6c679 | 88fa3079844b4adbcadcae3470571f1bf556fbad4a94967abf55c8ab10a6c679 | no |
+| scripts/test-native-node-solvers.cjs | fbc01e57ede1da9764a17f6c8418aa120079a49d3c6433b61dad4ce35a3b07a7 | fbc01e57ede1da9764a17f6c8418aa120079a49d3c6433b61dad4ce35a3b07a7 | 8c642a0d6babeb6f339b9cbb22bb7965858094cf9b8737cab2a1386359d56f3d | 8c642a0d6babeb6f339b9cbb22bb7965858094cf9b8737cab2a1386359d56f3d | no |
+| src/modeling/ControlPointSource.worker.js | d73539e4357c4127bb71ede448c202b80df0e2f90d38d336a11333f5bf37b01d | d73539e4357c4127bb71ede448c202b80df0e2f90d38d336a11333f5bf37b01d | 499397234b7f217f65de05b52269aba71d6e6b861cf072455ac7b8349bd5439b | 499397234b7f217f65de05b52269aba71d6e6b861cf072455ac7b8349bd5439b | no |
+
+## 5fbea103b2a6051b6704348da29099bb07cf110afe9f45b6a9f7bac9ae6c0b2d
+
+Message: Weld rational PNurbs boundary anchors with independent tangent grips
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 418c084382ced342670626a3b1bcbeb0aa843d110cc5f08da2d552db8a0a4d0e | 418c084382ced342670626a3b1bcbeb0aa843d110cc5f08da2d552db8a0a4d0e | 531fde5aee34d1a96217fa1b2249c425028712c3baa444963704247e09457968 | 531fde5aee34d1a96217fa1b2249c425028712c3baa444963704247e09457968 | no |
+| public/nodec/NodeC.wasm | ef17d7a6f4dac321cfce3996a8c491d5229438eae4a23a16239cd214b855f641 | ef17d7a6f4dac321cfce3996a8c491d5229438eae4a23a16239cd214b855f641 | 0daad0f4846f32817603473b20b20bbce4667428b4ae2d109bd6885a37c7338a | 0daad0f4846f32817603473b20b20bbce4667428b4ae2d109bd6885a37c7338a | no |
+| scripts/test-native-node-solvers.cjs | 8c642a0d6babeb6f339b9cbb22bb7965858094cf9b8737cab2a1386359d56f3d | 8c642a0d6babeb6f339b9cbb22bb7965858094cf9b8737cab2a1386359d56f3d | 3e05fbcc36ef634b8c88843b4998df857b8a5642a1282af1ba9f28b828763735 | 3e05fbcc36ef634b8c88843b4998df857b8a5642a1282af1ba9f28b828763735 | no |
+
+## 3e9bac7c2fb2cf581732b42b736a51fc7cddec65b22f1f9a8cf7e8fea9b4607b
+
+Message: Evaluate welded PNurbs patch previews with one-sided crease normals
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 0daad0f4846f32817603473b20b20bbce4667428b4ae2d109bd6885a37c7338a | 0daad0f4846f32817603473b20b20bbce4667428b4ae2d109bd6885a37c7338a | e04d02cb1cf2edb0b4054e2680aae9c61abc8df84fb7648819429e2fe0d724f5 | e04d02cb1cf2edb0b4054e2680aae9c61abc8df84fb7648819429e2fe0d724f5 | no |
+| scripts/test-native-node-solvers.cjs | 3e05fbcc36ef634b8c88843b4998df857b8a5642a1282af1ba9f28b828763735 | 3e05fbcc36ef634b8c88843b4998df857b8a5642a1282af1ba9f28b828763735 | 01b755bc6ffc8b7b79d067c40336b1024f415acbd504111917adce2a291d03ab | 01b755bc6ffc8b7b79d067c40336b1024f415acbd504111917adce2a291d03ab | no |
+| src/modeling/ControlPointSource.worker.js | 499397234b7f217f65de05b52269aba71d6e6b861cf072455ac7b8349bd5439b | 499397234b7f217f65de05b52269aba71d6e6b861cf072455ac7b8349bd5439b | 20538dc91d25c21c3d4a34fbcb9e5d74851b7762bcee5a1dfc2d8aad80352589 | 20538dc91d25c21c3d4a34fbcb9e5d74851b7762bcee5a1dfc2d8aad80352589 | no |
+
+## fe59d8a4d642ca6b5508b7271f3da61f724f956905a4f0fcc69557bc7d9f7b5c
+
+Message: Weld individual PNurbs patch corners into an editable archived control cage
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 444c9da90972797f8e9cb969bb5704bf259ee1fead606778ae3d04f1983bf6ff | 444c9da90972797f8e9cb969bb5704bf259ee1fead606778ae3d04f1983bf6ff | 0800419a3870d984fa32247d26f9d504f3c889e0d45ba390ed238b33dd0e50fb | 0800419a3870d984fa32247d26f9d504f3c889e0d45ba390ed238b33dd0e50fb | no |
+| public/nodec/GeometryControlPoints.js | d39c3dc61d9bd850ddbf421ded0e78c5902e2ddbbec52c915c277d0354e7f638 | d39c3dc61d9bd850ddbf421ded0e78c5902e2ddbbec52c915c277d0354e7f638 | 29c08f491b90cc6e0a069b3119f889b2a319b47f4da1972292d77d145d2caa1e | 29c08f491b90cc6e0a069b3119f889b2a319b47f4da1972292d77d145d2caa1e | no |
+| public/nodec/NodeC.js | 531fde5aee34d1a96217fa1b2249c425028712c3baa444963704247e09457968 | 531fde5aee34d1a96217fa1b2249c425028712c3baa444963704247e09457968 | 7d1f4c5b408918f90910f3f27fc55c20a9e16f1eea3a41361c2b37d9a1dc0fcc | 7d1f4c5b408918f90910f3f27fc55c20a9e16f1eea3a41361c2b37d9a1dc0fcc | no |
+| public/nodec/NodeC.wasm | e04d02cb1cf2edb0b4054e2680aae9c61abc8df84fb7648819429e2fe0d724f5 | e04d02cb1cf2edb0b4054e2680aae9c61abc8df84fb7648819429e2fe0d724f5 | eb414ad5989f7096cc27286d8d3d1f91485eb80cf0285c2624fd364cdbfda69a | eb414ad5989f7096cc27286d8d3d1f91485eb80cf0285c2624fd364cdbfda69a | no |
+| scripts/test-native-node-solvers.cjs | 01b755bc6ffc8b7b79d067c40336b1024f415acbd504111917adce2a291d03ab | 01b755bc6ffc8b7b79d067c40336b1024f415acbd504111917adce2a291d03ab | db8463b382fe6e07d608912d2007cead041966c866ad8f018d5deb7d9efa3d17 | db8463b382fe6e07d608912d2007cead041966c866ad8f018d5deb7d9efa3d17 | no |
+| src/modeling/ControlPointSource.worker.js | 20538dc91d25c21c3d4a34fbcb9e5d74851b7762bcee5a1dfc2d8aad80352589 | 20538dc91d25c21c3d4a34fbcb9e5d74851b7762bcee5a1dfc2d8aad80352589 | be4265faf0674b3d829155c8ffe830d24ebadaf897f523b244c6b60846861465 | be4265faf0674b3d829155c8ffe830d24ebadaf897f523b244c6b60846861465 | no |
+| src/modeling/PNurbsDisplayController.js | 3a3f06f3da279f23d0a09a122f1a29edc26af5a920e4f438034bab81470f60d2 | 3a3f06f3da279f23d0a09a122f1a29edc26af5a920e4f438034bab81470f60d2 | a3772c978d1416c404ed45c2324107ee0f6f0e96c3ec9b5d4a429a2d53604923 | a3772c978d1416c404ed45c2324107ee0f6f0e96c3ec9b5d4a429a2d53604923 | no |
+
+## ac2192b76703ef812abefeed08e9d9680a4d6941604d6fa6285f81390c8dabb9
+
+Message: Support manually welded partial PNurbs patch boundaries and persist their shared grips
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 0800419a3870d984fa32247d26f9d504f3c889e0d45ba390ed238b33dd0e50fb | 0800419a3870d984fa32247d26f9d504f3c889e0d45ba390ed238b33dd0e50fb | c57b14beb24d8731684f894d38aadcb32122af8622adb48cca0f1b7c628362e0 | c57b14beb24d8731684f894d38aadcb32122af8622adb48cca0f1b7c628362e0 | no |
+| public/nodec/NodeC.js | 7d1f4c5b408918f90910f3f27fc55c20a9e16f1eea3a41361c2b37d9a1dc0fcc | 7d1f4c5b408918f90910f3f27fc55c20a9e16f1eea3a41361c2b37d9a1dc0fcc | 98c472f6de94ddec83b47ab37f3b823598612ab2d4a011ffd37639ba795139ff | 98c472f6de94ddec83b47ab37f3b823598612ab2d4a011ffd37639ba795139ff | no |
+| public/nodec/NodeC.wasm | eb414ad5989f7096cc27286d8d3d1f91485eb80cf0285c2624fd364cdbfda69a | eb414ad5989f7096cc27286d8d3d1f91485eb80cf0285c2624fd364cdbfda69a | 67128795541da449e2816e50d12096f0715f01645a87a6b658cd3bc8aa2af776 | 67128795541da449e2816e50d12096f0715f01645a87a6b658cd3bc8aa2af776 | no |
+| scripts/test-native-node-solvers.cjs | db8463b382fe6e07d608912d2007cead041966c866ad8f018d5deb7d9efa3d17 | db8463b382fe6e07d608912d2007cead041966c866ad8f018d5deb7d9efa3d17 | 2b2110268eebc651789b8106328e625553689032269dcdfd21c14f3ca7a1ea82 | 2b2110268eebc651789b8106328e625553689032269dcdfd21c14f3ca7a1ea82 | no |
+| src/modeling/ControlPointSource.worker.js | be4265faf0674b3d829155c8ffe830d24ebadaf897f523b244c6b60846861465 | be4265faf0674b3d829155c8ffe830d24ebadaf897f523b244c6b60846861465 | acb48bd10d99debfceacf31ef3e4e58af5e08b890e6a96883e39e122acdb079a | acb48bd10d99debfceacf31ef3e4e58af5e08b890e6a96883e39e122acdb079a | no |
+| src/modeling/PNurbsDisplayController.js | a3772c978d1416c404ed45c2324107ee0f6f0e96c3ec9b5d4a429a2d53604923 | a3772c978d1416c404ed45c2324107ee0f6f0e96c3ec9b5d4a429a2d53604923 | 681c74fbe30e3c7667cffdd500ddfb47dbdb9cefbfd990a8bf39f068444fd06e | 681c74fbe30e3c7667cffdd500ddfb47dbdb9cefbfd990a8bf39f068444fd06e | no |
+
+## 7ed1f246a3465ed6f6536d5055d7cfc3319d3f8130cb12d514cd9234937fe96b
+
+Message: Support complete-to-partial PNurbs boundary welds with crease retention off
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 67128795541da449e2816e50d12096f0715f01645a87a6b658cd3bc8aa2af776 | 67128795541da449e2816e50d12096f0715f01645a87a6b658cd3bc8aa2af776 | 9b19dafa247a6b25c0217bdec6dff4a898647fa248306f75795a52ef5f0ff8ad | 9b19dafa247a6b25c0217bdec6dff4a898647fa248306f75795a52ef5f0ff8ad | no |
+| scripts/test-native-node-solvers.cjs | 2b2110268eebc651789b8106328e625553689032269dcdfd21c14f3ca7a1ea82 | 2b2110268eebc651789b8106328e625553689032269dcdfd21c14f3ca7a1ea82 | 024f6da2640f090de56c025cb1a1aa3229da6921e1f448dc8dceadea7d42b0e1 | 024f6da2640f090de56c025cb1a1aa3229da6921e1f448dc8dceadea7d42b0e1 | no |
+
+## a7e1af0c13f1a6f3ce41fc6a3f8dd456f351c2521258f3f8b70470e2bef79a5e
+
+Message: Persist and edit independent PNurbs weld tangent grips
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 98c472f6de94ddec83b47ab37f3b823598612ab2d4a011ffd37639ba795139ff | 98c472f6de94ddec83b47ab37f3b823598612ab2d4a011ffd37639ba795139ff | 30b1aed3011c39a9ecf76aa1736d49d8895eaa87289b15200ac7171ed08c3586 | 30b1aed3011c39a9ecf76aa1736d49d8895eaa87289b15200ac7171ed08c3586 | no |
+| public/nodec/NodeC.wasm | 9b19dafa247a6b25c0217bdec6dff4a898647fa248306f75795a52ef5f0ff8ad | 9b19dafa247a6b25c0217bdec6dff4a898647fa248306f75795a52ef5f0ff8ad | 335d02e336b1c8028144e1e0e2504fcc910d1117f3fd612e7fbbe4b73c7f939c | 335d02e336b1c8028144e1e0e2504fcc910d1117f3fd612e7fbbe4b73c7f939c | no |
+| scripts/test-native-node-solvers.cjs | 024f6da2640f090de56c025cb1a1aa3229da6921e1f448dc8dceadea7d42b0e1 | 024f6da2640f090de56c025cb1a1aa3229da6921e1f448dc8dceadea7d42b0e1 | acdbeab7e7a394c452fea19529e140a8b1e0f744189b16e3cdebc2907aaed4ee | acdbeab7e7a394c452fea19529e140a8b1e0f744189b16e3cdebc2907aaed4ee | no |
+
+## 0555f67bf2d7c67fea9fa9f13d2a17288e40ee0fd0a1cd17794940e4706cbbb4
+
+Message: Correct span-dependent tangents for PNurbs partial boundary welds
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 335d02e336b1c8028144e1e0e2504fcc910d1117f3fd612e7fbbe4b73c7f939c | 335d02e336b1c8028144e1e0e2504fcc910d1117f3fd612e7fbbe4b73c7f939c | e2642a6cc5b6d1c3d45411ac6c35739086bbddef8bc0774df373af9d48c8aa6d | e2642a6cc5b6d1c3d45411ac6c35739086bbddef8bc0774df373af9d48c8aa6d | no |
+| scripts/test-native-node-solvers.cjs | acdbeab7e7a394c452fea19529e140a8b1e0f744189b16e3cdebc2907aaed4ee | acdbeab7e7a394c452fea19529e140a8b1e0f744189b16e3cdebc2907aaed4ee | 7e0c097c9d58de13094b9b6ecce0e67e8688ea536a793092d1545673fe21682e | 7e0c097c9d58de13094b9b6ecce0e67e8688ea536a793092d1545673fe21682e | no |
+
+## 2da5fbcd4745841cf33b7b2178313183db27610af08251af1ac8072b9fa544ef
+
+Message: Automatically weld matching partial PNurbs boundaries in the graph and viewport
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 30b1aed3011c39a9ecf76aa1736d49d8895eaa87289b15200ac7171ed08c3586 | 30b1aed3011c39a9ecf76aa1736d49d8895eaa87289b15200ac7171ed08c3586 | f78903c858a250a4eb0287a037ad1c91fa55cae603bede4e6995564be292042f | f78903c858a250a4eb0287a037ad1c91fa55cae603bede4e6995564be292042f | no |
+| public/nodec/NodeC.wasm | e2642a6cc5b6d1c3d45411ac6c35739086bbddef8bc0774df373af9d48c8aa6d | e2642a6cc5b6d1c3d45411ac6c35739086bbddef8bc0774df373af9d48c8aa6d | 3dcd15ff60fc313946f42e3e1e8b3a5b821ff4e7e7b1c1d165ce5966283a2184 | 3dcd15ff60fc313946f42e3e1e8b3a5b821ff4e7e7b1c1d165ce5966283a2184 | no |
+| scripts/test-native-node-solvers.cjs | 7e0c097c9d58de13094b9b6ecce0e67e8688ea536a793092d1545673fe21682e | 7e0c097c9d58de13094b9b6ecce0e67e8688ea536a793092d1545673fe21682e | ff6560d66b4c61f938cc3ab8b1160d2f34e3ed72cd6c20b63bfcd83d36e811f5 | ff6560d66b4c61f938cc3ab8b1160d2f34e3ed72cd6c20b63bfcd83d36e811f5 | no |
+| src/modeling/ControlPointSource.worker.js | acb48bd10d99debfceacf31ef3e4e58af5e08b890e6a96883e39e122acdb079a | acb48bd10d99debfceacf31ef3e4e58af5e08b890e6a96883e39e122acdb079a | ebc1ea96ae90725c2ffa3ef2b4fe8684cfda446b3e3d3a03d3c3ecaa28953009 | ebc1ea96ae90725c2ffa3ef2b4fe8684cfda446b3e3d3a03d3c3ecaa28953009 | no |
+
+## 757678d98c10f872b1a4c2d1d8cd1779f5992e2ffd31fc8966ab456c2e63d4c4
+
+Message: Weld isolated PNurbs corners automatically with their rational weights
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | f78903c858a250a4eb0287a037ad1c91fa55cae603bede4e6995564be292042f | f78903c858a250a4eb0287a037ad1c91fa55cae603bede4e6995564be292042f | 447192fe07eb50e6fecf6cc1a687f054554b606fd1ec36c697572e4f470d7a2f | 447192fe07eb50e6fecf6cc1a687f054554b606fd1ec36c697572e4f470d7a2f | no |
+| public/nodec/NodeC.wasm | 3dcd15ff60fc313946f42e3e1e8b3a5b821ff4e7e7b1c1d165ce5966283a2184 | 3dcd15ff60fc313946f42e3e1e8b3a5b821ff4e7e7b1c1d165ce5966283a2184 | 584f1e6e54f15231e8cd77608373493658329d13629bdd67f9f42ef8940c1e62 | 584f1e6e54f15231e8cd77608373493658329d13629bdd67f9f42ef8940c1e62 | no |
+| scripts/test-native-node-solvers.cjs | ff6560d66b4c61f938cc3ab8b1160d2f34e3ed72cd6c20b63bfcd83d36e811f5 | ff6560d66b4c61f938cc3ab8b1160d2f34e3ed72cd6c20b63bfcd83d36e811f5 | 6b76202f27d15c80761676d80965d01a423e9a1e257b8921bfc4010762a27237 | 6b76202f27d15c80761676d80965d01a423e9a1e257b8921bfc4010762a27237 | no |
+
+## d466b28dd8d3cc7aaf0e2399d1df202027ff304415f8bb15e984c5d30914bc5a
+
+Message: Support isolated PNurbs weld contacts across different boundary subdivisions
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 584f1e6e54f15231e8cd77608373493658329d13629bdd67f9f42ef8940c1e62 | 584f1e6e54f15231e8cd77608373493658329d13629bdd67f9f42ef8940c1e62 | 150cd312a6a3410ce23e4a1004a43453dfba5897d4ffe83a049f4b624a7348e9 | 150cd312a6a3410ce23e4a1004a43453dfba5897d4ffe83a049f4b624a7348e9 | no |
+| scripts/test-native-node-solvers.cjs | 6b76202f27d15c80761676d80965d01a423e9a1e257b8921bfc4010762a27237 | 6b76202f27d15c80761676d80965d01a423e9a1e257b8921bfc4010762a27237 | f3bb8327935bd84faae7846ff65aa751379a847815a35d9543d7429a1593304e | f3bb8327935bd84faae7846ff65aa751379a847815a35d9543d7429a1593304e | no |
+
+## 688dc92118696ccd9c508845ef54dd4564ad2fcea063d9f2c5f1a24ed840e5a4
+
+Message: Weld isolated PNurbs tangent contacts and persist shared controls
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 447192fe07eb50e6fecf6cc1a687f054554b606fd1ec36c697572e4f470d7a2f | 447192fe07eb50e6fecf6cc1a687f054554b606fd1ec36c697572e4f470d7a2f | 0d54cf7a1f7a4de77311b7a621954cf6e131ffefdb8771d7d7d5fa7046af3762 | 0d54cf7a1f7a4de77311b7a621954cf6e131ffefdb8771d7d7d5fa7046af3762 | no |
+| public/nodec/NodeC.wasm | 150cd312a6a3410ce23e4a1004a43453dfba5897d4ffe83a049f4b624a7348e9 | 150cd312a6a3410ce23e4a1004a43453dfba5897d4ffe83a049f4b624a7348e9 | da6ef495991b1b1b7f24e0d5028547bb26d3eea1baa295fb9c42d368d8e2c2df | da6ef495991b1b1b7f24e0d5028547bb26d3eea1baa295fb9c42d368d8e2c2df | no |
+| scripts/test-native-node-solvers.cjs | f3bb8327935bd84faae7846ff65aa751379a847815a35d9543d7429a1593304e | f3bb8327935bd84faae7846ff65aa751379a847815a35d9543d7429a1593304e | f3178fbc70e7cf24aa3c7dffc80f3ab0e9c04f653451ab9670da9858c58f042e | f3178fbc70e7cf24aa3c7dffc80f3ab0e9c04f653451ab9670da9858c58f042e | no |
+
+## 4560d50d5dac2010ec881cdd1230fe245fe85ab2a7bac884644eebbe0731c254
+
+Message: Persist named PNurbs object selection sets and restore viewport selection
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | c57b14beb24d8731684f894d38aadcb32122af8622adb48cca0f1b7c628362e0 | c57b14beb24d8731684f894d38aadcb32122af8622adb48cca0f1b7c628362e0 | 40ef59141c8a73364b890178526d3e6c668129425be282b27de431a3c47746d8 | 40ef59141c8a73364b890178526d3e6c668129425be282b27de431a3c47746d8 | no |
+| src/DisplayPipeline.js | 6d95f7ad63784a4444ce68c33572ced5185265e71bc3dd82531f99108e0f2f42 | 6d95f7ad63784a4444ce68c33572ced5185265e71bc3dd82531f99108e0f2f42 | 640f097d5a0cfbdb39d547385240878f75b118d937eb2a2b3f43e19efab153e5 | 640f097d5a0cfbdb39d547385240878f75b118d937eb2a2b3f43e19efab153e5 | no |
+| src/composables/useEditorBridge.js | 05ed210f7683f8383a1af6defad772583bd208c6047b6b90ac7e5801bafc3c03 | 05ed210f7683f8383a1af6defad772583bd208c6047b6b90ac7e5801bafc3c03 | 0d7962dcf9ce2baa0c7407e3a95732a69af8186eda3c1666fb146c108c68a79b | 0d7962dcf9ce2baa0c7407e3a95732a69af8186eda3c1666fb146c108c68a79b | no |
+| src/modeling/ControlPointController.js | e3d076656325c38b23b3f04b1d495bd93b8d486448955eea94202f00e4a00b0e | e3d076656325c38b23b3f04b1d495bd93b8d486448955eea94202f00e4a00b0e | b7b94aceaa861ab96a4b443591cd0f3b92eecc8d440219412ac709221bac5ae3 | b7b94aceaa861ab96a4b443591cd0f3b92eecc8d440219412ac709221bac5ae3 | no |
+| src/storage/LocalDocumentArchive.js | 5431563922c9dabf5ca70f2243d1661758b806dd777648679f89e055ee86f055 | 5431563922c9dabf5ca70f2243d1661758b806dd777648679f89e055ee86f055 | 5e423d8ed115912a9cf2e14a0e0f52cd963ed9693aaf67018b57b057b9029d7c | 5e423d8ed115912a9cf2e14a0e0f52cd963ed9693aaf67018b57b057b9029d7c | no |
+
+## 8b4c21e28f16c79786d80ffda957c18ef2c835f3adf9bf9fbc22cbc95e8cb5f7
+
+Message: Center a restored PNurbs selection on the bounds of every member
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/DisplayPipeline.js | 640f097d5a0cfbdb39d547385240878f75b118d937eb2a2b3f43e19efab153e5 | 640f097d5a0cfbdb39d547385240878f75b118d937eb2a2b3f43e19efab153e5 | d2e4f97c18553c6b956131470bed88b71d75dbfeb9776bdfe0cc3f7283f97d3b | d2e4f97c18553c6b956131470bed88b71d75dbfeb9776bdfe0cc3f7283f97d3b | no |
+
+## 54f828be54111ff9fa463db121dfbbc84273ae8a31ddc1324f380fca99193f00
+
+Message: Restore named PNurbs cage components across document reopen and topology edits
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 40ef59141c8a73364b890178526d3e6c668129425be282b27de431a3c47746d8 | 40ef59141c8a73364b890178526d3e6c668129425be282b27de431a3c47746d8 | 2d3c98be26c4699db25bf41181e4b6f4b2cf5682d8a010cf4332c37a97a03de3 | 2d3c98be26c4699db25bf41181e4b6f4b2cf5682d8a010cf4332c37a97a03de3 | no |
+| src/DisplayPipeline.js | d2e4f97c18553c6b956131470bed88b71d75dbfeb9776bdfe0cc3f7283f97d3b | d2e4f97c18553c6b956131470bed88b71d75dbfeb9776bdfe0cc3f7283f97d3b | 985206f6b10eabfbbc35d7ddf8b08ae90e6565a22957e83b70363d1eba8967eb | 985206f6b10eabfbbc35d7ddf8b08ae90e6565a22957e83b70363d1eba8967eb | no |
+| src/composables/useEditorBridge.js | 0d7962dcf9ce2baa0c7407e3a95732a69af8186eda3c1666fb146c108c68a79b | 0d7962dcf9ce2baa0c7407e3a95732a69af8186eda3c1666fb146c108c68a79b | 785e07e5f5e13a4ca86e37784efaa286f91775481b237431f8631d26b1f36c59 | 785e07e5f5e13a4ca86e37784efaa286f91775481b237431f8631d26b1f36c59 | no |
+| src/modeling/ControlPointController.js | b7b94aceaa861ab96a4b443591cd0f3b92eecc8d440219412ac709221bac5ae3 | b7b94aceaa861ab96a4b443591cd0f3b92eecc8d440219412ac709221bac5ae3 | 0ed4c880b530bbba3bb3b3ad7fb5458fe4971fc2d951a3cd665d4a22b37dcde6 | 0ed4c880b530bbba3bb3b3ad7fb5458fe4971fc2d951a3cd665d4a22b37dcde6 | no |
+| src/storage/LocalDocumentArchive.js | 5e423d8ed115912a9cf2e14a0e0f52cd963ed9693aaf67018b57b057b9029d7c | 5e423d8ed115912a9cf2e14a0e0f52cd963ed9693aaf67018b57b057b9029d7c | 6a5d3105966754b6682f06004e1836618ca3b675be6fb025b18f56defa02e2d3 | 6a5d3105966754b6682f06004e1836618ca3b675be6fb025b18f56defa02e2d3 | no |
+
+## 47e36b5c04de5f83ebda4f3b1c762216f49e4af8264197fe7cbc817bf82b4125
+
+Message: Restore and edit named control grips on multiple PNurbs cages
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/DisplayPipeline.js | 985206f6b10eabfbbc35d7ddf8b08ae90e6565a22957e83b70363d1eba8967eb | 985206f6b10eabfbbc35d7ddf8b08ae90e6565a22957e83b70363d1eba8967eb | 352099aca6a628c5fa70b86b55baba761ad2ff71ee929acfe24c71c2220b860e | 352099aca6a628c5fa70b86b55baba761ad2ff71ee929acfe24c71c2220b860e | no |
+| src/modeling/ControlPointController.js | 0ed4c880b530bbba3bb3b3ad7fb5458fe4971fc2d951a3cd665d4a22b37dcde6 | 0ed4c880b530bbba3bb3b3ad7fb5458fe4971fc2d951a3cd665d4a22b37dcde6 | e3353982638b3a5b32a99e44f4319411425325be8c9354e2ef1d4d49159a4376 | e3353982638b3a5b32a99e44f4319411425325be8c9354e2ef1d4d49159a4376 | no |
+| src/modeling/ControlPointSource.worker.js | ebc1ea96ae90725c2ffa3ef2b4fe8684cfda446b3e3d3a03d3c3ecaa28953009 | ebc1ea96ae90725c2ffa3ef2b4fe8684cfda446b3e3d3a03d3c3ecaa28953009 | 14f41799b6bf6bb5a11158606994a82af92c280e1381be62909a4c9c30a98c9b | 14f41799b6bf6bb5a11158606994a82af92c280e1381be62909a4c9c30a98c9b | no |
+
+## 8f5b6f401b443f4d1f9fb6dcb8e7bc19ff2dbad32c7ac6ffac422bf850786284
+
+Message: Track fitted PNurbs grips by cubic knot support across exact refinement
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/GeometryControlPoints.js | 29c08f491b90cc6e0a069b3119f889b2a319b47f4da1972292d77d145d2caa1e | 29c08f491b90cc6e0a069b3119f889b2a319b47f4da1972292d77d145d2caa1e | a11694e5db188fb54370b42fd37fe15ccaecb714934946abce90dbfaac588c17 | a11694e5db188fb54370b42fd37fe15ccaecb714934946abce90dbfaac588c17 | no |
+| public/nodec/NodeC.worker.js | b01ff160827ce2d69b701d4fd307d3954c71357389e3a79d603e88dc9bc40cb2 | b01ff160827ce2d69b701d4fd307d3954c71357389e3a79d603e88dc9bc40cb2 | e94d7b020b41ceccf5418a7027839fdad2727a6a6a091b14a9db080c3adfb23d | e94d7b020b41ceccf5418a7027839fdad2727a6a6a091b14a9db080c3adfb23d | no |
+| src/modeling/ControlPointController.js | e3353982638b3a5b32a99e44f4319411425325be8c9354e2ef1d4d49159a4376 | e3353982638b3a5b32a99e44f4319411425325be8c9354e2ef1d4d49159a4376 | 6c763c1b8976d04fd2ea9f97b9dcbb44ecae525eea14d87fb3aa97f5d02dbb8c | 6c763c1b8976d04fd2ea9f97b9dcbb44ecae525eea14d87fb3aa97f5d02dbb8c | no |
+| src/modeling/ControlPointSource.worker.js | 14f41799b6bf6bb5a11158606994a82af92c280e1381be62909a4c9c30a98c9b | 14f41799b6bf6bb5a11158606994a82af92c280e1381be62909a4c9c30a98c9b | 441a9fa985f11a7d928e0261fdf0f872138608c5befa1833c9d1715956aa23ca | 441a9fa985f11a7d928e0261fdf0f872138608c5befa1833c9d1715956aa23ca | no |
+
+## d1290b68fdaddf5eeec97ba26bfcf9744a3555b5b69e136b0e43da83e9596fa0
+
+Message: Persist seam control selections on periodic PNurbs lofts
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/GeometryControlPoints.js | a11694e5db188fb54370b42fd37fe15ccaecb714934946abce90dbfaac588c17 | a11694e5db188fb54370b42fd37fe15ccaecb714934946abce90dbfaac588c17 | 86db81a3a1d76de3e0403e80c299c6d115741a1ffea09a2e979c61ebe5e94a65 | 86db81a3a1d76de3e0403e80c299c6d115741a1ffea09a2e979c61ebe5e94a65 | no |
+| public/nodec/NodeC.js | 0d54cf7a1f7a4de77311b7a621954cf6e131ffefdb8771d7d7d5fa7046af3762 | 0d54cf7a1f7a4de77311b7a621954cf6e131ffefdb8771d7d7d5fa7046af3762 | 703eb54063d0bc0bcbd1c67c2f099e1cab9588a31889275a288fa887f88d1cbd | 703eb54063d0bc0bcbd1c67c2f099e1cab9588a31889275a288fa887f88d1cbd | no |
+| public/nodec/NodeC.wasm | da6ef495991b1b1b7f24e0d5028547bb26d3eea1baa295fb9c42d368d8e2c2df | da6ef495991b1b1b7f24e0d5028547bb26d3eea1baa295fb9c42d368d8e2c2df | 3bcfe5cc4f58fb8350facd2e4160696f128fba0308dd4c3128a3867eeaa9a358 | 3bcfe5cc4f58fb8350facd2e4160696f128fba0308dd4c3128a3867eeaa9a358 | no |
+
+## 5195ca033e7ad75b329134a28f17a9a43bd0580625ec841a5f76b0d80d47e183
+
+Message: Recall individual pole and seam grips on procedural PNurbs cages
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/GeometryControlPoints.js | 86db81a3a1d76de3e0403e80c299c6d115741a1ffea09a2e979c61ebe5e94a65 | 86db81a3a1d76de3e0403e80c299c6d115741a1ffea09a2e979c61ebe5e94a65 | 793f915c23e7c756228edd411c183d11b273d2aa4f3f9a8c4eba5cc1103c017a | 793f915c23e7c756228edd411c183d11b273d2aa4f3f9a8c4eba5cc1103c017a | no |
+| src/modeling/ControlPointController.js | 6c763c1b8976d04fd2ea9f97b9dcbb44ecae525eea14d87fb3aa97f5d02dbb8c | 6c763c1b8976d04fd2ea9f97b9dcbb44ecae525eea14d87fb3aa97f5d02dbb8c | cbd4e88a8203b750df93d356b52b0eb041d5cf961630b11285286133f8463a70 | cbd4e88a8203b750df93d356b52b0eb041d5cf961630b11285286133f8463a70 | no |
+
+## 120042aa48d6c8ff18bfedb4fc18496225065db8b7cc3f06ab0fc8639257fada
+
+Message: Restore shared and independent controls on compound PNurbs welds
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/GeometryControlPoints.js | 793f915c23e7c756228edd411c183d11b273d2aa4f3f9a8c4eba5cc1103c017a | 793f915c23e7c756228edd411c183d11b273d2aa4f3f9a8c4eba5cc1103c017a | 083a5075a62438681a6ebc32a24094463b4eef7f8305585db02b105d9709e760 | 083a5075a62438681a6ebc32a24094463b4eef7f8305585db02b105d9709e760 | no |
+| public/nodec/NodeC.js | 703eb54063d0bc0bcbd1c67c2f099e1cab9588a31889275a288fa887f88d1cbd | 703eb54063d0bc0bcbd1c67c2f099e1cab9588a31889275a288fa887f88d1cbd | e47653445417238240e8dfbd21dc45c7ca343ff7f3227f2e5842132c44a4153b | e47653445417238240e8dfbd21dc45c7ca343ff7f3227f2e5842132c44a4153b | no |
+| public/nodec/NodeC.wasm | 3bcfe5cc4f58fb8350facd2e4160696f128fba0308dd4c3128a3867eeaa9a358 | 3bcfe5cc4f58fb8350facd2e4160696f128fba0308dd4c3128a3867eeaa9a358 | e7482afd0306730b9ce8d1459d5fbce46a2b6c3eb9a1aba5bef7ac31bec89ee3 | e7482afd0306730b9ce8d1459d5fbce46a2b6c3eb9a1aba5bef7ac31bec89ee3 | no |
+| src/modeling/ControlPointSource.worker.js | 441a9fa985f11a7d928e0261fdf0f872138608c5befa1833c9d1715956aa23ca | 441a9fa985f11a7d928e0261fdf0f872138608c5befa1833c9d1715956aa23ca | a1e2e486b29c3c6c0fa1d57c61d3fe01ed4f2ac0258ea7aa3c072678aa4412ce | a1e2e486b29c3c6c0fa1d57c61d3fe01ed4f2ac0258ea7aa3c072678aa4412ce | no |
+
+## 992ba6b4f02b45acafb96fbdb1f2be5afa1bd7e0d1a767a055a69fceb607ce4e
+
+Message: Migrate named source grips through compound PNurbs welding and undo
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/GeometryControlPoints.js | 083a5075a62438681a6ebc32a24094463b4eef7f8305585db02b105d9709e760 | 083a5075a62438681a6ebc32a24094463b4eef7f8305585db02b105d9709e760 | c79e01c5953ea43814937169c4add38c3506b09c4015cb2d83012f117dbd146c | c79e01c5953ea43814937169c4add38c3506b09c4015cb2d83012f117dbd146c | no |
+| src/modeling/ControlPointController.js | cbd4e88a8203b750df93d356b52b0eb041d5cf961630b11285286133f8463a70 | cbd4e88a8203b750df93d356b52b0eb041d5cf961630b11285286133f8463a70 | bb3619901e8f19d0de1c4e5b8e10bd8f40f3da4fb5410abbb22054f02b087ba5 | bb3619901e8f19d0de1c4e5b8e10bd8f40f3da4fb5410abbb22054f02b087ba5 | no |
+| src/modeling/ControlPointSource.worker.js | a1e2e486b29c3c6c0fa1d57c61d3fe01ed4f2ac0258ea7aa3c072678aa4412ce | a1e2e486b29c3c6c0fa1d57c61d3fe01ed4f2ac0258ea7aa3c072678aa4412ce | bc16aee1ba7590feb8d4c053556411566174243222057c5789a72ee78956aa20 | bc16aee1ba7590feb8d4c053556411566174243222057c5789a72ee78956aa20 | no |
+
+## b1868f14bcc14b2751da11e6da26ca415a802337f251b3e8a6aa3ba15207d021
+
+Message: Migrate source control selections across full-edge tensor and smooth PNurbs welds
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | e47653445417238240e8dfbd21dc45c7ca343ff7f3227f2e5842132c44a4153b | e47653445417238240e8dfbd21dc45c7ca343ff7f3227f2e5842132c44a4153b | cfb7039b421d09bb79864689d8f43db27b03b54c1a5a6376a071af02b19cb98a | cfb7039b421d09bb79864689d8f43db27b03b54c1a5a6376a071af02b19cb98a | no |
+| public/nodec/NodeC.wasm | e7482afd0306730b9ce8d1459d5fbce46a2b6c3eb9a1aba5bef7ac31bec89ee3 | e7482afd0306730b9ce8d1459d5fbce46a2b6c3eb9a1aba5bef7ac31bec89ee3 | dd1fce92bc217e350a1a19f8e6c33b34148e09049a6bf6395270354b257e3ad4 | dd1fce92bc217e350a1a19f8e6c33b34148e09049a6bf6395270354b257e3ad4 | no |
+| scripts/test-native-node-solvers.cjs | f3178fbc70e7cf24aa3c7dffc80f3ab0e9c04f653451ab9670da9858c58f042e | f3178fbc70e7cf24aa3c7dffc80f3ab0e9c04f653451ab9670da9858c58f042e | 2f8e35fba1a38c18d3fada6944bfe445d7ea054cf8c98e73924bda66ba05166e | 2f8e35fba1a38c18d3fada6944bfe445d7ea054cf8c98e73924bda66ba05166e | no |
+| src/modeling/ControlPointController.js | bb3619901e8f19d0de1c4e5b8e10bd8f40f3da4fb5410abbb22054f02b087ba5 | bb3619901e8f19d0de1c4e5b8e10bd8f40f3da4fb5410abbb22054f02b087ba5 | 34fddc3fc5b247861151b1c448ed214a1c79a3c1e96282272d6b4a3ec3dbca20 | 34fddc3fc5b247861151b1c448ed214a1c79a3c1e96282272d6b4a3ec3dbca20 | no |
+| src/modeling/ControlPointSource.worker.js | bc16aee1ba7590feb8d4c053556411566174243222057c5789a72ee78956aa20 | bc16aee1ba7590feb8d4c053556411566174243222057c5789a72ee78956aa20 | 9e881bc335fec8888187cd5d82510ebee879bf638d6b2bcca711a2fd8c160ca0 | 9e881bc335fec8888187cd5d82510ebee879bf638d6b2bcca711a2fd8c160ca0 | no |
+
+## 619c29c873aef8f236dbd70df1b765905af8e3723fa1d7b9cdf5d62a8c4d62f2
+
+Message: Keep named PNurbs components on the correct polygon weld result and publish original PNurbs archives
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | cfb7039b421d09bb79864689d8f43db27b03b54c1a5a6376a071af02b19cb98a | cfb7039b421d09bb79864689d8f43db27b03b54c1a5a6376a071af02b19cb98a | aa3772d83ba0a8cbee971c81a342b547dfd355a1bf198fd7687543ee820662af | aa3772d83ba0a8cbee971c81a342b547dfd355a1bf198fd7687543ee820662af | no |
+| public/nodec/NodeC.wasm | dd1fce92bc217e350a1a19f8e6c33b34148e09049a6bf6395270354b257e3ad4 | dd1fce92bc217e350a1a19f8e6c33b34148e09049a6bf6395270354b257e3ad4 | 25e40cf453daf7973ed65563181bbfacf87287533be121fe3442573c6401b210 | 25e40cf453daf7973ed65563181bbfacf87287533be121fe3442573c6401b210 | no |
+| src/collaboration/FrontendGeometryPublisher.js | 43289f76e0388712ec4e3225f25da307f76be8de041bf7de0e0a23c7206f5cce | 43289f76e0388712ec4e3225f25da307f76be8de041bf7de0e0a23c7206f5cce | c432b6ad17f8ac0f8d7d074376b079b9742dfc12fbf28824193762507148c200 | c432b6ad17f8ac0f8d7d074376b079b9742dfc12fbf28824193762507148c200 | no |
+| src/modeling/ControlPointController.js | 34fddc3fc5b247861151b1c448ed214a1c79a3c1e96282272d6b4a3ec3dbca20 | 34fddc3fc5b247861151b1c448ed214a1c79a3c1e96282272d6b4a3ec3dbca20 | 33c77af851b1651b99deb795d8c64fd6eb5cb418a11738e4c985743456d1ca2c | 33c77af851b1651b99deb795d8c64fd6eb5cb418a11738e4c985743456d1ca2c | no |
+| src/modeling/ControlPointSource.worker.js | 9e881bc335fec8888187cd5d82510ebee879bf638d6b2bcca711a2fd8c160ca0 | 9e881bc335fec8888187cd5d82510ebee879bf638d6b2bcca711a2fd8c160ca0 | ed5a1210188eed8c937f865365ec4d2c1b584ef0b0780eafdc5d9bb567cb2a34 | ed5a1210188eed8c937f865365ec4d2c1b584ef0b0780eafdc5d9bb567cb2a34 | no |
+
+## 74746fa1ab458057cd95382ed48b6edf2d6183f6812cd89f5f8718a633370393
+
+Message: Add PNurbs boundary chain merge node and solver regression
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | aa3772d83ba0a8cbee971c81a342b547dfd355a1bf198fd7687543ee820662af | aa3772d83ba0a8cbee971c81a342b547dfd355a1bf198fd7687543ee820662af | 3a423c6516a0ebf92802cf9a0cc7414c20edd4403bc86fc9dac7a23e064bee89 | 3a423c6516a0ebf92802cf9a0cc7414c20edd4403bc86fc9dac7a23e064bee89 | no |
+| public/nodec/NodeC.wasm | 25e40cf453daf7973ed65563181bbfacf87287533be121fe3442573c6401b210 | 25e40cf453daf7973ed65563181bbfacf87287533be121fe3442573c6401b210 | d5d54da33453436417a31cd2fe4160f3a6a526bbce30ca5558f46d39727bde53 | d5d54da33453436417a31cd2fe4160f3a6a526bbce30ca5558f46d39727bde53 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | f47c32d5d6f6a0430325f26d306080ba5996825c18010e6a72713ff13d459fff | f47c32d5d6f6a0430325f26d306080ba5996825c18010e6a72713ff13d459fff | a604eb447bd7e7d447593264b963a5e3a08638581430f8b2e6c51ccf65adbced | a604eb447bd7e7d447593264b963a5e3a08638581430f8b2e6c51ccf65adbced | no |
+| public/nodec/packages/nodexformc/manifest.json | 88fa3079844b4adbcadcae3470571f1bf556fbad4a94967abf55c8ab10a6c679 | 88fa3079844b4adbcadcae3470571f1bf556fbad4a94967abf55c8ab10a6c679 | 11305914dca4646f79304ffac8acc93bab05997104cd84360cf05e38a00e43a7 | 11305914dca4646f79304ffac8acc93bab05997104cd84360cf05e38a00e43a7 | no |
+| scripts/test-native-node-solvers.cjs | 2f8e35fba1a38c18d3fada6944bfe445d7ea054cf8c98e73924bda66ba05166e | 2f8e35fba1a38c18d3fada6944bfe445d7ea054cf8c98e73924bda66ba05166e | 6d73a3e739f1b842e759c818c01336bf51aaf3a63a33fbf0193878b427b1225b | 6d73a3e739f1b842e759c818c01336bf51aaf3a63a33fbf0193878b427b1225b | no |
+
+## b60e422fcf1a1792e54e3d7203212fff0aab6f19d194ebf9084757d1ffdaecea
+
+Message: Support unequal PNurbs merge spans and preserve seam topology
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 3a423c6516a0ebf92802cf9a0cc7414c20edd4403bc86fc9dac7a23e064bee89 | 3a423c6516a0ebf92802cf9a0cc7414c20edd4403bc86fc9dac7a23e064bee89 | 16609c8163ad5211658ac2332745a1236376e261de9f02c7e36e8fab30c25e92 | 16609c8163ad5211658ac2332745a1236376e261de9f02c7e36e8fab30c25e92 | no |
+| public/nodec/NodeC.wasm | d5d54da33453436417a31cd2fe4160f3a6a526bbce30ca5558f46d39727bde53 | d5d54da33453436417a31cd2fe4160f3a6a526bbce30ca5558f46d39727bde53 | 0ffa86a740b6e9ded2ad35e9519a1b819f6f09156095ebcdd61a5d8a902b84e1 | 0ffa86a740b6e9ded2ad35e9519a1b819f6f09156095ebcdd61a5d8a902b84e1 | no |
+| scripts/test-native-node-solvers.cjs | 6d73a3e739f1b842e759c818c01336bf51aaf3a63a33fbf0193878b427b1225b | 6d73a3e739f1b842e759c818c01336bf51aaf3a63a33fbf0193878b427b1225b | 258c36efbee799a6c28c32b38150d984968cd4796c7fc0b56371d4255a710a7f | 258c36efbee799a6c28c32b38150d984968cd4796c7fc0b56371d4255a710a7f | no |
+
+## 65cfe48cbe845a717851751185aa12b0849ffb05aa82866b9b543d20f9dd1612
+
+Message: Pick and merge PNurbs boundary chains in the viewport
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 2d3c98be26c4699db25bf41181e4b6f4b2cf5682d8a010cf4332c37a97a03de3 | 2d3c98be26c4699db25bf41181e4b6f4b2cf5682d8a010cf4332c37a97a03de3 | 485b186bafe1b3de6c91bf04f28dfeef0125e83b749c11dc48c3e7af845b9d94 | 485b186bafe1b3de6c91bf04f28dfeef0125e83b749c11dc48c3e7af845b9d94 | no |
+| public/nodec/NodeC.js | 16609c8163ad5211658ac2332745a1236376e261de9f02c7e36e8fab30c25e92 | 16609c8163ad5211658ac2332745a1236376e261de9f02c7e36e8fab30c25e92 | d8c813b6325d9a0705874e9f6e4d16ea04183cae932b374bf138401940aa3af1 | d8c813b6325d9a0705874e9f6e4d16ea04183cae932b374bf138401940aa3af1 | no |
+| public/nodec/NodeC.wasm | 0ffa86a740b6e9ded2ad35e9519a1b819f6f09156095ebcdd61a5d8a902b84e1 | 0ffa86a740b6e9ded2ad35e9519a1b819f6f09156095ebcdd61a5d8a902b84e1 | 81fc107a0eec6d5ae0432a358163978fff4302b0bf0fabe25e6d02e5371e0079 | 81fc107a0eec6d5ae0432a358163978fff4302b0bf0fabe25e6d02e5371e0079 | no |
+| src/DisplayPipeline.js | 352099aca6a628c5fa70b86b55baba761ad2ff71ee929acfe24c71c2220b860e | 352099aca6a628c5fa70b86b55baba761ad2ff71ee929acfe24c71c2220b860e | d4411866792fabeb90c77742acb5f6242645c77147a80c7db1025221fc6725ed | d4411866792fabeb90c77742acb5f6242645c77147a80c7db1025221fc6725ed | no |
+| src/composables/useEditorBridge.js | 785e07e5f5e13a4ca86e37784efaa286f91775481b237431f8631d26b1f36c59 | 785e07e5f5e13a4ca86e37784efaa286f91775481b237431f8631d26b1f36c59 | 8e69e5587ef7be4e59f174a4d7dce848eaa4a42e06caaee9af8aab582ef60d42 | 8e69e5587ef7be4e59f174a4d7dce848eaa4a42e06caaee9af8aab582ef60d42 | no |
+| src/modeling/ControlPointController.js | 33c77af851b1651b99deb795d8c64fd6eb5cb418a11738e4c985743456d1ca2c | 33c77af851b1651b99deb795d8c64fd6eb5cb418a11738e4c985743456d1ca2c | cf07edd72f7cc6455d163fa326780ae51f78b9b9e7d36147747058a08364f7e9 | cf07edd72f7cc6455d163fa326780ae51f78b9b9e7d36147747058a08364f7e9 | no |
+| src/modeling/ControlPointSource.worker.js | ed5a1210188eed8c937f865365ec4d2c1b584ef0b0780eafdc5d9bb567cb2a34 | ed5a1210188eed8c937f865365ec4d2c1b584ef0b0780eafdc5d9bb567cb2a34 | dd8d07a600b2c127c2ec8b672466c46cc0df1126383d4aea111144a7ac9049f7 | dd8d07a600b2c127c2ec8b672466c46cc0df1126383d4aea111144a7ac9049f7 | no |
+
+## 0cda5fc7cdd7e432030dbcea5c6658065b9ba347304f5dd3ef6e2bfe8447e313
+
+Message: Group PNurbs modeling nodes under Geometry and find Quadball by original command
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/PandaUI/GraphCanvas.js | 8750184977d19e2dd16717a6c831e5898e826ac35a6faff07463443e91844757 | 8750184977d19e2dd16717a6c831e5898e826ac35a6faff07463443e91844757 | 547145c16274c559035e72e2dc2945ec54c5a155d200e21b6d2b13bbd1bc4870 | 547145c16274c559035e72e2dc2945ec54c5a155d200e21b6d2b13bbd1bc4870 | no |
+
+## 4159d1244e8d80ee3093d79c3bc2afc2a73c6cf810e50111b7343358f89fffab
+
+Message: Keep baked PNurbs editable and switch topology wires with surface display mode
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/pandaui-plugins.js | 92b647ebba653a2baa4fc1223e13db2e4fe66a9189879a4b849f431bac4c510c | 92b647ebba653a2baa4fc1223e13db2e4fe66a9189879a4b849f431bac4c510c | bb4631438739869b0908cb154b62eb0b42cbf6359cad5c0ea1226b315b0adea6 | bb4631438739869b0908cb154b62eb0b42cbf6359cad5c0ea1226b315b0adea6 | no |
+| public/nodec/NodeC.js | d8c813b6325d9a0705874e9f6e4d16ea04183cae932b374bf138401940aa3af1 | d8c813b6325d9a0705874e9f6e4d16ea04183cae932b374bf138401940aa3af1 | e7410bf64de3731f2bc112a9e33e3ca9716a33305faf0b7f2620f4036b164b53 | e7410bf64de3731f2bc112a9e33e3ca9716a33305faf0b7f2620f4036b164b53 | no |
+| public/nodec/NodeC.wasm | 81fc107a0eec6d5ae0432a358163978fff4302b0bf0fabe25e6d02e5371e0079 | 81fc107a0eec6d5ae0432a358163978fff4302b0bf0fabe25e6d02e5371e0079 | 5eb97e630fbfddb4a6bd22cccc84e9526f8c59c408c9951f7919ff2e94348aa7 | 5eb97e630fbfddb4a6bd22cccc84e9526f8c59c408c9951f7919ff2e94348aa7 | no |
+| src/PandaUIApp.js | 2281868831b7ac2e77bcb84515f248d427632b90bd5124405d1679e1e6f5e8d6 | 2281868831b7ac2e77bcb84515f248d427632b90bd5124405d1679e1e6f5e8d6 | a3114557180c39e503ff8e8f1eea5659e8356a50718f66c2b91af6eaa2a6b5cf | a3114557180c39e503ff8e8f1eea5659e8356a50718f66c2b91af6eaa2a6b5cf | no |
+| src/RhinoGeometryConverter.js | f5de1f0ece3f9c9906e08719756330558ed81a5071e14ace74e8a2a7cab771a4 | f5de1f0ece3f9c9906e08719756330558ed81a5071e14ace74e8a2a7cab771a4 | a34b69cc92fd22e68c121789751cd765f08f012a0e0b8eb1f6cf67d763896407 | a34b69cc92fd22e68c121789751cd765f08f012a0e0b8eb1f6cf67d763896407 | no |
+| src/SceneUtilities.js | b5c8c1e62277a6502db236c83ffcbf5f2746df69ae9f0429ccbe12a1ca78dc8b | b5c8c1e62277a6502db236c83ffcbf5f2746df69ae9f0429ccbe12a1ca78dc8b | 9a9bec43d693f75f5973f77b16d706448ee808e6fed08b6af95126c6bfc01f6b | 9a9bec43d693f75f5973f77b16d706448ee808e6fed08b6af95126c6bfc01f6b | no |
+| src/composables/useEditorBridge.js | 8e69e5587ef7be4e59f174a4d7dce848eaa4a42e06caaee9af8aab582ef60d42 | 8e69e5587ef7be4e59f174a4d7dce848eaa4a42e06caaee9af8aab582ef60d42 | 1d2b9c74a6b937cd2fd1b1e0e42af512afaf835af1f2de5b7502eb0633a25715 | 1d2b9c74a6b937cd2fd1b1e0e42af512afaf835af1f2de5b7502eb0633a25715 | no |
+| src/display/SceneSelection.js | cd9eddbf9e42aa21806362da61b6359184607a2d0cc36d1e8c7b052506da002a | cd9eddbf9e42aa21806362da61b6359184607a2d0cc36d1e8c7b052506da002a | 4d55834b7b9b5f1398e5c193d5461053e796300e4cea856f727deb3f4b3a63b7 | 4d55834b7b9b5f1398e5c193d5461053e796300e4cea856f727deb3f4b3a63b7 | no |
+| src/import/prepareBrepImportRecord.js | 99c0fcc833e556a3b9ccb6188491cb0af4810417e9328e5916a15fbc0fbc4a16 | 99c0fcc833e556a3b9ccb6188491cb0af4810417e9328e5916a15fbc0fbc4a16 | f3fc87afc361b1eb8d38d4b072eb29619a294287e83501b0a9ad31b5e06deda5 | f3fc87afc361b1eb8d38d4b072eb29619a294287e83501b0a9ad31b5e06deda5 | no |
+| src/modeling/ControlPointController.js | cf07edd72f7cc6455d163fa326780ae51f78b9b9e7d36147747058a08364f7e9 | cf07edd72f7cc6455d163fa326780ae51f78b9b9e7d36147747058a08364f7e9 | 0081d074732bbf8412d532f797bf8ae9e3f3144fc3d10cb1965951af2cd283b9 | 0081d074732bbf8412d532f797bf8ae9e3f3144fc3d10cb1965951af2cd283b9 | no |
+| src/modeling/ControlPointSource.worker.js | dd8d07a600b2c127c2ec8b672466c46cc0df1126383d4aea111144a7ac9049f7 | dd8d07a600b2c127c2ec8b672466c46cc0df1126383d4aea111144a7ac9049f7 | e690e1ad7769ee3875df80b987e218bcb486f10b3958e22a37432b8314316625 | e690e1ad7769ee3875df80b987e218bcb486f10b3958e22a37432b8314316625 | no |
+| src/modeling/PNurbsDisplayController.js | 681c74fbe30e3c7667cffdd500ddfb47dbdb9cefbfd990a8bf39f068444fd06e | 681c74fbe30e3c7667cffdd500ddfb47dbdb9cefbfd990a8bf39f068444fd06e | fc7b6c29ce9ec519a28db4d8c5f95f9be4d72c709365fe0c941c241ee9ae0406 | fc7b6c29ce9ec519a28db4d8c5f95f9be4d72c709365fe0c941c241ee9ae0406 | no |
+
+## 14d705648e7a6c345ac6f2943e3e1d4f76ce04e8e42b70154052388358bdb0be
+
+Message: Evaluate weighted PNurbs display edges on the rational limit surface
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 5eb97e630fbfddb4a6bd22cccc84e9526f8c59c408c9951f7919ff2e94348aa7 | 5eb97e630fbfddb4a6bd22cccc84e9526f8c59c408c9951f7919ff2e94348aa7 | 44b955687663ac515fd52d210dab8f3b3748e614785e554d33936d0b7f2d7a54 | 44b955687663ac515fd52d210dab8f3b3748e614785e554d33936d0b7f2d7a54 | no |
+| scripts/test-native-node-solvers.cjs | 258c36efbee799a6c28c32b38150d984968cd4796c7fc0b56371d4255a710a7f | 258c36efbee799a6c28c32b38150d984968cd4796c7fc0b56371d4255a710a7f | 56234edec3fd2ec682be57557ed99138d2466820f3dd42f2b9466ef8aaa37700 | 56234edec3fd2ec682be57557ed99138d2466820f3dd42f2b9466ef8aaa37700 | no |
+
+## 581f2aebc28e4e412a9520e6a7fbc74432fe49a52a5123c4f7443a635631b641
+
+Message: Add selection-aware PNurbs viewport editing and adaptive limit wires
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 44b955687663ac515fd52d210dab8f3b3748e614785e554d33936d0b7f2d7a54 | 44b955687663ac515fd52d210dab8f3b3748e614785e554d33936d0b7f2d7a54 | acff2cd7e7104e283cc518cad1b8ac9f184d983dbc890770dee996c4e8577a86 | acff2cd7e7104e283cc518cad1b8ac9f184d983dbc890770dee996c4e8577a86 | no |
+| scripts/test-native-node-solvers.cjs | 56234edec3fd2ec682be57557ed99138d2466820f3dd42f2b9466ef8aaa37700 | 56234edec3fd2ec682be57557ed99138d2466820f3dd42f2b9466ef8aaa37700 | 6bf4f418409f0fef4efd791af6d7e67dfaea0bfb2df44cc12f8764bcf3c894c6 | 6bf4f418409f0fef4efd791af6d7e67dfaea0bfb2df44cc12f8764bcf3c894c6 | no |
+| src/DisplayPipeline.js | d4411866792fabeb90c77742acb5f6242645c77147a80c7db1025221fc6725ed | d4411866792fabeb90c77742acb5f6242645c77147a80c7db1025221fc6725ed | 54d88cf055f896e576214299064394c722402f21591af6f8a6054637a416cadf | 54d88cf055f896e576214299064394c722402f21591af6f8a6054637a416cadf | no |
+| src/components/ViewportOverlay.vue | 4e52186c0a6c33d76f94dfd4857f319cf2310a5731aac5f4293750682b573147 | 4e52186c0a6c33d76f94dfd4857f319cf2310a5731aac5f4293750682b573147 | 2621577af31ef759700260f49901d9159efe8edcaa86c6c1c6aee113ef6b574c | 2621577af31ef759700260f49901d9159efe8edcaa86c6c1c6aee113ef6b574c | no |
+| src/display/SceneInteraction.js | 748764e1926962116c6d7e22860e5af19b81214cf551bb58488d985ed99b86e3 | 748764e1926962116c6d7e22860e5af19b81214cf551bb58488d985ed99b86e3 | d84e8ffaf76535077d04040b53a04801c6bc045132468c13f36fafe79e40ab0e | d84e8ffaf76535077d04040b53a04801c6bc045132468c13f36fafe79e40ab0e | no |
+| src/display/ViewportOverlayState.js | 4190abb376c8d8e4c04388ed3cd5385946fd5fad6cafc125ccb0d9a731d9dc55 | 4190abb376c8d8e4c04388ed3cd5385946fd5fad6cafc125ccb0d9a731d9dc55 | 9bc681fc436eef30b1f3da6a510c6f2e10a34c8619cecc7db302e17f731cc0e7 | 9bc681fc436eef30b1f3da6a510c6f2e10a34c8619cecc7db302e17f731cc0e7 | no |
+| src/modeling/ControlPointController.js | 0081d074732bbf8412d532f797bf8ae9e3f3144fc3d10cb1965951af2cd283b9 | 0081d074732bbf8412d532f797bf8ae9e3f3144fc3d10cb1965951af2cd283b9 | 1115399c6ea46be91a1ff6989ef800bd2543e6752303735b7d11dec92892b676 | 1115399c6ea46be91a1ff6989ef800bd2543e6752303735b7d11dec92892b676 | no |
+| src/modeling/GumballController.js | c64e76d7ec8bf23991895c9b460a29ff290061be382f16c3260c1b39fc93d75e | c64e76d7ec8bf23991895c9b460a29ff290061be382f16c3260c1b39fc93d75e | 164789cf4878e9dec13ecd419281364e57311e9954c0e120d0047a2820b8025d | 164789cf4878e9dec13ecd419281364e57311e9954c0e120d0047a2820b8025d | no |
+
+## bf33be1993c7702d393148b60b77635c4a82a41e35931c12fe27c9cdd593513c
+
+Message: Align PNurbs component picking and edit overlays with the displayed surface
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | e7410bf64de3731f2bc112a9e33e3ca9716a33305faf0b7f2620f4036b164b53 | e7410bf64de3731f2bc112a9e33e3ca9716a33305faf0b7f2620f4036b164b53 | e91ca45eeff1921e0b3ee81c522347aea068464d17e56e7e0e08f8f68b7be6b9 | e91ca45eeff1921e0b3ee81c522347aea068464d17e56e7e0e08f8f68b7be6b9 | no |
+| public/nodec/NodeC.wasm | acff2cd7e7104e283cc518cad1b8ac9f184d983dbc890770dee996c4e8577a86 | acff2cd7e7104e283cc518cad1b8ac9f184d983dbc890770dee996c4e8577a86 | 8a1a07c38067167ac2ae815915689273570ed84eab478b1a6002c9abc065ca95 | 8a1a07c38067167ac2ae815915689273570ed84eab478b1a6002c9abc065ca95 | no |
+| src/SceneUtilities.js | 9a9bec43d693f75f5973f77b16d706448ee808e6fed08b6af95126c6bfc01f6b | 9a9bec43d693f75f5973f77b16d706448ee808e6fed08b6af95126c6bfc01f6b | 68c14992d4ff177713e076aa8f17a0c0346b89ebfa85b98442f3d76912aad4ba | 68c14992d4ff177713e076aa8f17a0c0346b89ebfa85b98442f3d76912aad4ba | no |
+| src/modeling/ControlPointController.js | 1115399c6ea46be91a1ff6989ef800bd2543e6752303735b7d11dec92892b676 | 1115399c6ea46be91a1ff6989ef800bd2543e6752303735b7d11dec92892b676 | f0f0548aca57738a7fb11c5b5320f802ce1d81efc3e13691d76c7a72f92733ec | f0f0548aca57738a7fb11c5b5320f802ce1d81efc3e13691d76c7a72f92733ec | no |
+| src/modeling/PNurbsEditDisplay.js | absent | absent | 350b04c028d955c930d8f09d3eb36b668476ed5f2dd1095c661c0997685ed03c | 350b04c028d955c930d8f09d3eb36b668476ed5f2dd1095c661c0997685ed03c | no |
+
+## b266d7ae9ad1a8b0d830a1ccdcc4c935850e4f61ef602e90536eadd94624fc9e
+
+Message: Align analytic PNurbs skin edge sampling with smooth mesh spans for face selection
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 8a1a07c38067167ac2ae815915689273570ed84eab478b1a6002c9abc065ca95 | 8a1a07c38067167ac2ae815915689273570ed84eab478b1a6002c9abc065ca95 | 2ea9abab21cad9056c6303536a42b9ece8dbd176cfc20ab6102c559760ec6103 | 2ea9abab21cad9056c6303536a42b9ece8dbd176cfc20ab6102c559760ec6103 | no |
+
+## 60b51333d86ad9fb0233938a53df39c9e8ce9c67341e87b3cc55c31749ece7db
+
+Message: Add the native PNurbs Make Uniform node for regular cages and tensor surfaces
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/PandaUI/GraphCanvas.js | 547145c16274c559035e72e2dc2945ec54c5a155d200e21b6d2b13bbd1bc4870 | 547145c16274c559035e72e2dc2945ec54c5a155d200e21b6d2b13bbd1bc4870 | 7d0663cda4c203586fa83757f1a849750a2c60707becbf565da4e6e9932e44c4 | 7d0663cda4c203586fa83757f1a849750a2c60707becbf565da4e6e9932e44c4 | no |
+| public/nodec/NodeC.js | e91ca45eeff1921e0b3ee81c522347aea068464d17e56e7e0e08f8f68b7be6b9 | e91ca45eeff1921e0b3ee81c522347aea068464d17e56e7e0e08f8f68b7be6b9 | 884f6a928e31fdede15e59849282bbad377bce44ea0df8fcfcf8c186f8a1f10f | 884f6a928e31fdede15e59849282bbad377bce44ea0df8fcfcf8c186f8a1f10f | no |
+| public/nodec/NodeC.wasm | 2ea9abab21cad9056c6303536a42b9ece8dbd176cfc20ab6102c559760ec6103 | 2ea9abab21cad9056c6303536a42b9ece8dbd176cfc20ab6102c559760ec6103 | 1b7dd3386bf11838ac6412c2b85a3d4ca957d80cc9d7f3fb7f759ca295c32fc4 | 1b7dd3386bf11838ac6412c2b85a3d4ca957d80cc9d7f3fb7f759ca295c32fc4 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | a604eb447bd7e7d447593264b963a5e3a08638581430f8b2e6c51ccf65adbced | a604eb447bd7e7d447593264b963a5e3a08638581430f8b2e6c51ccf65adbced | 6c93884d8caaa278f532f77e9aba8337dd00cc61f10f18d91e62934ed718a7a6 | 6c93884d8caaa278f532f77e9aba8337dd00cc61f10f18d91e62934ed718a7a6 | no |
+| public/nodec/packages/nodexformc/manifest.json | 11305914dca4646f79304ffac8acc93bab05997104cd84360cf05e38a00e43a7 | 11305914dca4646f79304ffac8acc93bab05997104cd84360cf05e38a00e43a7 | 239c80678a9c9fa8378bf0ac08042ed8bac47f90d68eb89673b8fb210317ceb9 | 239c80678a9c9fa8378bf0ac08042ed8bac47f90d68eb89673b8fb210317ceb9 | no |
+| scripts/test-native-node-solvers.cjs | 6bf4f418409f0fef4efd791af6d7e67dfaea0bfb2df44cc12f8764bcf3c894c6 | 6bf4f418409f0fef4efd791af6d7e67dfaea0bfb2df44cc12f8764bcf3c894c6 | 9232297092ae15ce03b26a7006b5d21a6350d8cc3989cbe461888f8240092361 | 9232297092ae15ce03b26a7006b5d21a6350d8cc3989cbe461888f8240092361 | no |
+
+## 83ef1732a4db31ee69e4902dbaaa0076d982b0669b1f674c63ef6ae56f941ecf
+
+Message: Repair local Skin T-junction knot intervals in PNurbs Make Uniform
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 884f6a928e31fdede15e59849282bbad377bce44ea0df8fcfcf8c186f8a1f10f | 884f6a928e31fdede15e59849282bbad377bce44ea0df8fcfcf8c186f8a1f10f | 5155ba39219ec1cc0afb4028feeacd081d494eb72d18212749ea197568c36fe2 | 5155ba39219ec1cc0afb4028feeacd081d494eb72d18212749ea197568c36fe2 | no |
+| public/nodec/NodeC.wasm | 1b7dd3386bf11838ac6412c2b85a3d4ca957d80cc9d7f3fb7f759ca295c32fc4 | 1b7dd3386bf11838ac6412c2b85a3d4ca957d80cc9d7f3fb7f759ca295c32fc4 | 5c8cb7f5ab27bb8a57b1c7fd9c062cadaa9208df8301fa6c7d2b9fd4b4130a09 | 5c8cb7f5ab27bb8a57b1c7fd9c062cadaa9208df8301fa6c7d2b9fd4b4130a09 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 6c93884d8caaa278f532f77e9aba8337dd00cc61f10f18d91e62934ed718a7a6 | 6c93884d8caaa278f532f77e9aba8337dd00cc61f10f18d91e62934ed718a7a6 | e223bd8e713c5e9e9e0bffdfbf72881073d8b099470ff5abff51908a26da790c | e223bd8e713c5e9e9e0bffdfbf72881073d8b099470ff5abff51908a26da790c | no |
+| public/nodec/packages/nodexformc/manifest.json | 239c80678a9c9fa8378bf0ac08042ed8bac47f90d68eb89673b8fb210317ceb9 | 239c80678a9c9fa8378bf0ac08042ed8bac47f90d68eb89673b8fb210317ceb9 | 3d2191b30e1b5481bbff7d8b87455d6860a5583cd59232d3ace284b6b51d20c8 | 3d2191b30e1b5481bbff7d8b87455d6860a5583cd59232d3ace284b6b51d20c8 | no |
+| scripts/test-native-node-solvers.cjs | 9232297092ae15ce03b26a7006b5d21a6350d8cc3989cbe461888f8240092361 | 9232297092ae15ce03b26a7006b5d21a6350d8cc3989cbe461888f8240092361 | 38ac367101431012cffc739dc6171a567044266526087b9857a47e44df43a3cc | 38ac367101431012cffc739dc6171a567044266526087b9857a47e44df43a3cc | no |
+
+## 225beb109b6bd559a2d52d0e472b61e3bb75180657808eca5b784b5bf4076ccd
+
+Message: Preserve homogeneous weights in local PNurbs Skin evaluation and edge curves
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 5155ba39219ec1cc0afb4028feeacd081d494eb72d18212749ea197568c36fe2 | 5155ba39219ec1cc0afb4028feeacd081d494eb72d18212749ea197568c36fe2 | 55f3e7b26b6f765f7f08840eb7a2dc1fe6334d9657c352f77ae0aecd0ac3aa8f | 55f3e7b26b6f765f7f08840eb7a2dc1fe6334d9657c352f77ae0aecd0ac3aa8f | no |
+| public/nodec/NodeC.wasm | 5c8cb7f5ab27bb8a57b1c7fd9c062cadaa9208df8301fa6c7d2b9fd4b4130a09 | 5c8cb7f5ab27bb8a57b1c7fd9c062cadaa9208df8301fa6c7d2b9fd4b4130a09 | bc90df3ac7145162217af9538ab84571c2a724113d8ca82eeca2e1b301224a69 | bc90df3ac7145162217af9538ab84571c2a724113d8ca82eeca2e1b301224a69 | no |
+| scripts/test-native-node-solvers.cjs | 38ac367101431012cffc739dc6171a567044266526087b9857a47e44df43a3cc | 38ac367101431012cffc739dc6171a567044266526087b9857a47e44df43a3cc | c789063cb90c2f144a82bffdae7dfc6eb8fd82d9ae7b9bfd2015a2c9fcc45a52 | c789063cb90c2f144a82bffdae7dfc6eb8fd82d9ae7b9bfd2015a2c9fcc45a52 | no |
+
+## 48f3f9a342fd033cffaa27ffb0da7f48746ab6a8a46722403a7577831025a1ee
+
+Message: Repair local PNurbs knot intervals with independent tangent grips
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 55f3e7b26b6f765f7f08840eb7a2dc1fe6334d9657c352f77ae0aecd0ac3aa8f | 55f3e7b26b6f765f7f08840eb7a2dc1fe6334d9657c352f77ae0aecd0ac3aa8f | 4c6fc0e88c3c9a785cc75a5f4fffb82456fdba28c92b7fb22ebc213d12380986 | 4c6fc0e88c3c9a785cc75a5f4fffb82456fdba28c92b7fb22ebc213d12380986 | no |
+| public/nodec/NodeC.wasm | bc90df3ac7145162217af9538ab84571c2a724113d8ca82eeca2e1b301224a69 | bc90df3ac7145162217af9538ab84571c2a724113d8ca82eeca2e1b301224a69 | b858b47c651745a9f04cca2b3bbafc051045483ca1033f2daa1f226eb65b03b7 | b858b47c651745a9f04cca2b3bbafc051045483ca1033f2daa1f226eb65b03b7 | no |
+| scripts/test-native-node-solvers.cjs | c789063cb90c2f144a82bffdae7dfc6eb8fd82d9ae7b9bfd2015a2c9fcc45a52 | c789063cb90c2f144a82bffdae7dfc6eb8fd82d9ae7b9bfd2015a2c9fcc45a52 | 09a63dae3a0dd808b41dcef91828e2f112b1b1202aa1b8e1acb5b5e9e7d0d8a4 | 09a63dae3a0dd808b41dcef91828e2f112b1b1202aa1b8e1acb5b5e9e7d0d8a4 | no |
+
+## 9ae57a42d33acd486532dcdca372e73d8058cae2a497bda02fbd315a6e1ed9a7
+
+Message: Preserve periodic seams during PNurbs knot repair and enable exact torus subdivision
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | b858b47c651745a9f04cca2b3bbafc051045483ca1033f2daa1f226eb65b03b7 | b858b47c651745a9f04cca2b3bbafc051045483ca1033f2daa1f226eb65b03b7 | ff7287e162f02a2e7aa59147e5280b5daa89d8a9abc0613c35151d96fd741453 | ff7287e162f02a2e7aa59147e5280b5daa89d8a9abc0613c35151d96fd741453 | no |
+| scripts/test-native-node-solvers.cjs | 09a63dae3a0dd808b41dcef91828e2f112b1b1202aa1b8e1acb5b5e9e7d0d8a4 | 09a63dae3a0dd808b41dcef91828e2f112b1b1202aa1b8e1acb5b5e9e7d0d8a4 | 4602e75e2b69f7bfa60514f2e71793b4d6210eebd8726c0a948f15894f305402 | 4602e75e2b69f7bfa60514f2e71793b4d6210eebd8726c0a948f15894f305402 | no |
+
+## 69d26775be3226a6f1976fd614087663251f7c21d23adb1b1c6f1838898f2fdc
+
+Message: Support exact face subdivision on regular PNurbs cylinders through the node and scene editor
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 4c6fc0e88c3c9a785cc75a5f4fffb82456fdba28c92b7fb22ebc213d12380986 | 4c6fc0e88c3c9a785cc75a5f4fffb82456fdba28c92b7fb22ebc213d12380986 | 54d458beb02a798c60449785346b6dd5bb140b55d90bb241ab54c8e9133c25b4 | 54d458beb02a798c60449785346b6dd5bb140b55d90bb241ab54c8e9133c25b4 | no |
+| public/nodec/NodeC.wasm | ff7287e162f02a2e7aa59147e5280b5daa89d8a9abc0613c35151d96fd741453 | ff7287e162f02a2e7aa59147e5280b5daa89d8a9abc0613c35151d96fd741453 | 0a2c509fb383e7190ebdc695e8403db880b2012a38e1831c24e79ae4b622c1f4 | 0a2c509fb383e7190ebdc695e8403db880b2012a38e1831c24e79ae4b622c1f4 | no |
+| scripts/test-native-node-solvers.cjs | 4602e75e2b69f7bfa60514f2e71793b4d6210eebd8726c0a948f15894f305402 | 4602e75e2b69f7bfa60514f2e71793b4d6210eebd8726c0a948f15894f305402 | 4e62fd3688d7b560d525826d2685e739d333e8dc33bfacc459da06274d4ee5bf | 4e62fd3688d7b560d525826d2685e739d333e8dc33bfacc459da06274d4ee5bf | no |
+| src/modeling/ControlPointSource.worker.js | e690e1ad7769ee3875df80b987e218bcb486f10b3958e22a37432b8314316625 | e690e1ad7769ee3875df80b987e218bcb486f10b3958e22a37432b8314316625 | 07f784f6e7695228765a78ea221184d49c4ce0b8e0ae6b374140e13bcbd0da80 | 07f784f6e7695228765a78ea221184d49c4ce0b8e0ae6b374140e13bcbd0da80 | no |
+
+## 2d9004ad12b8b1a34f1df5e6e70fafce23352297add9f51810746c678f64e41a
+
+Message: Preserve rational cylinder control weights in exact PNurbs subdivision
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 54d458beb02a798c60449785346b6dd5bb140b55d90bb241ab54c8e9133c25b4 | 54d458beb02a798c60449785346b6dd5bb140b55d90bb241ab54c8e9133c25b4 | 731f6ec27ccb209e394da61693f7a39bd7cd306b5dee1e9a8f8e1794bd0e0b51 | 731f6ec27ccb209e394da61693f7a39bd7cd306b5dee1e9a8f8e1794bd0e0b51 | no |
+| public/nodec/NodeC.wasm | 0a2c509fb383e7190ebdc695e8403db880b2012a38e1831c24e79ae4b622c1f4 | 0a2c509fb383e7190ebdc695e8403db880b2012a38e1831c24e79ae4b622c1f4 | 62dd3d958ec6e7e38ac6d2f0c69ce00b75a0efcdc343105188961aa7110425d9 | 62dd3d958ec6e7e38ac6d2f0c69ce00b75a0efcdc343105188961aa7110425d9 | no |
+| scripts/test-native-node-solvers.cjs | 4e62fd3688d7b560d525826d2685e739d333e8dc33bfacc459da06274d4ee5bf | 4e62fd3688d7b560d525826d2685e739d333e8dc33bfacc459da06274d4ee5bf | 6d7fd5ed1f802a4ce27babaeb66731a4e7e4fa4fdc8014ab8eddd8c064bba425 | 6d7fd5ed1f802a4ce27babaeb66731a4e7e4fa4fdc8014ab8eddd8c064bba425 | no |
+
+## 53f70feea024de00043b013f12e8f260080ae10f0a61d175c8ae88956b519681
+
+Message: Convert mesh and untrimmed surfaces to editable PNurbs and pick scene PNurbs in Parameters
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/Kernel/Parameters/ParamCast.js | a1e97ec6435f4c812899e1b6f51e2ad094129eb2bae260b2e326858e350d01ca | a1e97ec6435f4c812899e1b6f51e2ad094129eb2bae260b2e326858e350d01ca | 08bf3f208003996d7060dcbd99f02253f4b9b79e6ed5cf2ce928514c4a037e26 | 08bf3f208003996d7060dcbd99f02253f4b9b79e6ed5cf2ce928514c4a037e26 | no |
+| public/editor/src/PandaUI/Nodes/ParamNodes.js | c6d5bc3ee4d9f233e3e73882b8157d6fc2b50d63684730093b8987d392812375 | c6d5bc3ee4d9f233e3e73882b8157d6fc2b50d63684730093b8987d392812375 | fad245b5dec35798272cac237e72eeb5a1ee830726c7536b19c805917e4e1157 | fad245b5dec35798272cac237e72eeb5a1ee830726c7536b19c805917e4e1157 | no |
+| public/editor/src/PandaUI/ParamIcons.js | e5a8367b6f45da29d4309addad6fdc4a2e93209b83445c8aa4edca75b9c98f69 | e5a8367b6f45da29d4309addad6fdc4a2e93209b83445c8aa4edca75b9c98f69 | 4f1c691f1816e4b6d3e4ad4f1a911507583144b1fed72f0402130d0c1c03d683 | 4f1c691f1816e4b6d3e4ad4f1a911507583144b1fed72f0402130d0c1c03d683 | no |
+| public/editor/src/PandaUI/ParamPick.js | de81186ba53a185f202ac06a3d03e446b5e91e2da3c8a4b86a122affee959a0e | de81186ba53a185f202ac06a3d03e446b5e91e2da3c8a4b86a122affee959a0e | 2ed0ad09b3cd32e3b71343ad489c46c0116af85ebcad286a4c34c07f85817359 | 2ed0ad09b3cd32e3b71343ad489c46c0116af85ebcad286a4c34c07f85817359 | no |
+| public/editor/src/pandaui-plugins.js | bb4631438739869b0908cb154b62eb0b42cbf6359cad5c0ea1226b315b0adea6 | bb4631438739869b0908cb154b62eb0b42cbf6359cad5c0ea1226b315b0adea6 | 5c6733769a9de4aacb4237d03f46b1f9740f998ec0bca830cf3d6f41c0a22728 | 5c6733769a9de4aacb4237d03f46b1f9740f998ec0bca830cf3d6f41c0a22728 | no |
+| public/nodec/NodeC.js | 731f6ec27ccb209e394da61693f7a39bd7cd306b5dee1e9a8f8e1794bd0e0b51 | 731f6ec27ccb209e394da61693f7a39bd7cd306b5dee1e9a8f8e1794bd0e0b51 | 1fa7135400ccd1b0092234b231d69a10ff48d21e47c9dc0e1b5c2339917ea466 | 1fa7135400ccd1b0092234b231d69a10ff48d21e47c9dc0e1b5c2339917ea466 | no |
+| public/nodec/NodeC.wasm | 62dd3d958ec6e7e38ac6d2f0c69ce00b75a0efcdc343105188961aa7110425d9 | 62dd3d958ec6e7e38ac6d2f0c69ce00b75a0efcdc343105188961aa7110425d9 | feb42804a6099df33c3ebea6f09878b6ae9af126e5ffe980fc27a3cbdfb9ca3f | feb42804a6099df33c3ebea6f09878b6ae9af126e5ffe980fc27a3cbdfb9ca3f | no |
+| public/nodec/NodePackageExecution.js | 77a10d9308857f1284c4a90a4e723f7a71c8dbfa6a0ed7b4f29c6902552bba27 | 77a10d9308857f1284c4a90a4e723f7a71c8dbfa6a0ed7b4f29c6902552bba27 | 2d989b97ae6d048e4864eba5303b6e15c7c2d8958b151f3a3359a3fea6ecfe82 | 2d989b97ae6d048e4864eba5303b6e15c7c2d8958b151f3a3359a3fea6ecfe82 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | e223bd8e713c5e9e9e0bffdfbf72881073d8b099470ff5abff51908a26da790c | e223bd8e713c5e9e9e0bffdfbf72881073d8b099470ff5abff51908a26da790c | 252cd502cf3d64a892ca0995073c4ac605e4cd660b0ea3e8930c183d808a35cb | 252cd502cf3d64a892ca0995073c4ac605e4cd660b0ea3e8930c183d808a35cb | no |
+| public/nodec/packages/nodexformc/manifest.json | 3d2191b30e1b5481bbff7d8b87455d6860a5583cd59232d3ace284b6b51d20c8 | 3d2191b30e1b5481bbff7d8b87455d6860a5583cd59232d3ace284b6b51d20c8 | e574bc6c56d2ad9d6dfa6252fb0603843928e34a3fd626c9d5521d7808ba992c | e574bc6c56d2ad9d6dfa6252fb0603843928e34a3fd626c9d5521d7808ba992c | no |
+| scripts/test-native-node-solvers.cjs | 6d7fd5ed1f802a4ce27babaeb66731a4e7e4fa4fdc8014ab8eddd8c064bba425 | 6d7fd5ed1f802a4ce27babaeb66731a4e7e4fa4fdc8014ab8eddd8c064bba425 | df02ad822be106f676ac70e8bd0d4af16b6ccd85c43fb5ca7e96b1eb10b93f21 | df02ad822be106f676ac70e8bd0d4af16b6ccd85c43fb5ca7e96b1eb10b93f21 | no |
+| scripts/test-node-packages.cjs | 9ddc15d3e635d84119ed607a89f0a2c6e522f1b1cd4edb935998df8bc887f4b4 | 9ddc15d3e635d84119ed607a89f0a2c6e522f1b1cd4edb935998df8bc887f4b4 | c3c50e374d758d4c049f7cfb5f8e4a83bdbeb2b227a0b87ea3d6d156f5e82fc0 | c3c50e374d758d4c049f7cfb5f8e4a83bdbeb2b227a0b87ea3d6d156f5e82fc0 | no |
+| src/DisplayPipeline.js | 54d88cf055f896e576214299064394c722402f21591af6f8a6054637a416cadf | 54d88cf055f896e576214299064394c722402f21591af6f8a6054637a416cadf | 2349aaa63d5c28e7d40f79db5286894801f13a9dfc4a9f936b0248f772a9f685 | 2349aaa63d5c28e7d40f79db5286894801f13a9dfc4a9f936b0248f772a9f685 | no |
+| src/ParameterScenePicker.js | c81ca95dc4098e65edbfd2b6b22d555441f56dc128da378ead5f8566ff83ea9d | c81ca95dc4098e65edbfd2b6b22d555441f56dc128da378ead5f8566ff83ea9d | 814fd98073679b2c2a23b352bab9e0db47fe6ecdb413c4b5e16467bb077785ea | 814fd98073679b2c2a23b352bab9e0db47fe6ecdb413c4b5e16467bb077785ea | no |
+| src/display/GraphPreviewRegistry.js | 1e7084035b2b0b39e4149b037907ee5468529f53eea2ddb9c212be1dd917df4b | 1e7084035b2b0b39e4149b037907ee5468529f53eea2ddb9c212be1dd917df4b | 117f07cd980cce6f6861e396c20eaa75fa1078c5f331bf28d3f60baff0e54ceb | 117f07cd980cce6f6861e396c20eaa75fa1078c5f331bf28d3f60baff0e54ceb | no |
+
+## 9fcb5796d0df9239047536df48d7188b511413e4978f01b55e2cb90d9ec8fb33
+
+Message: Convert untrimmed Brep faces to independent oriented PNurbs patches
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 1fa7135400ccd1b0092234b231d69a10ff48d21e47c9dc0e1b5c2339917ea466 | 1fa7135400ccd1b0092234b231d69a10ff48d21e47c9dc0e1b5c2339917ea466 | f3a9049d5d442197a5c86928ec2ad23f531697d990f346bb9a7c24215d6ea23f | f3a9049d5d442197a5c86928ec2ad23f531697d990f346bb9a7c24215d6ea23f | no |
+| public/nodec/NodeC.wasm | feb42804a6099df33c3ebea6f09878b6ae9af126e5ffe980fc27a3cbdfb9ca3f | feb42804a6099df33c3ebea6f09878b6ae9af126e5ffe980fc27a3cbdfb9ca3f | e5278db2e86d7f1a2af7b0c92773a635e18b53212839187fdc4db31ccb9196e7 | e5278db2e86d7f1a2af7b0c92773a635e18b53212839187fdc4db31ccb9196e7 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 252cd502cf3d64a892ca0995073c4ac605e4cd660b0ea3e8930c183d808a35cb | 252cd502cf3d64a892ca0995073c4ac605e4cd660b0ea3e8930c183d808a35cb | 90186e59c9523b3a591b126d57e88c8c39e4af530b47f29a6ff30d209e5e407a | 90186e59c9523b3a591b126d57e88c8c39e4af530b47f29a6ff30d209e5e407a | no |
+| public/nodec/packages/nodexformc/manifest.json | e574bc6c56d2ad9d6dfa6252fb0603843928e34a3fd626c9d5521d7808ba992c | e574bc6c56d2ad9d6dfa6252fb0603843928e34a3fd626c9d5521d7808ba992c | 8191926cf695d2672fc9ce1d1668c19f01c4054c2788c97d19710f7b762172ae | 8191926cf695d2672fc9ce1d1668c19f01c4054c2788c97d19710f7b762172ae | no |
+| scripts/test-native-node-solvers.cjs | df02ad822be106f676ac70e8bd0d4af16b6ccd85c43fb5ca7e96b1eb10b93f21 | df02ad822be106f676ac70e8bd0d4af16b6ccd85c43fb5ca7e96b1eb10b93f21 | 58fc664e816782bea67f32ed4bfcf21c3406c5429e4af388511a38ecdd9b7fc5 | 58fc664e816782bea67f32ed4bfcf21c3406c5429e4af388511a38ecdd9b7fc5 | no |
+
+## 1205d030148e43f514e3c57b0d82a8067cd3152616a2f7dbe0554e996bbeb2c3
+
+Message: Preserve mesh UV seams in PNurbs conversion and object archives
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | e5278db2e86d7f1a2af7b0c92773a635e18b53212839187fdc4db31ccb9196e7 | e5278db2e86d7f1a2af7b0c92773a635e18b53212839187fdc4db31ccb9196e7 | 81910ec1b36c9e9f02d4da8424b2825d63f85f1c1d2f7c3ff6f4fc12b3d11d1c | 81910ec1b36c9e9f02d4da8424b2825d63f85f1c1d2f7c3ff6f4fc12b3d11d1c | no |
+| scripts/test-native-node-solvers.cjs | 58fc664e816782bea67f32ed4bfcf21c3406c5429e4af388511a38ecdd9b7fc5 | 58fc664e816782bea67f32ed4bfcf21c3406c5429e4af388511a38ecdd9b7fc5 | 551d27f7897fadc5e1b5e561e3efd94e45414636a9458adf4a8c7bf3c7e4cb10 | 551d27f7897fadc5e1b5e561e3efd94e45414636a9458adf4a8c7bf3c7e4cb10 | no |
+
+## 06d9a2521598d31b1ce6d55b04cb32c77d8e42e760f8496aa1b2c575b093a69d
+
+Message: Keep collinear PNurbs cage grips and validate grouped mesh UV seams
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 81910ec1b36c9e9f02d4da8424b2825d63f85f1c1d2f7c3ff6f4fc12b3d11d1c | 81910ec1b36c9e9f02d4da8424b2825d63f85f1c1d2f7c3ff6f4fc12b3d11d1c | 2891be2c0f5973eaf5e238a52ddd328f9181980a5018c658f1214a8a1205a24a | 2891be2c0f5973eaf5e238a52ddd328f9181980a5018c658f1214a8a1205a24a | no |
+| scripts/test-native-node-solvers.cjs | 551d27f7897fadc5e1b5e561e3efd94e45414636a9458adf4a8c7bf3c7e4cb10 | 551d27f7897fadc5e1b5e561e3efd94e45414636a9458adf4a8c7bf3c7e4cb10 | 4ed7e86b13439494509d0a81518fb1f6da8c136c662e6e4e648e69542494e4ce | 4ed7e86b13439494509d0a81518fb1f6da8c136c662e6e4e648e69542494e4ce | no |
+
+## ba1149841b282500bc45431911f24ed3c324c41c845a71f929d9a5f72dd885ab
+
+Message: Display baked selection edges over previews and stitch periodic PNurbs layout seams
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 2891be2c0f5973eaf5e238a52ddd328f9181980a5018c658f1214a8a1205a24a | 2891be2c0f5973eaf5e238a52ddd328f9181980a5018c658f1214a8a1205a24a | 52056938ad5bac350ef762ee8bfe6760a0c561a75895113ba45931818e313693 | 52056938ad5bac350ef762ee8bfe6760a0c561a75895113ba45931818e313693 | no |
+| scripts/test-native-node-solvers.cjs | 4ed7e86b13439494509d0a81518fb1f6da8c136c662e6e4e648e69542494e4ce | 4ed7e86b13439494509d0a81518fb1f6da8c136c662e6e4e648e69542494e4ce | f2676626c8196c59ffaa257874e5c7badfeef724ffeee5bc3025b812f7ca16fc | f2676626c8196c59ffaa257874e5c7badfeef724ffeee5bc3025b812f7ca16fc | no |
+| src/DisplayPipeline.js | 2349aaa63d5c28e7d40f79db5286894801f13a9dfc4a9f936b0248f772a9f685 | 2349aaa63d5c28e7d40f79db5286894801f13a9dfc4a9f936b0248f772a9f685 | 05466231f25ba1d7638ab14a6a9805163c10093e2295327c9631da29116ac679 | 05466231f25ba1d7638ab14a6a9805163c10093e2295327c9631da29116ac679 | no |
+| src/display/SceneSelection.js | 4d55834b7b9b5f1398e5c193d5461053e796300e4cea856f727deb3f4b3a63b7 | 4d55834b7b9b5f1398e5c193d5461053e796300e4cea856f727deb3f4b3a63b7 | 8052b81b4b8f7a0b80bc084d7e6217cc10da4ce45626e31fb3f2ae6c90c867f8 | 8052b81b4b8f7a0b80bc084d7e6217cc10da4ce45626e31fb3f2ae6c90c867f8 | no |
+
+## d775a9ecf13b04da8816f75e57233451661093c3c16c8f639f3f7a042088e1d7
+
+Message: Add PNurbs curvature graph edge selection to the solver and scene editor
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 485b186bafe1b3de6c91bf04f28dfeef0125e83b749c11dc48c3e7af845b9d94 | 485b186bafe1b3de6c91bf04f28dfeef0125e83b749c11dc48c3e7af845b9d94 | 168210e0d503bc5dd9d5d7cf0d10f9b389258a09f74426075f8ae72b5023df28 | 168210e0d503bc5dd9d5d7cf0d10f9b389258a09f74426075f8ae72b5023df28 | no |
+| public/nodec/NodeC.js | f3a9049d5d442197a5c86928ec2ad23f531697d990f346bb9a7c24215d6ea23f | f3a9049d5d442197a5c86928ec2ad23f531697d990f346bb9a7c24215d6ea23f | 4cde1667d0362fbf78a846bba19375d7a0bb04cee8b6e937e2bc2a5a1c833c96 | 4cde1667d0362fbf78a846bba19375d7a0bb04cee8b6e937e2bc2a5a1c833c96 | no |
+| public/nodec/NodeC.wasm | 52056938ad5bac350ef762ee8bfe6760a0c561a75895113ba45931818e313693 | 52056938ad5bac350ef762ee8bfe6760a0c561a75895113ba45931818e313693 | 71aa900d11632c12206c4c8f997d9283acc5423bbb8ff85f02e843f300abd50c | 71aa900d11632c12206c4c8f997d9283acc5423bbb8ff85f02e843f300abd50c | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 90186e59c9523b3a591b126d57e88c8c39e4af530b47f29a6ff30d209e5e407a | 90186e59c9523b3a591b126d57e88c8c39e4af530b47f29a6ff30d209e5e407a | d1d67b10fd04c99480cc8beeb0dd1a196fa44866394327534146f3ee955b23ee | d1d67b10fd04c99480cc8beeb0dd1a196fa44866394327534146f3ee955b23ee | no |
+| public/nodec/packages/nodexformc/manifest.json | 8191926cf695d2672fc9ce1d1668c19f01c4054c2788c97d19710f7b762172ae | 8191926cf695d2672fc9ce1d1668c19f01c4054c2788c97d19710f7b762172ae | 85482b83feab1ef547f306c82ae978a29bb3d44e9c9b3751ca0774f1c4736e16 | 85482b83feab1ef547f306c82ae978a29bb3d44e9c9b3751ca0774f1c4736e16 | no |
+| scripts/test-native-node-solvers.cjs | f2676626c8196c59ffaa257874e5c7badfeef724ffeee5bc3025b812f7ca16fc | f2676626c8196c59ffaa257874e5c7badfeef724ffeee5bc3025b812f7ca16fc | 116321b24a3821c8550925f3ce12b70514e59f5fed958ea73f41761f9ea96da3 | 116321b24a3821c8550925f3ce12b70514e59f5fed958ea73f41761f9ea96da3 | no |
+| scripts/test-node-packages.cjs | c3c50e374d758d4c049f7cfb5f8e4a83bdbeb2b227a0b87ea3d6d156f5e82fc0 | c3c50e374d758d4c049f7cfb5f8e4a83bdbeb2b227a0b87ea3d6d156f5e82fc0 | 2e09499bd72cf2793b729c994cbc18e4c4a92ac896c77733734242fadb6e971d | 2e09499bd72cf2793b729c994cbc18e4c4a92ac896c77733734242fadb6e971d | no |
+| src/DisplayPipeline.js | 05466231f25ba1d7638ab14a6a9805163c10093e2295327c9631da29116ac679 | 05466231f25ba1d7638ab14a6a9805163c10093e2295327c9631da29116ac679 | 9436b4336cd4b3b530291a7e38c5171dc683492532917d3d0aaad4a245e24a8f | 9436b4336cd4b3b530291a7e38c5171dc683492532917d3d0aaad4a245e24a8f | no |
+| src/composables/useEditorBridge.js | 1d2b9c74a6b937cd2fd1b1e0e42af512afaf835af1f2de5b7502eb0633a25715 | 1d2b9c74a6b937cd2fd1b1e0e42af512afaf835af1f2de5b7502eb0633a25715 | 19947f4fc934bbb0185bbaa25299e41946988584f2fdb9c7c3d70da541a6eaae | 19947f4fc934bbb0185bbaa25299e41946988584f2fdb9c7c3d70da541a6eaae | no |
+| src/modeling/ControlPointController.js | f0f0548aca57738a7fb11c5b5320f802ce1d81efc3e13691d76c7a72f92733ec | f0f0548aca57738a7fb11c5b5320f802ce1d81efc3e13691d76c7a72f92733ec | 7c7e746e1895099c34a725b031e3d9a748850028a73cca6d07439ad2867b0239 | 7c7e746e1895099c34a725b031e3d9a748850028a73cca6d07439ad2867b0239 | no |
+| src/modeling/ControlPointSource.worker.js | 07f784f6e7695228765a78ea221184d49c4ce0b8e0ae6b374140e13bcbd0da80 | 07f784f6e7695228765a78ea221184d49c4ce0b8e0ae6b374140e13bcbd0da80 | 257ee9825ebb1d8aae01d2ab9664b68410912b0822fdd19f524b78e81b525d62 | 257ee9825ebb1d8aae01d2ab9664b68410912b0822fdd19f524b78e81b525d62 | no |
+
+## df991430b863c6ddba43eb40e51dcfe91f28e54f64d01694e976fae412754028
+
+Message: Preserve PNurbs curvature and layout edge membership across face edits
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 4cde1667d0362fbf78a846bba19375d7a0bb04cee8b6e937e2bc2a5a1c833c96 | 4cde1667d0362fbf78a846bba19375d7a0bb04cee8b6e937e2bc2a5a1c833c96 | 358446411fa4010f4e6ad8b15b8e32c1556385fc323f48d0b8a467591cde01b6 | 358446411fa4010f4e6ad8b15b8e32c1556385fc323f48d0b8a467591cde01b6 | no |
+| public/nodec/NodeC.wasm | 71aa900d11632c12206c4c8f997d9283acc5423bbb8ff85f02e843f300abd50c | 71aa900d11632c12206c4c8f997d9283acc5423bbb8ff85f02e843f300abd50c | 05ff04ec9c6a363a8a9a8ce51974f2ba1d51954197e36255d7d6a5685eeb0470 | 05ff04ec9c6a363a8a9a8ce51974f2ba1d51954197e36255d7d6a5685eeb0470 | no |
+| scripts/test-native-node-solvers.cjs | 116321b24a3821c8550925f3ce12b70514e59f5fed958ea73f41761f9ea96da3 | 116321b24a3821c8550925f3ce12b70514e59f5fed958ea73f41761f9ea96da3 | 4efa64799042a09de3db3821834d482928a03cdc4be98e0ec8e1103c1e788500 | 4efa64799042a09de3db3821834d482928a03cdc4be98e0ec8e1103c1e788500 | no |
+
+## 595443cc1a62c211f43137ef0678849a464780ab58e26726f1fed081c632c559
+
+Message: Preserve PNurbs edge selections on unwelded and duplicated face groups
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 05ff04ec9c6a363a8a9a8ce51974f2ba1d51954197e36255d7d6a5685eeb0470 | 05ff04ec9c6a363a8a9a8ce51974f2ba1d51954197e36255d7d6a5685eeb0470 | d273536cf496db5586d2f4829272217c074be4eec7d53db27dc24a41105f0d08 | d273536cf496db5586d2f4829272217c074be4eec7d53db27dc24a41105f0d08 | no |
+| scripts/test-native-node-solvers.cjs | 4efa64799042a09de3db3821834d482928a03cdc4be98e0ec8e1103c1e788500 | 4efa64799042a09de3db3821834d482928a03cdc4be98e0ec8e1103c1e788500 | f9fefed9f8c951d0098e8fa95e7ba9524bf6d5558fa64449c9154acd9b412172 | f9fefed9f8c951d0098e8fa95e7ba9524bf6d5558fa64449c9154acd9b412172 | no |
+
+## 471b6c4430383b9c718920d581ade16b52177adf93547d9334b9e3e78f135df4
+
+Message: Display persisted PNurbs edge curvature combs in the modeling viewport
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 358446411fa4010f4e6ad8b15b8e32c1556385fc323f48d0b8a467591cde01b6 | 358446411fa4010f4e6ad8b15b8e32c1556385fc323f48d0b8a467591cde01b6 | 68c2e576308069ef0eb786f54a156990df3c7a91c30701aa47b8f87165ed9a07 | 68c2e576308069ef0eb786f54a156990df3c7a91c30701aa47b8f87165ed9a07 | no |
+| public/nodec/NodeC.wasm | d273536cf496db5586d2f4829272217c074be4eec7d53db27dc24a41105f0d08 | d273536cf496db5586d2f4829272217c074be4eec7d53db27dc24a41105f0d08 | 6a93bff325fa3c51538aed282aa1aceb25f8dfd8230a6b61c3a549084ca08e92 | 6a93bff325fa3c51538aed282aa1aceb25f8dfd8230a6b61c3a549084ca08e92 | no |
+| scripts/test-native-node-solvers.cjs | f9fefed9f8c951d0098e8fa95e7ba9524bf6d5558fa64449c9154acd9b412172 | f9fefed9f8c951d0098e8fa95e7ba9524bf6d5558fa64449c9154acd9b412172 | 53c5de63a8566e1a4462f0f9bedf5d104c929e5944d48bbb538d198fbe5e83cc | 53c5de63a8566e1a4462f0f9bedf5d104c929e5944d48bbb538d198fbe5e83cc | no |
+| src/SceneUtilities.js | 68c14992d4ff177713e076aa8f17a0c0346b89ebfa85b98442f3d76912aad4ba | 68c14992d4ff177713e076aa8f17a0c0346b89ebfa85b98442f3d76912aad4ba | e496a16147368a7bda4db99c9392c1a863815e16b525de140f0b03451e3270e4 | e496a16147368a7bda4db99c9392c1a863815e16b525de140f0b03451e3270e4 | no |
+| src/modeling/ControlPointSource.worker.js | 257ee9825ebb1d8aae01d2ab9664b68410912b0822fdd19f524b78e81b525d62 | 257ee9825ebb1d8aae01d2ab9664b68410912b0822fdd19f524b78e81b525d62 | 5fa3236dea89d4555ed69500ea2c2cf01fef0b6d7da5fb768a7b6706fa504575 | 5fa3236dea89d4555ed69500ea2c2cf01fef0b6d7da5fb768a7b6706fa504575 | no |
+
+## b6c086d1778799281d645d4c2e1158d6d63708e3c25310ab5b320d7d6b5eeabc
+
+Message: Show marked PNurbs curvature in graph previews before Bake
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| scripts/test-rhino-geometry-converter.cjs | 37d508ff12c876ae2378f2210acc65ef2199cbc1032327b027724e2718420701 | 37d508ff12c876ae2378f2210acc65ef2199cbc1032327b027724e2718420701 | 26b4dba14f7dbf32095ec95be7be0dd8be4a5ca66ff086f1a6ace8e7ff79b61d | 26b4dba14f7dbf32095ec95be7be0dd8be4a5ca66ff086f1a6ace8e7ff79b61d | no |
+| src/RhinoGeometryConverter.js | a34b69cc92fd22e68c121789751cd765f08f012a0e0b8eb1f6cf67d763896407 | a34b69cc92fd22e68c121789751cd765f08f012a0e0b8eb1f6cf67d763896407 | 953140e1ad9f6964ae51e0071e7a8ef7e0c716466c879b40a1acc96fb5fd4aa5 | 953140e1ad9f6964ae51e0071e7a8ef7e0c716466c879b40a1acc96fb5fd4aa5 | no |
+| src/SceneUtilities.js | e496a16147368a7bda4db99c9392c1a863815e16b525de140f0b03451e3270e4 | e496a16147368a7bda4db99c9392c1a863815e16b525de140f0b03451e3270e4 | b928f77793e818d63500c27f25f788c97b98757ee2c2249de1edad4a0516ec12 | b928f77793e818d63500c27f25f788c97b98757ee2c2249de1edad4a0516ec12 | no |
+| src/modeling/PNurbsEditDisplay.js | 350b04c028d955c930d8f09d3eb36b668476ed5f2dd1095c661c0997685ed03c | 350b04c028d955c930d8f09d3eb36b668476ed5f2dd1095c661c0997685ed03c | e4cea293dff44728eb58823b3b061d3ff4d02e1464faf5bed44f5ed5ca841907 | e4cea293dff44728eb58823b3b061d3ff4d02e1464faf5bed44f5ed5ca841907 | no |
+
+## 9df6c0a16a105d4576e91a90e3e07747133a593a5c1b6e17c94beda0f6275454
+
+Message: Evaluate weighted and adaptive PNurbs curvature on rational limit edge spans
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 68c2e576308069ef0eb786f54a156990df3c7a91c30701aa47b8f87165ed9a07 | 68c2e576308069ef0eb786f54a156990df3c7a91c30701aa47b8f87165ed9a07 | 6fdf784ba3b50bd8d8de0834933e13c64db54107d3ac18f6a1411a3386e36fef | 6fdf784ba3b50bd8d8de0834933e13c64db54107d3ac18f6a1411a3386e36fef | no |
+| public/nodec/NodeC.wasm | 6a93bff325fa3c51538aed282aa1aceb25f8dfd8230a6b61c3a549084ca08e92 | 6a93bff325fa3c51538aed282aa1aceb25f8dfd8230a6b61c3a549084ca08e92 | b628407072cb3ce78e9d3cb32310397710559819f19c12039224baf62730d5d0 | b628407072cb3ce78e9d3cb32310397710559819f19c12039224baf62730d5d0 | no |
+| scripts/test-native-node-solvers.cjs | 53c5de63a8566e1a4462f0f9bedf5d104c929e5944d48bbb538d198fbe5e83cc | 53c5de63a8566e1a4462f0f9bedf5d104c929e5944d48bbb538d198fbe5e83cc | de197408a95f058f2054c2512f2740d8409bd3f42d6255cccd9712ca5d3b60b6 | de197408a95f058f2054c2512f2740d8409bd3f42d6255cccd9712ca5d3b60b6 | no |
+
+## 90476f0cee82997d09e15277ec3dd856d2f26a865fc29e482c35cba1dd1adaaa
+
+Message: Recover fitted Skin charts during archived PNurbs curvature evaluation
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | b628407072cb3ce78e9d3cb32310397710559819f19c12039224baf62730d5d0 | b628407072cb3ce78e9d3cb32310397710559819f19c12039224baf62730d5d0 | a903f00ab81f708d83eb84bebef433ac3de3d32a4f8e27790dbbb0d82b73bb07 | a903f00ab81f708d83eb84bebef433ac3de3d32a4f8e27790dbbb0d82b73bb07 | no |
+| scripts/test-native-node-solvers.cjs | de197408a95f058f2054c2512f2740d8409bd3f42d6255cccd9712ca5d3b60b6 | de197408a95f058f2054c2512f2740d8409bd3f42d6255cccd9712ca5d3b60b6 | 4be9aba3a72941081cb71e5c0e90c1d248370f318c4cedc2675e17c073ac8b32 | 4be9aba3a72941081cb71e5c0e90c1d248370f318c4cedc2675e17c073ac8b32 | no |
+
+## 06ecc747928faad68a63de98d6e6e3a0123fd0c6c373aa9c332121690625a9dd
+
+Message: Output PNurbs limit curves from Edges and preserve plane mirror edits and weights through archives
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/GeometryControlPoints.js | c79e01c5953ea43814937169c4add38c3506b09c4015cb2d83012f117dbd146c | c79e01c5953ea43814937169c4add38c3506b09c4015cb2d83012f117dbd146c | be096b55a3a45ad742472dbba17bc85c4c9125e20af85c93da11b46f2e13a27e | be096b55a3a45ad742472dbba17bc85c4c9125e20af85c93da11b46f2e13a27e | no |
+| public/nodec/NodeC.js | 6fdf784ba3b50bd8d8de0834933e13c64db54107d3ac18f6a1411a3386e36fef | 6fdf784ba3b50bd8d8de0834933e13c64db54107d3ac18f6a1411a3386e36fef | f3af2143bb52f345d0d094bde19b059d6744978491b76404fedd04aff80cc992 | f3af2143bb52f345d0d094bde19b059d6744978491b76404fedd04aff80cc992 | no |
+| public/nodec/NodeC.wasm | a903f00ab81f708d83eb84bebef433ac3de3d32a4f8e27790dbbb0d82b73bb07 | a903f00ab81f708d83eb84bebef433ac3de3d32a4f8e27790dbbb0d82b73bb07 | b329929c3e332d52d9b443fc3688b26dc759e3c85cd01224f1aa0df2e10687e5 | b329929c3e332d52d9b443fc3688b26dc759e3c85cd01224f1aa0df2e10687e5 | no |
+| public/nodec/NodePackageExecution.js | 2d989b97ae6d048e4864eba5303b6e15c7c2d8958b151f3a3359a3fea6ecfe82 | 2d989b97ae6d048e4864eba5303b6e15c7c2d8958b151f3a3359a3fea6ecfe82 | a79cc140f9f471c2e54e516b16115094995a9ff6f501af4af6b7d5c15dd42c5d | a79cc140f9f471c2e54e516b16115094995a9ff6f501af4af6b7d5c15dd42c5d | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | d1d67b10fd04c99480cc8beeb0dd1a196fa44866394327534146f3ee955b23ee | d1d67b10fd04c99480cc8beeb0dd1a196fa44866394327534146f3ee955b23ee | d7e5c36dcd8e8a551c901f5a176d3fa6050add6608eede6a076fce2d0540d4b1 | d7e5c36dcd8e8a551c901f5a176d3fa6050add6608eede6a076fce2d0540d4b1 | no |
+| public/nodec/packages/nodexformc/manifest.json | 85482b83feab1ef547f306c82ae978a29bb3d44e9c9b3751ca0774f1c4736e16 | 85482b83feab1ef547f306c82ae978a29bb3d44e9c9b3751ca0774f1c4736e16 | 672fa85df7a479ce3ac61515af6da711eaa9466bf5f692f5367ecbb63d69a4f0 | 672fa85df7a479ce3ac61515af6da711eaa9466bf5f692f5367ecbb63d69a4f0 | no |
+| scripts/test-native-node-solvers.cjs | 4be9aba3a72941081cb71e5c0e90c1d248370f318c4cedc2675e17c073ac8b32 | 4be9aba3a72941081cb71e5c0e90c1d248370f318c4cedc2675e17c073ac8b32 | 44cdc9946fcfd45661bb32283fc5633be3650a675982d375db04515c39562207 | 44cdc9946fcfd45661bb32283fc5633be3650a675982d375db04515c39562207 | no |
+
+## dcfce19091579e9b9ba580b01f1a78a61324702dc528ebc971133a71171ea261
+
+Message: Remove plane mirror constraints from PNurbs graph outputs and selected scene objects with undo and archive regressions
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 168210e0d503bc5dd9d5d7cf0d10f9b389258a09f74426075f8ae72b5023df28 | 168210e0d503bc5dd9d5d7cf0d10f9b389258a09f74426075f8ae72b5023df28 | f9a90bb5042dc889f974bfd7bb582c567363ea0781cbb46e32cdd6e882e235a3 | f9a90bb5042dc889f974bfd7bb582c567363ea0781cbb46e32cdd6e882e235a3 | no |
+| public/nodec/NodeC.js | f3af2143bb52f345d0d094bde19b059d6744978491b76404fedd04aff80cc992 | f3af2143bb52f345d0d094bde19b059d6744978491b76404fedd04aff80cc992 | b6b95bbe5235fce4c096f28c239a1255f1cd4401c9160e6b525769e759acf45b | b6b95bbe5235fce4c096f28c239a1255f1cd4401c9160e6b525769e759acf45b | no |
+| public/nodec/NodeC.wasm | b329929c3e332d52d9b443fc3688b26dc759e3c85cd01224f1aa0df2e10687e5 | b329929c3e332d52d9b443fc3688b26dc759e3c85cd01224f1aa0df2e10687e5 | 966b95336fb7d69797384ccfd3b6e677ed33157828e0d11c0728facf68ebdd0b | 966b95336fb7d69797384ccfd3b6e677ed33157828e0d11c0728facf68ebdd0b | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | d7e5c36dcd8e8a551c901f5a176d3fa6050add6608eede6a076fce2d0540d4b1 | d7e5c36dcd8e8a551c901f5a176d3fa6050add6608eede6a076fce2d0540d4b1 | 9be49e0654ee17b78836454e5f07ed6da77440af55873fcc69a90263ea4f0c4c | 9be49e0654ee17b78836454e5f07ed6da77440af55873fcc69a90263ea4f0c4c | no |
+| public/nodec/packages/nodexformc/manifest.json | 672fa85df7a479ce3ac61515af6da711eaa9466bf5f692f5367ecbb63d69a4f0 | 672fa85df7a479ce3ac61515af6da711eaa9466bf5f692f5367ecbb63d69a4f0 | 61391eaa7a3821d944a22c9442a9265dbb9ddbc64ee129316582451996674c31 | 61391eaa7a3821d944a22c9442a9265dbb9ddbc64ee129316582451996674c31 | no |
+| scripts/test-native-node-solvers.cjs | 44cdc9946fcfd45661bb32283fc5633be3650a675982d375db04515c39562207 | 44cdc9946fcfd45661bb32283fc5633be3650a675982d375db04515c39562207 | 2326fd4c1e2c394dd55271d2586a7878ed185f769612eab749d36a418b07a294 | 2326fd4c1e2c394dd55271d2586a7878ed185f769612eab749d36a418b07a294 | no |
+| scripts/test-node-packages.cjs | 2e09499bd72cf2793b729c994cbc18e4c4a92ac896c77733734242fadb6e971d | 2e09499bd72cf2793b729c994cbc18e4c4a92ac896c77733734242fadb6e971d | 5fb88457e8610719ba808d5c4813c42a59b0863649a05ab2efda984331b3f429 | 5fb88457e8610719ba808d5c4813c42a59b0863649a05ab2efda984331b3f429 | no |
+| src/DisplayPipeline.js | 9436b4336cd4b3b530291a7e38c5171dc683492532917d3d0aaad4a245e24a8f | 9436b4336cd4b3b530291a7e38c5171dc683492532917d3d0aaad4a245e24a8f | d65fadc52d7a899ed2c1b1604899e4d39d10480636503013843485e41aee0d10 | d65fadc52d7a899ed2c1b1604899e4d39d10480636503013843485e41aee0d10 | no |
+| src/composables/useEditorBridge.js | 19947f4fc934bbb0185bbaa25299e41946988584f2fdb9c7c3d70da541a6eaae | 19947f4fc934bbb0185bbaa25299e41946988584f2fdb9c7c3d70da541a6eaae | 5fe59b0f4135bd836d6d38435580b08bd5b49003628b7ba772496ef92923d70c | 5fe59b0f4135bd836d6d38435580b08bd5b49003628b7ba772496ef92923d70c | no |
+| src/modeling/ControlPointController.js | 7c7e746e1895099c34a725b031e3d9a748850028a73cca6d07439ad2867b0239 | 7c7e746e1895099c34a725b031e3d9a748850028a73cca6d07439ad2867b0239 | d75348d9a917eb815453d5420853cfdf50ed4989716547e2975cb1f7db53258e | d75348d9a917eb815453d5420853cfdf50ed4989716547e2975cb1f7db53258e | no |
+| src/modeling/ControlPointSource.worker.js | 5fa3236dea89d4555ed69500ea2c2cf01fef0b6d7da5fb768a7b6706fa504575 | 5fa3236dea89d4555ed69500ea2c2cf01fef0b6d7da5fb768a7b6706fa504575 | b7df4041db454939766134914a3c3d28f8a420cb72d66e00bf5be290b4de4fed | b7df4041db454939766134914a3c3d28f8a420cb72d66e00bf5be290b4de4fed | no |
+
+## 9a89d31fb149a950828d59aef871035839674f4cfbf60a447a9a06ece2993430
+
+Message: Discover axial PNurbs symmetry from an open tensor centerline in the scene and verify deformed grip pairs
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | f9a90bb5042dc889f974bfd7bb582c567363ea0781cbb46e32cdd6e882e235a3 | f9a90bb5042dc889f974bfd7bb582c567363ea0781cbb46e32cdd6e882e235a3 | 7fe9267518f43630c68ebf67ea9d1f5ec20c29f85b5ebe6252fc84152c31e484 | 7fe9267518f43630c68ebf67ea9d1f5ec20c29f85b5ebe6252fc84152c31e484 | no |
+| public/nodec/NodeC.js | b6b95bbe5235fce4c096f28c239a1255f1cd4401c9160e6b525769e759acf45b | b6b95bbe5235fce4c096f28c239a1255f1cd4401c9160e6b525769e759acf45b | 221c4516602d47ed712121b8105b4198849ac5543d043fc05391477a13d45539 | 221c4516602d47ed712121b8105b4198849ac5543d043fc05391477a13d45539 | no |
+| public/nodec/NodeC.wasm | 966b95336fb7d69797384ccfd3b6e677ed33157828e0d11c0728facf68ebdd0b | 966b95336fb7d69797384ccfd3b6e677ed33157828e0d11c0728facf68ebdd0b | dd406caa619b74a274d658e68ac0155d6b2b6a8466d8ae7db79fdb42ad009c47 | dd406caa619b74a274d658e68ac0155d6b2b6a8466d8ae7db79fdb42ad009c47 | no |
+| scripts/test-native-node-solvers.cjs | 2326fd4c1e2c394dd55271d2586a7878ed185f769612eab749d36a418b07a294 | 2326fd4c1e2c394dd55271d2586a7878ed185f769612eab749d36a418b07a294 | ebb467a6ace9b7847aeae0f6f4d4416c62db8f63177a65c8e2583850b514f476 | ebb467a6ace9b7847aeae0f6f4d4416c62db8f63177a65c8e2583850b514f476 | no |
+| src/DisplayPipeline.js | d65fadc52d7a899ed2c1b1604899e4d39d10480636503013843485e41aee0d10 | d65fadc52d7a899ed2c1b1604899e4d39d10480636503013843485e41aee0d10 | deb5cc4fac0502468a0ca46bc45e0e6be58f646d7bb907ceeb1d511eab3fbeec | deb5cc4fac0502468a0ca46bc45e0e6be58f646d7bb907ceeb1d511eab3fbeec | no |
+| src/composables/useEditorBridge.js | 5fe59b0f4135bd836d6d38435580b08bd5b49003628b7ba772496ef92923d70c | 5fe59b0f4135bd836d6d38435580b08bd5b49003628b7ba772496ef92923d70c | 3061cb775898a48a40ba6dcec3e51d888d06fb65632c15619c94da1576c6e52d | 3061cb775898a48a40ba6dcec3e51d888d06fb65632c15619c94da1576c6e52d | no |
+| src/modeling/ControlPointController.js | d75348d9a917eb815453d5420853cfdf50ed4989716547e2975cb1f7db53258e | d75348d9a917eb815453d5420853cfdf50ed4989716547e2975cb1f7db53258e | ff6cc88508e528d74aa993417dde5f7f4dc7db5cce927507c953cd9e8b060603 | ff6cc88508e528d74aa993417dde5f7f4dc7db5cce927507c953cd9e8b060603 | no |
+| src/modeling/ControlPointSource.worker.js | b7df4041db454939766134914a3c3d28f8a420cb72d66e00bf5be290b4de4fed | b7df4041db454939766134914a3c3d28f8a420cb72d66e00bf5be290b4de4fed | 30a1d88601abde89c010ba2bd1c7485764beb39b2b10f9cfc749916fc7c14fc2 | 30a1d88601abde89c010ba2bd1c7485764beb39b2b10f9cfc749916fc7c14fc2 | no |
+
+## 398e2154d4fd533775a8ec9a7dab74eb7491de84213a064df32876cdbe72ccab
+
+Message: Expose PNurbs axial discovery in the node graph and compose perpendicular mirror constraints
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 221c4516602d47ed712121b8105b4198849ac5543d043fc05391477a13d45539 | 221c4516602d47ed712121b8105b4198849ac5543d043fc05391477a13d45539 | 01c085fe87ac24f8efd6a228a67e55b8b2bff439514f498211d60b4d60d273ea | 01c085fe87ac24f8efd6a228a67e55b8b2bff439514f498211d60b4d60d273ea | no |
+| public/nodec/NodeC.wasm | dd406caa619b74a274d658e68ac0155d6b2b6a8466d8ae7db79fdb42ad009c47 | dd406caa619b74a274d658e68ac0155d6b2b6a8466d8ae7db79fdb42ad009c47 | 744e3e00de8bffaf2dadf9ec32b7d0ff571a77acad711141b59ecf40795b45f1 | 744e3e00de8bffaf2dadf9ec32b7d0ff571a77acad711141b59ecf40795b45f1 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 9be49e0654ee17b78836454e5f07ed6da77440af55873fcc69a90263ea4f0c4c | 9be49e0654ee17b78836454e5f07ed6da77440af55873fcc69a90263ea4f0c4c | deaff3db547e384d9407b39f69f9d5790e7abf1e2d3048ab0b41bdf72e49afef | deaff3db547e384d9407b39f69f9d5790e7abf1e2d3048ab0b41bdf72e49afef | no |
+| public/nodec/packages/nodexformc/manifest.json | 61391eaa7a3821d944a22c9442a9265dbb9ddbc64ee129316582451996674c31 | 61391eaa7a3821d944a22c9442a9265dbb9ddbc64ee129316582451996674c31 | b6f4502e5e213c6ed64ecfc83bfa069473f0594411f5403c98b7d20d839217d9 | b6f4502e5e213c6ed64ecfc83bfa069473f0594411f5403c98b7d20d839217d9 | no |
+| scripts/test-native-node-solvers.cjs | ebb467a6ace9b7847aeae0f6f4d4416c62db8f63177a65c8e2583850b514f476 | ebb467a6ace9b7847aeae0f6f4d4416c62db8f63177a65c8e2583850b514f476 | f93e87633321f2c85263cbd7ce4d7f35b144731bc0e3727675ff135ab7af3b0e | f93e87633321f2c85263cbd7ce4d7f35b144731bc0e3727675ff135ab7af3b0e | no |
+| scripts/test-node-packages.cjs | 5fb88457e8610719ba808d5c4813c42a59b0863649a05ab2efda984331b3f429 | 5fb88457e8610719ba808d5c4813c42a59b0863649a05ab2efda984331b3f429 | 144c0b02df250dc6867d6a0c66aef20acd275134e57b63b6728f60c610e64526 | 144c0b02df250dc6867d6a0c66aef20acd275134e57b63b6728f60c610e64526 | no |
+| src/modeling/ControlPointSource.worker.js | 30a1d88601abde89c010ba2bd1c7485764beb39b2b10f9cfc749916fc7c14fc2 | 30a1d88601abde89c010ba2bd1c7485764beb39b2b10f9cfc749916fc7c14fc2 | 5784821a32119cd8e8e5b3067e5a77fba60bf4e8b02e9175caf705cd2c1661c9 | 5784821a32119cd8e8e5b3067e5a77fba60bf4e8b02e9175caf705cd2c1661c9 | no |
+
+## cfb675b0d411b58c0d43f97c286ddcca42ef5e097b3290b10c68d3deead3d752
+
+Message: Discover and persist axial symmetry on polygonal PNurbs cages
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/GeometryControlPoints.js | be096b55a3a45ad742472dbba17bc85c4c9125e20af85c93da11b46f2e13a27e | be096b55a3a45ad742472dbba17bc85c4c9125e20af85c93da11b46f2e13a27e | 415e04351f509b746544419910e400c53a753e5882c576ba6d87769a953e908a | 415e04351f509b746544419910e400c53a753e5882c576ba6d87769a953e908a | no |
+| public/nodec/NodeC.js | 01c085fe87ac24f8efd6a228a67e55b8b2bff439514f498211d60b4d60d273ea | 01c085fe87ac24f8efd6a228a67e55b8b2bff439514f498211d60b4d60d273ea | aaf8794454c79922f6b45ede4e71ea68e21cdaffe268f1d5f02f88c0d02e8b1d | aaf8794454c79922f6b45ede4e71ea68e21cdaffe268f1d5f02f88c0d02e8b1d | no |
+| public/nodec/NodeC.wasm | 744e3e00de8bffaf2dadf9ec32b7d0ff571a77acad711141b59ecf40795b45f1 | 744e3e00de8bffaf2dadf9ec32b7d0ff571a77acad711141b59ecf40795b45f1 | 960ea0e74518a42773c257ed41705201c3af4213d9471e38298c27019dafdae8 | 960ea0e74518a42773c257ed41705201c3af4213d9471e38298c27019dafdae8 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | deaff3db547e384d9407b39f69f9d5790e7abf1e2d3048ab0b41bdf72e49afef | deaff3db547e384d9407b39f69f9d5790e7abf1e2d3048ab0b41bdf72e49afef | 851eb6dc36ed758e041f03edb29a0a0e11b08d47b1e6711a26ad9f9f1c351f21 | 851eb6dc36ed758e041f03edb29a0a0e11b08d47b1e6711a26ad9f9f1c351f21 | no |
+| public/nodec/packages/nodexformc/manifest.json | b6f4502e5e213c6ed64ecfc83bfa069473f0594411f5403c98b7d20d839217d9 | b6f4502e5e213c6ed64ecfc83bfa069473f0594411f5403c98b7d20d839217d9 | d09db5267632aa2ac4d1fde2076312e84bfb2f1ffce6856796d87dd97b254a3b | d09db5267632aa2ac4d1fde2076312e84bfb2f1ffce6856796d87dd97b254a3b | no |
+| scripts/test-native-node-solvers.cjs | f93e87633321f2c85263cbd7ce4d7f35b144731bc0e3727675ff135ab7af3b0e | f93e87633321f2c85263cbd7ce4d7f35b144731bc0e3727675ff135ab7af3b0e | b08e7a22f39fab3f354054b7f6eb43355a59b704f243b27e8b6fa925cd689cc6 | b08e7a22f39fab3f354054b7f6eb43355a59b704f243b27e8b6fa925cd689cc6 | no |
+| src/modeling/ControlPointSource.worker.js | 5784821a32119cd8e8e5b3067e5a77fba60bf4e8b02e9175caf705cd2c1661c9 | 5784821a32119cd8e8e5b3067e5a77fba60bf4e8b02e9175caf705cd2c1661c9 | 7b54d539fa492a3b2909f9d8d354fcc81bc1c6ff61f01491c385e1a2f14f89e4 | 7b54d539fa492a3b2909f9d8d354fcc81bc1c6ff61f01491c385e1a2f14f89e4 | no |
+
+## ace49c2ebc61fb00bd6d33526a2b347fbfe237a7879e7c5144c8fedd5f8ffcba
+
+Message: Support a second polygonal PNurbs mirror direction and preserve dual constraints in 3DM
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | aaf8794454c79922f6b45ede4e71ea68e21cdaffe268f1d5f02f88c0d02e8b1d | aaf8794454c79922f6b45ede4e71ea68e21cdaffe268f1d5f02f88c0d02e8b1d | baef647a6868e007c9b4c5ffc4957e7569cfb72611eba9d11a2eabd920c5e2ee | baef647a6868e007c9b4c5ffc4957e7569cfb72611eba9d11a2eabd920c5e2ee | no |
+| public/nodec/NodeC.wasm | 960ea0e74518a42773c257ed41705201c3af4213d9471e38298c27019dafdae8 | 960ea0e74518a42773c257ed41705201c3af4213d9471e38298c27019dafdae8 | ba6e4a0ce3fedd61fb307b55d87754c935d71903904273cc24eb793bff94f923 | ba6e4a0ce3fedd61fb307b55d87754c935d71903904273cc24eb793bff94f923 | no |
+| scripts/test-native-node-solvers.cjs | b08e7a22f39fab3f354054b7f6eb43355a59b704f243b27e8b6fa925cd689cc6 | b08e7a22f39fab3f354054b7f6eb43355a59b704f243b27e8b6fa925cd689cc6 | 179c9812ced92f455294c4226e52988fec8c56d5f604ce5c96e7b431e75946db | 179c9812ced92f455294c4226e52988fec8c56d5f604ce5c96e7b431e75946db | no |
+
+## d78b06b910ba20e6a8878ecdc9b449f97d4d850c095db363d2f9bd2fd56dc0d3
+
+Message: Reflect polygonal PNurbs cages across an input plane and separate released components
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | baef647a6868e007c9b4c5ffc4957e7569cfb72611eba9d11a2eabd920c5e2ee | baef647a6868e007c9b4c5ffc4957e7569cfb72611eba9d11a2eabd920c5e2ee | d9deae558b8fe80ee52e52850a8330d9b08b2c5ddde11a537a80c7fc5b34f3cd | d9deae558b8fe80ee52e52850a8330d9b08b2c5ddde11a537a80c7fc5b34f3cd | no |
+| public/nodec/NodeC.wasm | ba6e4a0ce3fedd61fb307b55d87754c935d71903904273cc24eb793bff94f923 | ba6e4a0ce3fedd61fb307b55d87754c935d71903904273cc24eb793bff94f923 | 46843b2b2674537631eca3808a3a633b07781d9816c24a8294691292b80badaa | 46843b2b2674537631eca3808a3a633b07781d9816c24a8294691292b80badaa | no |
+| public/nodec/NodePackageExecution.js | a79cc140f9f471c2e54e516b16115094995a9ff6f501af4af6b7d5c15dd42c5d | a79cc140f9f471c2e54e516b16115094995a9ff6f501af4af6b7d5c15dd42c5d | 06d9c02a130441ba7fec3c3adf8c0e86785984b456ee5258374852fa91e9f87f | 06d9c02a130441ba7fec3c3adf8c0e86785984b456ee5258374852fa91e9f87f | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 851eb6dc36ed758e041f03edb29a0a0e11b08d47b1e6711a26ad9f9f1c351f21 | 851eb6dc36ed758e041f03edb29a0a0e11b08d47b1e6711a26ad9f9f1c351f21 | 10f4e11ca8b3245bee656ebecd96fb996cdae7a01ca5af6a741ad87b267e62e6 | 10f4e11ca8b3245bee656ebecd96fb996cdae7a01ca5af6a741ad87b267e62e6 | no |
+| public/nodec/packages/nodexformc/manifest.json | d09db5267632aa2ac4d1fde2076312e84bfb2f1ffce6856796d87dd97b254a3b | d09db5267632aa2ac4d1fde2076312e84bfb2f1ffce6856796d87dd97b254a3b | edbfbe13fa2aa6e760868640735bb0cad3debf5a08a18de2e1348ff3195ff338 | edbfbe13fa2aa6e760868640735bb0cad3debf5a08a18de2e1348ff3195ff338 | no |
+| scripts/test-native-node-solvers.cjs | 179c9812ced92f455294c4226e52988fec8c56d5f604ce5c96e7b431e75946db | 179c9812ced92f455294c4226e52988fec8c56d5f604ce5c96e7b431e75946db | 17567a0a851f2d10a039927bd3c483080946701ba1bb4658b6698f8ff3cff6d4 | 17567a0a851f2d10a039927bd3c483080946701ba1bb4658b6698f8ff3cff6d4 | no |
+| src/modeling/ControlPointController.js | ff6cc88508e528d74aa993417dde5f7f4dc7db5cce927507c953cd9e8b060603 | ff6cc88508e528d74aa993417dde5f7f4dc7db5cce927507c953cd9e8b060603 | 241e0e711fc67c6fda01fa640922d03809c0115f7babd47f17e8bc618897b263 | 241e0e711fc67c6fda01fa640922d03809c0115f7babd47f17e8bc618897b263 | no |
+| src/modeling/ControlPointSource.worker.js | 7b54d539fa492a3b2909f9d8d354fcc81bc1c6ff61f01491c385e1a2f14f89e4 | 7b54d539fa492a3b2909f9d8d354fcc81bc1c6ff61f01491c385e1a2f14f89e4 | 629b0f17b0b204c825ddf7d30e45c3bf38c08c831bbc1b47c5dde3faa818fd75 | 629b0f17b0b204c825ddf7d30e45c3bf38c08c831bbc1b47c5dde3faa818fd75 | no |
+
+## 63dcc3b10592a24f551ccade1808640c87d76b327409ca28d62272cf7e27cce0
+
+Message: Add PNurbs Duplicate Symmetry with donor face selection and linked mirror grips
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | d9deae558b8fe80ee52e52850a8330d9b08b2c5ddde11a537a80c7fc5b34f3cd | d9deae558b8fe80ee52e52850a8330d9b08b2c5ddde11a537a80c7fc5b34f3cd | e7bbaba992254b3e8073b2afc2eeddde1050f1de881c43aa3ae10ec5f59831f8 | e7bbaba992254b3e8073b2afc2eeddde1050f1de881c43aa3ae10ec5f59831f8 | no |
+| public/nodec/NodeC.wasm | 46843b2b2674537631eca3808a3a633b07781d9816c24a8294691292b80badaa | 46843b2b2674537631eca3808a3a633b07781d9816c24a8294691292b80badaa | d36d77f5e85752dabd8709738158123315a0aa6a20883ac4b5cb82d532a8b417 | d36d77f5e85752dabd8709738158123315a0aa6a20883ac4b5cb82d532a8b417 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 10f4e11ca8b3245bee656ebecd96fb996cdae7a01ca5af6a741ad87b267e62e6 | 10f4e11ca8b3245bee656ebecd96fb996cdae7a01ca5af6a741ad87b267e62e6 | d5ab1afcad28c37b34af7cbff238168796b276dcbdd1bd33ce2cecb3bae7eb2e | d5ab1afcad28c37b34af7cbff238168796b276dcbdd1bd33ce2cecb3bae7eb2e | no |
+| public/nodec/packages/nodexformc/manifest.json | edbfbe13fa2aa6e760868640735bb0cad3debf5a08a18de2e1348ff3195ff338 | edbfbe13fa2aa6e760868640735bb0cad3debf5a08a18de2e1348ff3195ff338 | 3697c7a58b5818b75902b3a7bdb59aa4ad7ce4e4139adce0f856ee4fed22148c | 3697c7a58b5818b75902b3a7bdb59aa4ad7ce4e4139adce0f856ee4fed22148c | no |
+| scripts/test-native-node-solvers.cjs | 17567a0a851f2d10a039927bd3c483080946701ba1bb4658b6698f8ff3cff6d4 | 17567a0a851f2d10a039927bd3c483080946701ba1bb4658b6698f8ff3cff6d4 | 5ea98d704e9604d98369c32f1fcd1f4051d77e9abde71c8944637b368e727ccf | 5ea98d704e9604d98369c32f1fcd1f4051d77e9abde71c8944637b368e727ccf | no |
+| scripts/test-node-packages.cjs | 144c0b02df250dc6867d6a0c66aef20acd275134e57b63b6728f60c610e64526 | 144c0b02df250dc6867d6a0c66aef20acd275134e57b63b6728f60c610e64526 | b66eed5ec62b78fb1a54bca0b7609766c9fba69ad140af5bfddf5ada16f0ea68 | b66eed5ec62b78fb1a54bca0b7609766c9fba69ad140af5bfddf5ada16f0ea68 | no |
+
+## 864b6338b5a49501eeb4e69e6da03463912440da9c43b6a8c50e41d5c1545892
+
+Message: Use symmetric PNurbs tensor patches as axial symmetry targets and preserve sector ordering
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | e7bbaba992254b3e8073b2afc2eeddde1050f1de881c43aa3ae10ec5f59831f8 | e7bbaba992254b3e8073b2afc2eeddde1050f1de881c43aa3ae10ec5f59831f8 | 36a8ba2aa54ae7c84dcdd1bfecf5a6fe0908eaf15d4a56f8c2132b30a3492cf9 | 36a8ba2aa54ae7c84dcdd1bfecf5a6fe0908eaf15d4a56f8c2132b30a3492cf9 | no |
+| public/nodec/NodeC.wasm | d36d77f5e85752dabd8709738158123315a0aa6a20883ac4b5cb82d532a8b417 | d36d77f5e85752dabd8709738158123315a0aa6a20883ac4b5cb82d532a8b417 | 80f0a82cf0197921758206040aa85227d0173d4ad6476db24dd8fa26ce0dbdda | 80f0a82cf0197921758206040aa85227d0173d4ad6476db24dd8fa26ce0dbdda | no |
+| scripts/test-native-node-solvers.cjs | 5ea98d704e9604d98369c32f1fcd1f4051d77e9abde71c8944637b368e727ccf | 5ea98d704e9604d98369c32f1fcd1f4051d77e9abde71c8944637b368e727ccf | 45fb6b2e21e9343dadc2036a91e03b84e9419b5328f2e8ec652b8bc0cdf51a82 | 45fb6b2e21e9343dadc2036a91e03b84e9419b5328f2e8ec652b8bc0cdf51a82 | no |
+
+## 6e73b1e9b44fc6e0f9e84ea4613a3f2a1dcef7071cbcee4b3fe325a53d88899a
+
+Message: Add polygonal PNurbs radial sectors, welded seams and persistent grip symmetry
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 36a8ba2aa54ae7c84dcdd1bfecf5a6fe0908eaf15d4a56f8c2132b30a3492cf9 | 36a8ba2aa54ae7c84dcdd1bfecf5a6fe0908eaf15d4a56f8c2132b30a3492cf9 | f575fa5abae6ab234c8127e5636a814ff34c23ea631f7d8878ad44e2b3b143c0 | f575fa5abae6ab234c8127e5636a814ff34c23ea631f7d8878ad44e2b3b143c0 | no |
+| public/nodec/NodeC.wasm | 80f0a82cf0197921758206040aa85227d0173d4ad6476db24dd8fa26ce0dbdda | 80f0a82cf0197921758206040aa85227d0173d4ad6476db24dd8fa26ce0dbdda | e172a3fbad9983865a86c22759d7cc81f2ea2876d92a5922ced157c6d2c148c9 | e172a3fbad9983865a86c22759d7cc81f2ea2876d92a5922ced157c6d2c148c9 | no |
+| public/nodec/NodePackageExecution.js | 06d9c02a130441ba7fec3c3adf8c0e86785984b456ee5258374852fa91e9f87f | 06d9c02a130441ba7fec3c3adf8c0e86785984b456ee5258374852fa91e9f87f | 4e00a1913a5ae46bab5aca3b59fd198072bf40582eec03868d74321f14db24e1 | 4e00a1913a5ae46bab5aca3b59fd198072bf40582eec03868d74321f14db24e1 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | d5ab1afcad28c37b34af7cbff238168796b276dcbdd1bd33ce2cecb3bae7eb2e | d5ab1afcad28c37b34af7cbff238168796b276dcbdd1bd33ce2cecb3bae7eb2e | f2314c8d7fef85646060a983b22fda135b457c726156241f2d977f7d00441ed2 | f2314c8d7fef85646060a983b22fda135b457c726156241f2d977f7d00441ed2 | no |
+| public/nodec/packages/nodexformc/manifest.json | 3697c7a58b5818b75902b3a7bdb59aa4ad7ce4e4139adce0f856ee4fed22148c | 3697c7a58b5818b75902b3a7bdb59aa4ad7ce4e4139adce0f856ee4fed22148c | d11eece06bd815e97d0d842e4a7d992ef0556218fe9ddc85489f4c9c06094c0d | d11eece06bd815e97d0d842e4a7d992ef0556218fe9ddc85489f4c9c06094c0d | no |
+| scripts/test-native-node-solvers.cjs | 45fb6b2e21e9343dadc2036a91e03b84e9419b5328f2e8ec652b8bc0cdf51a82 | 45fb6b2e21e9343dadc2036a91e03b84e9419b5328f2e8ec652b8bc0cdf51a82 | f54d997674c041386cad8b075bf1115af17d7add1192f816c0b022b4bfe29c56 | f54d997674c041386cad8b075bf1115af17d7add1192f816c0b022b4bfe29c56 | no |
+
+## 9554d750a423377b9cbc848fa84f91a536be85eab0c87c711b52b99b49f778e0
+
+Message: Match radial PNurbs seam positions within weld tolerance and preserve open sector ends
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | e172a3fbad9983865a86c22759d7cc81f2ea2876d92a5922ced157c6d2c148c9 | e172a3fbad9983865a86c22759d7cc81f2ea2876d92a5922ced157c6d2c148c9 | de168c7b5463c8eb71ade7c44f0a52bf722601def9821621b33cd7e405b2524d | de168c7b5463c8eb71ade7c44f0a52bf722601def9821621b33cd7e405b2524d | no |
+| scripts/test-native-node-solvers.cjs | f54d997674c041386cad8b075bf1115af17d7add1192f816c0b022b4bfe29c56 | f54d997674c041386cad8b075bf1115af17d7add1192f816c0b022b4bfe29c56 | 3cf40167cd892721b177956283d80ac1dbcfb858a968f832994c157c2a953538 | 3cf40167cd892721b177956283d80ac1dbcfb858a968f832994c157c2a953538 | no |
+
+## ae8b4edc4996d20c1bdf13c52968cabc793e04544dde3923d76b1d241249777d
+
+Message: Preserve rational grip positions and weights on radial PNurbs seams
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | de168c7b5463c8eb71ade7c44f0a52bf722601def9821621b33cd7e405b2524d | de168c7b5463c8eb71ade7c44f0a52bf722601def9821621b33cd7e405b2524d | f46da1df45aee78b8a536912dccc2b35c17712ab061baa885dcf418049b7f82a | f46da1df45aee78b8a536912dccc2b35c17712ab061baa885dcf418049b7f82a | no |
+| scripts/test-native-node-solvers.cjs | 3cf40167cd892721b177956283d80ac1dbcfb858a968f832994c157c2a953538 | 3cf40167cd892721b177956283d80ac1dbcfb858a968f832994c157c2a953538 | 6a682227fa41d0745d1bb80797f0bbab15e3ef79d32196514a6226403dd1930b | 6a682227fa41d0745d1bb80797f0bbab15e3ef79d32196514a6226403dd1930b | no |
+
+## 0718d3f7848b1712ab85e27b4b7b0c2235863edcc5bfa03c2b92bdcaebec35f2
+
+Message: Copy PNurbs radial symmetry and persist target face sectors for root selection
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | f575fa5abae6ab234c8127e5636a814ff34c23ea631f7d8878ad44e2b3b143c0 | f575fa5abae6ab234c8127e5636a814ff34c23ea631f7d8878ad44e2b3b143c0 | c1c14ae1ed8e4164ca2036d6669c0672b68dfa7bc7b17923397f830acbfb5bec | c1c14ae1ed8e4164ca2036d6669c0672b68dfa7bc7b17923397f830acbfb5bec | no |
+| public/nodec/NodeC.wasm | f46da1df45aee78b8a536912dccc2b35c17712ab061baa885dcf418049b7f82a | f46da1df45aee78b8a536912dccc2b35c17712ab061baa885dcf418049b7f82a | fb93230b51632761bccf66ddfeabd1c4988c42ec0873cd3f77a998bd2ee4bd02 | fb93230b51632761bccf66ddfeabd1c4988c42ec0873cd3f77a998bd2ee4bd02 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | f2314c8d7fef85646060a983b22fda135b457c726156241f2d977f7d00441ed2 | f2314c8d7fef85646060a983b22fda135b457c726156241f2d977f7d00441ed2 | 658acc834665be8882fa6815b9160d95b30cc591e5d8f41e78203a30e074dd8e | 658acc834665be8882fa6815b9160d95b30cc591e5d8f41e78203a30e074dd8e | no |
+| public/nodec/packages/nodexformc/manifest.json | d11eece06bd815e97d0d842e4a7d992ef0556218fe9ddc85489f4c9c06094c0d | d11eece06bd815e97d0d842e4a7d992ef0556218fe9ddc85489f4c9c06094c0d | af98bdb2895b04ea327c8e091c845d55e8c26c54c07f09b67e08f933d3fe738e | af98bdb2895b04ea327c8e091c845d55e8c26c54c07f09b67e08f933d3fe738e | no |
+| scripts/test-native-node-solvers.cjs | 6a682227fa41d0745d1bb80797f0bbab15e3ef79d32196514a6226403dd1930b | 6a682227fa41d0745d1bb80797f0bbab15e3ef79d32196514a6226403dd1930b | be3654a7430ab49754e657aa2f56af84689aaff704f93f7d8a4feb5f8f52e2c5 | be3654a7430ab49754e657aa2f56af84689aaff704f93f7d8a4feb5f8f52e2c5 | no |
+
+## acb37151f2457d97267813dacae3d59216933d8930b2d5fb146ae77a2e8e7bb7
+
+Message: Identify constrained PNurbs sources and verify symmetry release before duplication
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | c1c14ae1ed8e4164ca2036d6669c0672b68dfa7bc7b17923397f830acbfb5bec | c1c14ae1ed8e4164ca2036d6669c0672b68dfa7bc7b17923397f830acbfb5bec | 32d824b2c54db0d8680ebc58bec0ff57bcadcd6072898677e6984d823e2ee105 | 32d824b2c54db0d8680ebc58bec0ff57bcadcd6072898677e6984d823e2ee105 | no |
+| public/nodec/NodeC.wasm | fb93230b51632761bccf66ddfeabd1c4988c42ec0873cd3f77a998bd2ee4bd02 | fb93230b51632761bccf66ddfeabd1c4988c42ec0873cd3f77a998bd2ee4bd02 | 9483284056b7ffe9f46c7cbbce3f7dfdb784d6b0083f49d40d410eb9425763f5 | 9483284056b7ffe9f46c7cbbce3f7dfdb784d6b0083f49d40d410eb9425763f5 | no |
+| scripts/test-native-node-solvers.cjs | be3654a7430ab49754e657aa2f56af84689aaff704f93f7d8a4feb5f8f52e2c5 | be3654a7430ab49754e657aa2f56af84689aaff704f93f7d8a4feb5f8f52e2c5 | ac48e86bf8e3a786a149e72b1f55d068fd9538f102b646bac270ee61f69cdb37 | ac48e86bf8e3a786a149e72b1f55d068fd9538f102b646bac270ee61f69cdb37 | no |
+
+## a58f07e0d8628d4c29d0b745fa13e22aad69d6018c7cb0f2edd6ea586de9f9f7
+
+Message: Discover radial PNurbs symmetry from two corresponding cage faces
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 32d824b2c54db0d8680ebc58bec0ff57bcadcd6072898677e6984d823e2ee105 | 32d824b2c54db0d8680ebc58bec0ff57bcadcd6072898677e6984d823e2ee105 | 439e60f4b8491428b77f59c94e75160861d2de3d8237b99abe0cbbe1a55e6d95 | 439e60f4b8491428b77f59c94e75160861d2de3d8237b99abe0cbbe1a55e6d95 | no |
+| public/nodec/NodeC.wasm | 9483284056b7ffe9f46c7cbbce3f7dfdb784d6b0083f49d40d410eb9425763f5 | 9483284056b7ffe9f46c7cbbce3f7dfdb784d6b0083f49d40d410eb9425763f5 | 9ad0926220f9d950a3196588c12e610b1962d042877419bd3ac663c7fffb6029 | 9ad0926220f9d950a3196588c12e610b1962d042877419bd3ac663c7fffb6029 | no |
+| public/nodec/NodePackageExecution.js | 4e00a1913a5ae46bab5aca3b59fd198072bf40582eec03868d74321f14db24e1 | 4e00a1913a5ae46bab5aca3b59fd198072bf40582eec03868d74321f14db24e1 | 4ec42c9e29e2e6070ade986db2bed0d03831cfdd884f7db38c34be9ca2484b17 | 4ec42c9e29e2e6070ade986db2bed0d03831cfdd884f7db38c34be9ca2484b17 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 658acc834665be8882fa6815b9160d95b30cc591e5d8f41e78203a30e074dd8e | 658acc834665be8882fa6815b9160d95b30cc591e5d8f41e78203a30e074dd8e | 7802591264012d4f2b20ba34f03f440facf175f31aec186eec6fa5932c84bb0c | 7802591264012d4f2b20ba34f03f440facf175f31aec186eec6fa5932c84bb0c | no |
+| public/nodec/packages/nodexformc/manifest.json | af98bdb2895b04ea327c8e091c845d55e8c26c54c07f09b67e08f933d3fe738e | af98bdb2895b04ea327c8e091c845d55e8c26c54c07f09b67e08f933d3fe738e | 9490633541b20c213eaafac989e23703d155cf5fa934d9137e1aa4bba6d16c40 | 9490633541b20c213eaafac989e23703d155cf5fa934d9137e1aa4bba6d16c40 | no |
+| scripts/test-native-node-solvers.cjs | ac48e86bf8e3a786a149e72b1f55d068fd9538f102b646bac270ee61f69cdb37 | ac48e86bf8e3a786a149e72b1f55d068fd9538f102b646bac270ee61f69cdb37 | 8d5edba7197c6bdb7976d4e229be4d4890634b626e3c2176951e1f8eb5ad73a0 | 8d5edba7197c6bdb7976d4e229be4d4890634b626e3c2176951e1f8eb5ad73a0 | no |
+
+## 09b25d92a6ca7845e26497ce836c548ac8421f2ce8476fcea33124de74ab4a58
+
+Message: Handle self-mapped end caps in radial symmetry discovery and root selection
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 9ad0926220f9d950a3196588c12e610b1962d042877419bd3ac663c7fffb6029 | 9ad0926220f9d950a3196588c12e610b1962d042877419bd3ac663c7fffb6029 | e72bae3643157a8c813459ad0441a54fa0389b702906427a2b5c48e342ecce89 | e72bae3643157a8c813459ad0441a54fa0389b702906427a2b5c48e342ecce89 | no |
+| scripts/test-native-node-solvers.cjs | 8d5edba7197c6bdb7976d4e229be4d4890634b626e3c2176951e1f8eb5ad73a0 | 8d5edba7197c6bdb7976d4e229be4d4890634b626e3c2176951e1f8eb5ad73a0 | cd327a140dede19aeb268f000784dd92836c932e22d56138a1339bea9d332751 | cd327a140dede19aeb268f000784dd92836c932e22d56138a1339bea9d332751 | no |
+
+## 53cd1528bf29828d19e02bec4a9537b3914c1e20c1acd07acec0b8cc14d58e2c
+
+Message: Limit discovered PNurbs radial constraints to the selected connected component
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 439e60f4b8491428b77f59c94e75160861d2de3d8237b99abe0cbbe1a55e6d95 | 439e60f4b8491428b77f59c94e75160861d2de3d8237b99abe0cbbe1a55e6d95 | ef6b8c4ea8ea0d01b6bcdc058a34b5b9ed2dbc9a11077ec582095ff61318afed | ef6b8c4ea8ea0d01b6bcdc058a34b5b9ed2dbc9a11077ec582095ff61318afed | no |
+| public/nodec/NodeC.wasm | e72bae3643157a8c813459ad0441a54fa0389b702906427a2b5c48e342ecce89 | e72bae3643157a8c813459ad0441a54fa0389b702906427a2b5c48e342ecce89 | 67d6388e75a3dc1b0457d64c0188725a01b7de0dd21119a1650c905b7c0c876f | 67d6388e75a3dc1b0457d64c0188725a01b7de0dd21119a1650c905b7c0c876f | no |
+| scripts/test-native-node-solvers.cjs | cd327a140dede19aeb268f000784dd92836c932e22d56138a1339bea9d332751 | cd327a140dede19aeb268f000784dd92836c932e22d56138a1339bea9d332751 | 1a24b444585622df99614040e2c37a9141e292e43cd7cc42e052d7ee4078cfb1 | 1a24b444585622df99614040e2c37a9141e292e43cd7cc42e052d7ee4078cfb1 | no |
+
+## c909185b5c55f9caee8464b51008784f7663dd7d0de4f0aa884e6df2b04873b8
+
+Message: Discover, edit and persist radial symmetry on locally refined PNurbs surfaces
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | ef6b8c4ea8ea0d01b6bcdc058a34b5b9ed2dbc9a11077ec582095ff61318afed | ef6b8c4ea8ea0d01b6bcdc058a34b5b9ed2dbc9a11077ec582095ff61318afed | 6ab9f739d6e7fa9f295c01994b07416b249f221d6eda491d8c5812bb6f15f6e6 | 6ab9f739d6e7fa9f295c01994b07416b249f221d6eda491d8c5812bb6f15f6e6 | no |
+| public/nodec/NodeC.wasm | 67d6388e75a3dc1b0457d64c0188725a01b7de0dd21119a1650c905b7c0c876f | 67d6388e75a3dc1b0457d64c0188725a01b7de0dd21119a1650c905b7c0c876f | cd0d97dc534a3613aac982bd49e6510e1782557457f2ac9926fd2d6f2113a9c7 | cd0d97dc534a3613aac982bd49e6510e1782557457f2ac9926fd2d6f2113a9c7 | no |
+| scripts/test-native-node-solvers.cjs | 1a24b444585622df99614040e2c37a9141e292e43cd7cc42e052d7ee4078cfb1 | 1a24b444585622df99614040e2c37a9141e292e43cd7cc42e052d7ee4078cfb1 | 5009e2139c294242ada97bdfda5c005001a12709fa944c6a71af659ca072ec6f | 5009e2139c294242ada97bdfda5c005001a12709fa944c6a71af659ca072ec6f | no |
+
+## efeb771570f1780baef4ba1322a17be0b8ce70d4c1b636cb20fb01f854c45eb7
+
+Message: Refine closed PNurbs faces and verify smooth edge curves against selectable wires
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | cd0d97dc534a3613aac982bd49e6510e1782557457f2ac9926fd2d6f2113a9c7 | cd0d97dc534a3613aac982bd49e6510e1782557457f2ac9926fd2d6f2113a9c7 | d896189ca00d0e76726129ff5ff4511b34ed509e6148d1c08abab61fd2d6b68e | d896189ca00d0e76726129ff5ff4511b34ed509e6148d1c08abab61fd2d6b68e | no |
+| scripts/test-native-node-solvers.cjs | 5009e2139c294242ada97bdfda5c005001a12709fa944c6a71af659ca072ec6f | 5009e2139c294242ada97bdfda5c005001a12709fa944c6a71af659ca072ec6f | 07f20c546a8881918aecd925e967845a95030913ada641f57823a0a005541e22 | 07f20c546a8881918aecd925e967845a95030913ada641f57823a0a005541e22 | no |
+
+## 216f353cb91f298067d3ed2575762990725f6b2fff49f2daf2efd2cb6a417a42
+
+Message: Support radial symmetry and preserve refinement data on locally subdivided PNurbs cages
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | d896189ca00d0e76726129ff5ff4511b34ed509e6148d1c08abab61fd2d6b68e | d896189ca00d0e76726129ff5ff4511b34ed509e6148d1c08abab61fd2d6b68e | f8c11f6d08073d1e43b873772f906bab36cb9ec15ccb706901c6257ec40e61f6 | f8c11f6d08073d1e43b873772f906bab36cb9ec15ccb706901c6257ec40e61f6 | no |
+| scripts/test-native-node-solvers.cjs | 07f20c546a8881918aecd925e967845a95030913ada641f57823a0a005541e22 | 07f20c546a8881918aecd925e967845a95030913ada641f57823a0a005541e22 | e7cddc4f308ab7f9a413b0e88a045789c4334f84c09e2355fac8f3198a8757f7 | e7cddc4f308ab7f9a413b0e88a045789c4334f84c09e2355fac8f3198a8757f7 | no |
+
+## ffa61632936989ccac4754215ee49d862442269ba39d79f11f3f6749ad62eca4
+
+Message: Refine remaining coarse faces of edited dyadic PNurbs using the archived homogeneous surface
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | f8c11f6d08073d1e43b873772f906bab36cb9ec15ccb706901c6257ec40e61f6 | f8c11f6d08073d1e43b873772f906bab36cb9ec15ccb706901c6257ec40e61f6 | 480387208f8a30b41d3c1cb7310237c34e690ffcbd3502033818c654736844a6 | 480387208f8a30b41d3c1cb7310237c34e690ffcbd3502033818c654736844a6 | no |
+| scripts/test-native-node-solvers.cjs | e7cddc4f308ab7f9a413b0e88a045789c4334f84c09e2355fac8f3198a8757f7 | e7cddc4f308ab7f9a413b0e88a045789c4334f84c09e2355fac8f3198a8757f7 | 11146d29195fec1ec77cf053ea57c1b69e99f6ac7eb449f77441c755c3252b58 | 11146d29195fec1ec77cf053ea57c1b69e99f6ac7eb449f77441c755c3252b58 | no |
+
+## 16a9eb401120b2bb3e5a375044f183caadce54b3904d3a3aa1039a279b7c5d85
+
+Message: Refine PNurbs child faces on the quarter-span lattice and verify the edited surface
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 6ab9f739d6e7fa9f295c01994b07416b249f221d6eda491d8c5812bb6f15f6e6 | 6ab9f739d6e7fa9f295c01994b07416b249f221d6eda491d8c5812bb6f15f6e6 | 1c6e776cc2984565486b60ebedbfb438b13fcbb1b8012f844c8a9e294ee7083d | 1c6e776cc2984565486b60ebedbfb438b13fcbb1b8012f844c8a9e294ee7083d | no |
+| public/nodec/NodeC.wasm | 480387208f8a30b41d3c1cb7310237c34e690ffcbd3502033818c654736844a6 | 480387208f8a30b41d3c1cb7310237c34e690ffcbd3502033818c654736844a6 | 612ca781be6c9534f0e87dba068f7a52d3a911f7d41288b64d1e882612334b72 | 612ca781be6c9534f0e87dba068f7a52d3a911f7d41288b64d1e882612334b72 | no |
+| scripts/test-native-node-solvers.cjs | 11146d29195fec1ec77cf053ea57c1b69e99f6ac7eb449f77441c755c3252b58 | 11146d29195fec1ec77cf053ea57c1b69e99f6ac7eb449f77441c755c3252b58 | ecebd2bd19fb087e9b36952e50e602b02d79f5b0e28d90ea7ad236c12ede19c7 | ecebd2bd19fb087e9b36952e50e602b02d79f5b0e28d90ea7ad236c12ede19c7 | no |
+
+## f044be205bb24e3df443b06fc16244ef8c01bf6801707995c3a31ff46e3498f3
+
+Message: Correct support extensions around extraordinary vertices in repeated PNurbs face subdivision
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 612ca781be6c9534f0e87dba068f7a52d3a911f7d41288b64d1e882612334b72 | 612ca781be6c9534f0e87dba068f7a52d3a911f7d41288b64d1e882612334b72 | 7f2497d91e3a96020238d79975e724c2cc5a2410145bf1e515c732895a92f735 | 7f2497d91e3a96020238d79975e724c2cc5a2410145bf1e515c732895a92f735 | no |
+| scripts/test-native-node-solvers.cjs | ecebd2bd19fb087e9b36952e50e602b02d79f5b0e28d90ea7ad236c12ede19c7 | ecebd2bd19fb087e9b36952e50e602b02d79f5b0e28d90ea7ad236c12ede19c7 | fa60e29989a98e71b7dd5cabcaac42775ef1cbd3b02758c1f31dd64c89d1e9c5 | fa60e29989a98e71b7dd5cabcaac42775ef1cbd3b02758c1f31dd64c89d1e9c5 | no |
+
+## c2fc5aaa3fd502371d75b2852e4dc49f0cb432c8e85d07983ee88a0fd5c85d55
+
+Message: Join crossing PNurbs knot extensions during repeated refinement of transition faces
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 1c6e776cc2984565486b60ebedbfb438b13fcbb1b8012f844c8a9e294ee7083d | 1c6e776cc2984565486b60ebedbfb438b13fcbb1b8012f844c8a9e294ee7083d | db03e8798c40273774aca747e172b7c729ffce6f407eda1f91232d486364f90b | db03e8798c40273774aca747e172b7c729ffce6f407eda1f91232d486364f90b | no |
+| public/nodec/NodeC.wasm | 7f2497d91e3a96020238d79975e724c2cc5a2410145bf1e515c732895a92f735 | 7f2497d91e3a96020238d79975e724c2cc5a2410145bf1e515c732895a92f735 | 18728d9a465a709e1cfe54cd81ac14b0844a51fdf63a478d28d8ea6ff8ea79b0 | 18728d9a465a709e1cfe54cd81ac14b0844a51fdf63a478d28d8ea6ff8ea79b0 | no |
+| scripts/test-native-node-solvers.cjs | fa60e29989a98e71b7dd5cabcaac42775ef1cbd3b02758c1f31dd64c89d1e9c5 | fa60e29989a98e71b7dd5cabcaac42775ef1cbd3b02758c1f31dd64c89d1e9c5 | 01cde892550d9811e08208dab5a404b55895e209619aa3b90b0ffd140b2364d8 | 01cde892550d9811e08208dab5a404b55895e209619aa3b90b0ffd140b2364d8 | no |
+
+## 21f5f9044c791e2c1ca4dc5fe0c9203c65b7131b8a29a924091a7123e9e53b9a
+
+Message: Preserve the direction of PNurbs parallel rows across T-junctions during subdivision
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 18728d9a465a709e1cfe54cd81ac14b0844a51fdf63a478d28d8ea6ff8ea79b0 | 18728d9a465a709e1cfe54cd81ac14b0844a51fdf63a478d28d8ea6ff8ea79b0 | 89cf9d65287bd9490a9b1858d2c83bf2a33f0113f44fbde622645f767c28485f | 89cf9d65287bd9490a9b1858d2c83bf2a33f0113f44fbde622645f767c28485f | no |
+| scripts/test-native-node-solvers.cjs | 01cde892550d9811e08208dab5a404b55895e209619aa3b90b0ffd140b2364d8 | 01cde892550d9811e08208dab5a404b55895e209619aa3b90b0ffd140b2364d8 | f4210d887f4117e4fea5a188f14de584f68a3fc2caba50981ae12fb2bcce7bd3 | f4210d887f4117e4fea5a188f14de584f68a3fc2caba50981ae12fb2bcce7bd3 | no |
+
+## fb4879568a10f20e8805ac921d611cc39d2d65f7ab26eea0364c0fdd0784150a
+
+Message: Recover closed PNurbs pipe cages from their control lines and complete fine subdivision rows
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 89cf9d65287bd9490a9b1858d2c83bf2a33f0113f44fbde622645f767c28485f | 89cf9d65287bd9490a9b1858d2c83bf2a33f0113f44fbde622645f767c28485f | 03252c30a75cb77ee27fb78f0d79a6c9cefeb28c2789298d02abcaeb459b1be7 | 03252c30a75cb77ee27fb78f0d79a6c9cefeb28c2789298d02abcaeb459b1be7 | no |
+| scripts/test-native-node-solvers.cjs | f4210d887f4117e4fea5a188f14de584f68a3fc2caba50981ae12fb2bcce7bd3 | f4210d887f4117e4fea5a188f14de584f68a3fc2caba50981ae12fb2bcce7bd3 | d431714c13ad303f6323f356a464850ecf29bd56357ff666f66f6efc5ebd364a | d431714c13ad303f6323f356a464850ecf29bd56357ff666f66f6efc5ebd364a | no |
+
+## d676812b7f333e994916538d60e16ce32171f39d992de3117181c09a0e11c523
+
+Message: Add wired annotation nodes for Distance Text Leader and Hatch with native preview and bake
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/index.html | 0db6585fe2dcabe09aa8f63c7b0b5d30fd1d6af25ef86bdf018bee1b9b385523 | 28733f984ffb2c81009172401cabbb3e1f24a85e1fa2d900545bac17da686f35 | 45a9fa16d27645a44f706c7a4f3a2f50d7ddfa16c0313431abe602b8ca270d6d | 45a9fa16d27645a44f706c7a4f3a2f50d7ddfa16c0313431abe602b8ca270d6d | yes |
+| public/editor/plugins/Annotation_Nodes.js | absent | absent | 04fa1200313e49ed6b12df3d82db8cecbf8b002322de22a55bfc5a8e8c761ccb | 04fa1200313e49ed6b12df3d82db8cecbf8b002322de22a55bfc5a8e8c761ccb | no |
+| public/editor/src/pandaui-plugins.js | 5c6733769a9de4aacb4237d03f46b1f9740f998ec0bca830cf3d6f41c0a22728 | 5c6733769a9de4aacb4237d03f46b1f9740f998ec0bca830cf3d6f41c0a22728 | 11dfca0f57ee683ddb2bc75b667461480ad20962ae90a4eaa99044255eb6e01e | 11dfca0f57ee683ddb2bc75b667461480ad20962ae90a4eaa99044255eb6e01e | no |
+| src/composables/useEditorBridge.js | 3061cb775898a48a40ba6dcec3e51d888d06fb65632c15619c94da1576c6e52d | 3061cb775898a48a40ba6dcec3e51d888d06fb65632c15619c94da1576c6e52d | 4c77a2a3219bb76c0983764ffabd6d260fc5f4537cf2baad1f348f2853f518ec | 4c77a2a3219bb76c0983764ffabd6d260fc5f4537cf2baad1f348f2853f518ec | no |
+| src/modeling/ModelAnnotation.js | a1ce3621c90ae66c5a40d18a8aff0fca2f455584fd6a1fdf611bd65734066a37 | a1ce3621c90ae66c5a40d18a8aff0fca2f455584fd6a1fdf611bd65734066a37 | 13fe7a2619422bf3d36aff56c017ae8e9fcec4eb55efd7d9cfb9711f1131a60a | 13fe7a2619422bf3d36aff56c017ae8e9fcec4eb55efd7d9cfb9711f1131a60a | no |
+
+## fc05bf5e491cd38abfb41468cc9dd0473af0b1dfef3542c6061252896ab82a95
+
+Message: Complete repeated PNurbs refinement across the second knot span
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | db03e8798c40273774aca747e172b7c729ffce6f407eda1f91232d486364f90b | db03e8798c40273774aca747e172b7c729ffce6f407eda1f91232d486364f90b | 160e8e68dd3c32a67a334e47903b1e46423096efd9f8fb411ee4915b6bbc34d1 | 160e8e68dd3c32a67a334e47903b1e46423096efd9f8fb411ee4915b6bbc34d1 | no |
+| public/nodec/NodeC.wasm | 03252c30a75cb77ee27fb78f0d79a6c9cefeb28c2789298d02abcaeb459b1be7 | 03252c30a75cb77ee27fb78f0d79a6c9cefeb28c2789298d02abcaeb459b1be7 | b7ba03e32b12bd4603d66d818c0a52bbe9274017585239b75858e4fee9a823dd | b7ba03e32b12bd4603d66d818c0a52bbe9274017585239b75858e4fee9a823dd | no |
+| scripts/test-native-node-solvers.cjs | d431714c13ad303f6323f356a464850ecf29bd56357ff666f66f6efc5ebd364a | d431714c13ad303f6323f356a464850ecf29bd56357ff666f66f6efc5ebd364a | 10e3e2a3ea080957251d77302c43f9eba324cae565153c2eca418b0f2c211867 | 10e3e2a3ea080957251d77302c43f9eba324cae565153c2eca418b0f2c211867 | no |
+
+## b7f9a7e3cc94e600d34eb88c3d46605d570172cba7eaa6444ec4ba64b66b2783
+
+Message: Retain standalone editor configuration while loading annotation nodes
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/index.html | 45a9fa16d27645a44f706c7a4f3a2f50d7ddfa16c0313431abe602b8ca270d6d | 45a9fa16d27645a44f706c7a4f3a2f50d7ddfa16c0313431abe602b8ca270d6d | 45a9fa16d27645a44f706c7a4f3a2f50d7ddfa16c0313431abe602b8ca270d6d | 5de05d4cb1880094697639b24d64f208c08827beec14cf35cb8a9f7e089ed72e | yes |
+
+## 2c333ca695435c2291cfed5ada7b66dd10bfdc11d299cfe8ece4f9fcb6c82699
+
+Message: Preserve parent UV start edges in PNurbs dyadic child faces
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | b7ba03e32b12bd4603d66d818c0a52bbe9274017585239b75858e4fee9a823dd | b7ba03e32b12bd4603d66d818c0a52bbe9274017585239b75858e4fee9a823dd | 06072f900ffa1c8353fc47e555b61f88e6301943d576f63470defc080bbab8a6 | 06072f900ffa1c8353fc47e555b61f88e6301943d576f63470defc080bbab8a6 | no |
+| scripts/test-native-node-solvers.cjs | 10e3e2a3ea080957251d77302c43f9eba324cae565153c2eca418b0f2c211867 | 10e3e2a3ea080957251d77302c43f9eba324cae565153c2eca418b0f2c211867 | d97c08bbfd9bf7549bc0161617b5d64a38fb30bb224a639eff71bd67a02fffb7 | d97c08bbfd9bf7549bc0161617b5d64a38fb30bb224a639eff71bd67a02fffb7 | no |
+
+## 129ac6a14100e96fa68cefce229ca52baedb2b42204b2f9690262e49abd8d239
+
+Message: Add plane-based editable Text and annotation object parameters, verify Evaluate Length, tilted viewport mesh, native archive and Bake in Edge
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/Annotation_Nodes.js | 04fa1200313e49ed6b12df3d82db8cecbf8b002322de22a55bfc5a8e8c761ccb | 04fa1200313e49ed6b12df3d82db8cecbf8b002322de22a55bfc5a8e8c761ccb | e54c81325e87a7db13258426ae77eda6ad4ea606c82e273719037b794da451df | e54c81325e87a7db13258426ae77eda6ad4ea606c82e273719037b794da451df | no |
+| public/editor/src/Kernel/Parameters/ParamCast.js | 08bf3f208003996d7060dcbd99f02253f4b9b79e6ed5cf2ce928514c4a037e26 | 08bf3f208003996d7060dcbd99f02253f4b9b79e6ed5cf2ce928514c4a037e26 | a5faa017af49faf39c6ab70ffd86acf4f5c3b827ab7aad8add4456b53180231c | a5faa017af49faf39c6ab70ffd86acf4f5c3b827ab7aad8add4456b53180231c | no |
+| public/editor/src/PandaUI/Nodes/ParamNodes.js | fad245b5dec35798272cac237e72eeb5a1ee830726c7536b19c805917e4e1157 | fad245b5dec35798272cac237e72eeb5a1ee830726c7536b19c805917e4e1157 | 37f83947db8c2aac1be3957d708f8992f099a23dd0efe76e4730ba360281ebe9 | 37f83947db8c2aac1be3957d708f8992f099a23dd0efe76e4730ba360281ebe9 | no |
+| src/components/ModelAnnotationsPanel.vue | b50f55b1e22e6dc1b95d1627bebbad323c3b2a86bd937a59aaa979e804610046 | b50f55b1e22e6dc1b95d1627bebbad323c3b2a86bd937a59aaa979e804610046 | b4335019d5bad464f469465d46e6e45adce922da7c45f2c77ee46c8a9dc8b7e9 | b4335019d5bad464f469465d46e6e45adce922da7c45f2c77ee46c8a9dc8b7e9 | no |
+| src/modeling/ModelAnnotation.js | 13fe7a2619422bf3d36aff56c017ae8e9fcec4eb55efd7d9cfb9711f1131a60a | 13fe7a2619422bf3d36aff56c017ae8e9fcec4eb55efd7d9cfb9711f1131a60a | 8a126f5d11f4a3e04ee0f79e9fed411ed1390348ce3838cb41fe5540b5d70b5c | 8a126f5d11f4a3e04ee0f79e9fed411ed1390348ce3838cb41fe5540b5d70b5c | no |
+
+## 45fad108539bd15431c0afbc2fe032d899adfeefccad5c0fd1f80a61c53de2b7
+
+Message: Complete intersecting second-span PNurbs propagation, verify 301 reference layouts, 706 solver contracts and browser Bake
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 06072f900ffa1c8353fc47e555b61f88e6301943d576f63470defc080bbab8a6 | 06072f900ffa1c8353fc47e555b61f88e6301943d576f63470defc080bbab8a6 | 32496cbcdba4b348db03a901c5bb23e997fbc8827b3bbf9a7c530b9f0289880c | 32496cbcdba4b348db03a901c5bb23e997fbc8827b3bbf9a7c530b9f0289880c | no |
+| scripts/test-native-node-solvers.cjs | d97c08bbfd9bf7549bc0161617b5d64a38fb30bb224a639eff71bd67a02fffb7 | d97c08bbfd9bf7549bc0161617b5d64a38fb30bb224a639eff71bd67a02fffb7 | d9c1f01793639863248880c041a55eead106cf06429b04bb885246e99ca06fc2 | d9c1f01793639863248880c041a55eead106cf06429b04bb885246e99ca06fc2 | no |
+
+## bb979c983d74534e61da5771f838144d04038ea7807261e7349a319a756a8c33
+
+Message: Pair annotation input lists and preserve point-tree paths, migrate old XY Text nodes, verify 2048 native curve evaluations and editable text Bake in Edge
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/Annotation_Nodes.js | e54c81325e87a7db13258426ae77eda6ad4ea606c82e273719037b794da451df | e54c81325e87a7db13258426ae77eda6ad4ea606c82e273719037b794da451df | 71af5ca18eee09a49e0ba75a66ca80f812c44d00f2140b95d989303f1de3e63c | 71af5ca18eee09a49e0ba75a66ca80f812c44d00f2140b95d989303f1de3e63c | no |
+| public/editor/src/Kernel/Parameters/ParamCast.js | a5faa017af49faf39c6ab70ffd86acf4f5c3b827ab7aad8add4456b53180231c | a5faa017af49faf39c6ab70ffd86acf4f5c3b827ab7aad8add4456b53180231c | c5335a3a33aa14d89020c911401c914d493a0f0afaa4ff1b0fc9cdb5d0a6bd74 | c5335a3a33aa14d89020c911401c914d493a0f0afaa4ff1b0fc9cdb5d0a6bd74 | no |
+| public/editor/src/pandaui-plugins.js | 11dfca0f57ee683ddb2bc75b667461480ad20962ae90a4eaa99044255eb6e01e | 11dfca0f57ee683ddb2bc75b667461480ad20962ae90a4eaa99044255eb6e01e | 1f68dd9521047587b5eef4a1c5cfa93fbba521f21f1882878fde90c0371a6f23 | 1f68dd9521047587b5eef4a1c5cfa93fbba521f21f1882878fde90c0371a6f23 | no |
+| src/composables/useEditorBridge.js | 4c77a2a3219bb76c0983764ffabd6d260fc5f4537cf2baad1f348f2853f518ec | 4c77a2a3219bb76c0983764ffabd6d260fc5f4537cf2baad1f348f2853f518ec | b289038be8282601b8fb17ffd7fadcb9f7987d141fcbb3dc5d200eecb3d758d1 | b289038be8282601b8fb17ffd7fadcb9f7987d141fcbb3dc5d200eecb3d758d1 | no |
+
+## 9cab2495557a9a8f2afe133df93a82f818c2ea6eab9d21e8e92666c86b8596e0
+
+Message: Preserve PNurbs topology wires and edge IDs on document, render-data and shared display round trips; migrate legacy numeric edge tables
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/SceneUtilities.js | b928f77793e818d63500c27f25f788c97b98757ee2c2249de1edad4a0516ec12 | b928f77793e818d63500c27f25f788c97b98757ee2c2249de1edad4a0516ec12 | 3a06c0a4ff15d6fc3e12f525c84667da52c778c676471bf081911ad40128ed93 | 3a06c0a4ff15d6fc3e12f525c84667da52c778c676471bf081911ad40128ed93 | no |
+| src/collaboration/SceneDisplayPacket.js | 484d400198d16cbc6c0a58509a01b072dc67a0e5d0efbe3bd408b0b8e4f2273f | 484d400198d16cbc6c0a58509a01b072dc67a0e5d0efbe3bd408b0b8e4f2273f | d4ed9a9037a734a28d42fa078143feb9d0688bcbe93a84c89fe14720b2347d3c | d4ed9a9037a734a28d42fa078143feb9d0688bcbe93a84c89fe14720b2347d3c | no |
+| src/modeling/PNurbsEditDisplay.js | e4cea293dff44728eb58823b3b061d3ff4d02e1464faf5bed44f5ed5ca841907 | e4cea293dff44728eb58823b3b061d3ff4d02e1464faf5bed44f5ed5ca841907 | bef9376ad8da09fd26e4f3c9973f5daa9ad69268151c19de96e1d2d1efc96e90 | bef9376ad8da09fd26e4f3c9973f5daa9ad69268151c19de96e1d2d1efc96e90 | no |
+| src/storage/LocalDocumentArchive.js | 6a5d3105966754b6682f06004e1836618ca3b675be6fb025b18f56defa02e2d3 | 6a5d3105966754b6682f06004e1836618ca3b675be6fb025b18f56defa02e2d3 | 0da008293ac1a47456cadd92bba43903abbcaa991ef7010f8905ef1d77d4a56d | 0da008293ac1a47456cadd92bba43903abbcaa991ef7010f8905ef1d77d4a56d | no |
+
+## 4f3333b03ad8d63d5226d85e9d7cdcb685ed787cdca1573e9c564643a7af6b84
+
+Message: Restore PNurbs smooth face picking on translated cages by matching wire samples at mesh vertex precision
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/modeling/PNurbsEditDisplay.js | bef9376ad8da09fd26e4f3c9973f5daa9ad69268151c19de96e1d2d1efc96e90 | bef9376ad8da09fd26e4f3c9973f5daa9ad69268151c19de96e1d2d1efc96e90 | eca39ec491d0708052aaddae9e54407b6e3617be994c3ee48420634f13b1ee17 | eca39ec491d0708052aaddae9e54407b6e3617be994c3ee48420634f13b1ee17 | no |
+
+## 5db31554bb2adbcae9981aaa0e4affda7c23a1bf98c0b75554331761615ab9d5
+
+Message: Resolve smooth PNurbs triangle ownership on copied faces with independently rounded topology wires
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/modeling/PNurbsEditDisplay.js | eca39ec491d0708052aaddae9e54407b6e3617be994c3ee48420634f13b1ee17 | eca39ec491d0708052aaddae9e54407b6e3617be994c3ee48420634f13b1ee17 | 0f56d4e3f4690b3366c4e2f0e8400f07984efdad7bb4b717d714744da53774c3 | 0f56d4e3f4690b3366c4e2f0e8400f07984efdad7bb4b717d714744da53774c3 | no |
+
+## 373d4d1a783715a486f1587ea38237521712ab80daa0282e8e2cfde16d3049ce
+
+Message: Render node points, wires and annotation fills opaque; verified in Edge that Text, Distance, Leader and Hatch highlight on graph selection and after Bake
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/RhinoGeometryConverter.js | 953140e1ad9f6964ae51e0071e7a8ef7e0c716466c879b40a1acc96fb5fd4aa5 | 953140e1ad9f6964ae51e0071e7a8ef7e0c716466c879b40a1acc96fb5fd4aa5 | 1446c4a67cefa726f9b30b3eb9f160c31d0582ad6f69fa5b947e3d178ec7d419 | 1446c4a67cefa726f9b30b3eb9f160c31d0582ad6f69fa5b947e3d178ec7d419 | no |
+| src/composables/useEditorBridge.js | b289038be8282601b8fb17ffd7fadcb9f7987d141fcbb3dc5d200eecb3d758d1 | b289038be8282601b8fb17ffd7fadcb9f7987d141fcbb3dc5d200eecb3d758d1 | 24a932374b7bed52702925f68768035e1455230173329e8ced00679a6880a719 | 24a932374b7bed52702925f68768035e1455230173329e8ced00679a6880a719 | no |
+| src/display/GraphPreviewRegistry.js | 117f07cd980cce6f6861e396c20eaa75fa1078c5f331bf28d3f60baff0e54ceb | 117f07cd980cce6f6861e396c20eaa75fa1078c5f331bf28d3f60baff0e54ceb | 935d0c89a0c067306876d0677ea366e4e6ac4e6c74a26daf57e71a909180093a | 935d0c89a0c067306876d0677ea366e4e6ac4e6c74a26daf57e71a909180093a | no |
+| src/display/SceneSelection.js | 8052b81b4b8f7a0b80bc084d7e6217cc10da4ce45626e31fb3f2ae6c90c867f8 | 8052b81b4b8f7a0b80bc084d7e6217cc10da4ce45626e31fb3f2ae6c90c867f8 | 722c3c04852f5dce386b5b6c24414b12f89fb923d3ab5cb9ccd259052b7a63d3 | 722c3c04852f5dce386b5b6c24414b12f89fb923d3ab5cb9ccd259052b7a63d3 | no |
+
+## daaa8763db9e4117e9a2ee4239e4806e37507108d468870cfcb4d7f6ac3d0b12
+
+Message: Keep flat list inputs in one branch when chaining PNurbs face subdivision nodes; Edge verified one output per node and 459 edges
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/pandaui-wasm-packages.js | 58175852921d174756a56dc3bbe71916f8805bd46ea8eef82363b98661cc287d | 58175852921d174756a56dc3bbe71916f8805bd46ea8eef82363b98661cc287d | 73c2f2cf05789d62294060bef7c92c8c542d655ee09dd87b53e12154c74d5691 | 73c2f2cf05789d62294060bef7c92c8c542d655ee09dd87b53e12154c74d5691 | no |
+
+## 82a3f82f65fb7523f6dcc4491e273cbe5b05ab9c617bd7208194d63083aa6a62
+
+Message: Preserve cubic subdivision order at three-valent corners across PNurbs archive round trips
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 160e8e68dd3c32a67a334e47903b1e46423096efd9f8fb411ee4915b6bbc34d1 | 160e8e68dd3c32a67a334e47903b1e46423096efd9f8fb411ee4915b6bbc34d1 | ba261d65efde494c257cc4a77d6343efa6dd8ea338bc0520a80e905ecc9fa783 | ba261d65efde494c257cc4a77d6343efa6dd8ea338bc0520a80e905ecc9fa783 | no |
+| public/nodec/NodeC.wasm | 32496cbcdba4b348db03a901c5bb23e997fbc8827b3bbf9a7c530b9f0289880c | 32496cbcdba4b348db03a901c5bb23e997fbc8827b3bbf9a7c530b9f0289880c | 1e0b63aced3619af99d65cf647e88cc88c22bf31062f7bb50dcd2dc0df34e11e | 1e0b63aced3619af99d65cf647e88cc88c22bf31062f7bb50dcd2dc0df34e11e | no |
+| scripts/test-native-node-solvers.cjs | d9c1f01793639863248880c041a55eead106cf06429b04bb885246e99ca06fc2 | d9c1f01793639863248880c041a55eead106cf06429b04bb885246e99ca06fc2 | c7b9df99d341d452d23a303ddecbedbe382139c754b5fab9bb42141c9bd45365 | c7b9df99d341d452d23a303ddecbedbe382139c754b5fab9bb42141c9bd45365 | no |
+
+## 945d95065f5f52c578712afc512401c4fe47c6f6c2574d8260d735d6b48b9889
+
+Message: Lift PNurbs control coefficients through the subdivision hierarchy; verified archived two-cut geometry and independent three-level fitting
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | ba261d65efde494c257cc4a77d6343efa6dd8ea338bc0520a80e905ecc9fa783 | ba261d65efde494c257cc4a77d6343efa6dd8ea338bc0520a80e905ecc9fa783 | a66dfc88650e22d0ce4d9d8ffd4c1f8b0d36a95d1bd62cc7fd14d82b01a22502 | a66dfc88650e22d0ce4d9d8ffd4c1f8b0d36a95d1bd62cc7fd14d82b01a22502 | no |
+| public/nodec/NodeC.wasm | 1e0b63aced3619af99d65cf647e88cc88c22bf31062f7bb50dcd2dc0df34e11e | 1e0b63aced3619af99d65cf647e88cc88c22bf31062f7bb50dcd2dc0df34e11e | f571edf27431fe2f00d7bf235184be7b86c0da4310e5973464f3e0d8ed23338e | f571edf27431fe2f00d7bf235184be7b86c0da4310e5973464f3e0d8ed23338e | no |
+
+## 7b6c8222aa133baa98cab1b5bad247c7c668365942af816872061ff03fa8c403
+
+Message: Enable third local PNurbs face subdivision on archived dyadic cages and validate reopened grip weights
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | a66dfc88650e22d0ce4d9d8ffd4c1f8b0d36a95d1bd62cc7fd14d82b01a22502 | a66dfc88650e22d0ce4d9d8ffd4c1f8b0d36a95d1bd62cc7fd14d82b01a22502 | 688d008dae0554ba02c4602cc43f56a561444ec9240abfc53b76c67bd9c21a1f | 688d008dae0554ba02c4602cc43f56a561444ec9240abfc53b76c67bd9c21a1f | no |
+| public/nodec/NodeC.wasm | f571edf27431fe2f00d7bf235184be7b86c0da4310e5973464f3e0d8ed23338e | f571edf27431fe2f00d7bf235184be7b86c0da4310e5973464f3e0d8ed23338e | 2b83dc6dd170aa9a6d93b016f8024df200ac4174ba89ed7f2b4d6b532ec59a69 | 2b83dc6dd170aa9a6d93b016f8024df200ac4174ba89ed7f2b4d6b532ec59a69 | no |
+| scripts/test-native-node-solvers.cjs | c7b9df99d341d452d23a303ddecbedbe382139c754b5fab9bb42141c9bd45365 | c7b9df99d341d452d23a303ddecbedbe382139c754b5fab9bb42141c9bd45365 | 38ef22dea37f85d98de8e9ec3e5caf1ac0d9b650b7b898b0fff83d448fad2cdd | 38ef22dea37f85d98de8e9ec3e5caf1ac0d9b650b7b898b0fff83d448fad2cdd | no |
+
+## 6cf16fbd1441bc307929fd0f5b66631d25b12eeba38b0ed82ba19784c076dc17
+
+Message: Restore recursive PNurbs refinement from archives and solve deep homogeneous controls with sparse preconditioned least squares
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 688d008dae0554ba02c4602cc43f56a561444ec9240abfc53b76c67bd9c21a1f | 688d008dae0554ba02c4602cc43f56a561444ec9240abfc53b76c67bd9c21a1f | 33e790273ad9ff0d2609c18252940d65682046d1e5b9e30ac3c66d5715d0d2e2 | 33e790273ad9ff0d2609c18252940d65682046d1e5b9e30ac3c66d5715d0d2e2 | no |
+| public/nodec/NodeC.wasm | 2b83dc6dd170aa9a6d93b016f8024df200ac4174ba89ed7f2b4d6b532ec59a69 | 2b83dc6dd170aa9a6d93b016f8024df200ac4174ba89ed7f2b4d6b532ec59a69 | f4bcf4aaff24dd6a3b38d0ca139c5f0ec355e420b10fefcbb686186983e66b31 | f4bcf4aaff24dd6a3b38d0ca139c5f0ec355e420b10fefcbb686186983e66b31 | no |
+| scripts/test-native-node-solvers.cjs | 38ef22dea37f85d98de8e9ec3e5caf1ac0d9b650b7b898b0fff83d448fad2cdd | 38ef22dea37f85d98de8e9ec3e5caf1ac0d9b650b7b898b0fff83d448fad2cdd | 41cee1fd0954fba979aee0e8300ee68d2f344a70e1c0245bf3f56cf9c60ff7a1 | 41cee1fd0954fba979aee0e8300ee68d2f344a70e1c0245bf3f56cf9c60ff7a1 | no |
+
+## 6f62389f15293614bee5b39a30a06ab86eeed8f9cb1aee04ecc9bd65fc25ee0e
+
+Message: Subdivide PNurbs faces with T-junctions on their sides using lattice corners and retain the editable edge segments
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | f4bcf4aaff24dd6a3b38d0ca139c5f0ec355e420b10fefcbb686186983e66b31 | f4bcf4aaff24dd6a3b38d0ca139c5f0ec355e420b10fefcbb686186983e66b31 | 8a4580a04468a8430479cf35d98cad0a6c64466351ef8733c1ada0190900e810 | 8a4580a04468a8430479cf35d98cad0a6c64466351ef8733c1ada0190900e810 | no |
+| scripts/test-native-node-solvers.cjs | 41cee1fd0954fba979aee0e8300ee68d2f344a70e1c0245bf3f56cf9c60ff7a1 | 41cee1fd0954fba979aee0e8300ee68d2f344a70e1c0245bf3f56cf9c60ff7a1 | 938b412ae7f8f5f5df70fc05e8c69f11adcd690abebd93bf3594cc32235af4e0 | 938b412ae7f8f5f5df70fc05e8c69f11adcd690abebd93bf3594cc32235af4e0 | no |
+
+## a1cfe933c9d0c1936da8964e368039aebaf82fad72ed98981a418f8a129d8071
+
+Message: Preserve PNurbs vertex, edge and face selection across Edit Mode changes and group grip transforms
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/GeometryControlPoints.js | 415e04351f509b746544419910e400c53a753e5882c576ba6d87769a953e908a | 415e04351f509b746544419910e400c53a753e5882c576ba6d87769a953e908a | ce0ed8e5f2c7170997ff4e43b71e346d8ab35f3af777f45e855b4f8d8bf3816e | ce0ed8e5f2c7170997ff4e43b71e346d8ab35f3af777f45e855b4f8d8bf3816e | no |
+| src/DisplayPipeline.js | deb5cc4fac0502468a0ca46bc45e0e6be58f646d7bb907ceeb1d511eab3fbeec | deb5cc4fac0502468a0ca46bc45e0e6be58f646d7bb907ceeb1d511eab3fbeec | 329ba785208e9bd578960607813d015f9a902381c02003e8ccd2479a9aff76ac | 329ba785208e9bd578960607813d015f9a902381c02003e8ccd2479a9aff76ac | no |
+| src/modeling/ControlPointController.js | 241e0e711fc67c6fda01fa640922d03809c0115f7babd47f17e8bc618897b263 | 241e0e711fc67c6fda01fa640922d03809c0115f7babd47f17e8bc618897b263 | 0f4a96145b965384496e495d182c5ee6f71f321b16b518556b9b397b495b2acc | 0f4a96145b965384496e495d182c5ee6f71f321b16b518556b9b397b495b2acc | no |
+
+## 9c83574b086055e02b953c63275f922b458535c2da460de4320b9077dfe8a4a8
+
+Message: Map PNurbs patch components to editable compound grips and recognize baked tagged surfaces; verify the 36-grip plane and undo in Edge
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/GeometryControlPoints.js | ce0ed8e5f2c7170997ff4e43b71e346d8ab35f3af777f45e855b4f8d8bf3816e | ce0ed8e5f2c7170997ff4e43b71e346d8ab35f3af777f45e855b4f8d8bf3816e | 1f947ff3c580880de3127140c459aca9a1153ad0602ca7e9093a212ac83319fd | 1f947ff3c580880de3127140c459aca9a1153ad0602ca7e9093a212ac83319fd | no |
+| public/nodec/NodeC.js | 33e790273ad9ff0d2609c18252940d65682046d1e5b9e30ac3c66d5715d0d2e2 | 33e790273ad9ff0d2609c18252940d65682046d1e5b9e30ac3c66d5715d0d2e2 | 8065e5d69981975da5d735592fef9c243050552b9412dd3bc6bc4f86220ae5d2 | 8065e5d69981975da5d735592fef9c243050552b9412dd3bc6bc4f86220ae5d2 | no |
+| public/nodec/NodeC.wasm | 8a4580a04468a8430479cf35d98cad0a6c64466351ef8733c1ada0190900e810 | 8a4580a04468a8430479cf35d98cad0a6c64466351ef8733c1ada0190900e810 | 29f3d581e17e593a8d1787444834374502a666e47133409b26fc691c6494cead | 29f3d581e17e593a8d1787444834374502a666e47133409b26fc691c6494cead | no |
+| public/nodec/NodeC.worker.js | e94d7b020b41ceccf5418a7027839fdad2727a6a6a091b14a9db080c3adfb23d | e94d7b020b41ceccf5418a7027839fdad2727a6a6a091b14a9db080c3adfb23d | d2cef05292db25e0b8577b45a6cc469585a392dd1d8cabc7ca63e16b837fc880 | d2cef05292db25e0b8577b45a6cc469585a392dd1d8cabc7ca63e16b837fc880 | no |
+| scripts/test-native-node-solvers.cjs | 938b412ae7f8f5f5df70fc05e8c69f11adcd690abebd93bf3594cc32235af4e0 | 938b412ae7f8f5f5df70fc05e8c69f11adcd690abebd93bf3594cc32235af4e0 | 749ddfea34f7172dbc974187eb2a27377e042ef4305589d7b381ecc8e883741b | 749ddfea34f7172dbc974187eb2a27377e042ef4305589d7b381ecc8e883741b | no |
+| src/PandaUIDoc.js | 802be88d3f5eeee83aabf7fc2e97d5d0de37b745d69aac9f734342e35c2e1c34 | 802be88d3f5eeee83aabf7fc2e97d5d0de37b745d69aac9f734342e35c2e1c34 | b1d59bd2d41a03e2ac36447d412a52c1924cb21ffae4a929a7802595bd6a79b7 | b1d59bd2d41a03e2ac36447d412a52c1924cb21ffae4a929a7802595bd6a79b7 | no |
+| src/modeling/ControlPointController.js | 0f4a96145b965384496e495d182c5ee6f71f321b16b518556b9b397b495b2acc | 0f4a96145b965384496e495d182c5ee6f71f321b16b518556b9b397b495b2acc | 3fac1e5ae21a804b5c60fdfad6e57955c8307b4e517bc4ef28415aea42f9c997 | 3fac1e5ae21a804b5c60fdfad6e57955c8307b4e517bc4ef28415aea42f9c997 | no |
+
+## c334cd5c395273b2d04bf5a63d66a4906ec02c92bf0a0d1f7577faa4a1eedd16
+
+Message: Resolve periodic PNurbs grip ownership across seams and verify selection, geometry writeback and local refinement
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 8065e5d69981975da5d735592fef9c243050552b9412dd3bc6bc4f86220ae5d2 | 8065e5d69981975da5d735592fef9c243050552b9412dd3bc6bc4f86220ae5d2 | 003a335b5a622b00c8ec75f6d226ea44efbfc66402112ba9095c39198b70d3da | 003a335b5a622b00c8ec75f6d226ea44efbfc66402112ba9095c39198b70d3da | no |
+| public/nodec/NodeC.wasm | 29f3d581e17e593a8d1787444834374502a666e47133409b26fc691c6494cead | 29f3d581e17e593a8d1787444834374502a666e47133409b26fc691c6494cead | b4a2510a016682a5dddf6e1ab8e6c679a0b5ef5bfccfc0f58f64cbf44ac50c58 | b4a2510a016682a5dddf6e1ab8e6c679a0b5ef5bfccfc0f58f64cbf44ac50c58 | no |
+| scripts/test-native-node-solvers.cjs | 749ddfea34f7172dbc974187eb2a27377e042ef4305589d7b381ecc8e883741b | 749ddfea34f7172dbc974187eb2a27377e042ef4305589d7b381ecc8e883741b | 9a295be27a56f06cd9cd0489cc2632547bf47c0a55732ba740109787d81aaedd | 9a295be27a56f06cd9cd0489cc2632547bf47c0a55732ba740109787d81aaedd | no |
+
+## bcf0605f98d0fec079a332af64db550a87cb5f560b6deba952f42ec50e0c34d9
+
+Message: Show curved PNurbs patch surfaces and selectable topology in Smooth and Box, including periodic seams
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 003a335b5a622b00c8ec75f6d226ea44efbfc66402112ba9095c39198b70d3da | 003a335b5a622b00c8ec75f6d226ea44efbfc66402112ba9095c39198b70d3da | 852648c05061c5597286e126bb727af71d1310473fdcc6ad5d4933168d35542d | 852648c05061c5597286e126bb727af71d1310473fdcc6ad5d4933168d35542d | no |
+| public/nodec/NodeC.wasm | b4a2510a016682a5dddf6e1ab8e6c679a0b5ef5bfccfc0f58f64cbf44ac50c58 | b4a2510a016682a5dddf6e1ab8e6c679a0b5ef5bfccfc0f58f64cbf44ac50c58 | da9c9227fd5dd71d33f49d215282bc130da89aa75788b4fbac841594b4f13b7f | da9c9227fd5dd71d33f49d215282bc130da89aa75788b4fbac841594b4f13b7f | no |
+| scripts/test-native-node-solvers.cjs | 9a295be27a56f06cd9cd0489cc2632547bf47c0a55732ba740109787d81aaedd | 9a295be27a56f06cd9cd0489cc2632547bf47c0a55732ba740109787d81aaedd | 6fac156e844a6494aadb56c7d353422ccfd1c573f68e0231aad48cecf47e796c | 6fac156e844a6494aadb56c7d353422ccfd1c573f68e0231aad48cecf47e796c | no |
+| src/SceneUtilities.js | 3a06c0a4ff15d6fc3e12f525c84667da52c778c676471bf081911ad40128ed93 | 3a06c0a4ff15d6fc3e12f525c84667da52c778c676471bf081911ad40128ed93 | 23212801b24e619e2a0af63341219aa0148716cb391a85d32a0db89d0bc351a1 | 23212801b24e619e2a0af63341219aa0148716cb391a85d32a0db89d0bc351a1 | no |
+| src/import/DisplayRecord.js | 2ae29b9af095fe46775fa73b81e553194c4111debb31d3f2296cfa17a3ecfa0d | 2ae29b9af095fe46775fa73b81e553194c4111debb31d3f2296cfa17a3ecfa0d | aa13c9b175e8cd3a8317cf01ba4d2929fb118d153ca2562a9ea63efcd0a24f7d | aa13c9b175e8cd3a8317cf01ba4d2929fb118d153ca2562a9ea63efcd0a24f7d | no |
+| src/modeling/ControlPointController.js | 3fac1e5ae21a804b5c60fdfad6e57955c8307b4e517bc4ef28415aea42f9c997 | 3fac1e5ae21a804b5c60fdfad6e57955c8307b4e517bc4ef28415aea42f9c997 | 238dccbff8692a325140a5bbc8f3c9b1d73f8e42a67bd453cafaecb15a9b2e64 | 238dccbff8692a325140a5bbc8f3c9b1d73f8e42a67bd453cafaecb15a9b2e64 | no |
+| src/modeling/ControlPointSource.worker.js | 629b0f17b0b204c825ddf7d30e45c3bf38c08c831bbc1b47c5dde3faa818fd75 | 629b0f17b0b204c825ddf7d30e45c3bf38c08c831bbc1b47c5dde3faa818fd75 | a0febd2670b1df7cf0faa289a6e69061fd369dd8a710ee623e9ce73a84fb91c5 | a0febd2670b1df7cf0faa289a6e69061fd369dd8a710ee623e9ce73a84fb91c5 | no |
+| src/modeling/PNurbsEditDisplay.js | 0f56d4e3f4690b3366c4e2f0e8400f07984efdad7bb4b717d714744da53774c3 | 0f56d4e3f4690b3366c4e2f0e8400f07984efdad7bb4b717d714744da53774c3 | 68652bde6d29ec62d86869b089ed314bf288c40cd9d4261992dc254bfbacb072 | 68652bde6d29ec62d86869b089ed314bf288c40cd9d4261992dc254bfbacb072 | no |
+
+## ad2348d6dc9c96394edf52a0ef51352532243917aa74f26a549aaba4c9504090
+
+Message: Restore saved PNurbs face and edge selections with their original edit topology and Gumball after reopen
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/modeling/ControlPointController.js | 238dccbff8692a325140a5bbc8f3c9b1d73f8e42a67bd453cafaecb15a9b2e64 | 238dccbff8692a325140a5bbc8f3c9b1d73f8e42a67bd453cafaecb15a9b2e64 | e8896dd83422a1cf01e3ac18b77350d4d891b1a62b81453185291d8678be9b06 | e8896dd83422a1cf01e3ac18b77350d4d891b1a62b81453185291d8678be9b06 | no |
+
+## cddb4ccced6dad31d7136eec50f62aea5be92102b621003aff65e750ad74ef6f
+
+Message: Keep annotation fills and wires opaque through preview reuse and order selected node groups above coincident previews
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/RhinoGeometryConverter.js | 1446c4a67cefa726f9b30b3eb9f160c31d0582ad6f69fa5b947e3d178ec7d419 | 1446c4a67cefa726f9b30b3eb9f160c31d0582ad6f69fa5b947e3d178ec7d419 | 91de0f2147739923d393b986bbda9cc24344ea64b3a2b3657e2005a002ba1edf | 91de0f2147739923d393b986bbda9cc24344ea64b3a2b3657e2005a002ba1edf | no |
+| src/SceneGeometryPreview.js | f9a60e8ad298e0523de026116543fed7a09e6b5a70c1eac794cd0f6f871ca3e1 | f9a60e8ad298e0523de026116543fed7a09e6b5a70c1eac794cd0f6f871ca3e1 | 70e67266269398c6c70fd094c7cb7cfad1de97b449537cf1559df1d3221781a7 | 70e67266269398c6c70fd094c7cb7cfad1de97b449537cf1559df1d3221781a7 | no |
+| src/display/GraphPreviewRegistry.js | 935d0c89a0c067306876d0677ea366e4e6ac4e6c74a26daf57e71a909180093a | 935d0c89a0c067306876d0677ea366e4e6ac4e6c74a26daf57e71a909180093a | 7687c9bfe27bd6412c6e3c50b6f44c254a8c7052da5bc5fbe2eb568134f7ec6e | 7687c9bfe27bd6412c6e3c50b6f44c254a8c7052da5bc5fbe2eb568134f7ec6e | no |
+
+## 93451c9c3c91e0faf06ed35fbbbc14d66d64f4b92bbd65b29951178026f6d50a
+
+Message: Keep welded PNurbs charts editable across 3DM import, shared-seam selection and document reopen
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/GeometryControlPoints.js | 1f947ff3c580880de3127140c459aca9a1153ad0602ca7e9093a212ac83319fd | 1f947ff3c580880de3127140c459aca9a1153ad0602ca7e9093a212ac83319fd | 582fa31cb22c6384d95e846504ef79d62448539acc1e874b8c5916cca1adf1bd | 582fa31cb22c6384d95e846504ef79d62448539acc1e874b8c5916cca1adf1bd | no |
+| public/nodec/NodeC.js | 852648c05061c5597286e126bb727af71d1310473fdcc6ad5d4933168d35542d | 852648c05061c5597286e126bb727af71d1310473fdcc6ad5d4933168d35542d | 7515485650e3f578cf0378af36448f554a96d9e238b99379bb409b1eaf900ce3 | 7515485650e3f578cf0378af36448f554a96d9e238b99379bb409b1eaf900ce3 | no |
+| public/nodec/NodeC.wasm | da9c9227fd5dd71d33f49d215282bc130da89aa75788b4fbac841594b4f13b7f | da9c9227fd5dd71d33f49d215282bc130da89aa75788b4fbac841594b4f13b7f | 3a3cf66ea27818dc4ec3bf33312c72044080ec6030df2ad1fdf5c3fc23d9b26d | 3a3cf66ea27818dc4ec3bf33312c72044080ec6030df2ad1fdf5c3fc23d9b26d | no |
+| scripts/test-native-node-solvers.cjs | 6fac156e844a6494aadb56c7d353422ccfd1c573f68e0231aad48cecf47e796c | 6fac156e844a6494aadb56c7d353422ccfd1c573f68e0231aad48cecf47e796c | 1dfaa2d85362a9b52bd29938e948bb4cc05639d17afe074a93e2745fcc9f9351 | 1dfaa2d85362a9b52bd29938e948bb4cc05639d17afe074a93e2745fcc9f9351 | no |
+| src/PandaUIDoc.js | b1d59bd2d41a03e2ac36447d412a52c1924cb21ffae4a929a7802595bd6a79b7 | b1d59bd2d41a03e2ac36447d412a52c1924cb21ffae4a929a7802595bd6a79b7 | fb577516dfe0cf959620a0d017379c5f439e2b1ad1f3a27b5c667bb7a3360863 | fb577516dfe0cf959620a0d017379c5f439e2b1ad1f3a27b5c667bb7a3360863 | no |
+
+## e1aee88de5a2e03c20affe01e7166c0cdee304326d2ee054c58cfbfee83a8814
+
+Message: Use welded PNurbs cage boundaries for 3DM import, editing and archive previews and sample complete curved joints on their PNurbs surfaces
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 7515485650e3f578cf0378af36448f554a96d9e238b99379bb409b1eaf900ce3 | 7515485650e3f578cf0378af36448f554a96d9e238b99379bb409b1eaf900ce3 | 1d819939ba096bf74c1c85595c1e5933ce50e824278d91c0620a812393c86b98 | 1d819939ba096bf74c1c85595c1e5933ce50e824278d91c0620a812393c86b98 | no |
+| public/nodec/NodeC.wasm | 3a3cf66ea27818dc4ec3bf33312c72044080ec6030df2ad1fdf5c3fc23d9b26d | 3a3cf66ea27818dc4ec3bf33312c72044080ec6030df2ad1fdf5c3fc23d9b26d | 82ed2dd97ad1b736f3afa76cdbf158133c99228140ced697537b5e691cac6f9d | 82ed2dd97ad1b736f3afa76cdbf158133c99228140ced697537b5e691cac6f9d | no |
+| scripts/test-native-node-solvers.cjs | 1dfaa2d85362a9b52bd29938e948bb4cc05639d17afe074a93e2745fcc9f9351 | 1dfaa2d85362a9b52bd29938e948bb4cc05639d17afe074a93e2745fcc9f9351 | 835dc3170847926524dcb9f6c1693046a3b731a49c1a5c9c331455a2021ee3d9 | 835dc3170847926524dcb9f6c1693046a3b731a49c1a5c9c331455a2021ee3d9 | no |
+| src/RhinoGeometryConverter.js | 91de0f2147739923d393b986bbda9cc24344ea64b3a2b3657e2005a002ba1edf | 91de0f2147739923d393b986bbda9cc24344ea64b3a2b3657e2005a002ba1edf | 6b744578170a93893b9e38ac477c8ab27916d9642e1c98682c725df27d3c3a84 | 6b744578170a93893b9e38ac477c8ab27916d9642e1c98682c725df27d3c3a84 | no |
+| src/SceneUtilities.js | 23212801b24e619e2a0af63341219aa0148716cb391a85d32a0db89d0bc351a1 | 23212801b24e619e2a0af63341219aa0148716cb391a85d32a0db89d0bc351a1 | b21405ee9876d618983bc6a39dcfeda1afe31a22097ef702b93666ba90ee121b | b21405ee9876d618983bc6a39dcfeda1afe31a22097ef702b93666ba90ee121b | no |
+| src/modeling/ControlPointSource.worker.js | a0febd2670b1df7cf0faa289a6e69061fd369dd8a710ee623e9ce73a84fb91c5 | a0febd2670b1df7cf0faa289a6e69061fd369dd8a710ee623e9ce73a84fb91c5 | 54e317de94d590f3a1476b38c4fd7d41fe4c511136aedfb0e36298bf4fa33243 | 54e317de94d590f3a1476b38c4fd7d41fe4c511136aedfb0e36298bf4fa33243 | no |
+| src/modeling/PNurbsEditDisplay.js | 68652bde6d29ec62d86869b089ed314bf288c40cd9d4261992dc254bfbacb072 | 68652bde6d29ec62d86869b089ed314bf288c40cd9d4261992dc254bfbacb072 | 30a618ada76101cbe6a7a125a0d409bdec1581541899a2f9cb91e3573b11be0e | 30a618ada76101cbe6a7a125a0d409bdec1581541899a2f9cb91e3573b11be0e | no |
+
+## 34c9088b3899392e071b789fcf323cd7ee6e88948215ff530482415004c1d5f5
+
+Message: Expose both PNurbs face subdivision modes through the original command identity and verify their results
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 1d819939ba096bf74c1c85595c1e5933ce50e824278d91c0620a812393c86b98 | 1d819939ba096bf74c1c85595c1e5933ce50e824278d91c0620a812393c86b98 | 6e4a0c444f5d086e159452eeae0f3e80d6c60e714ebfd41d92354956a1c485a8 | 6e4a0c444f5d086e159452eeae0f3e80d6c60e714ebfd41d92354956a1c485a8 | no |
+| public/nodec/NodeC.wasm | 82ed2dd97ad1b736f3afa76cdbf158133c99228140ced697537b5e691cac6f9d | 82ed2dd97ad1b736f3afa76cdbf158133c99228140ced697537b5e691cac6f9d | 5ef6970fe6c9d328511452ad639699c46011069d8f2c05e702d602ad1a06e86f | 5ef6970fe6c9d328511452ad639699c46011069d8f2c05e702d602ad1a06e86f | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 7802591264012d4f2b20ba34f03f440facf175f31aec186eec6fa5932c84bb0c | 7802591264012d4f2b20ba34f03f440facf175f31aec186eec6fa5932c84bb0c | e4057e67778934c3f979c3d14655ccf4329baf1d775e814814b6cdaae5b7e495 | e4057e67778934c3f979c3d14655ccf4329baf1d775e814814b6cdaae5b7e495 | no |
+| public/nodec/packages/nodexformc/manifest.json | 9490633541b20c213eaafac989e23703d155cf5fa934d9137e1aa4bba6d16c40 | 9490633541b20c213eaafac989e23703d155cf5fa934d9137e1aa4bba6d16c40 | 0b4ef1398d1b05d19b3c50db48014fe8580c6befef5d71d824879cd0cbe8ab7c | 0b4ef1398d1b05d19b3c50db48014fe8580c6befef5d71d824879cd0cbe8ab7c | no |
+| scripts/test-native-node-solvers.cjs | 835dc3170847926524dcb9f6c1693046a3b731a49c1a5c9c331455a2021ee3d9 | 835dc3170847926524dcb9f6c1693046a3b731a49c1a5c9c331455a2021ee3d9 | a7888887095bcd12f0818f1e20cc539f372284034eadf47c3cdca793c441e8e3 | a7888887095bcd12f0818f1e20cc539f372284034eadf47c3cdca793c441e8e3 | no |
+| scripts/test-node-packages.cjs | b66eed5ec62b78fb1a54bca0b7609766c9fba69ad140af5bfddf5ada16f0ea68 | b66eed5ec62b78fb1a54bca0b7609766c9fba69ad140af5bfddf5ada16f0ea68 | 53867e157eb1f0acdbaec8882ac06ff8d1155f50c775c8541ffdc2d6c0ded2dc | 53867e157eb1f0acdbaec8882ac06ff8d1155f50c775c8541ffdc2d6c0ded2dc | no |
+
+## c8ef0e22612c964b59ac296bdc1e4ebf82267525b91c4f48ae36ae2112c3c110
+
+Message: Add the unified PNurbs point insertion command and skip empty edits on existing edge paths
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 6e4a0c444f5d086e159452eeae0f3e80d6c60e714ebfd41d92354956a1c485a8 | 6e4a0c444f5d086e159452eeae0f3e80d6c60e714ebfd41d92354956a1c485a8 | e1bbdbbadd4bf6101363aef1c55c683c30cbd9fd48b826640aa14afa0fbf2672 | e1bbdbbadd4bf6101363aef1c55c683c30cbd9fd48b826640aa14afa0fbf2672 | no |
+| public/nodec/NodeC.wasm | 5ef6970fe6c9d328511452ad639699c46011069d8f2c05e702d602ad1a06e86f | 5ef6970fe6c9d328511452ad639699c46011069d8f2c05e702d602ad1a06e86f | 50a9f9a4fceabd0efb59973e7e6080dcc14380666ece40f8c6d8ce1451277c06 | 50a9f9a4fceabd0efb59973e7e6080dcc14380666ece40f8c6d8ce1451277c06 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | e4057e67778934c3f979c3d14655ccf4329baf1d775e814814b6cdaae5b7e495 | e4057e67778934c3f979c3d14655ccf4329baf1d775e814814b6cdaae5b7e495 | 3239f0bca78b5db49396264fa87099ebc28550ea3a988aaddfae8bb1421d19b5 | 3239f0bca78b5db49396264fa87099ebc28550ea3a988aaddfae8bb1421d19b5 | no |
+| public/nodec/packages/nodexformc/manifest.json | 0b4ef1398d1b05d19b3c50db48014fe8580c6befef5d71d824879cd0cbe8ab7c | 0b4ef1398d1b05d19b3c50db48014fe8580c6befef5d71d824879cd0cbe8ab7c | dfc76027dfcdab2d380dee3983e9ea85879dda462f78bb2352ab40523cffb293 | dfc76027dfcdab2d380dee3983e9ea85879dda462f78bb2352ab40523cffb293 | no |
+| scripts/test-native-node-solvers.cjs | a7888887095bcd12f0818f1e20cc539f372284034eadf47c3cdca793c441e8e3 | a7888887095bcd12f0818f1e20cc539f372284034eadf47c3cdca793c441e8e3 | 8e67e769cc199510db96e790001e95dde1727b482706ff2537aa5a93aa62af71 | 8e67e769cc199510db96e790001e95dde1727b482706ff2537aa5a93aa62af71 | no |
+| scripts/test-node-packages.cjs | 53867e157eb1f0acdbaec8882ac06ff8d1155f50c775c8541ffdc2d6c0ded2dc | 53867e157eb1f0acdbaec8882ac06ff8d1155f50c775c8541ffdc2d6c0ded2dc | 8f9bb669ae2844dbd9ac382e84bbcbfb2005e00351fa8f22d58e80d228472fdf | 8f9bb669ae2844dbd9ac382e84bbcbfb2005e00351fa8f22d58e80d228472fdf | no |
+| src/composables/useEditorBridge.js | 24a932374b7bed52702925f68768035e1455230173329e8ced00679a6880a719 | 24a932374b7bed52702925f68768035e1455230173329e8ced00679a6880a719 | 2fa26b038f6ecc056334dcca4073f15cf3e6c092d4a58aee4d33c34f5f15f5ef | 2fa26b038f6ecc056334dcca4073f15cf3e6c092d4a58aee4d33c34f5f15f5ef | no |
+| src/modeling/ControlPointController.js | e8896dd83422a1cf01e3ac18b77350d4d891b1a62b81453185291d8678be9b06 | e8896dd83422a1cf01e3ac18b77350d4d891b1a62b81453185291d8678be9b06 | 540c72c2c17acb57fb805234a589ab1dd7e5c9acd20ed4ee9b3c576675978d40 | 540c72c2c17acb57fb805234a589ab1dd7e5c9acd20ed4ee9b3c576675978d40 | no |
+| src/modeling/ControlPointSource.worker.js | 54e317de94d590f3a1476b38c4fd7d41fe4c511136aedfb0e36298bf4fa33243 | 54e317de94d590f3a1476b38c4fd7d41fe4c511136aedfb0e36298bf4fa33243 | 44661db712d3ae842d80335effe8fc2f35373f46baaee26190d1d280fd62e0d7 | 44661db712d3ae842d80335effe8fc2f35373f46baaee26190d1d280fd62e0d7 | no |
+
+## 2788fab40aaa9e70fa5dba1cc3ec615a3fd3636e2dd9a3f56ccdc4c4c630e1a0
+
+Message: Validate all five input ports when comparing both insertion modes in the compiled solver
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| scripts/test-native-node-solvers.cjs | 8e67e769cc199510db96e790001e95dde1727b482706ff2537aa5a93aa62af71 | 8e67e769cc199510db96e790001e95dde1727b482706ff2537aa5a93aa62af71 | 9d369d1f93a0246174ebb146ef320a183a4bd8bdf67b0e201d70a3e1416546ec | 9d369d1f93a0246174ebb146ef320a183a4bd8bdf67b0e201d70a3e1416546ec | no |
+
+## 4a73e47ef987632e2b808d379edddeb56baa99507bbce21407b9dd4c9825b9a5
+
+Message: Extract editable welded PNurbs control polygons using the same edge identities as the viewport
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 50a9f9a4fceabd0efb59973e7e6080dcc14380666ece40f8c6d8ce1451277c06 | 50a9f9a4fceabd0efb59973e7e6080dcc14380666ece40f8c6d8ce1451277c06 | 8591688317b72dca36418c22b22acb633cf91827ebe8f4728481bd43c08e4645 | 8591688317b72dca36418c22b22acb633cf91827ebe8f4728481bd43c08e4645 | no |
+| scripts/test-native-node-solvers.cjs | 9d369d1f93a0246174ebb146ef320a183a4bd8bdf67b0e201d70a3e1416546ec | 9d369d1f93a0246174ebb146ef320a183a4bd8bdf67b0e201d70a3e1416546ec | d05f1809eb81652f6e4a6b777b53556b058c5966572ab24701aa870758e5e286 | d05f1809eb81652f6e4a6b777b53556b058c5966572ab24701aa870758e5e286 | no |
+
+## 964c43a0fb939cf914f674b95b591616f982902bc58a5108f57d0e8f4dc6dc47
+
+Message: Generate evaluated PNurbs meshes by divisions or tolerance and bake archived mesh outputs into documents
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/pandaui-plugins.js | 1f68dd9521047587b5eef4a1c5cfa93fbba521f21f1882878fde90c0371a6f23 | 1f68dd9521047587b5eef4a1c5cfa93fbba521f21f1882878fde90c0371a6f23 | 641b26c2d54402e4bba6fbbf740fb383842e765f7b9cfffc9265f3b63d3da8f9 | 641b26c2d54402e4bba6fbbf740fb383842e765f7b9cfffc9265f3b63d3da8f9 | no |
+| public/nodec/NodeC.js | e1bbdbbadd4bf6101363aef1c55c683c30cbd9fd48b826640aa14afa0fbf2672 | e1bbdbbadd4bf6101363aef1c55c683c30cbd9fd48b826640aa14afa0fbf2672 | c9d03122e09c66db4bbd7d34a8b1a185cca591678b2da41ddd372e069dd70e1d | c9d03122e09c66db4bbd7d34a8b1a185cca591678b2da41ddd372e069dd70e1d | no |
+| public/nodec/NodeC.wasm | 8591688317b72dca36418c22b22acb633cf91827ebe8f4728481bd43c08e4645 | 8591688317b72dca36418c22b22acb633cf91827ebe8f4728481bd43c08e4645 | 566c25b881f8f5a2117767567251c6947c346d916d05f7d1d4817117229365f1 | 566c25b881f8f5a2117767567251c6947c346d916d05f7d1d4817117229365f1 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 3239f0bca78b5db49396264fa87099ebc28550ea3a988aaddfae8bb1421d19b5 | 3239f0bca78b5db49396264fa87099ebc28550ea3a988aaddfae8bb1421d19b5 | 118f3d4b1dbfcf4370ea0ae1dc56e328621163f7fac7de94478d045f1d486e02 | 118f3d4b1dbfcf4370ea0ae1dc56e328621163f7fac7de94478d045f1d486e02 | no |
+| public/nodec/packages/nodexformc/manifest.json | dfc76027dfcdab2d380dee3983e9ea85879dda462f78bb2352ab40523cffb293 | dfc76027dfcdab2d380dee3983e9ea85879dda462f78bb2352ab40523cffb293 | d44638ab8adf9883c472a67f9cdb99a14021245cdcba4af48132a0b00cea1f51 | d44638ab8adf9883c472a67f9cdb99a14021245cdcba4af48132a0b00cea1f51 | no |
+| scripts/test-native-node-solvers.cjs | d05f1809eb81652f6e4a6b777b53556b058c5966572ab24701aa870758e5e286 | d05f1809eb81652f6e4a6b777b53556b058c5966572ab24701aa870758e5e286 | 600b7e102c241dbdd2c65f710591d058ef3e6367898eb7b783120fa0c62da34b | 600b7e102c241dbdd2c65f710591d058ef3e6367898eb7b783120fa0c62da34b | no |
+| scripts/test-node-packages.cjs | 8f9bb669ae2844dbd9ac382e84bbcbfb2005e00351fa8f22d58e80d228472fdf | 8f9bb669ae2844dbd9ac382e84bbcbfb2005e00351fa8f22d58e80d228472fdf | 7f870e1776c127cc2c55f521ef448bf0a58215284f1389d054fa9e94b9e8f1f8 | 7f870e1776c127cc2c55f521ef448bf0a58215284f1389d054fa9e94b9e8f1f8 | no |
+
+## b02601169a35244ad1b19712a469327b38b25cd12168ce434c2c90031b84fa29
+
+Message: Respect chord tolerance with finer division choices and preserve closed manifold topology at PNurbs poles
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | c9d03122e09c66db4bbd7d34a8b1a185cca591678b2da41ddd372e069dd70e1d | c9d03122e09c66db4bbd7d34a8b1a185cca591678b2da41ddd372e069dd70e1d | 350c73287e46339683e2f861bb2aeaf68ba0769472806a4d6a3e5edf865fce83 | 350c73287e46339683e2f861bb2aeaf68ba0769472806a4d6a3e5edf865fce83 | no |
+| public/nodec/NodeC.wasm | 566c25b881f8f5a2117767567251c6947c346d916d05f7d1d4817117229365f1 | 566c25b881f8f5a2117767567251c6947c346d916d05f7d1d4817117229365f1 | 5b0c689f42fb954be89bd651bfec6a5b83a619ba8e928e43d283d2d1991e6a9c | 5b0c689f42fb954be89bd651bfec6a5b83a619ba8e928e43d283d2d1991e6a9c | no |
+| scripts/test-native-node-solvers.cjs | 600b7e102c241dbdd2c65f710591d058ef3e6367898eb7b783120fa0c62da34b | 600b7e102c241dbdd2c65f710591d058ef3e6367898eb7b783120fa0c62da34b | 1ef225dd20c6bc4de4ee2c7098a129480fd1d2ba682b8838a37685a43b558991 | 1ef225dd20c6bc4de4ee2c7098a129480fd1d2ba682b8838a37685a43b558991 | no |
+
+## f79b88c6d51c387ee6f930951afb992538fef3a237ce88e979f28c510da7e5f6
+
+Message: Adapt PNurbs tolerance mesh density by tensor span and certify shared seam cells
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 350c73287e46339683e2f861bb2aeaf68ba0769472806a4d6a3e5edf865fce83 | 350c73287e46339683e2f861bb2aeaf68ba0769472806a4d6a3e5edf865fce83 | f71ea173658517d3a446056355842282c2e5d37fa3bfebd7255945d16884818c | f71ea173658517d3a446056355842282c2e5d37fa3bfebd7255945d16884818c | no |
+| public/nodec/NodeC.wasm | 5b0c689f42fb954be89bd651bfec6a5b83a619ba8e928e43d283d2d1991e6a9c | 5b0c689f42fb954be89bd651bfec6a5b83a619ba8e928e43d283d2d1991e6a9c | e41beea1106e7b438ce51c7f91dd510108a4d9d47eaa36dc4f834dd3350d395a | e41beea1106e7b438ce51c7f91dd510108a4d9d47eaa36dc4f834dd3350d395a | no |
+| scripts/test-native-node-solvers.cjs | 1ef225dd20c6bc4de4ee2c7098a129480fd1d2ba682b8838a37685a43b558991 | 1ef225dd20c6bc4de4ee2c7098a129480fd1d2ba682b8838a37685a43b558991 | b3fa50db88f2ebf8482a2f698762507b16167135e603016c6b5955a11563331c | b3fa50db88f2ebf8482a2f698762507b16167135e603016c6b5955a11563331c | no |
+
+## da91fb2e1ac1d5c538722d72c617dde2e597e8b904650fe91f28030a3d27b6f7
+
+Message: Create persistent mesh copies of selected PNurbs through the scene conversion panel with document tolerance and grouped undo
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/MNurbs_Nodes.js | 7fe9267518f43630c68ebf67ea9d1f5ec20c29f85b5ebe6252fc84152c31e484 | 7fe9267518f43630c68ebf67ea9d1f5ec20c29f85b5ebe6252fc84152c31e484 | beeb1bc40b769172eb570787518d7ef947956f340d56579b0801805b4ef1be86 | beeb1bc40b769172eb570787518d7ef947956f340d56579b0801805b4ef1be86 | no |
+| public/nodec/NodeC.js | f71ea173658517d3a446056355842282c2e5d37fa3bfebd7255945d16884818c | f71ea173658517d3a446056355842282c2e5d37fa3bfebd7255945d16884818c | 5391f5d7805a578702c232bab06f81e6d47704dce10ccf24c5e83233b82718ae | 5391f5d7805a578702c232bab06f81e6d47704dce10ccf24c5e83233b82718ae | no |
+| public/nodec/NodeC.wasm | e41beea1106e7b438ce51c7f91dd510108a4d9d47eaa36dc4f834dd3350d395a | e41beea1106e7b438ce51c7f91dd510108a4d9d47eaa36dc4f834dd3350d395a | 143eda452caa54fd61ca137aea677c866df8e08f67157a0b42e17113dff2c3cc | 143eda452caa54fd61ca137aea677c866df8e08f67157a0b42e17113dff2c3cc | no |
+| src/DisplayPipeline.js | 329ba785208e9bd578960607813d015f9a902381c02003e8ccd2479a9aff76ac | 329ba785208e9bd578960607813d015f9a902381c02003e8ccd2479a9aff76ac | 0bc967f1492aec2688d2e5eb299cb2823e62da32752cfd3510d10f3aaf777de3 | 0bc967f1492aec2688d2e5eb299cb2823e62da32752cfd3510d10f3aaf777de3 | no |
+| src/composables/useEditorBridge.js | 2fa26b038f6ecc056334dcca4073f15cf3e6c092d4a58aee4d33c34f5f15f5ef | 2fa26b038f6ecc056334dcca4073f15cf3e6c092d4a58aee4d33c34f5f15f5ef | 34ad45fd2df91848751f59b353dcb1fa98b9ba1b6f79c87be4f0ec720fc32e0e | 34ad45fd2df91848751f59b353dcb1fa98b9ba1b6f79c87be4f0ec720fc32e0e | no |
+| src/import/DisplayRecord.js | aa13c9b175e8cd3a8317cf01ba4d2929fb118d153ca2562a9ea63efcd0a24f7d | aa13c9b175e8cd3a8317cf01ba4d2929fb118d153ca2562a9ea63efcd0a24f7d | 5f03ea2ac6d4844f854b6415469f9adab708760bd41f2febb845fe33c0801209 | 5f03ea2ac6d4844f854b6415469f9adab708760bd41f2febb845fe33c0801209 | no |
+| src/modeling/ControlPointController.js | 540c72c2c17acb57fb805234a589ab1dd7e5c9acd20ed4ee9b3c576675978d40 | 540c72c2c17acb57fb805234a589ab1dd7e5c9acd20ed4ee9b3c576675978d40 | ddc79870c5835860621261a4e948caf471ba521d924664f4b3283422615704ef | ddc79870c5835860621261a4e948caf471ba521d924664f4b3283422615704ef | no |
+| src/modeling/ControlPointGeometrySource.js | cc39b92794ba1173b730ca555c9d7bf4d7869b287923ebf287a869fbf9848a22 | cc39b92794ba1173b730ca555c9d7bf4d7869b287923ebf287a869fbf9848a22 | 831b9f3dd55add23a832a7fe2c4708afec3193d8159b75b4341916ad7639f6f3 | 831b9f3dd55add23a832a7fe2c4708afec3193d8159b75b4341916ad7639f6f3 | no |
+| src/modeling/ControlPointSource.worker.js | 44661db712d3ae842d80335effe8fc2f35373f46baaee26190d1d280fd62e0d7 | 44661db712d3ae842d80335effe8fc2f35373f46baaee26190d1d280fd62e0d7 | d95a2630cc11defa6b080804745b3b1c74ef2c71ba7a0d8a790df7c4d237be7b | d95a2630cc11defa6b080804745b3b1c74ef2c71ba7a0d8a790df7c4d237be7b | no |
+
+## 97e87410bfbe7be13ee7dfd7719484aa6530d560fe4e9e9b24907e1dc18ffd41
+
+Message: Render procedural PNurbs rings with their own smooth and box topology before and after flipping
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 5391f5d7805a578702c232bab06f81e6d47704dce10ccf24c5e83233b82718ae | 5391f5d7805a578702c232bab06f81e6d47704dce10ccf24c5e83233b82718ae | b5117effe006ed9c708d43d3ef3c731938160df55e844a3fe2e7281a77a23654 | b5117effe006ed9c708d43d3ef3c731938160df55e844a3fe2e7281a77a23654 | no |
+| public/nodec/NodeC.wasm | 143eda452caa54fd61ca137aea677c866df8e08f67157a0b42e17113dff2c3cc | 143eda452caa54fd61ca137aea677c866df8e08f67157a0b42e17113dff2c3cc | 3d6131083c4e792fc5a09c38dcbae2f6dc71f4aec129e6b25f4e57b9fad1261e | 3d6131083c4e792fc5a09c38dcbae2f6dc71f4aec129e6b25f4e57b9fad1261e | no |
+| scripts/test-native-node-solvers.cjs | b3fa50db88f2ebf8482a2f698762507b16167135e603016c6b5955a11563331c | b3fa50db88f2ebf8482a2f698762507b16167135e603016c6b5955a11563331c | d7b5ff73a103dc2c7e04f4eb5b97c87b038a4b46b052482dca77eb19430e5a31 | d7b5ff73a103dc2c7e04f4eb5b97c87b038a4b46b052482dca77eb19430e5a31 | no |
+| src/import/DisplayRecord.js | 5f03ea2ac6d4844f854b6415469f9adab708760bd41f2febb845fe33c0801209 | 5f03ea2ac6d4844f854b6415469f9adab708760bd41f2febb845fe33c0801209 | 6a37b4f100d966e8a16203d3c327422b2b7438dc75601193a1a2ed721e678593 | 6a37b4f100d966e8a16203d3c327422b2b7438dc75601193a1a2ed721e678593 | no |
+| src/modeling/PNurbsEditDisplay.js | 30a618ada76101cbe6a7a125a0d409bdec1581541899a2f9cb91e3573b11be0e | 30a618ada76101cbe6a7a125a0d409bdec1581541899a2f9cb91e3573b11be0e | 553ef9978630dba01bb9989631e10e42722024a55ec0332149fa4c034125f729 | 553ef9978630dba01bb9989631e10e42722024a55ec0332149fa4c034125f729 | no |
+
+## 6564140d6fc99f260ba8be56130727408e03ba0fc927f8f21442905fed4df157
+
+Message: Enable stable PNurbs ring face picking and grip ownership in Box and Smooth views
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/GeometryControlPoints.js | 582fa31cb22c6384d95e846504ef79d62448539acc1e874b8c5916cca1adf1bd | 582fa31cb22c6384d95e846504ef79d62448539acc1e874b8c5916cca1adf1bd | 3cf874598d20c2dd3731bb7a67b1dcfbfabb63e36e979aa3bfd88dc33e435af1 | 3cf874598d20c2dd3731bb7a67b1dcfbfabb63e36e979aa3bfd88dc33e435af1 | no |
+| scripts/test-native-node-solvers.cjs | d7b5ff73a103dc2c7e04f4eb5b97c87b038a4b46b052482dca77eb19430e5a31 | d7b5ff73a103dc2c7e04f4eb5b97c87b038a4b46b052482dca77eb19430e5a31 | d9e3ad4b6616162c649d459c5072bd84ae9403b9487401a66c3dbdbdf694a984 | d9e3ad4b6616162c649d459c5072bd84ae9403b9487401a66c3dbdbdf694a984 | no |
+| src/modeling/PNurbsEditDisplay.js | 553ef9978630dba01bb9989631e10e42722024a55ec0332149fa4c034125f729 | 553ef9978630dba01bb9989631e10e42722024a55ec0332149fa4c034125f729 | 28b7bce58d6feb16e54f881e6ff6f9e22542c5550a6eb937fe7b9802ff56ef59 | 28b7bce58d6feb16e54f881e6ff6f9e22542c5550a6eb937fe7b9802ff56ef59 | no |
+
+## 4d84b38a754138c7eebbf90a11cafc34f2ccd932b74ba85e7d1e1bbaac581456
+
+Message: Preserve annotation identity through preview buffers with or without an explicit color
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/pandaui-plugins.js | 641b26c2d54402e4bba6fbbf740fb383842e765f7b9cfffc9265f3b63d3da8f9 | 641b26c2d54402e4bba6fbbf740fb383842e765f7b9cfffc9265f3b63d3da8f9 | 78f0aa1ceef9beab67eec1c4c527480162a2d58d5ddb54e93834540979911f24 | 78f0aa1ceef9beab67eec1c4c527480162a2d58d5ddb54e93834540979911f24 | no |
+| src/composables/useEditorBridge.js | 34ad45fd2df91848751f59b353dcb1fa98b9ba1b6f79c87be4f0ec720fc32e0e | 34ad45fd2df91848751f59b353dcb1fa98b9ba1b6f79c87be4f0ec720fc32e0e | 65aa5eb441b6120122b1c20448493775c6dbe7e5e41bdb3f7c97b823450c7588 | 65aa5eb441b6120122b1c20448493775c6dbe7e5e41bdb3f7c97b823450c7588 | no |
+
+## 5d9d17e94fd5ea8730d7dfda9f658a686719f76e544e4dc43d662912f71764d2
+
+Message: Support PNurbs ring single-face, disjoint-face and complete copies; compare 144 patches and verify viewport save and reopen
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 3d6131083c4e792fc5a09c38dcbae2f6dc71f4aec129e6b25f4e57b9fad1261e | 3d6131083c4e792fc5a09c38dcbae2f6dc71f4aec129e6b25f4e57b9fad1261e | a482f276343753d6883e7ea88b19d3d43dfb6aee8ea9dd4b6908f6d2c5010eee | a482f276343753d6883e7ea88b19d3d43dfb6aee8ea9dd4b6908f6d2c5010eee | no |
+| scripts/test-native-node-solvers.cjs | d9e3ad4b6616162c649d459c5072bd84ae9403b9487401a66c3dbdbdf694a984 | d9e3ad4b6616162c649d459c5072bd84ae9403b9487401a66c3dbdbdf694a984 | afcf98406de6dffa8203ba4b438b4c9b65854c5f97c0c9a3fdea970795f88ff4 | afcf98406de6dffa8203ba4b438b4c9b65854c5f97c0c9a3fdea970795f88ff4 | no |
+
+## 24d9bab06ae25513a3c3300e9c2410c61af8326c628e3926b1ed1057302af2cb
+
+Message: Keep adjoining PNurbs ring faces connected across seams and retain axial boundary tangents; verify weighted and flipped patches
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | a482f276343753d6883e7ea88b19d3d43dfb6aee8ea9dd4b6908f6d2c5010eee | a482f276343753d6883e7ea88b19d3d43dfb6aee8ea9dd4b6908f6d2c5010eee | cae9b83d2882f17a37c2f5eb762267f5a67256662d35da16cf4f29a5b640ec8c | cae9b83d2882f17a37c2f5eb762267f5a67256662d35da16cf4f29a5b640ec8c | no |
+| scripts/test-native-node-solvers.cjs | afcf98406de6dffa8203ba4b438b4c9b65854c5f97c0c9a3fdea970795f88ff4 | afcf98406de6dffa8203ba4b438b4c9b65854c5f97c0c9a3fdea970795f88ff4 | 1c64d232b0f6438ca1ed7f764ba77bae987f724aa92da2d4cf9a4909e912a0c0 | 1c64d232b0f6438ca1ed7f764ba77bae987f724aa92da2d4cf9a4909e912a0c0 | no |
+
+## a59614467db2b9379867b73f7ef2d7504db182ce318510cb1ea3655fe91f738b
+
+Message: Copy complete PNurbs face bands as editable periodic surfaces and preserve the seam after reopening
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | cae9b83d2882f17a37c2f5eb762267f5a67256662d35da16cf4f29a5b640ec8c | cae9b83d2882f17a37c2f5eb762267f5a67256662d35da16cf4f29a5b640ec8c | fdb62160762f8576942092471ec29e685d6669fe46636652cf4e9b13c0e9fbe9 | fdb62160762f8576942092471ec29e685d6669fe46636652cf4e9b13c0e9fbe9 | no |
+| scripts/test-native-node-solvers.cjs | 1c64d232b0f6438ca1ed7f764ba77bae987f724aa92da2d4cf9a4909e912a0c0 | 1c64d232b0f6438ca1ed7f764ba77bae987f724aa92da2d4cf9a4909e912a0c0 | 04d07ffb5a26579915c340cfd0f057768d922af7cb5439c40e18db8690e6c710 | 04d07ffb5a26579915c340cfd0f057768d922af7cb5439c40e18db8690e6c710 | no |
+
+## aa062d8a9a570d1d06067630a38766b40d63da76d1c6a1e2d5cbf383db20781b
+
+Message: Preserve independent PNurbs band grips through duplicate, scene edit and archive; verify 78 reference deformations, Edge reopen and 709 node contracts
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/GeometryControlPoints.js | 3cf874598d20c2dd3731bb7a67b1dcfbfabb63e36e979aa3bfd88dc33e435af1 | 3cf874598d20c2dd3731bb7a67b1dcfbfabb63e36e979aa3bfd88dc33e435af1 | b72a231c0edc72eb7625f327a0babfa8f8874db045d0f683191945f8e2cc1837 | b72a231c0edc72eb7625f327a0babfa8f8874db045d0f683191945f8e2cc1837 | no |
+| public/nodec/NodeC.js | b5117effe006ed9c708d43d3ef3c731938160df55e844a3fe2e7281a77a23654 | b5117effe006ed9c708d43d3ef3c731938160df55e844a3fe2e7281a77a23654 | e32ef8cfcdc7274e191c61a83f4f51359974aebcc0eca88608731eb20b46680c | e32ef8cfcdc7274e191c61a83f4f51359974aebcc0eca88608731eb20b46680c | no |
+| public/nodec/NodeC.wasm | fdb62160762f8576942092471ec29e685d6669fe46636652cf4e9b13c0e9fbe9 | fdb62160762f8576942092471ec29e685d6669fe46636652cf4e9b13c0e9fbe9 | 0da7678b325d637d36437553f6af5ada9cc5e4df7b5eab9826a2d3034c18ba2a | 0da7678b325d637d36437553f6af5ada9cc5e4df7b5eab9826a2d3034c18ba2a | no |
+| scripts/test-native-node-solvers.cjs | 04d07ffb5a26579915c340cfd0f057768d922af7cb5439c40e18db8690e6c710 | 04d07ffb5a26579915c340cfd0f057768d922af7cb5439c40e18db8690e6c710 | baec0541b6c49cada9b1ed751eba026fa42fae0667b09c9ca0dd18f33290a132 | baec0541b6c49cada9b1ed751eba026fa42fae0667b09c9ca0dd18f33290a132 | no |
+
+## cf2955964872d6ac2d261f808eaf3ecf3e1912f8f866a823c2629b3ccf062a55
+
+Message: Add the shared three-sector PNurbs control-net solver and rational seam regressions
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | e32ef8cfcdc7274e191c61a83f4f51359974aebcc0eca88608731eb20b46680c | e32ef8cfcdc7274e191c61a83f4f51359974aebcc0eca88608731eb20b46680c | 7137091caf82320ac408d96bf03a26f98c6ff0ef657bd8af5232e236e9c0ff94 | 7137091caf82320ac408d96bf03a26f98c6ff0ef657bd8af5232e236e9c0ff94 | no |
+| public/nodec/NodeC.wasm | 0da7678b325d637d36437553f6af5ada9cc5e4df7b5eab9826a2d3034c18ba2a | 0da7678b325d637d36437553f6af5ada9cc5e4df7b5eab9826a2d3034c18ba2a | cbcde5ca2c573045b45cff28b9634da3cdaf4a82f4a37804ab6747c34ea3783a | cbcde5ca2c573045b45cff28b9634da3cdaf4a82f4a37804ab6747c34ea3783a | no |
+| scripts/test-native-node-solvers.cjs | baec0541b6c49cada9b1ed751eba026fa42fae0667b09c9ca0dd18f33290a132 | baec0541b6c49cada9b1ed751eba026fa42fae0667b09c9ca0dd18f33290a132 | 81c2fc6e1bda8b1ec7937bf29db8dad4192ead826c491ad2b824a6c4bb9a4343 | 81c2fc6e1bda8b1ec7937bf29db8dad4192ead826c491ad2b824a6c4bb9a4343 | no |
+
+## 314a652535157b171f7e171ab2cb4214e10b12f0633cbd99f3a784607817f604
+
+Message: Copy connected three-face PNurbs ring sectors with editable grips and persistent limit surfaces
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 7137091caf82320ac408d96bf03a26f98c6ff0ef657bd8af5232e236e9c0ff94 | 7137091caf82320ac408d96bf03a26f98c6ff0ef657bd8af5232e236e9c0ff94 | 4100c23c08b6a07a8142cd54ced5654022316ab94fb632b18726e4ac11d05e81 | 4100c23c08b6a07a8142cd54ced5654022316ab94fb632b18726e4ac11d05e81 | no |
+| public/nodec/NodeC.wasm | cbcde5ca2c573045b45cff28b9634da3cdaf4a82f4a37804ab6747c34ea3783a | cbcde5ca2c573045b45cff28b9634da3cdaf4a82f4a37804ab6747c34ea3783a | e7ecc37ca49973941df106ddd42bd881f1b26564f6eb45f9715b6db3a272f894 | e7ecc37ca49973941df106ddd42bd881f1b26564f6eb45f9715b6db3a272f894 | no |
+| scripts/test-native-node-solvers.cjs | 81c2fc6e1bda8b1ec7937bf29db8dad4192ead826c491ad2b824a6c4bb9a4343 | 81c2fc6e1bda8b1ec7937bf29db8dad4192ead826c491ad2b824a6c4bb9a4343 | 2d4867962bdfbfa60e27b729365abd9614578236b4d886385e445f14ac4c9b69 | 2d4867962bdfbfa60e27b729365abd9614578236b4d886385e445f14ac4c9b69 | no |
+| src/modeling/ControlPointSource.worker.js | d95a2630cc11defa6b080804745b3b1c74ef2c71ba7a0d8a790df7c4d237be7b | d95a2630cc11defa6b080804745b3b1c74ef2c71ba7a0d8a790df7c4d237be7b | 6da1ec304494070312a705d4c8bd24f09658d3a4ea0a9d6da08d0ef8fd6e6e1b | 6da1ec304494070312a705d4c8bd24f09658d3a4ea0a9d6da08d0ef8fd6e6e1b | no |
+
+## fa9434bffa2dae0d4314bcd9814392bbbb4ecd1b83d1dff679ab67468e95ddef
+
+Message: Retain independent PNurbs pole grips and weights through face copy, editing and save/reopen
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/GeometryControlPoints.js | b72a231c0edc72eb7625f327a0babfa8f8874db045d0f683191945f8e2cc1837 | b72a231c0edc72eb7625f327a0babfa8f8874db045d0f683191945f8e2cc1837 | aa07b2dfad1ba1fee6df5b3787f0c9becf07f45c779eb11dd038cf81a1eb0196 | aa07b2dfad1ba1fee6df5b3787f0c9becf07f45c779eb11dd038cf81a1eb0196 | no |
+| public/nodec/NodeC.js | 4100c23c08b6a07a8142cd54ced5654022316ab94fb632b18726e4ac11d05e81 | 4100c23c08b6a07a8142cd54ced5654022316ab94fb632b18726e4ac11d05e81 | 34024bb09bad10c08edcde05a4b081d2f224a997ca3710f811867581c0aca84f | 34024bb09bad10c08edcde05a4b081d2f224a997ca3710f811867581c0aca84f | no |
+| public/nodec/NodeC.wasm | e7ecc37ca49973941df106ddd42bd881f1b26564f6eb45f9715b6db3a272f894 | e7ecc37ca49973941df106ddd42bd881f1b26564f6eb45f9715b6db3a272f894 | 7d00e5ea819e3e38bacee9169efdcc8b3f5bbefdd34bae37c9cc7517f4d2133e | 7d00e5ea819e3e38bacee9169efdcc8b3f5bbefdd34bae37c9cc7517f4d2133e | no |
+| scripts/test-native-node-solvers.cjs | 2d4867962bdfbfa60e27b729365abd9614578236b4d886385e445f14ac4c9b69 | 2d4867962bdfbfa60e27b729365abd9614578236b4d886385e445f14ac4c9b69 | dc7146fc28860505d995bc9fe58f06a609be96eb23b98f481ed3026470be8973 | dc7146fc28860505d995bc9fe58f06a609be96eb23b98f481ed3026470be8973 | no |
+
+## 6850f254e60bb8a613185821fe16a2cbb158207772e4e9b5d028797521701d64
+
+Message: Restore node point depth and silhouette contrast, draw graph selection last, and cover scene selections lacking edges; Edge pixel tests passed for four point shapes
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/DisplayPipeline.js | 0bc967f1492aec2688d2e5eb299cb2823e62da32752cfd3510d10f3aaf777de3 | 0bc967f1492aec2688d2e5eb299cb2823e62da32752cfd3510d10f3aaf777de3 | f94e5eb9c3c0babc45456c309e5dd9a0a1be7c6bbf746ff5ed4157797555d4d7 | f94e5eb9c3c0babc45456c309e5dd9a0a1be7c6bbf746ff5ed4157797555d4d7 | no |
+| src/PointDisplaySettings.js | 87b4f3a6ef7895a1bdb8f546df3b51ad7075dbf3ff94e8ba6805de6d9ba6337a | 87b4f3a6ef7895a1bdb8f546df3b51ad7075dbf3ff94e8ba6805de6d9ba6337a | 9638a664662c397e8c4301c0804b569823879e08ce8fb72c96003c887f814ec6 | 9638a664662c397e8c4301c0804b569823879e08ce8fb72c96003c887f814ec6 | no |
+| src/display/GraphPreviewRegistry.js | 7687c9bfe27bd6412c6e3c50b6f44c254a8c7052da5bc5fbe2eb568134f7ec6e | 7687c9bfe27bd6412c6e3c50b6f44c254a8c7052da5bc5fbe2eb568134f7ec6e | 8216fc3c8904e77c0b721f672f4ee15c107594e87d6ee45e39d8dd6c27eb8d4e | 8216fc3c8904e77c0b721f672f4ee15c107594e87d6ee45e39d8dd6c27eb8d4e | no |
+| src/display/SceneSelection.js | 722c3c04852f5dce386b5b6c24414b12f89fb923d3ab5cb9ccd259052b7a63d3 | 722c3c04852f5dce386b5b6c24414b12f89fb923d3ab5cb9ccd259052b7a63d3 | 692d70f31d44a1f67ff93cc16037707c8a036fd5d2dd0054f70c273164d63530 | 692d70f31d44a1f67ff93cc16037707c8a036fd5d2dd0054f70c273164d63530 | no |
+
+## 034f09d450306a6d04d15e37e5f3ad530318306f42dfb65bda2bc6855bd964b2
+
+Message: Cache one geometry-independent PNurbs sector constraint projection; validated 60 native reference copies and 709 WASM node contracts
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 7d00e5ea819e3e38bacee9169efdcc8b3f5bbefdd34bae37c9cc7517f4d2133e | 7d00e5ea819e3e38bacee9169efdcc8b3f5bbefdd34bae37c9cc7517f4d2133e | a9aff9f35faa1d8fccd021e10fefb579df744bb8e278c364f45822f17a059cb8 | a9aff9f35faa1d8fccd021e10fefb579df744bb8e278c364f45822f17a059cb8 | no |
+
+## b3f6004181937719bb6433fef4de5aa527941be4ca75a9dd842be6dbab9ff585
+
+Message: Use oriented face cells and rational NURBS sector assembly for PNurbs copies; verified 36 native layout and chart comparisons and 60 three-face node copies
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 34024bb09bad10c08edcde05a4b081d2f224a997ca3710f811867581c0aca84f | 34024bb09bad10c08edcde05a4b081d2f224a997ca3710f811867581c0aca84f | f333377a611b1484f1fe7836e350cfd63efb5b51caad4d2f4db02cd148cd3c33 | f333377a611b1484f1fe7836e350cfd63efb5b51caad4d2f4db02cd148cd3c33 | no |
+| public/nodec/NodeC.wasm | a9aff9f35faa1d8fccd021e10fefb579df744bb8e278c364f45822f17a059cb8 | a9aff9f35faa1d8fccd021e10fefb579df744bb8e278c364f45822f17a059cb8 | 78f4d165cc08c74b34ce5c0de044ef7dd7a6202bb350ebfbb09bc9d1b55d6904 | 78f4d165cc08c74b34ce5c0de044ef7dd7a6202bb350ebfbb09bc9d1b55d6904 | no |
+
+## e6a7e38d48cfb473ed93426532091cb7c8de6372cf008bc1955c40e7f761b69b
+
+Message: Decode per-packet face appearances and source wire variants in 3DXML; preserve color ranges and validate all 7427 placed blocks in Edge
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/import/DisplayObjectImport.js | c50a885a98f49e53d73dcc842382351e41466186869765394c3237f30d9606ec | c50a885a98f49e53d73dcc842382351e41466186869765394c3237f30d9606ec | 05505b4ca7556551017c0948286aa726c6feb93d667f1b15ff59e59cdb6820b4 | 05505b4ca7556551017c0948286aa726c6feb93d667f1b15ff59e59cdb6820b4 | no |
+| src/import/ThreeXmlImport.js | b41c05f8b502cee80556652b26be3a0e4aec00c7f1ffad6954151a5f675cdad0 | b41c05f8b502cee80556652b26be3a0e4aec00c7f1ffad6954151a5f675cdad0 | 148d00d612e7f6ac6f58c71d40bda508c7b7c11a1dd6af036f498bc4b0589f99 | 148d00d612e7f6ac6f58c71d40bda508c7b7c11a1dd6af036f498bc4b0589f99 | no |
+| src/import/ThreeXmlRep.mjs | 298bc5e11049cdede27b0ec7bb9c63ed9b9a705ee665b4660344fefec460949a | 298bc5e11049cdede27b0ec7bb9c63ed9b9a705ee665b4660344fefec460949a | 3076f042a6fa4ddc1bee73994d62183f015be3fcfd11a20db936e0e1ab64af81 | 3076f042a6fa4ddc1bee73994d62183f015be3fcfd11a20db936e0e1ab64af81 | no |
+
+## 793ede1143869cbcd624709ae7351893f38cd1fb7b6ebea268ab39570948f631
+
+Message: Tint generated mesh feature edges and 3DXML source wires from adjacent face RGB at 70 percent, including multicolor meshes; verified three layers and a complete Smart assembly decode in Edge
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/BackendPandaUIDoc.js | 40f33beb61cfcdcaec2ec4cf077502376f7989106f2eb42d75af85ca411ddc2e | 40f33beb61cfcdcaec2ec4cf077502376f7989106f2eb42d75af85ca411ddc2e | 82ffff35e15c6db5709e18bcf6b779d8d5e031c9545042bd82aa2d147a0f42ff | 82ffff35e15c6db5709e18bcf6b779d8d5e031c9545042bd82aa2d147a0f42ff | no |
+| src/collaboration/SceneDisplayPacket.js | d4ed9a9037a734a28d42fa078143feb9d0688bcbe93a84c89fe14720b2347d3c | d4ed9a9037a734a28d42fa078143feb9d0688bcbe93a84c89fe14720b2347d3c | 8355e47459313a94e41a6591dce7c0118136701d8b02114b2b1e198bdc349f60 | 8355e47459313a94e41a6591dce7c0118136701d8b02114b2b1e198bdc349f60 | no |
+| src/display/MeshFeatureEdges.js | e1198e80c6bad33ef875358b8e1cc52ebd72f1567fe4c74a0caa529ea4295586 | e1198e80c6bad33ef875358b8e1cc52ebd72f1567fe4c74a0caa529ea4295586 | fe8ab23c30361c7334d4468987bb1d24b567182ca74e9578134f4c0b9a43a5b7 | fe8ab23c30361c7334d4468987bb1d24b567182ca74e9578134f4c0b9a43a5b7 | no |
+| src/display/SceneMaterialEditor.js | e0ba9deffc11c160587c98c714c481274ff6b74111a85b276835f9af84fba8ec | e0ba9deffc11c160587c98c714c481274ff6b74111a85b276835f9af84fba8ec | cc3c17e72237b8ca181e8c54d36a2a26848e1355d648aed88f658d598c2bd4cb | cc3c17e72237b8ca181e8c54d36a2a26848e1355d648aed88f658d598c2bd4cb | no |
+| src/import/DisplayObjectImport.js | 05505b4ca7556551017c0948286aa726c6feb93d667f1b15ff59e59cdb6820b4 | 05505b4ca7556551017c0948286aa726c6feb93d667f1b15ff59e59cdb6820b4 | 0062a7caa26dedf275f702070f99c822e337a60f2e6edd491bf86a094f9bc185 | 0062a7caa26dedf275f702070f99c822e337a60f2e6edd491bf86a094f9bc185 | no |
+| src/import/ThreeXmlImport.js | 148d00d612e7f6ac6f58c71d40bda508c7b7c11a1dd6af036f498bc4b0589f99 | 148d00d612e7f6ac6f58c71d40bda508c7b7c11a1dd6af036f498bc4b0589f99 | 820e2ef2782d26e989cb45990efba7ba538d635d7410f58e9b35609c2aeb4c9a | 820e2ef2782d26e989cb45990efba7ba538d635d7410f58e9b35609c2aeb4c9a | no |
+
+## d7987fd746f7a265548111e771805edc5bb6c87cc2be210a3a6b2221403bcde0
+
+Message: Support editable four- and eight-face L copies of PNurbs ring primitives and archive their rational controls; validated 36 selections before and after grip edits
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | f333377a611b1484f1fe7836e350cfd63efb5b51caad4d2f4db02cd148cd3c33 | f333377a611b1484f1fe7836e350cfd63efb5b51caad4d2f4db02cd148cd3c33 | 1649fe60a186516c24be019923d2532993ad3d9c458d9388488924ef2e83384b | 1649fe60a186516c24be019923d2532993ad3d9c458d9388488924ef2e83384b | no |
+| public/nodec/NodeC.wasm | 78f4d165cc08c74b34ce5c0de044ef7dd7a6202bb350ebfbb09bc9d1b55d6904 | 78f4d165cc08c74b34ce5c0de044ef7dd7a6202bb350ebfbb09bc9d1b55d6904 | c9023d18d16ccd4fa2d45d4a99ba69e1e4669ce3cb97fd8f027942c03dd66356 | c9023d18d16ccd4fa2d45d4a99ba69e1e4669ce3cb97fd8f027942c03dd66356 | no |
+
+## d5ef9b7f11b0da3940b13887d9e2bb8d52595c7336ada8c101d3f554ab621949
+
+Message: Copy wide U-shaped PNurbs selections as one editable object, preserve weighted end controls and share oriented chart topology for edge editing; compared 20 node selections before and after grip edits
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 1649fe60a186516c24be019923d2532993ad3d9c458d9388488924ef2e83384b | 1649fe60a186516c24be019923d2532993ad3d9c458d9388488924ef2e83384b | 828a1282322ef7d6e45fc475afa82f95001a17f7318f06004d8f9dc1942fba2d | 828a1282322ef7d6e45fc475afa82f95001a17f7318f06004d8f9dc1942fba2d | no |
+| public/nodec/NodeC.wasm | c9023d18d16ccd4fa2d45d4a99ba69e1e4669ce3cb97fd8f027942c03dd66356 | c9023d18d16ccd4fa2d45d4a99ba69e1e4669ce3cb97fd8f027942c03dd66356 | 19f6d515a782ffdebaab899a6a69c389cf3a3950b033133f3971dd824fc03aa5 | 19f6d515a782ffdebaab899a6a69c389cf3a3950b033133f3971dd824fc03aa5 | no |
+
+## 2d032edd7d864b4185ab15d40e71f1675e1f3e328beef8ee345fb38e9c7389c9
+
+Message: Evaluate adjacent PNurbs concavities with rational subdivision; verified 84 node selections before and after edits and a browser document round trip
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 828a1282322ef7d6e45fc475afa82f95001a17f7318f06004d8f9dc1942fba2d | 828a1282322ef7d6e45fc475afa82f95001a17f7318f06004d8f9dc1942fba2d | 79b8dc4d61bc8d6e7e4617d3496b5514adb70049126ee4be178483bee9d70f6f | 79b8dc4d61bc8d6e7e4617d3496b5514adb70049126ee4be178483bee9d70f6f | no |
+| public/nodec/NodeC.wasm | 19f6d515a782ffdebaab899a6a69c389cf3a3950b033133f3971dd824fc03aa5 | 19f6d515a782ffdebaab899a6a69c389cf3a3950b033133f3971dd824fc03aa5 | 58d86f63e567a1f8bcfc79d49068485afdc274d1cbb041021f1678f6eda199a7 | 58d86f63e567a1f8bcfc79d49068485afdc274d1cbb041021f1678f6eda199a7 | no |
+
+## 08734cd77c14632fab9010d5b2b43eba042e9c78779ddd2d32fbf0088c1be59f
+
+Message: Preserve editable axial tangent grips through PNurbs concave face island subdivision
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 79b8dc4d61bc8d6e7e4617d3496b5514adb70049126ee4be178483bee9d70f6f | 79b8dc4d61bc8d6e7e4617d3496b5514adb70049126ee4be178483bee9d70f6f | 7176e5b7443f536f1d7588646a18cb78f95a16102141a3ca9eb810d9de5d0147 | 7176e5b7443f536f1d7588646a18cb78f95a16102141a3ca9eb810d9de5d0147 | no |
+| public/nodec/NodeC.wasm | 58d86f63e567a1f8bcfc79d49068485afdc274d1cbb041021f1678f6eda199a7 | 58d86f63e567a1f8bcfc79d49068485afdc274d1cbb041021f1678f6eda199a7 | 18d2d403c18f0f66cd345928cae1711307cee3d37ab300b20d7197fc75b27fc4 | 18d2d403c18f0f66cd345928cae1711307cee3d37ab300b20d7197fc75b27fc4 | no |
+
+## 34f5c45641012224b91bc74b5b4f6797dd2899be5c89a0955e3e9ae111f96eb0
+
+Message: Match PNurbs staircase surface partitions, shared T-junction edges and propagated spline knots
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 7176e5b7443f536f1d7588646a18cb78f95a16102141a3ca9eb810d9de5d0147 | 7176e5b7443f536f1d7588646a18cb78f95a16102141a3ca9eb810d9de5d0147 | 2d60722da90caa9c417d54b07244aa47821bbbef08c53c37b5a54ad9d04a79fa | 2d60722da90caa9c417d54b07244aa47821bbbef08c53c37b5a54ad9d04a79fa | no |
+| public/nodec/NodeC.wasm | 18d2d403c18f0f66cd345928cae1711307cee3d37ab300b20d7197fc75b27fc4 | 18d2d403c18f0f66cd345928cae1711307cee3d37ab300b20d7197fc75b27fc4 | edd930971a94f82e24e162c8b6d053cf5df503ca27021172191a4e1c48676ff4 | edd930971a94f82e24e162c8b6d053cf5df503ca27021172191a4e1c48676ff4 | no |
+
+## b4bf8b189f226a420cf48d338a58f14204ef1670409abb3a253a924c65bf2f8c
+
+Message: Evaluate PNurbs ring island corners at local subdivision depths and retain their knot multiplicities
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | edd930971a94f82e24e162c8b6d053cf5df503ca27021172191a4e1c48676ff4 | edd930971a94f82e24e162c8b6d053cf5df503ca27021172191a4e1c48676ff4 | 2adf31aad79bdc18cbf8ed9c5a6dcf0ea1e9126754c992676e141cb865921dbb | 2adf31aad79bdc18cbf8ed9c5a6dcf0ea1e9126754c992676e141cb865921dbb | no |
+
+## 43715b8666face2fd80c43e3d492ade885a8ec4175ce49d70f0a03ad8c4ed373
+
+Message: Add editable PNurbs Knife node and verify projected control-cage cuts
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/PandaUI/GraphCanvas.js | 7d0663cda4c203586fa83757f1a849750a2c60707becbf565da4e6e9932e44c4 | 7d0663cda4c203586fa83757f1a849750a2c60707becbf565da4e6e9932e44c4 | 7281a06a9acfd62ccb929472a02663020d7c267fb1cda1d1c352742f776f137c | 7281a06a9acfd62ccb929472a02663020d7c267fb1cda1d1c352742f776f137c | no |
+| public/nodec/NodeC.js | 2d60722da90caa9c417d54b07244aa47821bbbef08c53c37b5a54ad9d04a79fa | 2d60722da90caa9c417d54b07244aa47821bbbef08c53c37b5a54ad9d04a79fa | affdec7e9ad3f759ae285008737ddb20f0a5c4804bc0be1c2fbe3ea0f91bb588 | affdec7e9ad3f759ae285008737ddb20f0a5c4804bc0be1c2fbe3ea0f91bb588 | no |
+| public/nodec/NodeC.wasm | 2adf31aad79bdc18cbf8ed9c5a6dcf0ea1e9126754c992676e141cb865921dbb | 2adf31aad79bdc18cbf8ed9c5a6dcf0ea1e9126754c992676e141cb865921dbb | 52153dc19dd8e760f0643d4c4bbea873a63ca1ef7b6a816beb9e969be8bf9740 | 52153dc19dd8e760f0643d4c4bbea873a63ca1ef7b6a816beb9e969be8bf9740 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 118f3d4b1dbfcf4370ea0ae1dc56e328621163f7fac7de94478d045f1d486e02 | 118f3d4b1dbfcf4370ea0ae1dc56e328621163f7fac7de94478d045f1d486e02 | b39504d02968935d6ec5ac3b286c642fcb18e3e85391644568a063f4f56770f1 | b39504d02968935d6ec5ac3b286c642fcb18e3e85391644568a063f4f56770f1 | no |
+| public/nodec/packages/nodexformc/manifest.json | d44638ab8adf9883c472a67f9cdb99a14021245cdcba4af48132a0b00cea1f51 | d44638ab8adf9883c472a67f9cdb99a14021245cdcba4af48132a0b00cea1f51 | 97f03a0d174e1eb1f47bf07d220923486f805e3c9992291432f5156071491b35 | 97f03a0d174e1eb1f47bf07d220923486f805e3c9992291432f5156071491b35 | no |
+| scripts/test-native-node-solvers.cjs | dc7146fc28860505d995bc9fe58f06a609be96eb23b98f481ed3026470be8973 | dc7146fc28860505d995bc9fe58f06a609be96eb23b98f481ed3026470be8973 | ea1ca5141a3b8b7f2f0514b597c4718ad0c0180b5a126ec30988374c9ceb0e46 | ea1ca5141a3b8b7f2f0514b597c4718ad0c0180b5a126ec30988374c9ceb0e46 | no |
+
+## dfc0b9a805f1af59d1fd5dc00382a1eb6072ef38f8904c18d755e3c84fc95f87
+
+Message: Deepen mesh feature edges to 60 percent of the owning face RGB
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/display/MeshFeatureEdges.js | fe8ab23c30361c7334d4468987bb1d24b567182ca74e9578134f4c0b9a43a5b7 | fe8ab23c30361c7334d4468987bb1d24b567182ca74e9578134f4c0b9a43a5b7 | 6370a727885ba5a2aeaadfcbde93f8a35800aede7a96f1bfa1aa39fa99e0096b | 6370a727885ba5a2aeaadfcbde93f8a35800aede7a96f1bfa1aa39fa99e0096b | no |
+
+## d86988251bbaa9e92ecb94370bde41b67a934adc010da85834a7871e82fc38fc
+
+Message: Enable two-click PNurbs Knife in the viewport with undo and document persistence
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | affdec7e9ad3f759ae285008737ddb20f0a5c4804bc0be1c2fbe3ea0f91bb588 | affdec7e9ad3f759ae285008737ddb20f0a5c4804bc0be1c2fbe3ea0f91bb588 | 70c64f0902bba56c2751e15ac8b5b57cf12fac469c52136419208e886696d272 | 70c64f0902bba56c2751e15ac8b5b57cf12fac469c52136419208e886696d272 | no |
+| public/nodec/NodeC.wasm | 52153dc19dd8e760f0643d4c4bbea873a63ca1ef7b6a816beb9e969be8bf9740 | 52153dc19dd8e760f0643d4c4bbea873a63ca1ef7b6a816beb9e969be8bf9740 | 4908adc3710b7cbefa4cad1255f40fe5740767cc9f2269ff9eb0b256dd09e1db | 4908adc3710b7cbefa4cad1255f40fe5740767cc9f2269ff9eb0b256dd09e1db | no |
+| src/DisplayPipeline.js | f94e5eb9c3c0babc45456c309e5dd9a0a1be7c6bbf746ff5ed4157797555d4d7 | f94e5eb9c3c0babc45456c309e5dd9a0a1be7c6bbf746ff5ed4157797555d4d7 | f15bc81cdce60d7a5db05f2ee18ef8a07f42270240ede55e2ae289ccc55aa739 | f15bc81cdce60d7a5db05f2ee18ef8a07f42270240ede55e2ae289ccc55aa739 | no |
+| src/components/ViewportOverlay.vue | 2621577af31ef759700260f49901d9159efe8edcaa86c6c1c6aee113ef6b574c | 2621577af31ef759700260f49901d9159efe8edcaa86c6c1c6aee113ef6b574c | 043e53bf6345d36ce6bf3e550af22c93ea2dddd156e48125c5ccf014373715b4 | 043e53bf6345d36ce6bf3e550af22c93ea2dddd156e48125c5ccf014373715b4 | no |
+| src/display/SceneInteraction.js | d84e8ffaf76535077d04040b53a04801c6bc045132468c13f36fafe79e40ab0e | d84e8ffaf76535077d04040b53a04801c6bc045132468c13f36fafe79e40ab0e | 1868046888079ebbc8a6e40d2ee27b95e4af7eb2c8b87a4537383f99dc1fb3f6 | 1868046888079ebbc8a6e40d2ee27b95e4af7eb2c8b87a4537383f99dc1fb3f6 | no |
+| src/modeling/ControlPointController.js | ddc79870c5835860621261a4e948caf471ba521d924664f4b3283422615704ef | ddc79870c5835860621261a4e948caf471ba521d924664f4b3283422615704ef | 79acb0ff78ca830d84ecf08028ea4a6497e0aa62c81365776e0aac4e585516e8 | 79acb0ff78ca830d84ecf08028ea4a6497e0aa62c81365776e0aac4e585516e8 | no |
+| src/modeling/ControlPointSource.worker.js | 6da1ec304494070312a705d4c8bd24f09658d3a4ea0a9d6da08d0ef8fd6e6e1b | 6da1ec304494070312a705d4c8bd24f09658d3a4ea0a9d6da08d0ef8fd6e6e1b | 9f4fdbd052af0d89bd75bbbff3c3829619e67bea74bf0ecdffff262247856115 | 9f4fdbd052af0d89bd75bbbff3c3829619e67bea74bf0ecdffff262247856115 | no |
+
+## d3a22bff878b264c61abfd3b76a7643408d9d515364a3d8e0cb4c461528738d0
+
+Message: Expose Knife for a selection of multiple editable PNurbs cages
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/DisplayPipeline.js | f15bc81cdce60d7a5db05f2ee18ef8a07f42270240ede55e2ae289ccc55aa739 | f15bc81cdce60d7a5db05f2ee18ef8a07f42270240ede55e2ae289ccc55aa739 | d4dbb1c4c5d50df01f44936a33057ed51260eb6f6ee113d828115b9445dd5cad | d4dbb1c4c5d50df01f44936a33057ed51260eb6f6ee113d828115b9445dd5cad | no |
+| src/components/ViewportOverlay.vue | 043e53bf6345d36ce6bf3e550af22c93ea2dddd156e48125c5ccf014373715b4 | 043e53bf6345d36ce6bf3e550af22c93ea2dddd156e48125c5ccf014373715b4 | b4827f080f8713b91e3924825e64f26ff7981d5afab08cd87a2b2ea3ffcfda48 | b4827f080f8713b91e3924825e64f26ff7981d5afab08cd87a2b2ea3ffcfda48 | no |
+
+## 5258d5d727f2d4e156bc8c99f60842ef3e479df5a5560842608d6cf503aeae09
+
+Message: Append PNurbs faces from viewport corners with document-space snapping and editable history
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 70c64f0902bba56c2751e15ac8b5b57cf12fac469c52136419208e886696d272 | 70c64f0902bba56c2751e15ac8b5b57cf12fac469c52136419208e886696d272 | 91b90578ff8010fc6de345f4a72b867066923d5fe161649e6d78e09ec0f8814f | 91b90578ff8010fc6de345f4a72b867066923d5fe161649e6d78e09ec0f8814f | no |
+| public/nodec/NodeC.wasm | 4908adc3710b7cbefa4cad1255f40fe5740767cc9f2269ff9eb0b256dd09e1db | 4908adc3710b7cbefa4cad1255f40fe5740767cc9f2269ff9eb0b256dd09e1db | 445ea8c0bccc9921ca31c17fb8dc11b0153f407b3c3c3751e9cf05d7f3677989 | 445ea8c0bccc9921ca31c17fb8dc11b0153f407b3c3c3751e9cf05d7f3677989 | no |
+| scripts/test-native-node-solvers.cjs | ea1ca5141a3b8b7f2f0514b597c4718ad0c0180b5a126ec30988374c9ceb0e46 | ea1ca5141a3b8b7f2f0514b597c4718ad0c0180b5a126ec30988374c9ceb0e46 | 8155f5112370ce22e6e1b19a7fe86a1fbc9d36ff5185832b13e5b32e72ed8aa2 | 8155f5112370ce22e6e1b19a7fe86a1fbc9d36ff5185832b13e5b32e72ed8aa2 | no |
+| src/DisplayPipeline.js | d4dbb1c4c5d50df01f44936a33057ed51260eb6f6ee113d828115b9445dd5cad | d4dbb1c4c5d50df01f44936a33057ed51260eb6f6ee113d828115b9445dd5cad | d236ce3d71d9f12fa7f8bdbc35fa9aa984bc8797f7622064b47be5cac25abfd6 | d236ce3d71d9f12fa7f8bdbc35fa9aa984bc8797f7622064b47be5cac25abfd6 | no |
+| src/components/ViewportOverlay.vue | b4827f080f8713b91e3924825e64f26ff7981d5afab08cd87a2b2ea3ffcfda48 | b4827f080f8713b91e3924825e64f26ff7981d5afab08cd87a2b2ea3ffcfda48 | 4a4cef6f1568a1eef21672107c1b9b711b3f519f8bf77b3b3464f56793c2b0ec | 4a4cef6f1568a1eef21672107c1b9b711b3f519f8bf77b3b3464f56793c2b0ec | no |
+| src/display/SceneInteraction.js | 1868046888079ebbc8a6e40d2ee27b95e4af7eb2c8b87a4537383f99dc1fb3f6 | 1868046888079ebbc8a6e40d2ee27b95e4af7eb2c8b87a4537383f99dc1fb3f6 | 54b4d5e38a2f3fcaaef2296829662e9b874ae372129e14a20fe53d99b0a15e6b | 54b4d5e38a2f3fcaaef2296829662e9b874ae372129e14a20fe53d99b0a15e6b | no |
+| src/modeling/ControlPointController.js | 79acb0ff78ca830d84ecf08028ea4a6497e0aa62c81365776e0aac4e585516e8 | 79acb0ff78ca830d84ecf08028ea4a6497e0aa62c81365776e0aac4e585516e8 | 9691254bb38f4427ff0b48cc0707112784d61fa9aabe8bcadc368e65b7db8a88 | 9691254bb38f4427ff0b48cc0707112784d61fa9aabe8bcadc368e65b7db8a88 | no |
+| src/modeling/ControlPointSource.worker.js | 9f4fdbd052af0d89bd75bbbff3c3829619e67bea74bf0ecdffff262247856115 | 9f4fdbd052af0d89bd75bbbff3c3829619e67bea74bf0ecdffff262247856115 | fb8793d5d5d6da0f2dbfba9ac56ea366ebd37f6ea83996d3e744b562e3f30eb0 | fb8793d5d5d6da0f2dbfba9ac56ea366ebd37f6ea83996d3e744b562e3f30eb0 | no |
+
+## e69ad9645c5b4266351fe5934bbe1fbc0dc10e1544c3a2bf10c872febad8db8f
+
+Message: Correct PNurbs Duplicate Faces chart splits and boundary weights around diagonal concavities
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 445ea8c0bccc9921ca31c17fb8dc11b0153f407b3c3c3751e9cf05d7f3677989 | 445ea8c0bccc9921ca31c17fb8dc11b0153f407b3c3c3751e9cf05d7f3677989 | 752ee328396798f3f954ee4dfd19a8f1fee00deda9ffbeea32fbc8e993e6ae93 | 752ee328396798f3f954ee4dfd19a8f1fee00deda9ffbeea32fbc8e993e6ae93 | no |
+
+## 932d5eb97fb92f8da15d8b75927cb5bc14110c8c15a0116fbdfa2ec13fc8850b
+
+Message: Edit PNurbs polygon cage edge creases in the viewport and skip unchanged history entries
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 91b90578ff8010fc6de345f4a72b867066923d5fe161649e6d78e09ec0f8814f | 91b90578ff8010fc6de345f4a72b867066923d5fe161649e6d78e09ec0f8814f | fff8a049e5688655b2cd43b335f2bc75b5ce0b31bd09b7a5b838a848548ddad6 | fff8a049e5688655b2cd43b335f2bc75b5ce0b31bd09b7a5b838a848548ddad6 | no |
+| public/nodec/NodeC.wasm | 752ee328396798f3f954ee4dfd19a8f1fee00deda9ffbeea32fbc8e993e6ae93 | 752ee328396798f3f954ee4dfd19a8f1fee00deda9ffbeea32fbc8e993e6ae93 | 0eb6ea610ba459fa5edbfb893f4799821269b28df1677e2aaf2f5c5abd31f000 | 0eb6ea610ba459fa5edbfb893f4799821269b28df1677e2aaf2f5c5abd31f000 | no |
+| scripts/test-native-node-solvers.cjs | 8155f5112370ce22e6e1b19a7fe86a1fbc9d36ff5185832b13e5b32e72ed8aa2 | 8155f5112370ce22e6e1b19a7fe86a1fbc9d36ff5185832b13e5b32e72ed8aa2 | 8d3f289d09a9a36ea2dfbd6d54a783e0a1684142e70851209da86b01dff2d9c5 | 8d3f289d09a9a36ea2dfbd6d54a783e0a1684142e70851209da86b01dff2d9c5 | no |
+| src/DisplayPipeline.js | d236ce3d71d9f12fa7f8bdbc35fa9aa984bc8797f7622064b47be5cac25abfd6 | d236ce3d71d9f12fa7f8bdbc35fa9aa984bc8797f7622064b47be5cac25abfd6 | 615468017f89fea1fd433acfe73c5cf8904bb70a25576869f91572da36f1404f | 615468017f89fea1fd433acfe73c5cf8904bb70a25576869f91572da36f1404f | no |
+| src/components/ViewportOverlay.vue | 4a4cef6f1568a1eef21672107c1b9b711b3f519f8bf77b3b3464f56793c2b0ec | 4a4cef6f1568a1eef21672107c1b9b711b3f519f8bf77b3b3464f56793c2b0ec | 8aad49a311d5f40c4d7598336fc28d088e3e0107820debb5f0a58f1de603f01f | 8aad49a311d5f40c4d7598336fc28d088e3e0107820debb5f0a58f1de603f01f | no |
+| src/modeling/ControlPointController.js | 9691254bb38f4427ff0b48cc0707112784d61fa9aabe8bcadc368e65b7db8a88 | 9691254bb38f4427ff0b48cc0707112784d61fa9aabe8bcadc368e65b7db8a88 | 9c556c3a682b89326db7916aee0228f7f210210f33f8d5e6b345b16d34f4f011 | 9c556c3a682b89326db7916aee0228f7f210210f33f8d5e6b345b16d34f4f011 | no |
+| src/modeling/ControlPointSource.worker.js | fb8793d5d5d6da0f2dbfba9ac56ea366ebd37f6ea83996d3e744b562e3f30eb0 | fb8793d5d5d6da0f2dbfba9ac56ea366ebd37f6ea83996d3e744b562e3f30eb0 | b80b9eb538fca8aac7a394f126c2a503864c790d016a323d29d44b7fafeb6e98 | b80b9eb538fca8aac7a394f126c2a503864c790d016a323d29d44b7fafeb6e98 | no |
+
+## a1506566226539ccbf9839369ac1d89152330a175b6a55d8eaba7810b27d32f0
+
+Message: Expose the single interior PNurbs tensor vertex crease evaluator in NodeC WASM and verify five rational reference surfaces
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | fff8a049e5688655b2cd43b335f2bc75b5ce0b31bd09b7a5b838a848548ddad6 | fff8a049e5688655b2cd43b335f2bc75b5ce0b31bd09b7a5b838a848548ddad6 | bc0d153d85b2ee9742fed24365976205154fe3cd8c192dcc1df4342dd1c89ceb | bc0d153d85b2ee9742fed24365976205154fe3cd8c192dcc1df4342dd1c89ceb | no |
+| public/nodec/NodeC.wasm | 0eb6ea610ba459fa5edbfb893f4799821269b28df1677e2aaf2f5c5abd31f000 | 0eb6ea610ba459fa5edbfb893f4799821269b28df1677e2aaf2f5c5abd31f000 | 9a5dbb25d3c6e215f147a64d3850788201689dd700d7e069278c95c7db1ab5aa | 9a5dbb25d3c6e215f147a64d3850788201689dd700d7e069278c95c7db1ab5aa | no |
+
+## d133c61d87c6875989c27e526b9cb5bb4d10467067025b58ca0b406531e9c9d7
+
+Message: Preserve editable tensor grips and weights through PNurbs vertex crease archive and removal
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | bc0d153d85b2ee9742fed24365976205154fe3cd8c192dcc1df4342dd1c89ceb | bc0d153d85b2ee9742fed24365976205154fe3cd8c192dcc1df4342dd1c89ceb | 80314c34ddb47af9353d30a4b8d329b1fe38eaf02a24cad46a94b9f1c943161e | 80314c34ddb47af9353d30a4b8d329b1fe38eaf02a24cad46a94b9f1c943161e | no |
+| public/nodec/NodeC.wasm | 9a5dbb25d3c6e215f147a64d3850788201689dd700d7e069278c95c7db1ab5aa | 9a5dbb25d3c6e215f147a64d3850788201689dd700d7e069278c95c7db1ab5aa | a2bc57ab57654f0dea31af88ee1152b867f28372c4b94ea4ec8243061f0f8f3b | a2bc57ab57654f0dea31af88ee1152b867f28372c4b94ea4ec8243061f0f8f3b | no |
+| scripts/test-native-node-solvers.cjs | 8d3f289d09a9a36ea2dfbd6d54a783e0a1684142e70851209da86b01dff2d9c5 | 8d3f289d09a9a36ea2dfbd6d54a783e0a1684142e70851209da86b01dff2d9c5 | 1965c234c9edf9db1074a6cf5ce5ccbb9bcd47e14b2ce68389f1c714f2a95b72 | 1965c234c9edf9db1074a6cf5ce5ccbb9bcd47e14b2ce68389f1c714f2a95b72 | no |
+
+## df1b21b29a53c9207ac9a582826309f0c8df0c7763aed32b794f62aee6f0f0f0
+
+Message: Edit isolated PNurbs tensor vertex creases from the viewport with persistent selection and document history
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/GeometryControlPoints.js | aa07b2dfad1ba1fee6df5b3787f0c9becf07f45c779eb11dd038cf81a1eb0196 | aa07b2dfad1ba1fee6df5b3787f0c9becf07f45c779eb11dd038cf81a1eb0196 | 70f69662d2ab9f6cfc6eb603f8bdfae7593e9adb18f52304d785745c556f1361 | 70f69662d2ab9f6cfc6eb603f8bdfae7593e9adb18f52304d785745c556f1361 | no |
+| public/nodec/NodeC.js | 80314c34ddb47af9353d30a4b8d329b1fe38eaf02a24cad46a94b9f1c943161e | 80314c34ddb47af9353d30a4b8d329b1fe38eaf02a24cad46a94b9f1c943161e | 7815a0f9fa238ed8c425a7c46842211de806b97a7263977b6a58dda6d5f48bdc | 7815a0f9fa238ed8c425a7c46842211de806b97a7263977b6a58dda6d5f48bdc | no |
+| public/nodec/NodeC.wasm | a2bc57ab57654f0dea31af88ee1152b867f28372c4b94ea4ec8243061f0f8f3b | a2bc57ab57654f0dea31af88ee1152b867f28372c4b94ea4ec8243061f0f8f3b | 58512e6ca45e95ce86ae7d03feb27d9ef424de9b7050ad79e4ee857e9a11da14 | 58512e6ca45e95ce86ae7d03feb27d9ef424de9b7050ad79e4ee857e9a11da14 | no |
+| src/DisplayPipeline.js | 615468017f89fea1fd433acfe73c5cf8904bb70a25576869f91572da36f1404f | 615468017f89fea1fd433acfe73c5cf8904bb70a25576869f91572da36f1404f | c5bd632a49bebb3658ea285841c491966e3c98dd4d3c5aeb291ddafc50693226 | c5bd632a49bebb3658ea285841c491966e3c98dd4d3c5aeb291ddafc50693226 | no |
+| src/components/ViewportOverlay.vue | 8aad49a311d5f40c4d7598336fc28d088e3e0107820debb5f0a58f1de603f01f | 8aad49a311d5f40c4d7598336fc28d088e3e0107820debb5f0a58f1de603f01f | ff022a98d5f9b31c4366229db53b5946be405f11aa3cc50c6e68e367aaf91db8 | ff022a98d5f9b31c4366229db53b5946be405f11aa3cc50c6e68e367aaf91db8 | no |
+| src/modeling/ControlPointController.js | 9c556c3a682b89326db7916aee0228f7f210210f33f8d5e6b345b16d34f4f011 | 9c556c3a682b89326db7916aee0228f7f210210f33f8d5e6b345b16d34f4f011 | bda7ac6291f068c8632ccb2d225286ef6f2c35d180fc16be745ef0222c4b4879 | bda7ac6291f068c8632ccb2d225286ef6f2c35d180fc16be745ef0222c4b4879 | no |
+| src/modeling/ControlPointSource.worker.js | b80b9eb538fca8aac7a394f126c2a503864c790d016a323d29d44b7fafeb6e98 | b80b9eb538fca8aac7a394f126c2a503864c790d016a323d29d44b7fafeb6e98 | f3d4e67bbeb57315706ab282357c94998575b3255310b29df6a4e17ec0c11496 | f3d4e67bbeb57315706ab282357c94998575b3255310b29df6a4e17ec0c11496 | no |
+
+## 9d1fd021920bfe1ff903a5d2899f34468ae502543417d25b45bf05064a992e90
+
+Message: Add original tensor vertex grips to PNurbs Crease and Remove Creases with legacy graph and recipe compatibility
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/pandaui-wasm-packages.js | 73c2f2cf05789d62294060bef7c92c8c542d655ee09dd87b53e12154c74d5691 | 73c2f2cf05789d62294060bef7c92c8c542d655ee09dd87b53e12154c74d5691 | 46a7cb8c1732199b99b84a7977c5a6a1f11fb8d9098644928d29f98021712c68 | 46a7cb8c1732199b99b84a7977c5a6a1f11fb8d9098644928d29f98021712c68 | no |
+| public/nodec/NodeC.js | 7815a0f9fa238ed8c425a7c46842211de806b97a7263977b6a58dda6d5f48bdc | 7815a0f9fa238ed8c425a7c46842211de806b97a7263977b6a58dda6d5f48bdc | 2ee622d07379c07446fc44b720ffbd7b2db8567cd7457b69739302d1aaddabab | 2ee622d07379c07446fc44b720ffbd7b2db8567cd7457b69739302d1aaddabab | no |
+| public/nodec/NodeC.wasm | 58512e6ca45e95ce86ae7d03feb27d9ef424de9b7050ad79e4ee857e9a11da14 | 58512e6ca45e95ce86ae7d03feb27d9ef424de9b7050ad79e4ee857e9a11da14 | c9bbd2849c10b85eef111aa2c54cd3980dbb9074ff9d7c2d47a8be7372aeec5f | c9bbd2849c10b85eef111aa2c54cd3980dbb9074ff9d7c2d47a8be7372aeec5f | no |
+| public/nodec/NodePackageExecution.js | 4ec42c9e29e2e6070ade986db2bed0d03831cfdd884f7db38c34be9ca2484b17 | 4ec42c9e29e2e6070ade986db2bed0d03831cfdd884f7db38c34be9ca2484b17 | 1b5a6cbe3d9e5bb2f50e003934170406e360b47db5b007d7fa281c0aeb7e3058 | 1b5a6cbe3d9e5bb2f50e003934170406e360b47db5b007d7fa281c0aeb7e3058 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | b39504d02968935d6ec5ac3b286c642fcb18e3e85391644568a063f4f56770f1 | b39504d02968935d6ec5ac3b286c642fcb18e3e85391644568a063f4f56770f1 | 8e9d008fd8465bffa5b58c072e3836e1c1d1c902c8ac6947c18b6111500185f3 | 8e9d008fd8465bffa5b58c072e3836e1c1d1c902c8ac6947c18b6111500185f3 | no |
+| public/nodec/packages/nodexformc/manifest.json | 97f03a0d174e1eb1f47bf07d220923486f805e3c9992291432f5156071491b35 | 97f03a0d174e1eb1f47bf07d220923486f805e3c9992291432f5156071491b35 | 16cf7ca72b8209c94700619229dae6bfa4d43a6e5398da7a50866930c90c0d3b | 16cf7ca72b8209c94700619229dae6bfa4d43a6e5398da7a50866930c90c0d3b | no |
+| scripts/test-native-node-solvers.cjs | 1965c234c9edf9db1074a6cf5ce5ccbb9bcd47e14b2ce68389f1c714f2a95b72 | 1965c234c9edf9db1074a6cf5ce5ccbb9bcd47e14b2ce68389f1c714f2a95b72 | eddc3aa828f681bb2996746a86644ffe8bbed97562e8bcf1bd30a32930eacbbb | eddc3aa828f681bb2996746a86644ffe8bbed97562e8bcf1bd30a32930eacbbb | no |
+
+## 16692b5b5852bdc114ebfb17ff2d0de6f19d01cd83ee3928ce52900c586e9930
+
+Message: Evaluate paired PNurbs tensor vertex creases in shared NodeC and compare weighted reference nets
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 2ee622d07379c07446fc44b720ffbd7b2db8567cd7457b69739302d1aaddabab | 2ee622d07379c07446fc44b720ffbd7b2db8567cd7457b69739302d1aaddabab | d2c6c40c9b016057dbcfd7e561f1f15659b9e936ff57ba7dad2355c867046566 | d2c6c40c9b016057dbcfd7e561f1f15659b9e936ff57ba7dad2355c867046566 | no |
+| public/nodec/NodeC.wasm | c9bbd2849c10b85eef111aa2c54cd3980dbb9074ff9d7c2d47a8be7372aeec5f | c9bbd2849c10b85eef111aa2c54cd3980dbb9074ff9d7c2d47a8be7372aeec5f | 653d21663f6a8e20ee899f0cecff228c71eb709937d9a0d81081bc0301eb05b0 | 653d21663f6a8e20ee899f0cecff228c71eb709937d9a0d81081bc0301eb05b0 | no |
+
+## 1be763bbf35c48d0992d303d16f986368bab2e0b180eb746303b6f38f98db17b
+
+Message: Support editing and archiving two PNurbs tensor vertex creases together
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | d2c6c40c9b016057dbcfd7e561f1f15659b9e936ff57ba7dad2355c867046566 | d2c6c40c9b016057dbcfd7e561f1f15659b9e936ff57ba7dad2355c867046566 | 0a261174d7d1ee982494092f5b2472db6cff74f19a5b74f0f4cd776c114a38aa | 0a261174d7d1ee982494092f5b2472db6cff74f19a5b74f0f4cd776c114a38aa | no |
+| public/nodec/NodeC.wasm | 653d21663f6a8e20ee899f0cecff228c71eb709937d9a0d81081bc0301eb05b0 | 653d21663f6a8e20ee899f0cecff228c71eb709937d9a0d81081bc0301eb05b0 | bf54af1a7a66db2c3674973236e7ac7cb981635c85a2a170712d9e1f494a7850 | bf54af1a7a66db2c3674973236e7ac7cb981635c85a2a170712d9e1f494a7850 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 8e9d008fd8465bffa5b58c072e3836e1c1d1c902c8ac6947c18b6111500185f3 | 8e9d008fd8465bffa5b58c072e3836e1c1d1c902c8ac6947c18b6111500185f3 | 9ca012ddf8cfe571924930a1165b60e265db06654d7d7d0dcaf09575ace9dd98 | 9ca012ddf8cfe571924930a1165b60e265db06654d7d7d0dcaf09575ace9dd98 | no |
+| public/nodec/packages/nodexformc/manifest.json | 16cf7ca72b8209c94700619229dae6bfa4d43a6e5398da7a50866930c90c0d3b | 16cf7ca72b8209c94700619229dae6bfa4d43a6e5398da7a50866930c90c0d3b | 891bb4a0b7be842d4827fd2413abae71d898e5c924f609a6a9ed7b4d0e1bc980 | 891bb4a0b7be842d4827fd2413abae71d898e5c924f609a6a9ed7b4d0e1bc980 | no |
+| src/DisplayPipeline.js | c5bd632a49bebb3658ea285841c491966e3c98dd4d3c5aeb291ddafc50693226 | c5bd632a49bebb3658ea285841c491966e3c98dd4d3c5aeb291ddafc50693226 | 951fccefcc0ca90530de32ca7d806ecf8578603f816a3b4d7076b2db86d594ab | 951fccefcc0ca90530de32ca7d806ecf8578603f816a3b4d7076b2db86d594ab | no |
+| src/modeling/ControlPointController.js | bda7ac6291f068c8632ccb2d225286ef6f2c35d180fc16be745ef0222c4b4879 | bda7ac6291f068c8632ccb2d225286ef6f2c35d180fc16be745ef0222c4b4879 | 30a90a43acd596f9deb2556f443af33bfbfe7748f4e7d952f22236548b0afedc | 30a90a43acd596f9deb2556f443af33bfbfe7748f4e7d952f22236548b0afedc | no |
+| src/modeling/ControlPointSource.worker.js | f3d4e67bbeb57315706ab282357c94998575b3255310b29df6a4e17ec0c11496 | f3d4e67bbeb57315706ab282357c94998575b3255310b29df6a4e17ec0c11496 | 0540332c02cf7c8c839d7b7b887463f6dce7f88fb4aabd763c700783421effdf | 0540332c02cf7c8c839d7b7b887463f6dce7f88fb4aabd763c700783421effdf | no |
+
+## 6a591d8c982763cee9c4f9119130a5a6a581464f62fce029c6f2e1819a9acb40
+
+Message: Include paired PNurbs vertex crease node regression coverage
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| scripts/test-native-node-solvers.cjs | eddc3aa828f681bb2996746a86644ffe8bbed97562e8bcf1bd30a32930eacbbb | eddc3aa828f681bb2996746a86644ffe8bbed97562e8bcf1bd30a32930eacbbb | d66a8be03a0258f43e42e6090734792914c49b625418facad7b9fa112abfb9f7 | d66a8be03a0258f43e42e6090734792914c49b625418facad7b9fa112abfb9f7 | no |
+
+## 9488a1a50addbd14485421704045a22d63236d5205ba952ade49b3fe621801c9
+
+Message: Enable multi-grip PNurbs creases in the viewport and graph and persist the original marked grips
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 0a261174d7d1ee982494092f5b2472db6cff74f19a5b74f0f4cd776c114a38aa | 0a261174d7d1ee982494092f5b2472db6cff74f19a5b74f0f4cd776c114a38aa | fcad05897f6e0abe5c61c9513494abc86c1b0c6ed34729d5b98b24e61523edb0 | fcad05897f6e0abe5c61c9513494abc86c1b0c6ed34729d5b98b24e61523edb0 | no |
+| public/nodec/NodeC.wasm | bf54af1a7a66db2c3674973236e7ac7cb981635c85a2a170712d9e1f494a7850 | bf54af1a7a66db2c3674973236e7ac7cb981635c85a2a170712d9e1f494a7850 | 34c488a5be8e499e966494966208daa81b49dce30b92c77515a721f04bd8eaa4 | 34c488a5be8e499e966494966208daa81b49dce30b92c77515a721f04bd8eaa4 | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | 9ca012ddf8cfe571924930a1165b60e265db06654d7d7d0dcaf09575ace9dd98 | 9ca012ddf8cfe571924930a1165b60e265db06654d7d7d0dcaf09575ace9dd98 | a172d5c145259555b769500013ea75a4b58e9bd4ff478cc7f63ff60ac5752dc8 | a172d5c145259555b769500013ea75a4b58e9bd4ff478cc7f63ff60ac5752dc8 | no |
+| public/nodec/packages/nodexformc/manifest.json | 891bb4a0b7be842d4827fd2413abae71d898e5c924f609a6a9ed7b4d0e1bc980 | 891bb4a0b7be842d4827fd2413abae71d898e5c924f609a6a9ed7b4d0e1bc980 | 96f4a2ce1940fab0f804ceeef4fe9fcb9117fe881547c4d9ad1d91f7d24addc8 | 96f4a2ce1940fab0f804ceeef4fe9fcb9117fe881547c4d9ad1d91f7d24addc8 | no |
+| scripts/test-native-node-solvers.cjs | d66a8be03a0258f43e42e6090734792914c49b625418facad7b9fa112abfb9f7 | d66a8be03a0258f43e42e6090734792914c49b625418facad7b9fa112abfb9f7 | befbf48589c8d21b53563b955cd59e64fe079d42375c3c3290868e66e85884b6 | befbf48589c8d21b53563b955cd59e64fe079d42375c3c3290868e66e85884b6 | no |
+| src/modeling/ControlPointController.js | 30a90a43acd596f9deb2556f443af33bfbfe7748f4e7d952f22236548b0afedc | 30a90a43acd596f9deb2556f443af33bfbfe7748f4e7d952f22236548b0afedc | efa5401b695147ee55e9e16180f27337c110aed948f0926a8667355793666f6d | efa5401b695147ee55e9e16180f27337c110aed948f0926a8667355793666f6d | no |
+
+## 16eccb32bfb8091c832ae87a6e4c067682d30dbdc32153bcbb1cc316db6815e3
+
+Message: Correct diagonal over-refinement in multi-grip PNurbs creases
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 34c488a5be8e499e966494966208daa81b49dce30b92c77515a721f04bd8eaa4 | 34c488a5be8e499e966494966208daa81b49dce30b92c77515a721f04bd8eaa4 | 77199ceb5773765033aa136eea61bc441ccff2283058962c1b9e01ce5a7ce3f5 | 77199ceb5773765033aa136eea61bc441ccff2283058962c1b9e01ce5a7ce3f5 | no |
+| scripts/test-native-node-solvers.cjs | befbf48589c8d21b53563b955cd59e64fe079d42375c3c3290868e66e85884b6 | befbf48589c8d21b53563b955cd59e64fe079d42375c3c3290868e66e85884b6 | 7b45615ee8a240866740ad138237138c20c827752cede10ccfd498e9acac3d69 | 7b45615ee8a240866740ad138237138c20c827752cede10ccfd498e9acac3d69 | no |
+
+## 1c8c655bd7d1fd977bfcf3075e1d7f4998fbceaad77e8aa211192ff678cc49fc
+
+Message: Use consistent dyadic knots when fitting PNurbs creases and rebuilding archived grips
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 77199ceb5773765033aa136eea61bc441ccff2283058962c1b9e01ce5a7ce3f5 | 77199ceb5773765033aa136eea61bc441ccff2283058962c1b9e01ce5a7ce3f5 | d105d6ae936dcd1cf3f56043ea82e338f0422c84bfae004a6082ae9300c9aee1 | d105d6ae936dcd1cf3f56043ea82e338f0422c84bfae004a6082ae9300c9aee1 | no |
+| scripts/test-native-node-solvers.cjs | 7b45615ee8a240866740ad138237138c20c827752cede10ccfd498e9acac3d69 | 7b45615ee8a240866740ad138237138c20c827752cede10ccfd498e9acac3d69 | 82cf782375b2e2c97e70901b35bd54f32fe530b192312f3e218d373d49182e87 | 82cf782375b2e2c97e70901b35bd54f32fe530b192312f3e218d373d49182e87 | no |
+
+## 45ec9500fabfe3b2bec03f4b5291a149b515cb64ac7188103c03d6efa96c5cab
+
+Message: Propagate planar PNurbs vertex creases and archived weighted grip edits across mirror axes
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | d105d6ae936dcd1cf3f56043ea82e338f0422c84bfae004a6082ae9300c9aee1 | d105d6ae936dcd1cf3f56043ea82e338f0422c84bfae004a6082ae9300c9aee1 | 5f93e43cd1704c0d5cb56a45d6541fe6fbaa12eb76cdf798251d54472fbedc34 | 5f93e43cd1704c0d5cb56a45d6541fe6fbaa12eb76cdf798251d54472fbedc34 | no |
+| scripts/test-native-node-solvers.cjs | 82cf782375b2e2c97e70901b35bd54f32fe530b192312f3e218d373d49182e87 | 82cf782375b2e2c97e70901b35bd54f32fe530b192312f3e218d373d49182e87 | 858f6b373bff4ffc32a6fba5a16ff0c08ccd855fd4a0cd8eb5e7aa18f1cb5da0 | 858f6b373bff4ffc32a6fba5a16ff0c08ccd855fd4a0cd8eb5e7aa18f1cb5da0 | no |
+
+## cad26e5720998d3c8d318563ca4a7a37c60001d4cb89e9f28524a8aacee0a733
+
+Message: Preserve radial symmetry when creasing polygonal PNurbs edges
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 5f93e43cd1704c0d5cb56a45d6541fe6fbaa12eb76cdf798251d54472fbedc34 | 5f93e43cd1704c0d5cb56a45d6541fe6fbaa12eb76cdf798251d54472fbedc34 | ea20a2c82991baee5b5d3e200c0f504f043da2bab157576e5814ba4f6a742bbb | ea20a2c82991baee5b5d3e200c0f504f043da2bab157576e5814ba4f6a742bbb | no |
+| scripts/test-native-node-solvers.cjs | 858f6b373bff4ffc32a6fba5a16ff0c08ccd855fd4a0cd8eb5e7aa18f1cb5da0 | 858f6b373bff4ffc32a6fba5a16ff0c08ccd855fd4a0cd8eb5e7aa18f1cb5da0 | a533b585840513d4fe7b800049bc65f31bfe233eb2f1b5384e5bb88ab0bfe44e | a533b585840513d4fe7b800049bc65f31bfe233eb2f1b5384e5bb88ab0bfe44e | no |
+
+## 664fa5ce02bba943a85551f6cd5a775befd63b9fbc43d6e288e1141ec5198739
+
+Message: Extract regular open PNurbs quad tubes as a weighted periodic NURBS face
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | ea20a2c82991baee5b5d3e200c0f504f043da2bab157576e5814ba4f6a742bbb | ea20a2c82991baee5b5d3e200c0f504f043da2bab157576e5814ba4f6a742bbb | 61a59bbb90903ae30c9688e8bf8a6702a0b4a0e6820eb52ae5fa4d628478b6e9 | 61a59bbb90903ae30c9688e8bf8a6702a0b4a0e6820eb52ae5fa4d628478b6e9 | no |
+| scripts/test-native-node-solvers.cjs | a533b585840513d4fe7b800049bc65f31bfe233eb2f1b5384e5bb88ab0bfe44e | a533b585840513d4fe7b800049bc65f31bfe233eb2f1b5384e5bb88ab0bfe44e | d6c884181a12222b4e9680f9e29c09822cc13551a2427ce131de3c75d8fa172e | d6c884181a12222b4e9680f9e29c09822cc13551a2427ce131de3c75d8fa172e | no |
+
+## 35a41bcaa4f13b4ee37f7a3dc0bcff6c4dcceb921dd5becc6db3ec64a27dec48
+
+Message: Bake native Brep output as editable geometry
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/pandaui-plugins.js | 78f0aa1ceef9beab67eec1c4c527480162a2d58d5ddb54e93834540979911f24 | 78f0aa1ceef9beab67eec1c4c527480162a2d58d5ddb54e93834540979911f24 | 456b74406f694c7ef969fb8fb738a1f1d27ded9497e1a484a908dc2cd2d59fda | 456b74406f694c7ef969fb8fb738a1f1d27ded9497e1a484a908dc2cd2d59fda | no |
+
+## cfc67cf5acd811c668e821675205638675116b8a48be1431f7a60700252529bf
+
+Message: Edit and persist interior vertex creases on periodic polygonal PNurbs bands
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/GeometryControlPoints.js | 70f69662d2ab9f6cfc6eb603f8bdfae7593e9adb18f52304d785745c556f1361 | 70f69662d2ab9f6cfc6eb603f8bdfae7593e9adb18f52304d785745c556f1361 | 6c13e6ce18ca11686d71d5c58842cc350e3f8961330f5246663084a642fe70a5 | 6c13e6ce18ca11686d71d5c58842cc350e3f8961330f5246663084a642fe70a5 | no |
+| public/nodec/NodeC.js | fcad05897f6e0abe5c61c9513494abc86c1b0c6ed34729d5b98b24e61523edb0 | fcad05897f6e0abe5c61c9513494abc86c1b0c6ed34729d5b98b24e61523edb0 | e234bb969940f85f986f2365ebb195711d5b4735f8b290a4ae2b3a3367ad11ea | e234bb969940f85f986f2365ebb195711d5b4735f8b290a4ae2b3a3367ad11ea | no |
+| public/nodec/NodeC.wasm | 61a59bbb90903ae30c9688e8bf8a6702a0b4a0e6820eb52ae5fa4d628478b6e9 | 61a59bbb90903ae30c9688e8bf8a6702a0b4a0e6820eb52ae5fa4d628478b6e9 | c21755360d20df76b446ab20264d2e66f6af709ab3962e7a918d5cd9075d0c98 | c21755360d20df76b446ab20264d2e66f6af709ab3962e7a918d5cd9075d0c98 | no |
+| public/nodec/packages/index.json | 5e64abed83e5a3a9a73128de784e6f5fee54db91bc57df68dae14885f0a03be5 | 5e64abed83e5a3a9a73128de784e6f5fee54db91bc57df68dae14885f0a03be5 | f4b0fceeea4fb58f941da6fc32b1c8243c1c0b56de6f63d2c950e609e575856c | f4b0fceeea4fb58f941da6fc32b1c8243c1c0b56de6f63d2c950e609e575856c | no |
+| public/nodec/packages/nodexformc/NodeXformC.wasm | a172d5c145259555b769500013ea75a4b58e9bd4ff478cc7f63ff60ac5752dc8 | a172d5c145259555b769500013ea75a4b58e9bd4ff478cc7f63ff60ac5752dc8 | 8a9e9a40e4cc1a0c26fe871496cebd9094edc88e0852c4239fd5b88e964ce692 | 8a9e9a40e4cc1a0c26fe871496cebd9094edc88e0852c4239fd5b88e964ce692 | no |
+| public/nodec/packages/nodexformc/manifest.json | 96f4a2ce1940fab0f804ceeef4fe9fcb9117fe881547c4d9ad1d91f7d24addc8 | 96f4a2ce1940fab0f804ceeef4fe9fcb9117fe881547c4d9ad1d91f7d24addc8 | d8cfeb2a806838f38866584ff18059f9e95129cd2a2974b4f55e787935775556 | d8cfeb2a806838f38866584ff18059f9e95129cd2a2974b4f55e787935775556 | no |
+| scripts/test-native-node-solvers.cjs | d6c884181a12222b4e9680f9e29c09822cc13551a2427ce131de3c75d8fa172e | d6c884181a12222b4e9680f9e29c09822cc13551a2427ce131de3c75d8fa172e | 3a76722104dfc4b03e717821ba2314585d497d3c73c7bf5a3d0be3ccf3216f4e | 3a76722104dfc4b03e717821ba2314585d497d3c73c7bf5a3d0be3ccf3216f4e | no |
+| src/modeling/ControlPointController.js | efa5401b695147ee55e9e16180f27337c110aed948f0926a8667355793666f6d | efa5401b695147ee55e9e16180f27337c110aed948f0926a8667355793666f6d | a0518596cf585cfe781e317cf92bf588682df5d2c7cfc2a0568901a924a9908e | a0518596cf585cfe781e317cf92bf588682df5d2c7cfc2a0568901a924a9908e | no |
+| src/modeling/ControlPointSource.worker.js | 0540332c02cf7c8c839d7b7b887463f6dce7f88fb4aabd763c700783421effdf | 0540332c02cf7c8c839d7b7b887463f6dce7f88fb4aabd763c700783421effdf | e77e196b7d24b25297a20a80fdcf39a462961dab2a39103d034b35d3e0831fa0 | e77e196b7d24b25297a20a80fdcf39a462961dab2a39103d034b35d3e0831fa0 | no |
+
+## cefd5e24b44ee415eca47b1d1a1c0d95e2860bf6aa75e87edab7f7d93dab83c1
+
+Message: Darken mesh feature edges to half the owning face RGB; verified all three layers with uniform and vertex colors
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/display/MeshFeatureEdges.js | 6370a727885ba5a2aeaadfcbde93f8a35800aede7a96f1bfa1aa39fa99e0096b | 6370a727885ba5a2aeaadfcbde93f8a35800aede7a96f1bfa1aa39fa99e0096b | f506cd1be17109e155024e28d839e5ea2f95a956404a50050bcff750e08a0b9d | f506cd1be17109e155024e28d839e5ea2f95a956404a50050bcff750e08a0b9d | no |
+
+## 5173aed1e04a14521a3d8480e2668ca2618253d634362643aed3269fd0609d69
+
+Message: Fit isolated PNurbs tube vertex creases from physical cage rows and test off-grip shape across the seam
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | e234bb969940f85f986f2365ebb195711d5b4735f8b290a4ae2b3a3367ad11ea | e234bb969940f85f986f2365ebb195711d5b4735f8b290a4ae2b3a3367ad11ea | 0209aa37211a697f961e51f286a234628371b762c9449b7e09aef7ae4eb89fd5 | 0209aa37211a697f961e51f286a234628371b762c9449b7e09aef7ae4eb89fd5 | no |
+| public/nodec/NodeC.wasm | c21755360d20df76b446ab20264d2e66f6af709ab3962e7a918d5cd9075d0c98 | c21755360d20df76b446ab20264d2e66f6af709ab3962e7a918d5cd9075d0c98 | ad50168d0386bebdabad19ef103b5f5e9cd42be6ab2d6f4add79232791529ce7 | ad50168d0386bebdabad19ef103b5f5e9cd42be6ab2d6f4add79232791529ce7 | no |
+| scripts/test-native-node-solvers.cjs | 3a76722104dfc4b03e717821ba2314585d497d3c73c7bf5a3d0be3ccf3216f4e | 3a76722104dfc4b03e717821ba2314585d497d3c73c7bf5a3d0be3ccf3216f4e | e3cd7e578c39ce3859771d69f39e4f92d2255ab771e4dfd46aae11d2b1f9d691 | e3cd7e578c39ce3859771d69f39e4f92d2255ab771e4dfd46aae11d2b1f9d691 | no |
+
+## 9cc70156cb823f409f23b421797dc3d9d076f7682aa33ec3cfa6a3b7e7e7586a
+
+Message: Match isolated four-sector PNurbs grip creases across periodic cage order and direction
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | ad50168d0386bebdabad19ef103b5f5e9cd42be6ab2d6f4add79232791529ce7 | ad50168d0386bebdabad19ef103b5f5e9cd42be6ab2d6f4add79232791529ce7 | 5fb32189d229c14ad7201ce348b9bce03b11812dae5494f7e18a5be306ed56fb | 5fb32189d229c14ad7201ce348b9bce03b11812dae5494f7e18a5be306ed56fb | no |
+| scripts/test-native-node-solvers.cjs | e3cd7e578c39ce3859771d69f39e4f92d2255ab771e4dfd46aae11d2b1f9d691 | e3cd7e578c39ce3859771d69f39e4f92d2255ab771e4dfd46aae11d2b1f9d691 | 24cacf0085fe2c1a8137a875f2ebb7b3040cb7d6e5d5df88274902467f3d2062 | 24cacf0085fe2c1a8137a875f2ebb7b3040cb7d6e5d5df88274902467f3d2062 | no |
+
+## cd900585f6c8edf907ac4ffa6a97c193426b9063109e6f5874b8dc081684018f
+
+Message: Cover triangular PNurbs tubes and compare the creased ring with mapped Brep extraction
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| scripts/test-native-node-solvers.cjs | 24cacf0085fe2c1a8137a875f2ebb7b3040cb7d6e5d5df88274902467f3d2062 | 24cacf0085fe2c1a8137a875f2ebb7b3040cb7d6e5d5df88274902467f3d2062 | 835a30d1427d6d70eb01542bf91031249387c372a566e1495a4d2857e384ba29 | 835a30d1427d6d70eb01542bf91031249387c372a566e1495a4d2857e384ba29 | no |
+
+## 03a63066981be90bf649b62ac01485f8b98a4748b9f26f8460c961498ab3ec38
+
+Message: Add document-scoped Layers context commands. Verified on port 9000 in Edge with two 3DM files, selection, move, copy, rename, delete, visibility, locking, isolation and save/reopen with distinct object IDs.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/GeometryDocumentViewState.js | f7a467febf59d3ccb7fe245ac9b7444595d5de518abbb312330ef598ce292823 | f7a467febf59d3ccb7fe245ac9b7444595d5de518abbb312330ef598ce292823 | 1ef45fbfd655c67a653338feb0ced0f09d5b4aa4eae3aa283d176cede5a5fd47 | 1ef45fbfd655c67a653338feb0ced0f09d5b4aa4eae3aa283d176cede5a5fd47 | no |
+| src/PandaUIApp.js | a3114557180c39e503ff8e8f1eea5659e8356a50718f66c2b91af6eaa2a6b5cf | a3114557180c39e503ff8e8f1eea5659e8356a50718f66c2b91af6eaa2a6b5cf | 1aa61296abf2f19ac9f3fa22d4d1e1b4e69fbe45f7f0e775ea3b0c8bcf204a65 | 1aa61296abf2f19ac9f3fa22d4d1e1b4e69fbe45f7f0e775ea3b0c8bcf204a65 | no |
+| src/PandaUIDoc.js | fb577516dfe0cf959620a0d017379c5f439e2b1ad1f3a27b5c667bb7a3360863 | fb577516dfe0cf959620a0d017379c5f439e2b1ad1f3a27b5c667bb7a3360863 | 97f4b2069a60a79d8ad3b495e520c70646d59f36322f2256e5abd9c4c9583dce | 97f4b2069a60a79d8ad3b495e520c70646d59f36322f2256e5abd9c4c9583dce | no |
+| src/components/LayerManagementPanel.vue | absent | absent | f8da994dae99ebdc11138ffd84da4e4694ee5434d45e2915f5356bf7e264fcb0 | f8da994dae99ebdc11138ffd84da4e4694ee5434d45e2915f5356bf7e264fcb0 | no |
+| src/display/LayerCommands.js | absent | absent | 2e690a3ae34206097ff1b0711d5f0e798466b19bb7f48c5085f1a40664ff7f7b | 2e690a3ae34206097ff1b0711d5f0e798466b19bb7f48c5085f1a40664ff7f7b | no |
+| src/layouts/MainLayout.vue | 5fe712b110a3238a89217159f35782b3a08817c8860d9435d1c5e1aced59b859 | 5fe712b110a3238a89217159f35782b3a08817c8860d9435d1c5e1aced59b859 | ef76c14a2712ebf2c985dc7e09fd290cc6ef95288e05670339a58c1e90c1e1e8 | ef76c14a2712ebf2c985dc7e09fd290cc6ef95288e05670339a58c1e90c1e1e8 | no |
+
+## fed2c75d007c0e3dd7e82c96a290f9e383a638ab5505370a36021f2f51e139f4
+
+Message: Preserve PNurbs crease and symmetry on Flip and correct rectangular offset surface solver workspace; native/WASM builds and offset node tests passed
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | 5fb32189d229c14ad7201ce348b9bce03b11812dae5494f7e18a5be306ed56fb | 5fb32189d229c14ad7201ce348b9bce03b11812dae5494f7e18a5be306ed56fb | bfbc76d4aed77bc5ba44428215849e313a730742477382cc3ad1f9849a7990e5 | bfbc76d4aed77bc5ba44428215849e313a730742477382cc3ad1f9849a7990e5 | no |
+| scripts/test-native-node-solvers.cjs | 835a30d1427d6d70eb01542bf91031249387c372a566e1495a4d2857e384ba29 | 835a30d1427d6d70eb01542bf91031249387c372a566e1495a4d2857e384ba29 | 28ed8e4a6db8aaac70bc7c529a56c619e01c47eae1c4c1159b21e4ba66a1bb5e | 28ed8e4a6db8aaac70bc7c529a56c619e01c47eae1c4c1159b21e4ba66a1bb5e | no |
+| scripts/test-offset-surface.cjs | 2a4def904a876f9fd26f3947caf9e16786f3d19f4cd08dceb17b45b8a1d99180 | 2a4def904a876f9fd26f3947caf9e16786f3d19f4cd08dceb17b45b8a1d99180 | 03a85af55377e7c0bfe43b3ae1f3195ea8e0f4c69bd0351c06b18796d8d98fc1 | 03a85af55377e7c0bfe43b3ae1f3195ea8e0f4c69bd0351c06b18796d8d98fc1 | no |
+
+## 728da7dd8e5a55d7297815906ab040c3f379a3cafa540f07a847bb00e4fc6f86
+
+Message: Preserve four-sector PNurbs crease shape through Flip and archive reopening; compared 264 cages with both TNurbs command orders
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | bfbc76d4aed77bc5ba44428215849e313a730742477382cc3ad1f9849a7990e5 | bfbc76d4aed77bc5ba44428215849e313a730742477382cc3ad1f9849a7990e5 | 7114cfa03e676080991bce4990fc3c54cdd4be2fae325ff79bb2935d94bddd59 | 7114cfa03e676080991bce4990fc3c54cdd4be2fae325ff79bb2935d94bddd59 | no |
+| scripts/test-native-node-solvers.cjs | 28ed8e4a6db8aaac70bc7c529a56c619e01c47eae1c4c1159b21e4ba66a1bb5e | 28ed8e4a6db8aaac70bc7c529a56c619e01c47eae1c4c1159b21e4ba66a1bb5e | 2d8925551ae2216012270908f6fc40ee2473fe1f857b1c3b86f156f840d31eac | 2d8925551ae2216012270908f6fc40ee2473fe1f857b1c3b86f156f840d31eac | no |
+
+## 473626a2f8cd5461e84d1f25fdf4ac993d3d88b09185d371bcc717794b552103
+
+Message: Rebuild offset trims on curved faces and fit large periodic NURBS supports
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 0209aa37211a697f961e51f286a234628371b762c9449b7e09aef7ae4eb89fd5 | 0209aa37211a697f961e51f286a234628371b762c9449b7e09aef7ae4eb89fd5 | a06df2f5f05bb62adf0d2b8034f4d8a5fa5e5cf9fe73f60f06f60236fd703387 | a06df2f5f05bb62adf0d2b8034f4d8a5fa5e5cf9fe73f60f06f60236fd703387 | no |
+| public/nodec/NodeC.wasm | 7114cfa03e676080991bce4990fc3c54cdd4be2fae325ff79bb2935d94bddd59 | 7114cfa03e676080991bce4990fc3c54cdd4be2fae325ff79bb2935d94bddd59 | aa099140f3dbd9a8d1cbd65b6a27fe19c25bcb1af87b3e66014d5b56bce04304 | aa099140f3dbd9a8d1cbd65b6a27fe19c25bcb1af87b3e66014d5b56bce04304 | no |
+| scripts/test-offset-surface.cjs | 03a85af55377e7c0bfe43b3ae1f3195ea8e0f4c69bd0351c06b18796d8d98fc1 | 03a85af55377e7c0bfe43b3ae1f3195ea8e0f4c69bd0351c06b18796d8d98fc1 | 0c99ff9444276bb026a54d7b2520e709908f66117992fc40bdeaadbe33a39221 | 0c99ff9444276bb026a54d7b2520e709908f66117992fc40bdeaadbe33a39221 | no |
+
+## affa1fbf269fa0cff96da370985fe1f9d949c902950141e39c4eb4fca557c93e
+
+Message: Reintersect and clip two-face Brep offset creases
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | a06df2f5f05bb62adf0d2b8034f4d8a5fa5e5cf9fe73f60f06f60236fd703387 | a06df2f5f05bb62adf0d2b8034f4d8a5fa5e5cf9fe73f60f06f60236fd703387 | bec3352c5a373d3edd9011bb144fc52b6e5ce29277828a580f6894fe07c56bfe | bec3352c5a373d3edd9011bb144fc52b6e5ce29277828a580f6894fe07c56bfe | no |
+| public/nodec/NodeC.wasm | aa099140f3dbd9a8d1cbd65b6a27fe19c25bcb1af87b3e66014d5b56bce04304 | aa099140f3dbd9a8d1cbd65b6a27fe19c25bcb1af87b3e66014d5b56bce04304 | 32d022d28c4cd02f693ab7a56f76893ec63f004b5295dfed475f4654d9cad9f6 | 32d022d28c4cd02f693ab7a56f76893ec63f004b5295dfed475f4654d9cad9f6 | no |
+| scripts/test-offset-surface.cjs | 0c99ff9444276bb026a54d7b2520e709908f66117992fc40bdeaadbe33a39221 | 0c99ff9444276bb026a54d7b2520e709908f66117992fc40bdeaadbe33a39221 | 911b1094ae4dc6b5689e693d1df101197a89eb7876f4bb56a8ee8d61b31c72bd | 911b1094ae4dc6b5689e693d1df101197a89eb7876f4bb56a8ee8d61b31c72bd | no |
+
+## 01c4869b66dbb42f50bd2efc81e3e8e14e494c18ae0324fad4d2162b53e2499b
+
+Message: Rebuild split boundaries and shared edges at multi-face offset junctions
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | bec3352c5a373d3edd9011bb144fc52b6e5ce29277828a580f6894fe07c56bfe | bec3352c5a373d3edd9011bb144fc52b6e5ce29277828a580f6894fe07c56bfe | 60dcccd5667fb529d3a3263725953ccec5ed1af16449098a8f86ed6dc8e09aeb | 60dcccd5667fb529d3a3263725953ccec5ed1af16449098a8f86ed6dc8e09aeb | no |
+| public/nodec/NodeC.wasm | 32d022d28c4cd02f693ab7a56f76893ec63f004b5295dfed475f4654d9cad9f6 | 32d022d28c4cd02f693ab7a56f76893ec63f004b5295dfed475f4654d9cad9f6 | bc9b9112f3c84768d8370cc99d0cf495283e6c2073c53e7b8366281d39fb838b | bc9b9112f3c84768d8370cc99d0cf495283e6c2073c53e7b8366281d39fb838b | no |
+| scripts/test-offset-surface.cjs | 911b1094ae4dc6b5689e693d1df101197a89eb7876f4bb56a8ee8d61b31c72bd | 911b1094ae4dc6b5689e693d1df101197a89eb7876f4bb56a8ee8d61b31c72bd | 999fbd1a3c292741ae21cb5f0d6b85ad774d09cecabf36b0332c54d00f6e874f | 999fbd1a3c292741ae21cb5f0d6b85ad774d09cecabf36b0332c54d00f6e874f | no |
+
+## c11fcd234bfc50e4ac2491af827c91e83ba1079765d10e58a9430422e1eb3dac
+
+Message: Keep coincident offset boundary fans distinct and sew vertices through verified shared edges
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | bc9b9112f3c84768d8370cc99d0cf495283e6c2073c53e7b8366281d39fb838b | bc9b9112f3c84768d8370cc99d0cf495283e6c2073c53e7b8366281d39fb838b | 5d0bf48914580a0fa801232421b4631909907c5edfc0af4c6254224c82f8da06 | 5d0bf48914580a0fa801232421b4631909907c5edfc0af4c6254224c82f8da06 | no |
+
+## 178960b9c1863b122f3bb8394705b4a86246bc0d72fa240723b13c51d1de5900
+
+Message: Trace curved offset seams across adjoining faces and rebuild closed trim loops
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 60dcccd5667fb529d3a3263725953ccec5ed1af16449098a8f86ed6dc8e09aeb | 60dcccd5667fb529d3a3263725953ccec5ed1af16449098a8f86ed6dc8e09aeb | b82a28655c40233b40458e1de3ee9cc4983e20269fdc21c723d6b3efee902a25 | b82a28655c40233b40458e1de3ee9cc4983e20269fdc21c723d6b3efee902a25 | no |
+| public/nodec/NodeC.wasm | 5d0bf48914580a0fa801232421b4631909907c5edfc0af4c6254224c82f8da06 | 5d0bf48914580a0fa801232421b4631909907c5edfc0af4c6254224c82f8da06 | c6fdfe3c3a48697248067268b4eb66ece736278def0442469ec8084b6b27cc1b | c6fdfe3c3a48697248067268b4eb66ece736278def0442469ec8084b6b27cc1b | no |
+
+## 998599fe430ef0989b508414d046af2d9843edec3b2a87c1e4ff58a57992c280
+
+Message: Fit shared offset edges within their original Brep modelling tolerance
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | b82a28655c40233b40458e1de3ee9cc4983e20269fdc21c723d6b3efee902a25 | b82a28655c40233b40458e1de3ee9cc4983e20269fdc21c723d6b3efee902a25 | 1908418bddff01b9506fdd24decf545496ca5ea007f52d84f4d5543ffc47a771 | 1908418bddff01b9506fdd24decf545496ca5ea007f52d84f4d5543ffc47a771 | no |
+| public/nodec/NodeC.wasm | c6fdfe3c3a48697248067268b4eb66ece736278def0442469ec8084b6b27cc1b | c6fdfe3c3a48697248067268b4eb66ece736278def0442469ec8084b6b27cc1b | b996fed8f148b6a9b0cfcc8d1a2288e4e5ed701c7c477c5e046e3c1a9789c43a | b996fed8f148b6a9b0cfcc8d1a2288e4e5ed701c7c477c5e046e3c1a9789c43a | no |
+
+## acf26c90ca145e1eaa0e6378092cbca730220be2db924f11edf4b1cdca700f9c
+
+Message: Assemble PNurbs bicubic elements into one rational region
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 1908418bddff01b9506fdd24decf545496ca5ea007f52d84f4d5543ffc47a771 | 1908418bddff01b9506fdd24decf545496ca5ea007f52d84f4d5543ffc47a771 | ef56c0afa13309ee147d560f9922072d62b6ec00b429f86335c4401bf561b324 | ef56c0afa13309ee147d560f9922072d62b6ec00b429f86335c4401bf561b324 | no |
+| public/nodec/NodeC.wasm | b996fed8f148b6a9b0cfcc8d1a2288e4e5ed701c7c477c5e046e3c1a9789c43a | b996fed8f148b6a9b0cfcc8d1a2288e4e5ed701c7c477c5e046e3c1a9789c43a | 138d0a143028583eeb233c4c7d980cbd1e213c924aff1cff45759e1e2d61a9fc | 138d0a143028583eeb233c4c7d980cbd1e213c924aff1cff45759e1e2d61a9fc | no |
+
+## 8a05918944a409438261fd76a588f189e68e77a99731a672f1ba3b48b9a95c0e
+
+Message: Recover connected partial Brep offsets, map side walls and update PNurbs runtime
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | ef56c0afa13309ee147d560f9922072d62b6ec00b429f86335c4401bf561b324 | ef56c0afa13309ee147d560f9922072d62b6ec00b429f86335c4401bf561b324 | 10e353c2df62cb83abb976d00f07c2e8f0e34c70426164cf2117a9b95a4e5cfb | 10e353c2df62cb83abb976d00f07c2e8f0e34c70426164cf2117a9b95a4e5cfb | no |
+| public/nodec/NodeC.wasm | 138d0a143028583eeb233c4c7d980cbd1e213c924aff1cff45759e1e2d61a9fc | 138d0a143028583eeb233c4c7d980cbd1e213c924aff1cff45759e1e2d61a9fc | 10442aacdd4f7423dc9b5f7d6f49f3a64f5e7662c3f3c891a082d0c27dfc41ac | 10442aacdd4f7423dc9b5f7d6f49f3a64f5e7662c3f3c891a082d0c27dfc41ac | no |
+| public/nodec/packages/nodesurfacec/NodeSurfaceC.wasm | 5d4b842cdcaae037c87503eb69dfdc88c3ea4ea94335a901849b550d42dc3c9b | 5d4b842cdcaae037c87503eb69dfdc88c3ea4ea94335a901849b550d42dc3c9b | d7a8f6d739f38ac85b6b1a99c45b10fe36f699c6aec48473efbb193e662714e2 | d7a8f6d739f38ac85b6b1a99c45b10fe36f699c6aec48473efbb193e662714e2 | no |
+| public/nodec/packages/nodesurfacec/manifest.json | 69e288b430c3767ebb956cf09f41c7010c5d12608b52a9db0a29d7fd8d24559e | 69e288b430c3767ebb956cf09f41c7010c5d12608b52a9db0a29d7fd8d24559e | 999c5e3f933b740d6cf42e6abf1e812ee175b4db441ab31256add98283bf27b9 | 999c5e3f933b740d6cf42e6abf1e812ee175b4db441ab31256add98283bf27b9 | no |
+| scripts/test-offset-surface.cjs | 999fbd1a3c292741ae21cb5f0d6b85ad774d09cecabf36b0332c54d00f6e874f | 999fbd1a3c292741ae21cb5f0d6b85ad774d09cecabf36b0332c54d00f6e874f | dc07ea03e4987679876947e4d2edef62831acfbe2f16494df46d0810fd6522fe | dc07ea03e4987679876947e4d2edef62831acfbe2f16494df46d0810fd6522fe | no |
+
+## 8a21e1d66644b420fbf4c695ccba9432168d46e74cc085167d2765921a07ab30
+
+Message: Recover 2 mm Brep offsets and expose rounded corner transitions
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 10e353c2df62cb83abb976d00f07c2e8f0e34c70426164cf2117a9b95a4e5cfb | 10e353c2df62cb83abb976d00f07c2e8f0e34c70426164cf2117a9b95a4e5cfb | c1b8248e34878cabe4acd5aedcf459fae36b9d92a772f6cb629af3df2d10ce12 | c1b8248e34878cabe4acd5aedcf459fae36b9d92a772f6cb629af3df2d10ce12 | no |
+| public/nodec/NodeC.wasm | 10442aacdd4f7423dc9b5f7d6f49f3a64f5e7662c3f3c891a082d0c27dfc41ac | 10442aacdd4f7423dc9b5f7d6f49f3a64f5e7662c3f3c891a082d0c27dfc41ac | b184630a6e59f78600a1eb52a319c0b33fd7e72a9109aac442cf047e2c446d30 | b184630a6e59f78600a1eb52a319c0b33fd7e72a9109aac442cf047e2c446d30 | no |
+| public/nodec/NodePackageExecution.js | 1b5a6cbe3d9e5bb2f50e003934170406e360b47db5b007d7fa281c0aeb7e3058 | 1b5a6cbe3d9e5bb2f50e003934170406e360b47db5b007d7fa281c0aeb7e3058 | e28c73d38e5b69a226637ec5337b4993e1839bd6118122df1366c80190701973 | e28c73d38e5b69a226637ec5337b4993e1839bd6118122df1366c80190701973 | no |
+| public/nodec/packages/nodesurfacec/NodeSurfaceC.wasm | d7a8f6d739f38ac85b6b1a99c45b10fe36f699c6aec48473efbb193e662714e2 | d7a8f6d739f38ac85b6b1a99c45b10fe36f699c6aec48473efbb193e662714e2 | b8a506f4bee1a1399d4dc971ab05436eafe1dc9c6a1f0f32576a8b0fee6ca224 | b8a506f4bee1a1399d4dc971ab05436eafe1dc9c6a1f0f32576a8b0fee6ca224 | no |
+| public/nodec/packages/nodesurfacec/manifest.json | 999c5e3f933b740d6cf42e6abf1e812ee175b4db441ab31256add98283bf27b9 | 999c5e3f933b740d6cf42e6abf1e812ee175b4db441ab31256add98283bf27b9 | a9ab9bf010b86c7363ac1bebf84e64526cdb9cf28a6774e12ba2ff1270234513 | a9ab9bf010b86c7363ac1bebf84e64526cdb9cf28a6774e12ba2ff1270234513 | no |
+| scripts/test-offset-surface.cjs | dc07ea03e4987679876947e4d2edef62831acfbe2f16494df46d0810fd6522fe | dc07ea03e4987679876947e4d2edef62831acfbe2f16494df46d0810fd6522fe | 220696deda92323bbfb4fe3e287df9b94f26491ef3417de2b2c1e0fc6d56362c | 220696deda92323bbfb4fe3e287df9b94f26491ef3417de2b2c1e0fc6d56362c | no |
+
+## 5cf3e51de408c44b9442e5052ea1230e87274d0aeb8bb718b71c2bcd9c9f2259
+
+Message: Run native package WASM in a terminable worker. Edge verified active abort, queued jobs and archive replay.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/pandaui-wasm-packages.js | 46a7cb8c1732199b99b84a7977c5a6a1f11fb8d9098644928d29f98021712c68 | 46a7cb8c1732199b99b84a7977c5a6a1f11fb8d9098644928d29f98021712c68 | 3d14ad3d978b41609ebc2ff3d0b16b42323cfd086c11e619a5e17f5d49c1619e | 3d14ad3d978b41609ebc2ff3d0b16b42323cfd086c11e619a5e17f5d49c1619e | no |
+| public/nodec/NodePackage.worker.mjs | 454e0457fefb325dfe1220b9cf34c9da453011dbded5cce1728b2666dcb8d214 | 454e0457fefb325dfe1220b9cf34c9da453011dbded5cce1728b2666dcb8d214 | d378e66ba67d004e900d34f8c8e73d532bd1bfb38b49d5d78b7407ac4dc97866 | d378e66ba67d004e900d34f8c8e73d532bd1bfb38b49d5d78b7407ac4dc97866 | no |
+| public/nodec/NodePackageLoader.mjs | 4f0de22d4724576d50a869bede6f3c0048b2af507d1b584f56ed6b11e28b388c | 4f0de22d4724576d50a869bede6f3c0048b2af507d1b584f56ed6b11e28b388c | 3b01e360eab0142ba036599df2757626913f92b3d5eeb8f950c240a157281264 | 3b01e360eab0142ba036599df2757626913f92b3d5eeb8f950c240a157281264 | no |
+
+## 26592c8a2f205494ee2f96dfe732d8d2cf969dbaf031552bec3c8e39ea6d54ed
+
+Message: Cancel graph solutions and pending previews, yield between nodes, and preserve dirty recompute. Validated with scheduler, graph-agent and assistant regressions.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/Kernel/Document/GraphDocument.js | 10994739d9a25a5627f892240d4c73e7f8a01de1f6b1ac268752db49e4a57467 | 10994739d9a25a5627f892240d4c73e7f8a01de1f6b1ac268752db49e4a57467 | 023f12bd9a1f5fe408786dc18a0093ac2e53bdeb41ec6680303441d380fc6621 | 023f12bd9a1f5fe408786dc18a0093ac2e53bdeb41ec6680303441d380fc6621 | no |
+| public/editor/src/Kernel/Document/SolutionScheduler.js | 66f351a46f23352d70034e1d2037f19888092b67c2b58819a11ae3be9ceda453 | 66f351a46f23352d70034e1d2037f19888092b67c2b58819a11ae3be9ceda453 | fc691ce2d5a3f2cd7da4bb2744abb3e069e3849b768198121a481d32825c84a7 | fc691ce2d5a3f2cd7da4bb2744abb3e069e3849b768198121a481d32825c84a7 | no |
+| public/editor/src/PandaUI/Runtime.js | 8fe88646550cef31c2098fdf4b8238667b73d37a33323f8e3717dfddea9592bb | 8fe88646550cef31c2098fdf4b8238667b73d37a33323f8e3717dfddea9592bb | 5ac2ec462ed284e1e0416e98bc44c5b981fda5cbc69f5ba65c12291cff82ed59 | 5ac2ec462ed284e1e0416e98bc44c5b981fda5cbc69f5ba65c12291cff82ed59 | no |
+| scripts/test-graph-operations.js | 814b4566374511c42f33871ae8b2ca58809f755b4da1972bf6c40ea223b3442c | 814b4566374511c42f33871ae8b2ca58809f755b4da1972bf6c40ea223b3442c | eb2ae94481a0f401f504c1d64c1b6dab676b831150299b1ce580256bb9c0d8df | eb2ae94481a0f401f504c1d64c1b6dab676b831150299b1ce580256bb9c0d8df | no |
+
+## 87ee87352587c48befd19d7f9b4d4f85de5c7f01ad6571d4b33fae82dc7d8e6f
+
+Message: Allow Escape to interrupt the active graph from the 3D viewport or editor canvas
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/js/code.js | 030aa50197ae1a33a86e85a088d59e0e11cb5573cf41bcc6b5f36e149101a341 | 030aa50197ae1a33a86e85a088d59e0e11cb5573cf41bcc6b5f36e149101a341 | b7a1f856ff9de95376ee338a6aab950920e1d9d2bb6267fcd5867ba4660418ce | b7a1f856ff9de95376ee338a6aab950920e1d9d2bb6267fcd5867ba4660418ce | no |
+
+## 88fc514da39cd4340eb7e0324847f86b2828cbc358e7e281dbbeca560950f966
+
+Message: Mesh archived node previews in a cancellable worker and replace viewport geometry after completion
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| scripts/test-rhino-geometry-converter.cjs | 26b4dba14f7dbf32095ec95be7be0dd8be4a5ca66ff086f1a6ace8e7ff79b61d | 26b4dba14f7dbf32095ec95be7be0dd8be4a5ca66ff086f1a6ace8e7ff79b61d | a2161115fa9bf077fee13656b568eb9d572e826d091e849e76a0201db08c5e43 | a2161115fa9bf077fee13656b568eb9d572e826d091e849e76a0201db08c5e43 | no |
+| src/PandaUIApp.js | 1aa61296abf2f19ac9f3fa22d4d1e1b4e69fbe45f7f0e775ea3b0c8bcf204a65 | 1aa61296abf2f19ac9f3fa22d4d1e1b4e69fbe45f7f0e775ea3b0c8bcf204a65 | 873d4e3fe5c55f70f6ed172b00627c8f3f4bdbd6146db845d5506e56911385b6 | 873d4e3fe5c55f70f6ed172b00627c8f3f4bdbd6146db845d5506e56911385b6 | no |
+| src/RhinoGeometryConverter.js | 6b744578170a93893b9e38ac477c8ab27916d9642e1c98682c725df27d3c3a84 | 6b744578170a93893b9e38ac477c8ab27916d9642e1c98682c725df27d3c3a84 | ce962134c5b84c19c92fa4d82872499b2b49886d982e7a156fa3d1daf9159ee6 | ce962134c5b84c19c92fa4d82872499b2b49886d982e7a156fa3d1daf9159ee6 | no |
+| src/composables/useEditorBridge.js | 65aa5eb441b6120122b1c20448493775c6dbe7e5e41bdb3f7c97b823450c7588 | 65aa5eb441b6120122b1c20448493775c6dbe7e5e41bdb3f7c97b823450c7588 | 39dab59f1a76e96d6b47cb6ec6348d441fb557d5baae697097973ada14dfb22d | 39dab59f1a76e96d6b47cb6ec6348d441fb557d5baae697097973ada14dfb22d | no |
+| src/display/ArchivePreview.worker.js | absent | absent | 7d019ffba07ee5bf81f532d84d25e582516b61cd19c61d65c41bb4ce9462541d | 7d019ffba07ee5bf81f532d84d25e582516b61cd19c61d65c41bb4ce9462541d | no |
+| src/display/ArchivePreviewClient.js | absent | absent | f7b2e55aabf595a75bfe3e01a1a4ba0307a4bf9b5adbaa1d520fd3d251301a93 | f7b2e55aabf595a75bfe3e01a1a4ba0307a4bf9b5adbaa1d520fd3d251301a93 | no |
+| src/display/ArchivePreviewParts.js | absent | absent | 01d1f385b50da142cbba3a72bf5ec9f59dd74849989bee5e8c77d84b7e0dc305 | 01d1f385b50da142cbba3a72bf5ec9f59dd74849989bee5e8c77d84b7e0dc305 | no |
+| src/display/GraphPreviewRegistry.js | 8216fc3c8904e77c0b721f672f4ee15c107594e87d6ee45e39d8dd6c27eb8d4e | 8216fc3c8904e77c0b721f672f4ee15c107594e87d6ee45e39d8dd6c27eb8d4e | 85fa259aff95d252ae447ba558229ac87c9ba61a2fb9f921ee8ded0fd838c4e2 | 85fa259aff95d252ae447ba558229ac87c9ba61a2fb9f921ee8ded0fd838c4e2 | no |
+
+## c649a26a85a30c53914efccc61f18e3f53a0a61b8f03d92c8abbd8b61e557581
+
+Message: Show per-node Meshing elapsed time until all archive previews finish or are cancelled; verified 40.7 s Offset Brep run and Escape on port 9000
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/Kernel/Document/SolutionScheduler.js | fc691ce2d5a3f2cd7da4bb2744abb3e069e3849b768198121a481d32825c84a7 | fc691ce2d5a3f2cd7da4bb2744abb3e069e3849b768198121a481d32825c84a7 | 885d6c4f0c71963aa4cd88bc66ba61ed425f1ca12c1591fe776e4a4741c57a24 | 885d6c4f0c71963aa4cd88bc66ba61ed425f1ca12c1591fe776e4a4741c57a24 | no |
+| public/editor/src/PandaUI/GraphCanvas.js | 7281a06a9acfd62ccb929472a02663020d7c267fb1cda1d1c352742f776f137c | 7281a06a9acfd62ccb929472a02663020d7c267fb1cda1d1c352742f776f137c | d4283f0d68670a488dcfeb4956a11b76b2bf8329b0be36c6724e3579a390914b | d4283f0d68670a488dcfeb4956a11b76b2bf8329b0be36c6724e3579a390914b | no |
+| public/editor/src/PandaUI/Runtime.js | 5ac2ec462ed284e1e0416e98bc44c5b981fda5cbc69f5ba65c12291cff82ed59 | 5ac2ec462ed284e1e0416e98bc44c5b981fda5cbc69f5ba65c12291cff82ed59 | b5fc46c089e00331304b8522893e2a607cb5422bcea788d94d498377e3440f5b | b5fc46c089e00331304b8522893e2a607cb5422bcea788d94d498377e3440f5b | no |
+| src/DisplayPipeline.js | 951fccefcc0ca90530de32ca7d806ecf8578603f816a3b4d7076b2db86d594ab | 951fccefcc0ca90530de32ca7d806ecf8578603f816a3b4d7076b2db86d594ab | 3d401ee238c2c77221f48a245bca5a7799192cbe9ec460b68392dea9cd3c3ae3 | 3d401ee238c2c77221f48a245bca5a7799192cbe9ec460b68392dea9cd3c3ae3 | no |
+| src/display/GraphPreviewRegistry.js | 85fa259aff95d252ae447ba558229ac87c9ba61a2fb9f921ee8ded0fd838c4e2 | 85fa259aff95d252ae447ba558229ac87c9ba61a2fb9f921ee8ded0fd838c4e2 | eb7f3a3c303b97228d7e1a35a9eb777a991528afbde33b005d6873948f2fc6f2 | eb7f3a3c303b97228d7e1a35a9eb777a991528afbde33b005d6873948f2fc6f2 | no |
+
+## 04d5b0c85b4c9b64079de861a4e4dc82af0d723dabea1f7ff9d030468d414232
+
+Message: Bound interactive Brep face refinement and retain folded offset preview faces
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | c1b8248e34878cabe4acd5aedcf459fae36b9d92a772f6cb629af3df2d10ce12 | c1b8248e34878cabe4acd5aedcf459fae36b9d92a772f6cb629af3df2d10ce12 | a1369b6a231815481de62ad84896c866df7a95cfa895f4f6cb9d9b59df00389d | a1369b6a231815481de62ad84896c866df7a95cfa895f4f6cb9d9b59df00389d | no |
+| public/nodec/NodeC.wasm | b184630a6e59f78600a1eb52a319c0b33fd7e72a9109aac442cf047e2c446d30 | b184630a6e59f78600a1eb52a319c0b33fd7e72a9109aac442cf047e2c446d30 | 952e50bedb3cad17f404bb722454518aef09b9a2ac7174d751c206fd8bf069c2 | 952e50bedb3cad17f404bb722454518aef09b9a2ac7174d751c206fd8bf069c2 | no |
+| src/display/ArchivePreviewParts.js | 01d1f385b50da142cbba3a72bf5ec9f59dd74849989bee5e8c77d84b7e0dc305 | 01d1f385b50da142cbba3a72bf5ec9f59dd74849989bee5e8c77d84b7e0dc305 | 3bc42fa8d85ba8a1ee508a2f37874d9743403bd4063f3bcc2c986869ece9e4c0 | 3bc42fa8d85ba8a1ee508a2f37874d9743403bd4063f3bcc2c986869ece9e4c0 | no |
+
+## 4a76b41f7b0fb4f7e2a5234bbbf4a7ab54bb44e2ac46f91c51d71782083768a1
+
+Message: Control Brep edges, smooth joins, seams and trimmed surface isocurves independently
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | a1369b6a231815481de62ad84896c866df7a95cfa895f4f6cb9d9b59df00389d | a1369b6a231815481de62ad84896c866df7a95cfa895f4f6cb9d9b59df00389d | 44682ef6688ec18b2141a39ec856d3140687b8d33bfe6e02aa26cda1833bcf5d | 44682ef6688ec18b2141a39ec856d3140687b8d33bfe6e02aa26cda1833bcf5d | no |
+| public/nodec/NodeC.wasm | 952e50bedb3cad17f404bb722454518aef09b9a2ac7174d751c206fd8bf069c2 | 952e50bedb3cad17f404bb722454518aef09b9a2ac7174d751c206fd8bf069c2 | 852fb6c13c89234e6b458aff7e1db3cbf230a48b0b07fca729407c835576322d | 852fb6c13c89234e6b458aff7e1db3cbf230a48b0b07fca729407c835576322d | no |
+| src/DisplayPipeline.js | 3d401ee238c2c77221f48a245bca5a7799192cbe9ec460b68392dea9cd3c3ae3 | 3d401ee238c2c77221f48a245bca5a7799192cbe9ec460b68392dea9cd3c3ae3 | 90f68625a2722c577f7c710f2d7aeea93a871722f1f55fd2b38d058576bacd73 | 90f68625a2722c577f7c710f2d7aeea93a871722f1f55fd2b38d058576bacd73 | no |
+| src/GeometryDocumentViewState.js | 1ef45fbfd655c67a653338feb0ced0f09d5b4aa4eae3aa283d176cede5a5fd47 | 1ef45fbfd655c67a653338feb0ced0f09d5b4aa4eae3aa283d176cede5a5fd47 | fe64c7a980a4318468f11c86087e55fb56d57cf6a4eeee56624ed41695569568 | fe64c7a980a4318468f11c86087e55fb56d57cf6a4eeee56624ed41695569568 | no |
+| src/PandaUIApp.js | 873d4e3fe5c55f70f6ed172b00627c8f3f4bdbd6146db845d5506e56911385b6 | 873d4e3fe5c55f70f6ed172b00627c8f3f4bdbd6146db845d5506e56911385b6 | 791deedae89883266be7d7c639064ee90c6794f314780178c393ed4abab17627 | 791deedae89883266be7d7c639064ee90c6794f314780178c393ed4abab17627 | no |
+| src/PandaUIDoc.js | 97f4b2069a60a79d8ad3b495e520c70646d59f36322f2256e5abd9c4c9583dce | 97f4b2069a60a79d8ad3b495e520c70646d59f36322f2256e5abd9c4c9583dce | 799afa71cac13cd2c94d817f59dc738b56d953c1266e5a2be18ef037991ee81b | 799afa71cac13cd2c94d817f59dc738b56d953c1266e5a2be18ef037991ee81b | no |
+| src/RhinoGeometryConverter.js | ce962134c5b84c19c92fa4d82872499b2b49886d982e7a156fa3d1daf9159ee6 | ce962134c5b84c19c92fa4d82872499b2b49886d982e7a156fa3d1daf9159ee6 | c2d666be3bfadc8652c17018634f7e586b33ad85b80750c58556dfc19023c8fc | c2d666be3bfadc8652c17018634f7e586b33ad85b80750c58556dfc19023c8fc | no |
+| src/SceneUtilities.js | b21405ee9876d618983bc6a39dcfeda1afe31a22097ef702b93666ba90ee121b | b21405ee9876d618983bc6a39dcfeda1afe31a22097ef702b93666ba90ee121b | c5b6bd80c9f4336993290f87d84d8498ee905bdd1c82b2909e3dcf2c3cd845cc | c5b6bd80c9f4336993290f87d84d8498ee905bdd1c82b2909e3dcf2c3cd845cc | no |
+| src/collaboration/SceneDisplayPacket.js | 8355e47459313a94e41a6591dce7c0118136701d8b02114b2b1e198bdc349f60 | 8355e47459313a94e41a6591dce7c0118136701d8b02114b2b1e198bdc349f60 | b204eda648b12fd9eb058ecdbd9d02807bf1eba8a1e7c74ac8cb5bd05160aae2 | b204eda648b12fd9eb058ecdbd9d02807bf1eba8a1e7c74ac8cb5bd05160aae2 | no |
+| src/components/DisplaySettingsPanel.vue | d3d903df0d006d14ad3c307ec9fafaff4d1b80c3009e69ea3f9695eb1b2a62f5 | d3d903df0d006d14ad3c307ec9fafaff4d1b80c3009e69ea3f9695eb1b2a62f5 | 4bd94edd94b42098f3a14aae6b83519a0328ae6295a1adfca6e865c5c116cf56 | 4bd94edd94b42098f3a14aae6b83519a0328ae6295a1adfca6e865c5c116cf56 | no |
+| src/composables/useDisplaySettings.js | 0ff2f882e1676b82c759f89a038b1e5b2fc54e9c5c042972febb592a5b6a980c | 0ff2f882e1676b82c759f89a038b1e5b2fc54e9c5c042972febb592a5b6a980c | 03cdf0df97416ddc1f6c5a5ff22cccd3aae205d45e45f5ebe8dddfbfe0711e03 | 03cdf0df97416ddc1f6c5a5ff22cccd3aae205d45e45f5ebe8dddfbfe0711e03 | no |
+| src/display/BrepWireDisplay.js | absent | absent | e99d254615cdaa9a3065dca65c5888383b0a65e40066a60830cde2b58df5b26f | e99d254615cdaa9a3065dca65c5888383b0a65e40066a60830cde2b58df5b26f | no |
+| src/display/GraphPreviewRegistry.js | eb7f3a3c303b97228d7e1a35a9eb777a991528afbde33b005d6873948f2fc6f2 | eb7f3a3c303b97228d7e1a35a9eb777a991528afbde33b005d6873948f2fc6f2 | d20b45537a6f337e276d6353c7f63152564b8824cfab6d5336d1f21b8d58857e | d20b45537a6f337e276d6353c7f63152564b8824cfab6d5336d1f21b8d58857e | no |
+| src/display/ImportedRenderBatcher.js | df369cf129e3d89ff9a8b842101ae6cb05778e7978b54c2340283992c72b9942 | df369cf129e3d89ff9a8b842101ae6cb05778e7978b54c2340283992c72b9942 | 7509d0960a0624f5d33cac69034484616f3f2162bbe5801da4e5fa8ee031e7a9 | 7509d0960a0624f5d33cac69034484616f3f2162bbe5801da4e5fa8ee031e7a9 | no |
+
+## 6526959ebf4e6a2d8afc24fe40f3bf7c7f7bbecab289bc106164864af83cd97d
+
+Message: Choose readable panel text from viewport luminance; verified four backgrounds in Edge on port 9000
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/PandaUI/GraphCanvas.js | d4283f0d68670a488dcfeb4956a11b76b2bf8329b0be36c6724e3579a390914b | d4283f0d68670a488dcfeb4956a11b76b2bf8329b0be36c6724e3579a390914b | 862d86526da103425b3c79100c30ac50a53aec0357a747c81104e900574649d5 | 862d86526da103425b3c79100c30ac50a53aec0357a747c81104e900574649d5 | no |
+| src/DisplayPipeline.js | 90f68625a2722c577f7c710f2d7aeea93a871722f1f55fd2b38d058576bacd73 | 90f68625a2722c577f7c710f2d7aeea93a871722f1f55fd2b38d058576bacd73 | d745643e74465f1a71f04407513955c36e76b13290b2452a055f05dd7d2cef92 | d745643e74465f1a71f04407513955c36e76b13290b2452a055f05dd7d2cef92 | no |
+| src/components/DisplaySettingsPanel.vue | 4bd94edd94b42098f3a14aae6b83519a0328ae6295a1adfca6e865c5c116cf56 | 4bd94edd94b42098f3a14aae6b83519a0328ae6295a1adfca6e865c5c116cf56 | 6baf2fda9af2b425e3ba51d6d2e20534f08d85b74013da57943eb269c4a4803e | 6baf2fda9af2b425e3ba51d6d2e20534f08d85b74013da57943eb269c4a4803e | no |
+| src/components/GeometryDocumentTree.vue | 826f471a242a32d655b879e7a91506d045f9ee0faf310ef5f5e7d04f7526ae58 | 826f471a242a32d655b879e7a91506d045f9ee0faf310ef5f5e7d04f7526ae58 | 3cd526ee9571bc643b34289c645840abe885f05b6dcd4045628399f7064ffbec | 3cd526ee9571bc643b34289c645840abe885f05b6dcd4045628399f7064ffbec | no |
+| src/components/NodeDocumentManager.vue | 73574950f03df15db121c2046ffcead8ddd7c2ed5c200f0c5b98d23d980d1490 | 73574950f03df15db121c2046ffcead8ddd7c2ed5c200f0c5b98d23d980d1490 | 0b81df430d10f7f1d62f9d15c32e14351398730f3dd55bfa1476b7c708fd4961 | 0b81df430d10f7f1d62f9d15c32e14351398730f3dd55bfa1476b7c708fd4961 | no |
+| src/components/PanelNodeSurface.vue | 9daa9eee1f741f414837a3d332d4e3cb7dddf9df170b0fa22d11483143b0ee71 | 9daa9eee1f741f414837a3d332d4e3cb7dddf9df170b0fa22d11483143b0ee71 | f29d446ec7a94a6cd582c63cb56df292ffd57b5f47cb564270729df3e0bfc8e5 | f29d446ec7a94a6cd582c63cb56df292ffd57b5f47cb564270729df3e0bfc8e5 | no |
+
+## 8e62f7381464feab25ff3a4df8e0506c46ecfd2e9cb4f5a87489e745800e41db
+
+Message: Connect 3DM material tables and the actual scene material instances to the local Materials panel; validated used and unused materials and live edits in Edge
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/BackendPandaUIDoc.js | 82ffff35e15c6db5709e18bcf6b779d8d5e031c9545042bd82aa2d147a0f42ff | 82ffff35e15c6db5709e18bcf6b779d8d5e031c9545042bd82aa2d147a0f42ff | a8f6ae33dbe78a506a83502abec9d5ec39a4e904c75039bd85787edcf1695b7c | a8f6ae33dbe78a506a83502abec9d5ec39a4e904c75039bd85787edcf1695b7c | no |
+| src/PandaUIDoc.js | 799afa71cac13cd2c94d817f59dc738b56d953c1266e5a2be18ef037991ee81b | 799afa71cac13cd2c94d817f59dc738b56d953c1266e5a2be18ef037991ee81b | 0405f51d7e0e96de57de65e51495e3b6c11584c9c6644df2995d5f3a80380f4f | 0405f51d7e0e96de57de65e51495e3b6c11584c9c6644df2995d5f3a80380f4f | no |
+| src/import/RhinoMaterials.js | 3a42e0439c078e5f51b4dfcdf4efe895f42bcde9e86fe3b565d36c9873d1ec74 | 3a42e0439c078e5f51b4dfcdf4efe895f42bcde9e86fe3b565d36c9873d1ec74 | 45de4e6b0065e19dd085d63ada41c0fe3019d8c9e4971fe777df8d9130ce25c4 | 45de4e6b0065e19dd085d63ada41c0fe3019d8c9e4971fe777df8d9130ce25c4 | no |
+| src/render/DocumentRenderMaterials.js | absent | absent | 9d2c2efba4f578c6df729665ae470c0a508d8e2e185f01816370eacddf2538bc | 9d2c2efba4f578c6df729665ae470c0a508d8e2e185f01816370eacddf2538bc | no |
+
+## cea4c92a57f2cd14360856c8ec35890b9a14a8e50ac7cdaee9390859fcb836fe
+
+Message: Read RoboArm CORE base frames and save generated KRL from the browser
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/pandaui-wasm-packages.js | 3d14ad3d978b41609ebc2ff3d0b16b42323cfd086c11e619a5e17f5d49c1619e | 3d14ad3d978b41609ebc2ff3d0b16b42323cfd086c11e619a5e17f5d49c1619e | 0eb866f675c40ae267c9f2b97575ab14c606f43f9dbe851b22181ba8355d17d4 | 0eb866f675c40ae267c9f2b97575ab14c606f43f9dbe851b22181ba8355d17d4 | no |
+| public/nodec/NodeC.js | 44682ef6688ec18b2141a39ec856d3140687b8d33bfe6e02aa26cda1833bcf5d | 44682ef6688ec18b2141a39ec856d3140687b8d33bfe6e02aa26cda1833bcf5d | 7f6972a8e055499375a1a95aea9a8ad620999bdd36b2a5ff49b80f0fcc61af62 | 7f6972a8e055499375a1a95aea9a8ad620999bdd36b2a5ff49b80f0fcc61af62 | no |
+| public/nodec/NodeC.wasm | 852fb6c13c89234e6b458aff7e1db3cbf230a48b0b07fca729407c835576322d | 852fb6c13c89234e6b458aff7e1db3cbf230a48b0b07fca729407c835576322d | f38364875354d44119fb4d46fd282fc60f1eb53f9e448752bfa18f789c7b7f0c | f38364875354d44119fb4d46fd282fc60f1eb53f9e448752bfa18f789c7b7f0c | no |
+
+## 1198887f07ed84b7d95d5dbea73100ba7078323aabea3f9ebcd34e4c8bd12c14
+
+Message: Preserve typed tree colors on the R2700 joint preview input
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/Kernel/Parameters/ParamCast.js | c5335a3a33aa14d89020c911401c914d493a0f0afaa4ff1b0fc9cdb5d0a6bd74 | c5335a3a33aa14d89020c911401c914d493a0f0afaa4ff1b0fc9cdb5d0a6bd74 | 16e2a56d8085283eede9a5af0bc44bf32d683f9afcd16a21d9ee88d034cd9dbd | 16e2a56d8085283eede9a5af0bc44bf32d683f9afcd16a21d9ee88d034cd9dbd | no |
+
+## 7ccf401820b68cb3d4e3526e42ba2c2fb1d1226184a0e876e5e89beec17720f0
+
+Message: Display Rhino model annotations in the scene
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/SceneUtilities.js | c5b6bd80c9f4336993290f87d84d8498ee905bdd1c82b2909e3dcf2c3cd845cc | c5b6bd80c9f4336993290f87d84d8498ee905bdd1c82b2909e3dcf2c3cd845cc | 32c526e5fc68a94a97e0f9e1d6ff194b7ce1fb52440171ebffb999fbf92d848b | 32c526e5fc68a94a97e0f9e1d6ff194b7ce1fb52440171ebffb999fbf92d848b | no |
+| src/display/ImportedRenderBatcher.js | 7509d0960a0624f5d33cac69034484616f3f2162bbe5801da4e5fa8ee031e7a9 | 7509d0960a0624f5d33cac69034484616f3f2162bbe5801da4e5fa8ee031e7a9 | ffcc1a6484df9c5f680bda0c540292b01bc444d9d608509a8d6557b55c5afdb4 | ffcc1a6484df9c5f680bda0c540292b01bc444d9d608509a8d6557b55c5afdb4 | no |
+
+## 2c7a39ff7420b289dbe5ed38a904fa346651471e2efb0a2c4a6b023035ee335f
+
+Message: Fix oversized Rhino annotation text and dimension bounds
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | f38364875354d44119fb4d46fd282fc60f1eb53f9e448752bfa18f789c7b7f0c | f38364875354d44119fb4d46fd282fc60f1eb53f9e448752bfa18f789c7b7f0c | 2c4fa28b8e48dd8716096e7927104e4a90d029438de4f54168b1b92af957ee4a | 2c4fa28b8e48dd8716096e7927104e4a90d029438de4f54168b1b92af957ee4a | no |
+| src/SceneUtilities.js | 32c526e5fc68a94a97e0f9e1d6ff194b7ce1fb52440171ebffb999fbf92d848b | 32c526e5fc68a94a97e0f9e1d6ff194b7ce1fb52440171ebffb999fbf92d848b | 88cef59215d87c66381f3582a934b907a2730ebfefda1b01f033e9b04c9a4cd3 | 88cef59215d87c66381f3582a934b907a2730ebfefda1b01f033e9b04c9a4cd3 | no |
+
+## d93dc2f649f563e6176dab9962809069f0bcfcf586b55cffef96dc769cd121de
+
+Message: Preserve 3DM annotation style IDs and per-object overrides across streaming; render model-space heights and dimension labels. Verified all 1,259 annotations against direct import and opened the file in Edge.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 7f6972a8e055499375a1a95aea9a8ad620999bdd36b2a5ff49b80f0fcc61af62 | 7f6972a8e055499375a1a95aea9a8ad620999bdd36b2a5ff49b80f0fcc61af62 | 0bf7d7c2bb83898bdeeba287818f36ff053cfd10f69420b8617bd21bc1cfad02 | 0bf7d7c2bb83898bdeeba287818f36ff053cfd10f69420b8617bd21bc1cfad02 | no |
+| public/nodec/NodeC.wasm | 2c4fa28b8e48dd8716096e7927104e4a90d029438de4f54168b1b92af957ee4a | 2c4fa28b8e48dd8716096e7927104e4a90d029438de4f54168b1b92af957ee4a | 2be8d386ee33ad7c4ab80a15bf9f00e7411197cfebf8d9eb4979a6798d0806a4 | 2be8d386ee33ad7c4ab80a15bf9f00e7411197cfebf8d9eb4979a6798d0806a4 | no |
+| src/SceneUtilities.js | 88cef59215d87c66381f3582a934b907a2730ebfefda1b01f033e9b04c9a4cd3 | 88cef59215d87c66381f3582a934b907a2730ebfefda1b01f033e9b04c9a4cd3 | 4ec7859db5ac8d2ba3fa153e594a922f1cdff01f4c32377308d21bc0c9c8d450 | 4ec7859db5ac8d2ba3fa153e594a922f1cdff01f4c32377308d21bc0c9c8d450 | no |
+
+## 06d34756178ce0465751212956664a01c1872b8c8164f000204e131078d7488c
+
+Message: Add Properties panel for scene selections, model-space annotation text and scale, user text, per-object display colors and block placement. Verified Edge editing and full Panda document save/reopen.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/Panel_Nodes.js | 6c1205c29ec1077633184b6b9db31eb5733088986cbe5d52ac989d13ad0459ca | 6c1205c29ec1077633184b6b9db31eb5733088986cbe5d52ac989d13ad0459ca | be2d29c8e9ecbb438edec02173345fdb1964e78cdd8b5b367cc68f66cd22dd48 | be2d29c8e9ecbb438edec02173345fdb1964e78cdd8b5b367cc68f66cd22dd48 | no |
+| public/nodec/NodeC.js | 0bf7d7c2bb83898bdeeba287818f36ff053cfd10f69420b8617bd21bc1cfad02 | 0bf7d7c2bb83898bdeeba287818f36ff053cfd10f69420b8617bd21bc1cfad02 | 2b31f2568f1bd2c26de8bb47ae7dc5254f84555b9a97a1c63cd078ae30cbf0f8 | 2b31f2568f1bd2c26de8bb47ae7dc5254f84555b9a97a1c63cd078ae30cbf0f8 | no |
+| public/nodec/NodeC.wasm | 2be8d386ee33ad7c4ab80a15bf9f00e7411197cfebf8d9eb4979a6798d0806a4 | 2be8d386ee33ad7c4ab80a15bf9f00e7411197cfebf8d9eb4979a6798d0806a4 | e24d3cdc8e1e2808c16fe03b1c218aba04310c34ec18b877630fb0b3d0eab0a0 | e24d3cdc8e1e2808c16fe03b1c218aba04310c34ec18b877630fb0b3d0eab0a0 | no |
+| src/PandaUIApp.js | 791deedae89883266be7d7c639064ee90c6794f314780178c393ed4abab17627 | 791deedae89883266be7d7c639064ee90c6794f314780178c393ed4abab17627 | 2a942273de861d722d66dda6f92c74498ae349a27cf1d0171f54e3f3c615afd6 | 2a942273de861d722d66dda6f92c74498ae349a27cf1d0171f54e3f3c615afd6 | no |
+| src/PandaUIDoc.js | 0405f51d7e0e96de57de65e51495e3b6c11584c9c6644df2995d5f3a80380f4f | 0405f51d7e0e96de57de65e51495e3b6c11584c9c6644df2995d5f3a80380f4f | 4833ac86e0ab410cc1524d3e01ace49d66ff3e08a6222a0bf4cbba9968bf9381 | 4833ac86e0ab410cc1524d3e01ace49d66ff3e08a6222a0bf4cbba9968bf9381 | no |
+| src/SceneUtilities.js | 4ec7859db5ac8d2ba3fa153e594a922f1cdff01f4c32377308d21bc0c9c8d450 | 4ec7859db5ac8d2ba3fa153e594a922f1cdff01f4c32377308d21bc0c9c8d450 | 479d73259fe1774d1d846b190ca552de50b2602a153b3d134b331b0e6dcabfc8 | 479d73259fe1774d1d846b190ca552de50b2602a153b3d134b331b0e6dcabfc8 | no |
+| src/collaboration/SceneDisplayPacket.js | b204eda648b12fd9eb058ecdbd9d02807bf1eba8a1e7c74ac8cb5bd05160aae2 | b204eda648b12fd9eb058ecdbd9d02807bf1eba8a1e7c74ac8cb5bd05160aae2 | 9919bdc3765103b99b13feae32f5252d750dcfb7afa061c3a1fee5d816e2b5b2 | 9919bdc3765103b99b13feae32f5252d750dcfb7afa061c3a1fee5d816e2b5b2 | no |
+| src/components/ObjectPropertiesPanel.vue | absent | absent | 43b2796569a261655f429e50274a5059ad02792960d40d557dab5fbcce3da9d8 | 43b2796569a261655f429e50274a5059ad02792960d40d557dab5fbcce3da9d8 | no |
+| src/display/ObjectProperties.js | absent | absent | fe9f860f4ca38a17346ab280065af363d7d5afcd470a8242a95f2cafd8451983 | fe9f860f4ca38a17346ab280065af363d7d5afcd470a8242a95f2cafd8451983 | no |
+| src/import/StreamingBlocks.js | 2e6b811801b490418d841497622445166d169dfad579c47a30281aab8956a057 | 2e6b811801b490418d841497622445166d169dfad579c47a30281aab8956a057 | ed341f3922ec5be264dcdfbd41dac6ccbc7e671fbe90dfbfb887034afeb137d9 | ed341f3922ec5be264dcdfbd41dac6ccbc7e671fbe90dfbfb887034afeb137d9 | no |
+| src/layouts/MainLayout.vue | ef76c14a2712ebf2c985dc7e09fd290cc6ef95288e05670339a58c1e90c1e1e8 | ef76c14a2712ebf2c985dc7e09fd290cc6ef95288e05670339a58c1e90c1e1e8 | fa89d4736e6571da30fb91c3bb52b7eff6dd1e4dbacb6cead82f3e4bdb6c6c02 | fa89d4736e6571da30fb91c3bb52b7eff6dd1e4dbacb6cead82f3e4bdb6c6c02 | no |
+| src/modeling/ControlPointGeometrySource.js | 831b9f3dd55add23a832a7fe2c4708afec3193d8159b75b4341916ad7639f6f3 | 831b9f3dd55add23a832a7fe2c4708afec3193d8159b75b4341916ad7639f6f3 | 20b7e42fac62e256eb8c235452e32f0eac5937de357f2ee4e796b98b0caf2e4b | 20b7e42fac62e256eb8c235452e32f0eac5937de357f2ee4e796b98b0caf2e4b | no |
+| src/modeling/ModelAnnotation.js | 8a126f5d11f4a3e04ee0f79e9fed411ed1390348ce3838cb41fe5540b5d70b5c | 8a126f5d11f4a3e04ee0f79e9fed411ed1390348ce3838cb41fe5540b5d70b5c | a8ea4f175f43fabca73a408b3eea480359e2a6d3a52a844363d98a1dab55e2b5 | a8ea4f175f43fabca73a408b3eea480359e2a6d3a52a844363d98a1dab55e2b5 | no |
+| src/storage/LocalDocumentArchive.js | 0da008293ac1a47456cadd92bba43903abbcaa991ef7010f8905ef1d77d4a56d | 0da008293ac1a47456cadd92bba43903abbcaa991ef7010f8905ef1d77d4a56d | 89efd094a7e76769a81092f9a526be198a8629cf742f00dfed83d300cdd55db1 | 89efd094a7e76769a81092f9a526be198a8629cf742f00dfed83d300cdd55db1 | no |
+
+## 6b0de5aa9e64b52c559329407b3f15763906567a0149ab98d2960b40ca9d6f27
+
+Message: Resolve Rhino block annotation user text per instance and refresh it on property edits; verified 39 placements and document round trip in Edge
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/PandaUIDoc.js | 4833ac86e0ab410cc1524d3e01ace49d66ff3e08a6222a0bf4cbba9968bf9381 | 4833ac86e0ab410cc1524d3e01ace49d66ff3e08a6222a0bf4cbba9968bf9381 | db344ac07507149c7196d47304569aa9694e90ddf5fae4fdfe425eb28ed3cbf6 | db344ac07507149c7196d47304569aa9694e90ddf5fae4fdfe425eb28ed3cbf6 | no |
+| src/SceneUtilities.js | 479d73259fe1774d1d846b190ca552de50b2602a153b3d134b331b0e6dcabfc8 | 479d73259fe1774d1d846b190ca552de50b2602a153b3d134b331b0e6dcabfc8 | 52798ae7785376dbfccdcd448aca4887a9765d9ecdae1222fe68892c57279de8 | 52798ae7785376dbfccdcd448aca4887a9765d9ecdae1222fe68892c57279de8 | no |
+| src/collaboration/SceneDisplayPacket.js | 9919bdc3765103b99b13feae32f5252d750dcfb7afa061c3a1fee5d816e2b5b2 | 9919bdc3765103b99b13feae32f5252d750dcfb7afa061c3a1fee5d816e2b5b2 | b7ed21da291c7daa712c4a3f80b1518e4134125ebe24e9b9bc096c6a719dd5e8 | b7ed21da291c7daa712c4a3f80b1518e4134125ebe24e9b9bc096c6a719dd5e8 | no |
+| src/display/ObjectProperties.js | fe9f860f4ca38a17346ab280065af363d7d5afcd470a8242a95f2cafd8451983 | fe9f860f4ca38a17346ab280065af363d7d5afcd470a8242a95f2cafd8451983 | 807d5842aa6c594a7948a932d8c3d91b683ce6c8b4a03cd2f627b8f7ec5376db | 807d5842aa6c594a7948a932d8c3d91b683ce6c8b4a03cd2f627b8f7ec5376db | no |
+
+## 8f1ace3a2d55e7b200cd0a61399ea3e6384e89936be979e54b51397f54f33d02
+
+Message: Edit native annotation fonts and propagate definition member properties to matching block instances; verified 39 placements, independent axis labels, native dimensions and save/reopen in Edge
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.js | 2b31f2568f1bd2c26de8bb47ae7dc5254f84555b9a97a1c63cd078ae30cbf0f8 | 2b31f2568f1bd2c26de8bb47ae7dc5254f84555b9a97a1c63cd078ae30cbf0f8 | 474de5ece1b261a12a685b6afe919e8355930891c29c06e0dff2c556ef2c80fa | 474de5ece1b261a12a685b6afe919e8355930891c29c06e0dff2c556ef2c80fa | no |
+| public/nodec/NodeC.wasm | e24d3cdc8e1e2808c16fe03b1c218aba04310c34ec18b877630fb0b3d0eab0a0 | e24d3cdc8e1e2808c16fe03b1c218aba04310c34ec18b877630fb0b3d0eab0a0 | de00119ad523821b369a7e35aba791b454d3de8fdb817f06f4d9e946680c20a6 | de00119ad523821b369a7e35aba791b454d3de8fdb817f06f4d9e946680c20a6 | no |
+| src/SceneUtilities.js | 52798ae7785376dbfccdcd448aca4887a9765d9ecdae1222fe68892c57279de8 | 52798ae7785376dbfccdcd448aca4887a9765d9ecdae1222fe68892c57279de8 | 2062c074899926cf61e6efb3c246edabc8301e1c4f0906214b4a52ee7e342e4b | 2062c074899926cf61e6efb3c246edabc8301e1c4f0906214b4a52ee7e342e4b | no |
+| src/collaboration/SceneDisplayPacket.js | b7ed21da291c7daa712c4a3f80b1518e4134125ebe24e9b9bc096c6a719dd5e8 | b7ed21da291c7daa712c4a3f80b1518e4134125ebe24e9b9bc096c6a719dd5e8 | ed6594fb95a18c19dc92cd74548f77418b2d34ce3f3c8a1257339e810db53a8f | ed6594fb95a18c19dc92cd74548f77418b2d34ce3f3c8a1257339e810db53a8f | no |
+| src/components/ObjectPropertiesPanel.vue | 43b2796569a261655f429e50274a5059ad02792960d40d557dab5fbcce3da9d8 | 43b2796569a261655f429e50274a5059ad02792960d40d557dab5fbcce3da9d8 | 73e143d9cac450ac22ae533f7de30f1ad364f7d9767d26ea80cce4db2d533015 | 73e143d9cac450ac22ae533f7de30f1ad364f7d9767d26ea80cce4db2d533015 | no |
+| src/display/LayerCommands.js | 2e690a3ae34206097ff1b0711d5f0e798466b19bb7f48c5085f1a40664ff7f7b | 2e690a3ae34206097ff1b0711d5f0e798466b19bb7f48c5085f1a40664ff7f7b | c398e0d9219576a2fda2c28b263adfe573aa8dbf415d1f81e7c0e01f6f4137c9 | c398e0d9219576a2fda2c28b263adfe573aa8dbf415d1f81e7c0e01f6f4137c9 | no |
+| src/display/ObjectProperties.js | 807d5842aa6c594a7948a932d8c3d91b683ce6c8b4a03cd2f627b8f7ec5376db | 807d5842aa6c594a7948a932d8c3d91b683ce6c8b4a03cd2f627b8f7ec5376db | b70517ea2fca07d774cf6e813ac9043a560725ce22d733ade943c7b51aaad56d | b70517ea2fca07d774cf6e813ac9043a560725ce22d733ade943c7b51aaad56d | no |
+| src/import/CadTextDisplay.js | 23dcbdcdc4e298548eb65ed025c5d40d7cefab4e164345d28c6f20c859c532e0 | 23dcbdcdc4e298548eb65ed025c5d40d7cefab4e164345d28c6f20c859c532e0 | 834448b9738f4b2b8714682b7859e31ec7fbb5f4310510fa6c503f5aa6e1d460 | 834448b9738f4b2b8714682b7859e31ec7fbb5f4310510fa6c503f5aa6e1d460 | no |
+| src/import/StreamingBlocks.js | ed341f3922ec5be264dcdfbd41dac6ccbc7e671fbe90dfbfb887034afeb137d9 | ed341f3922ec5be264dcdfbd41dac6ccbc7e671fbe90dfbfb887034afeb137d9 | b6b02befa4df22f05869269bff1074522f03ac0b1a753a846fb9a73b09a39b27 | b6b02befa4df22f05869269bff1074522f03ac0b1a753a846fb9a73b09a39b27 | no |
+| src/modeling/ModelAnnotation.js | a8ea4f175f43fabca73a408b3eea480359e2a6d3a52a844363d98a1dab55e2b5 | a8ea4f175f43fabca73a408b3eea480359e2a6d3a52a844363d98a1dab55e2b5 | 9f1f72fb9f06ede8e02987504b10b7cc4048c5246335845388f80a1d993e74a0 | 9f1f72fb9f06ede8e02987504b10b7cc4048c5246335845388f80a1d993e74a0 | no |
+
+## 502ad316a16ed31549b1e08eb1608c9b7393c6526da5a22503c549efc18496ab
+
+Message: Filter viewport selection by model properties; add multi-object isolation and locking with separate unhide and unlock menus. Verified selection scopes, mouse gestures, individual and bulk recovery in Edge plus document-tree regression checks.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/DisplayPipeline.js | d745643e74465f1a71f04407513955c36e76b13290b2452a055f05dd7d2cef92 | d745643e74465f1a71f04407513955c36e76b13290b2452a055f05dd7d2cef92 | 08d275a86bb54510f88a9ceea3cb98301a9246893778688161de3efd21263b70 | 08d275a86bb54510f88a9ceea3cb98301a9246893778688161de3efd21263b70 | no |
+| src/GeometryDocumentViewState.js | fe64c7a980a4318468f11c86087e55fb56d57cf6a4eeee56624ed41695569568 | fe64c7a980a4318468f11c86087e55fb56d57cf6a4eeee56624ed41695569568 | 980b9d31b72305ff44a9734449592b65452a738a72a912bc3efdab05649fb20e | 980b9d31b72305ff44a9734449592b65452a738a72a912bc3efdab05649fb20e | no |
+| src/components/ViewportOverlay.vue | ff022a98d5f9b31c4366229db53b5946be405f11aa3cc50c6e68e367aaf91db8 | ff022a98d5f9b31c4366229db53b5946be405f11aa3cc50c6e68e367aaf91db8 | 165a80fb487f41c48b33b25d9e5a6616d3aabc02dcaca1a52065631acbeb9cfe | 165a80fb487f41c48b33b25d9e5a6616d3aabc02dcaca1a52065631acbeb9cfe | no |
+| src/display/SceneInteraction.js | 54b4d5e38a2f3fcaaef2296829662e9b874ae372129e14a20fe53d99b0a15e6b | 54b4d5e38a2f3fcaaef2296829662e9b874ae372129e14a20fe53d99b0a15e6b | bf813a5e36dfb0d27d77c9cf935c9524274e75e5522e99b4b654f0109750038f | bf813a5e36dfb0d27d77c9cf935c9524274e75e5522e99b4b654f0109750038f | no |
+| src/display/SceneVisibility.js | 3b00cb19b18799561ad975344eccdd0dc1b3f78bf8e736c1a9d7b28d7745f44c | 3b00cb19b18799561ad975344eccdd0dc1b3f78bf8e736c1a9d7b28d7745f44c | 94b08542f455c0cdb9297baed01a773c07ca2b45742a60eec2782891ea5b88eb | 94b08542f455c0cdb9297baed01a773c07ca2b45742a60eec2782891ea5b88eb | no |
+| src/display/SelectionFilter.js | absent | absent | 1b814dbcae9a5dab45fe536e0dbd26bb24ec86133d009f6f46d78b1e47a9c30f | 1b814dbcae9a5dab45fe536e0dbd26bb24ec86133d009f6f46d78b1e47a9c30f | no |
+| src/modeling/ModelAnnotation.js | 9f1f72fb9f06ede8e02987504b10b7cc4048c5246335845388f80a1d993e74a0 | 9f1f72fb9f06ede8e02987504b10b7cc4048c5246335845388f80a1d993e74a0 | 5a7111813ee30bd19f1ad219b6ce8212b54e0b7ea551e8857262a751aa64b326 | 5a7111813ee30bd19f1ad219b6ce8212b54e0b7ea551e8857262a751aa64b326 | no |
+
+## 87514454ccf6f8a59220c004861e0e0ab765cb2185127a2582f3e028cf8d0df3
+
+Message: Highlight native dimension strokes with their text and draw TextDots with rounded borders and translucent contrasting fill; verified line and text selection, edited dots, and folder round trip in Edge.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/SceneUtilities.js | 2062c074899926cf61e6efb3c246edabc8301e1c4f0906214b4a52ee7e342e4b | 2062c074899926cf61e6efb3c246edabc8301e1c4f0906214b4a52ee7e342e4b | 3c99f0c56bfecd52ac634141f7cacc8209de1faa4f0118d40b6b5e2f62c49cbe | 3c99f0c56bfecd52ac634141f7cacc8209de1faa4f0118d40b6b5e2f62c49cbe | no |
+| src/display/ObjectProperties.js | b70517ea2fca07d774cf6e813ac9043a560725ce22d733ade943c7b51aaad56d | b70517ea2fca07d774cf6e813ac9043a560725ce22d733ade943c7b51aaad56d | 5c0ea59918e0f55c0c0bf4a07dd596dcc14ea4f276b0ac7e96db34c0e3d8d119 | 5c0ea59918e0f55c0c0bf4a07dd596dcc14ea4f276b0ac7e96db34c0e3d8d119 | no |
+| src/display/SceneSelection.js | 692d70f31d44a1f67ff93cc16037707c8a036fd5d2dd0054f70c273164d63530 | 692d70f31d44a1f67ff93cc16037707c8a036fd5d2dd0054f70c273164d63530 | 568e57e02cd6dc331ebdd5d407e12dadfe162efb6001e1f2590557141b79ee8d | 568e57e02cd6dc331ebdd5d407e12dadfe162efb6001e1f2590557141b79ee8d | no |
+| src/import/CadTextDisplay.js | 834448b9738f4b2b8714682b7859e31ec7fbb5f4310510fa6c503f5aa6e1d460 | 834448b9738f4b2b8714682b7859e31ec7fbb5f4310510fa6c503f5aa6e1d460 | ba4b63149cff8d9a492f4f29baf46a1ab3aff75526db9149ac0926b51a260dab | ba4b63149cff8d9a492f4f29baf46a1ab3aff75526db9149ac0926b51a260dab | no |
+| src/storage/LocalDocumentArchive.js | 89efd094a7e76769a81092f9a526be198a8629cf742f00dfed83d300cdd55db1 | 89efd094a7e76769a81092f9a526be198a8629cf742f00dfed83d300cdd55db1 | 3877e70f20531e3e7c54454100aa60096fe4bce3e714fb525df4834456b99b7e | 3877e70f20531e3e7c54454100aa60096fe4bce3e714fb525df4834456b99b7e | no |
+
+## 22dd123993a870825306455c42d1cd9d4db41c377585855d3175dc908c5eeb90
+
+Message: Pick foreground TextDots by their displayed label bounds and highlight the selected label; verified Edge mouse click, crossing window, property edit, deselection, folder reopen and locked dot.
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/display/SceneInteraction.js | bf813a5e36dfb0d27d77c9cf935c9524274e75e5522e99b4b654f0109750038f | bf813a5e36dfb0d27d77c9cf935c9524274e75e5522e99b4b654f0109750038f | db490629c7514631a5dc8efbad6c4552072f7264bf2db3cf11fc75a6bb7a29cb | db490629c7514631a5dc8efbad6c4552072f7264bf2db3cf11fc75a6bb7a29cb | no |
+| src/display/SceneSelection.js | 568e57e02cd6dc331ebdd5d407e12dadfe162efb6001e1f2590557141b79ee8d | 568e57e02cd6dc331ebdd5d407e12dadfe162efb6001e1f2590557141b79ee8d | a8b9d3c7e139677688a05c3bea328ee7026ea41d3f74636daf8d041d86bc0dd6 | a8b9d3c7e139677688a05c3bea328ee7026ea41d3f74636daf8d041d86bc0dd6 | no |
+
+## 67ea7d8f43da0c8379c824804c3d530a88252225eefff78056638da79324fb03
+
+Message: Add typed Dot and annotation deconstruction, preserve native annotation previews and bake, and flatten node menus by function
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/Annotation_Nodes.js | 71af5ca18eee09a49e0ba75a66ca80f812c44d00f2140b95d989303f1de3e63c | 71af5ca18eee09a49e0ba75a66ca80f812c44d00f2140b95d989303f1de3e63c | ead2eaa91c60d99b45d4bf427c42ebf4e34937739f75005bc3dc2f96e437affa | ead2eaa91c60d99b45d4bf427c42ebf4e34937739f75005bc3dc2f96e437affa | no |
+| public/editor/src/Kernel/Parameters/ParamCast.js | 16e2a56d8085283eede9a5af0bc44bf32d683f9afcd16a21d9ee88d034cd9dbd | 16e2a56d8085283eede9a5af0bc44bf32d683f9afcd16a21d9ee88d034cd9dbd | e8ae2e7fd3d4d04036d37a34da6cbb2c83fd05119eff2290267ac3f47904cd8f | e8ae2e7fd3d4d04036d37a34da6cbb2c83fd05119eff2290267ac3f47904cd8f | no |
+| public/editor/src/PandaUI/GraphCanvas.js | 862d86526da103425b3c79100c30ac50a53aec0357a747c81104e900574649d5 | 862d86526da103425b3c79100c30ac50a53aec0357a747c81104e900574649d5 | e1ac2ae06a3e24795c2c1b9580297274b87edb1f666013b6dd9e497ff5247bdb | e1ac2ae06a3e24795c2c1b9580297274b87edb1f666013b6dd9e497ff5247bdb | no |
+| public/editor/src/PandaUI/Nodes/ParamNodes.js | 37f83947db8c2aac1be3957d708f8992f099a23dd0efe76e4730ba360281ebe9 | 37f83947db8c2aac1be3957d708f8992f099a23dd0efe76e4730ba360281ebe9 | fd149c9535e1fac0b42f7b091338baf48b177baea31cf5b2ba78e8ab6ad92fca | fd149c9535e1fac0b42f7b091338baf48b177baea31cf5b2ba78e8ab6ad92fca | no |
+| public/editor/src/pandaui-plugins.js | 456b74406f694c7ef969fb8fb738a1f1d27ded9497e1a484a908dc2cd2d59fda | 456b74406f694c7ef969fb8fb738a1f1d27ded9497e1a484a908dc2cd2d59fda | 6cdeb335328427161616446bbe5868424f78d872249db413a15267b002161ef5 | 6cdeb335328427161616446bbe5868424f78d872249db413a15267b002161ef5 | no |
+| public/editor/src/pandaui-wasm-packages.js | 0eb866f675c40ae267c9f2b97575ab14c606f43f9dbe851b22181ba8355d17d4 | 0eb866f675c40ae267c9f2b97575ab14c606f43f9dbe851b22181ba8355d17d4 | 1024efca1e408ea5c487444c4fe5dafa914613a857d2c9b99df26710d61eec8d | 1024efca1e408ea5c487444c4fe5dafa914613a857d2c9b99df26710d61eec8d | no |
+| scripts/test-editor-pandaui-runtime.js | 31867f8c24b6d4e76a228961e4a6b979a76324d17a7cdd0e830ee9e5679f03f7 | 31867f8c24b6d4e76a228961e4a6b979a76324d17a7cdd0e830ee9e5679f03f7 | ba7e6ce4bbd2ea117dd9af2971e621079457df5d62dfee8b2f506cf174f60135 | ba7e6ce4bbd2ea117dd9af2971e621079457df5d62dfee8b2f506cf174f60135 | no |
+| scripts/test-node-packages-browser.cjs | ac40b97b237a4551b080f2dcb57f22ab088b6750c04874538c08da73992a6160 | ac40b97b237a4551b080f2dcb57f22ab088b6750c04874538c08da73992a6160 | 890d9734ea9a76dfb46f8d63a7b3517bb38c4434fadd7a908c0e667bca6c0a4f | 890d9734ea9a76dfb46f8d63a7b3517bb38c4434fadd7a908c0e667bca6c0a4f | no |
+| src/RhinoGeometryConverter.js | c2d666be3bfadc8652c17018634f7e586b33ad85b80750c58556dfc19023c8fc | c2d666be3bfadc8652c17018634f7e586b33ad85b80750c58556dfc19023c8fc | 50a9bbfca3cac14927f38a3fb1fa8d4b664eabecca2bdcb4abb7b454a5c9e861 | 50a9bbfca3cac14927f38a3fb1fa8d4b664eabecca2bdcb4abb7b454a5c9e861 | no |
+| src/composables/useEditorBridge.js | 39dab59f1a76e96d6b47cb6ec6348d441fb557d5baae697097973ada14dfb22d | 39dab59f1a76e96d6b47cb6ec6348d441fb557d5baae697097973ada14dfb22d | 786d1a180efeee9a6c952b469ed03a35a287f746058d2262cdf8788360bebd39 | 786d1a180efeee9a6c952b469ed03a35a287f746058d2262cdf8788360bebd39 | no |
+| src/modeling/ModelAnnotation.js | 5a7111813ee30bd19f1ad219b6ce8212b54e0b7ea551e8857262a751aa64b326 | 5a7111813ee30bd19f1ad219b6ce8212b54e0b7ea551e8857262a751aa64b326 | aa97b4d6a14bc8957f9ae9a7562f7eb8ebb9ea9e5ab9e1d876229211fd2fe57d | aa97b4d6a14bc8957f9ae9a7562f7eb8ebb9ea9e5ab9e1d876229211fd2fe57d | no |
+
+## 5a98e48c9986f48f7970ee511b05a1d38a631bd8554c9204063879fad459a40c
+
+Message: Verify all five typed annotation ports connect to the deconstructor
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| scripts/test-param-cast.js | 74b49575beedd11fbf36625c97b6a7183fb0842afb45c8bf76455d690af0a610 | 74b49575beedd11fbf36625c97b6a7183fb0842afb45c8bf76455d690af0a610 | 99e935b323e8f461cd4f7b8435bd525ba3c75bc6b71e115114ed225031071814 | 99e935b323e8f461cd4f7b8435bd525ba3c75bc6b71e115114ed225031071814 | no |
+
+## 5d824dcebd338272b116988fb8d111bbcc5093937741e0e82e426308401a966e
+
+Message: Render live Dot parameter labels before a model is opened and offer annotation font choices with custom font support
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/DisplayPipeline.js | 08d275a86bb54510f88a9ceea3cb98301a9246893778688161de3efd21263b70 | 08d275a86bb54510f88a9ceea3cb98301a9246893778688161de3efd21263b70 | 07e81dea21f4914995deba9ecf8d50e9dd0e0c4ad0e019a1cf62861d93598080 | 07e81dea21f4914995deba9ecf8d50e9dd0e0c4ad0e019a1cf62861d93598080 | no |
+| src/components/ObjectPropertiesPanel.vue | 73e143d9cac450ac22ae533f7de30f1ad364f7d9767d26ea80cce4db2d533015 | 73e143d9cac450ac22ae533f7de30f1ad364f7d9767d26ea80cce4db2d533015 | 1b70d2a5b22631e2e8086601a0c352a47fe3522408ad3d884b7988a276a84e1d | 1b70d2a5b22631e2e8086601a0c352a47fe3522408ad3d884b7988a276a84e1d | no |
+
+## 118986d4683e5c7564645db310af1468e11a5e9a8302ef83eb4c882c3075e273
+
+Message: Offer distinct selectable objects under the viewport pointer, including occluded objects and screen-space dots
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/display/SceneInteraction.js | db490629c7514631a5dc8efbad6c4552072f7264bf2db3cf11fc75a6bb7a29cb | db490629c7514631a5dc8efbad6c4552072f7264bf2db3cf11fc75a6bb7a29cb | f671a43129038a5276991ab21dca20e27862553c42a93e3a451d86e1a2566a0c | f671a43129038a5276991ab21dca20e27862553c42a93e3a451d86e1a2566a0c | no |
+| src/display/ViewportOverlayState.js | 9bc681fc436eef30b1f3da6a510c6f2e10a34c8619cecc7db302e17f731cc0e7 | 9bc681fc436eef30b1f3da6a510c6f2e10a34c8619cecc7db302e17f731cc0e7 | 2ff3392ac108be53ef26450410ad2990be5ebf55e51a8da1853654a4a87bcd21 | 2ff3392ac108be53ef26450410ad2990be5ebf55e51a8da1853654a4a87bcd21 | no |
+
+## 82a4b4956006266070942e4034749177359ae19aa9b32ffa7fbb69967ac9b722
+
+Message: Add viewport object snaps for model and parameter drawing with perspective-correct Near, Brep edge ranges and construction plane projection
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/ParameterScenePicker.js | 814fd98073679b2c2a23b352bab9e0db47fe6ecdb413c4b5e16467bb077785ea | 814fd98073679b2c2a23b352bab9e0db47fe6ecdb413c4b5e16467bb077785ea | 2614640e24d63179f144f60827c75911e6d31ff61faaa39fbbc18a064bec8308 | 2614640e24d63179f144f60827c75911e6d31ff61faaa39fbbc18a064bec8308 | no |
+| src/RhinoGeometryConverter.js | 50a9bbfca3cac14927f38a3fb1fa8d4b664eabecca2bdcb4abb7b454a5c9e861 | 50a9bbfca3cac14927f38a3fb1fa8d4b664eabecca2bdcb4abb7b454a5c9e861 | 0293e014b3bfeb80ec7ace8aec042a0db546d97a8d9e73589a075d25aae41ee9 | 0293e014b3bfeb80ec7ace8aec042a0db546d97a8d9e73589a075d25aae41ee9 | no |
+| src/SceneUtilities.js | 3c99f0c56bfecd52ac634141f7cacc8209de1faa4f0118d40b6b5e2f62c49cbe | 3c99f0c56bfecd52ac634141f7cacc8209de1faa4f0118d40b6b5e2f62c49cbe | 0c03174250feb109599a25887f686cc1fb2b9107287476c3ce46868d6d5661f1 | 0c03174250feb109599a25887f686cc1fb2b9107287476c3ce46868d6d5661f1 | no |
+| src/collaboration/SceneDisplayPacket.js | ed6594fb95a18c19dc92cd74548f77418b2d34ce3f3c8a1257339e810db53a8f | ed6594fb95a18c19dc92cd74548f77418b2d34ce3f3c8a1257339e810db53a8f | 4bfcb0bac3ca58c7747217d93950f5926dbb2588908b9706d5fb7ee4ce7fe21a | 4bfcb0bac3ca58c7747217d93950f5926dbb2588908b9706d5fb7ee4ce7fe21a | no |
+| src/components/ModelAnnotationsPanel.vue | b4335019d5bad464f469465d46e6e45adce922da7c45f2c77ee46c8a9dc8b7e9 | b4335019d5bad464f469465d46e6e45adce922da7c45f2c77ee46c8a9dc8b7e9 | b23246dc24c4560ab47bd36bf70fd92a5d1d8e54367e98c0e7134c56aef0683f | b23246dc24c4560ab47bd36bf70fd92a5d1d8e54367e98c0e7134c56aef0683f | no |
+| src/components/ViewportOverlay.vue | 165a80fb487f41c48b33b25d9e5a6616d3aabc02dcaca1a52065631acbeb9cfe | 165a80fb487f41c48b33b25d9e5a6616d3aabc02dcaca1a52065631acbeb9cfe | 75a4a7fdb759f263a1ad1160f35839d1613c6ab63bf53c49babc97f5d371d5c7 | 75a4a7fdb759f263a1ad1160f35839d1613c6ab63bf53c49babc97f5d371d5c7 | no |
+| src/display/ArchivePreviewParts.js | 3bc42fa8d85ba8a1ee508a2f37874d9743403bd4063f3bcc2c986869ece9e4c0 | 3bc42fa8d85ba8a1ee508a2f37874d9743403bd4063f3bcc2c986869ece9e4c0 | c32f9ec91bf9a57c36362c001f41ad9a0780909f10f8b4ea98c106325bb8e9e8 | c32f9ec91bf9a57c36362c001f41ad9a0780909f10f8b4ea98c106325bb8e9e8 | no |
+| src/display/BrepWireDisplay.js | e99d254615cdaa9a3065dca65c5888383b0a65e40066a60830cde2b58df5b26f | e99d254615cdaa9a3065dca65c5888383b0a65e40066a60830cde2b58df5b26f | b24b1da428b33700758412f586f6cc0604c05f5926159ca0a7b435ee5ee3d775 | b24b1da428b33700758412f586f6cc0604c05f5926159ca0a7b435ee5ee3d775 | no |
+| src/display/ObjectSnaps.js | absent | absent | ba9104b0efa9fb6659932636cb38a5dd9a2276e5adc1309a48c258f15f934781 | ba9104b0efa9fb6659932636cb38a5dd9a2276e5adc1309a48c258f15f934781 | no |
+| src/display/SceneInteraction.js | f671a43129038a5276991ab21dca20e27862553c42a93e3a451d86e1a2566a0c | f671a43129038a5276991ab21dca20e27862553c42a93e3a451d86e1a2566a0c | 21b0a729bc11010e0c601a8372700672256a5ce5d7fb7bd6a3586ca1b3d968cf | 21b0a729bc11010e0c601a8372700672256a5ce5d7fb7bd6a3586ca1b3d968cf | no |
+| src/display/ViewportOverlayState.js | 2ff3392ac108be53ef26450410ad2990be5ebf55e51a8da1853654a4a87bcd21 | 2ff3392ac108be53ef26450410ad2990be5ebf55e51a8da1853654a4a87bcd21 | 9ca1701211807d9480149da63fdc1228e572ccd5b679b485610681e9cdb8b616 | 9ca1701211807d9480149da63fdc1228e572ccd5b679b485610681e9cdb8b616 | no |
+| src/modeling/ModelingController.js | d54f9c9ade98cd0dca4ff3b31ecc84a234291a6d16f3599920a8fe8534449382 | d54f9c9ade98cd0dca4ff3b31ecc84a234291a6d16f3599920a8fe8534449382 | 7ebad3333405deb1437082fae6c212ed14abbbf994af2de2dba59ec38ffd63e3 | 7ebad3333405deb1437082fae6c212ed14abbbf994af2de2dba59ec38ffd63e3 | no |
+
+## 6d4096266ddd7f172b67228af41e9bc198ad602e07ea675d9021c5c78632ec21
+
+Message: Preview interpolated curves during drawing and preserve circle tangents in batched node displays
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/pandaui-plugins.js | 6cdeb335328427161616446bbe5868424f78d872249db413a15267b002161ef5 | 6cdeb335328427161616446bbe5868424f78d872249db413a15267b002161ef5 | a048225d3f25ee0c6ca500b7b7e8b55cb52724e29d0adc3cfdaca29d5116a72c | a048225d3f25ee0c6ca500b7b7e8b55cb52724e29d0adc3cfdaca29d5116a72c | no |
+| src/ParameterScenePicker.js | 2614640e24d63179f144f60827c75911e6d31ff61faaa39fbbc18a064bec8308 | 2614640e24d63179f144f60827c75911e6d31ff61faaa39fbbc18a064bec8308 | 33222e3bfe39d6551f1ec5b2eafec92e1e034b774c19e18de225cd0da082bf70 | 33222e3bfe39d6551f1ec5b2eafec92e1e034b774c19e18de225cd0da082bf70 | no |
+| src/RhinoGeometryConverter.js | 0293e014b3bfeb80ec7ace8aec042a0db546d97a8d9e73589a075d25aae41ee9 | 0293e014b3bfeb80ec7ace8aec042a0db546d97a8d9e73589a075d25aae41ee9 | d7ddf857a5157161c0528c4422d94904cabce98356cc7623a79499910a5c29b4 | d7ddf857a5157161c0528c4422d94904cabce98356cc7623a79499910a5c29b4 | no |
+| src/composables/useEditorBridge.js | 786d1a180efeee9a6c952b469ed03a35a287f746058d2262cdf8788360bebd39 | 786d1a180efeee9a6c952b469ed03a35a287f746058d2262cdf8788360bebd39 | 580fb4b8c14998c099d145b2ff7859971bd7b34c63f7288790c33fb7546401e0 | 580fb4b8c14998c099d145b2ff7859971bd7b34c63f7288790c33fb7546401e0 | no |
+| src/display/ObjectSnaps.js | ba9104b0efa9fb6659932636cb38a5dd9a2276e5adc1309a48c258f15f934781 | ba9104b0efa9fb6659932636cb38a5dd9a2276e5adc1309a48c258f15f934781 | 4a445d61078035a8347ee49556c56325f9a10c41951a78e5e60341df94c59f78 | 4a445d61078035a8347ee49556c56325f9a10c41951a78e5e60341df94c59f78 | no |
+
+## bc5cf68705d6e3138dbefe4b6b47d57b1bdc7f0de06324e73e9548b339a960ab
+
+Message: Add geometry parameters to the scene and improve viewport drawing feedback
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/Kernel/Parameters/Param.js | 5f57a3ea75880fb9b7b894f3eac70dcdff0972ebe93b9d1f679db69d458af42e | 5f57a3ea75880fb9b7b894f3eac70dcdff0972ebe93b9d1f679db69d458af42e | f2e9012c8955dcbf6af38cc8313f4b1f98a5659db13fe12145f17d941a4f4c1a | f2e9012c8955dcbf6af38cc8313f4b1f98a5659db13fe12145f17d941a4f4c1a | no |
+| public/editor/src/Kernel/Parameters/ParamCast.js | e8ae2e7fd3d4d04036d37a34da6cbb2c83fd05119eff2290267ac3f47904cd8f | e8ae2e7fd3d4d04036d37a34da6cbb2c83fd05119eff2290267ac3f47904cd8f | d2137fd6811f356a52d7e52e666d7dd11aada2981d7c3f5a35225fa8b5a93090 | d2137fd6811f356a52d7e52e666d7dd11aada2981d7c3f5a35225fa8b5a93090 | no |
+| public/editor/src/PandaUI/GraphCanvas.js | e1ac2ae06a3e24795c2c1b9580297274b87edb1f666013b6dd9e497ff5247bdb | e1ac2ae06a3e24795c2c1b9580297274b87edb1f666013b6dd9e497ff5247bdb | 6a2c17c03107c0ce2b2e8e5b93a0b7f719f2a947f1c864314b7e6398d8dbaf47 | 6a2c17c03107c0ce2b2e8e5b93a0b7f719f2a947f1c864314b7e6398d8dbaf47 | no |
+| public/editor/src/pandaui-plugins.js | a048225d3f25ee0c6ca500b7b7e8b55cb52724e29d0adc3cfdaca29d5116a72c | a048225d3f25ee0c6ca500b7b7e8b55cb52724e29d0adc3cfdaca29d5116a72c | 4c8a2f9ca031b3a557f1486d1a1e44d65d9aced1648edb3e294280bbedca6917 | 4c8a2f9ca031b3a557f1486d1a1e44d65d9aced1648edb3e294280bbedca6917 | no |
+| scripts/test-node-menu-flat.js | 5f6b642ea01ee62f3fe5531caf29ce20d7c192a933c5197668a4aba56d8b61ea | 5f6b642ea01ee62f3fe5531caf29ce20d7c192a933c5197668a4aba56d8b61ea | fd9b7e4f106b14de6fe1ba39438b8992ea5cec2d63948467c95526fd54a42fda | fd9b7e4f106b14de6fe1ba39438b8992ea5cec2d63948467c95526fd54a42fda | no |
+| src/PandaUIApp.js | 2a942273de861d722d66dda6f92c74498ae349a27cf1d0171f54e3f3c615afd6 | 2a942273de861d722d66dda6f92c74498ae349a27cf1d0171f54e3f3c615afd6 | ec5d73386646e74893fa670f81ffbf732a533ac70c5e67fc519fdadcd8752a25 | ec5d73386646e74893fa670f81ffbf732a533ac70c5e67fc519fdadcd8752a25 | no |
+| src/ParameterScenePicker.js | 33222e3bfe39d6551f1ec5b2eafec92e1e034b774c19e18de225cd0da082bf70 | 33222e3bfe39d6551f1ec5b2eafec92e1e034b774c19e18de225cd0da082bf70 | 1d6c3052a5ef76df6effd6731af4c5a580256b4943540d6879069d6ad165a1b2 | 1d6c3052a5ef76df6effd6731af4c5a580256b4943540d6879069d6ad165a1b2 | no |
+| src/composables/useEditorBridge.js | 580fb4b8c14998c099d145b2ff7859971bd7b34c63f7288790c33fb7546401e0 | 580fb4b8c14998c099d145b2ff7859971bd7b34c63f7288790c33fb7546401e0 | 12b46e10167f884243d17320737213c3a89cf65e05bc1544cf33e08e615b0390 | 12b46e10167f884243d17320737213c3a89cf65e05bc1544cf33e08e615b0390 | no |
+| src/display/SceneInteraction.js | 21b0a729bc11010e0c601a8372700672256a5ce5d7fb7bd6a3586ca1b3d968cf | 21b0a729bc11010e0c601a8372700672256a5ce5d7fb7bd6a3586ca1b3d968cf | ec7ed3f3f1fbf4c2352420e6d9ebbe4f5c90402541aa8fac2647a8635d14fcab | ec7ed3f3f1fbf4c2352420e6d9ebbe4f5c90402541aa8fac2647a8635d14fcab | no |
+
+## 5fa638268238b0a4966062a2e9bbc68c5ef9294ecfa1e67ae32d2aa2726af005
+
+Message: Fix curve extrusion for polyline and general OpenNURBS curve profiles
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/nodec/NodeC.wasm | de00119ad523821b369a7e35aba791b454d3de8fdb817f06f4d9e946680c20a6 | de00119ad523821b369a7e35aba791b454d3de8fdb817f06f4d9e946680c20a6 | be2e10242f8ef72741cee71e21363dbf50520b601464c8c953c53a2b3e0e5edb | be2e10242f8ef72741cee71e21363dbf50520b601464c8c953c53a2b3e0e5edb | no |
+
+## 0a4c60ea6f489bb442d553cf0c33e6043621af7b12f31804483abf125564dfa6
+
+Message: Support Curve Parameter picking for Brep and mesh edges
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/BackendPandaUIDoc.js | a8f6ae33dbe78a506a83502abec9d5ec39a4e904c75039bd85787edcf1695b7c | a8f6ae33dbe78a506a83502abec9d5ec39a4e904c75039bd85787edcf1695b7c | cfc44b7d75d28bb0cc3928b26c62fd8b3507bb0baed41d1bf9bc5526499a72b0 | cfc44b7d75d28bb0cc3928b26c62fd8b3507bb0baed41d1bf9bc5526499a72b0 | no |
+| src/ParameterScenePicker.js | 1d6c3052a5ef76df6effd6731af4c5a580256b4943540d6879069d6ad165a1b2 | 1d6c3052a5ef76df6effd6731af4c5a580256b4943540d6879069d6ad165a1b2 | 9f601ce9697aaf49e2a852464f8fe48a4a2971aac6445c735b1bc4a7b956735a | 9f601ce9697aaf49e2a852464f8fe48a4a2971aac6445c735b1bc4a7b956735a | no |
+| src/display/MeshFeatureEdges.js | f506cd1be17109e155024e28d839e5ea2f95a956404a50050bcff750e08a0b9d | f506cd1be17109e155024e28d839e5ea2f95a956404a50050bcff750e08a0b9d | 8b6333800002913262dad63d580abd2cb0183353a6c09168f1a3556291a6fde9 | 8b6333800002913262dad63d580abd2cb0183353a6c09168f1a3556291a6fde9 | no |
+| src/display/MeshTriangleEdges.js | dc4a89e9a0d566147800925401467d3d6055c04e2ed5c6ac20a8f7b29011d2ff | dc4a89e9a0d566147800925401467d3d6055c04e2ed5c6ac20a8f7b29011d2ff | 7574e11374340c2c555981a8ec472553accaea28d01c706c7c43246ef3f47630 | 7574e11374340c2c555981a8ec472553accaea28d01c706c7c43246ef3f47630 | no |
+| src/display/SceneInteraction.js | ec7ed3f3f1fbf4c2352420e6d9ebbe4f5c90402541aa8fac2647a8635d14fcab | ec7ed3f3f1fbf4c2352420e6d9ebbe4f5c90402541aa8fac2647a8635d14fcab | 6afb08c1a2dfe4fa422bc930f1a0c7574de2641401d50a9a8966cd07dbba0920 | 6afb08c1a2dfe4fa422bc930f1a0c7574de2641401d50a9a8966cd07dbba0920 | no |
+
+## f4a8e4ccec7ee5c9fe105f1fd2e74f515184bc5026298a90ae4e8d41ea080b2a
+
+Message: Add browser model export formats and selective native 3DM export
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/SceneModelExport.js | absent | absent | 4a5bbaa28a478331bf59ea45b226f6aa9318b6947063d6601e3885a3f5216c67 | 4a5bbaa28a478331bf59ea45b226f6aa9318b6947063d6601e3885a3f5216c67 | no |
+| src/components/SceneDocumentsPanel.vue | 35b6c537baa1f16afdd544ed77694ae9492610133e8f9f7817b3e4f06ff4dd6a | 35b6c537baa1f16afdd544ed77694ae9492610133e8f9f7817b3e4f06ff4dd6a | 42cef1da6ce5d556bc0d8f6dd7cf334357d0d947f66764280840a148cbe2c65e | 42cef1da6ce5d556bc0d8f6dd7cf334357d0d947f66764280840a148cbe2c65e | no |
+| src/import/ModelFileFormats.js | f325f28a46f82c50f626055b92253ba59d5a09a8b80c63fba6a89811ce773e18 | f325f28a46f82c50f626055b92253ba59d5a09a8b80c63fba6a89811ce773e18 | 7d774b562f973ed008a03eb6b1cadc5e900ed2fbfb40b985cd495abceb7e569a | 7d774b562f973ed008a03eb6b1cadc5e900ed2fbfb40b985cd495abceb7e569a | no |
+
+## bb57e4d41dc0484672b7d858f784e888405092f6d7a8610f01c134da2d019321
+
+Message: Add faceted STEP and IGES mesh export
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/SceneModelExport.js | 4a5bbaa28a478331bf59ea45b226f6aa9318b6947063d6601e3885a3f5216c67 | 4a5bbaa28a478331bf59ea45b226f6aa9318b6947063d6601e3885a3f5216c67 | ed2a3f9494799b34b5e4fc67f566b856bde0dfd0564a321b5f80b552b1518d10 | ed2a3f9494799b34b5e4fc67f566b856bde0dfd0564a321b5f80b552b1518d10 | no |
+
+## 61abe2630bec7e3ef5adac78c1c8562d025c052d4505f8de039b6ba87cb8f341
+
+Message: Complete model export formats and original-source export handling
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/PandaUIApp.js | ec5d73386646e74893fa670f81ffbf732a533ac70c5e67fc519fdadcd8752a25 | ec5d73386646e74893fa670f81ffbf732a533ac70c5e67fc519fdadcd8752a25 | fbe263c6f885d21f60a7b3393c2c81c435b6378883cb74d3a683b67e1dae6f9f | fbe263c6f885d21f60a7b3393c2c81c435b6378883cb74d3a683b67e1dae6f9f | no |
+| src/SceneModelExport.js | ed2a3f9494799b34b5e4fc67f566b856bde0dfd0564a321b5f80b552b1518d10 | ed2a3f9494799b34b5e4fc67f566b856bde0dfd0564a321b5f80b552b1518d10 | ff04c511e553e2de6d47f8475f5d8264b906cacec49897919d188f1f650f3afc | ff04c511e553e2de6d47f8475f5d8264b906cacec49897919d188f1f650f3afc | no |
+| src/import/ModelFileFormats.js | 7d774b562f973ed008a03eb6b1cadc5e900ed2fbfb40b985cd495abceb7e569a | 7d774b562f973ed008a03eb6b1cadc5e900ed2fbfb40b985cd495abceb7e569a | c385f77ed1ce859d16c501f1a3235abd753ba632637e2c82ac94bf2c5b7f0a4c | c385f77ed1ce859d16c501f1a3235abd753ba632637e2c82ac94bf2c5b7f0a4c | no |
+
+## c4bd0e8ceed77b16cd4f9cb89431a09287339a8dbb962b41acd7a36d9e6f2737
+
+Message: Preserve original 3DXMLW extension during source export
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/PandaUIApp.js | fbe263c6f885d21f60a7b3393c2c81c435b6378883cb74d3a683b67e1dae6f9f | fbe263c6f885d21f60a7b3393c2c81c435b6378883cb74d3a683b67e1dae6f9f | acd01598909e9757becedd83e88429b7c7c3ac5885189439a6dca805a89c2c38 | acd01598909e9757becedd83e88429b7c7c3ac5885189439a6dca805a89c2c38 | no |
+| src/SceneModelExport.js | ff04c511e553e2de6d47f8475f5d8264b906cacec49897919d188f1f650f3afc | ff04c511e553e2de6d47f8475f5d8264b906cacec49897919d188f1f650f3afc | fd9d84783c59150122cc709dcf78fe99165150701aa73e09e78cdd3d30d60969 | fd9d84783c59150122cc709dcf78fe99165150701aa73e09e78cdd3d30d60969 | no |
+
+## 69bad31a3ff04ddb9a16131c7139e3e9c44d1dfeaf604c91351b29bd5abd7e73
+
+Message: Add browser Draco mesh export and preserve 3DXMLW source names
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/shared/draco/draco_encoder.js | absent | absent | 6d4132d7b68d26d20a43a1ed59ff4b4a694fbaad41b339158db050dbd0e68f56 | 6d4132d7b68d26d20a43a1ed59ff4b4a694fbaad41b339158db050dbd0e68f56 | no |
+| src/SceneModelExport.js | fd9d84783c59150122cc709dcf78fe99165150701aa73e09e78cdd3d30d60969 | fd9d84783c59150122cc709dcf78fe99165150701aa73e09e78cdd3d30d60969 | f9d5bac1035c02ac9c5aed92deff0e93e9da8251bb66d8a9e8586074e1353e14 | f9d5bac1035c02ac9c5aed92deff0e93e9da8251bb66d8a9e8586074e1353e14 | no |
+
+## 172afa91b78af8b15e1ba27ccb4a1490827b4ae57d11ceaee93a443b935e5424
+
+Message: Add browser FBX mesh export and Draco selected export
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/SceneModelExport.js | f9d5bac1035c02ac9c5aed92deff0e93e9da8251bb66d8a9e8586074e1353e14 | f9d5bac1035c02ac9c5aed92deff0e93e9da8251bb66d8a9e8586074e1353e14 | 9fe9d468d9bd4eb2ab9646be50788ff4b71a6acfa7fc3a097ac751abd2343a93 | 9fe9d468d9bd4eb2ab9646be50788ff4b71a6acfa7fc3a097ac751abd2343a93 | no |
+
+## a275e04f51c2cce4ffafe3d4a65e659c0bb67323056a9d3f2c7100661087f4a9
+
+Message: Add browser FBX and 3DS mesh exporters
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/SceneModelExport.js | 9fe9d468d9bd4eb2ab9646be50788ff4b71a6acfa7fc3a097ac751abd2343a93 | 9fe9d468d9bd4eb2ab9646be50788ff4b71a6acfa7fc3a097ac751abd2343a93 | 26f5a201c161252358be2518de96fb04e6056f09ce4c89afda48dfb3ed2a328a | 26f5a201c161252358be2518de96fb04e6056f09ce4c89afda48dfb3ed2a328a | no |
+
+## 5ba0aba848040886067b3fec3865cbbe603c13a17ee967370b8055059b04045d
+
+Message: Make Brep and mesh edge previews selectable as Curve Parameter inputs
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/DisplayPipeline.js | 07e81dea21f4914995deba9ecf8d50e9dd0e0c4ad0e019a1cf62861d93598080 | 07e81dea21f4914995deba9ecf8d50e9dd0e0c4ad0e019a1cf62861d93598080 | 597732d0ba984d572f6ef237780a821679916938e4e00576dd59024179106036 | 597732d0ba984d572f6ef237780a821679916938e4e00576dd59024179106036 | no |
+| src/ParameterScenePicker.js | 9f601ce9697aaf49e2a852464f8fe48a4a2971aac6445c735b1bc4a7b956735a | 9f601ce9697aaf49e2a852464f8fe48a4a2971aac6445c735b1bc4a7b956735a | 7ad8521e405e58ee2c3f0f38adde0b5cc5ee9947223082474ac7cfde23e6f641 | 7ad8521e405e58ee2c3f0f38adde0b5cc5ee9947223082474ac7cfde23e6f641 | no |
+| src/SceneUtilities.js | 0c03174250feb109599a25887f686cc1fb2b9107287476c3ce46868d6d5661f1 | 0c03174250feb109599a25887f686cc1fb2b9107287476c3ce46868d6d5661f1 | 570af7f178ced1b11a888763b269ab8fcf2461a7d89691748db845f1f5062bb3 | 570af7f178ced1b11a888763b269ab8fcf2461a7d89691748db845f1f5062bb3 | no |
+| src/display/BrepWireDisplay.js | b24b1da428b33700758412f586f6cc0604c05f5926159ca0a7b435ee5ee3d775 | b24b1da428b33700758412f586f6cc0604c05f5926159ca0a7b435ee5ee3d775 | 35d057ef60a1d337dbe47df12a46cf583c7c9899dbad7e73beaef22fd6928579 | 35d057ef60a1d337dbe47df12a46cf583c7c9899dbad7e73beaef22fd6928579 | no |
+
+## b4b608e7ee00e133a5ceaf598988ab7aba6b630a31eb648aa1b15d94545890e9
+
+Message: Preserve object names and materials in FBX export
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/SceneModelExport.js | 26f5a201c161252358be2518de96fb04e6056f09ce4c89afda48dfb3ed2a328a | 26f5a201c161252358be2518de96fb04e6056f09ce4c89afda48dfb3ed2a328a | 9e3e8d35edb8fea0f77007ed8ef5a9ea80288ac19ddca53ef0af087494f58d55 | 9e3e8d35edb8fea0f77007ed8ef5a9ea80288ac19ddca53ef0af087494f58d55 | no |
+
+## d9e7155d2a7f52df85b61b78ac39250a8102f4dc8d605fd915c376aa6842240e
+
+Message: Complete object-aware 3MF 3DS and DXF exports
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/SceneModelExport.js | 9e3e8d35edb8fea0f77007ed8ef5a9ea80288ac19ddca53ef0af087494f58d55 | 9e3e8d35edb8fea0f77007ed8ef5a9ea80288ac19ddca53ef0af087494f58d55 | 57fc43eb55c023649140c0f2e45ee0f8db8e12d501560b9f4a6641ae2b140217 | 57fc43eb55c023649140c0f2e45ee0f8db8e12d501560b9f4a6641ae2b140217 | no |
+| src/components/SceneDocumentsPanel.vue | 42cef1da6ce5d556bc0d8f6dd7cf334357d0d947f66764280840a148cbe2c65e | 42cef1da6ce5d556bc0d8f6dd7cf334357d0d947f66764280840a148cbe2c65e | a211d4f833cb9f6498d792c4b6754e68153d4f95cf9902e513ed6117e109d0f7 | a211d4f833cb9f6498d792c4b6754e68153d4f95cf9902e513ed6117e109d0f7 | no |
+
+## 034baf5c1e926a9b943879ff0df5571aaa70bc20f6bb43f1487e9334cf41b435
+
+Message: Mark 3MF and 3DS material export capability
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/SceneModelExport.js | 57fc43eb55c023649140c0f2e45ee0f8db8e12d501560b9f4a6641ae2b140217 | 57fc43eb55c023649140c0f2e45ee0f8db8e12d501560b9f4a6641ae2b140217 | 107120afac7b1867671fed06e2d0dd1f4be6c4cfbb209ba976dc79843f88f439 | 107120afac7b1867671fed06e2d0dd1f4be6c4cfbb209ba976dc79843f88f439 | no |
+
+## bf21258518211ff1c8993c81c3fdf1eab764927d1407e9705036b464682a9452
+
+Message: Merge file controls into Document panel and remove Files panel
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/plugins/Panel_Nodes.js | be2d29c8e9ecbb438edec02173345fdb1964e78cdd8b5b367cc68f66cd22dd48 | be2d29c8e9ecbb438edec02173345fdb1964e78cdd8b5b367cc68f66cd22dd48 | 2295766c11df1a38ef4b50f00851b660335ff9c043d4fb60d1f4eae5926b3afa | 2295766c11df1a38ef4b50f00851b660335ff9c043d4fb60d1f4eae5926b3afa | no |
+| src/components/GeometryDocumentTree.vue | 3cd526ee9571bc643b34289c645840abe885f05b6dcd4045628399f7064ffbec | 3cd526ee9571bc643b34289c645840abe885f05b6dcd4045628399f7064ffbec | d0c8bc50fc44391da0f619b3f20a7f08cd4e55c3dfb2568be85c8edc3564fc9b | d0c8bc50fc44391da0f619b3f20a7f08cd4e55c3dfb2568be85c8edc3564fc9b | no |
+| src/composables/useModelImport.js | 13dbd24a020f575c3121450aad3196f91e48dd720f43e0f5f8480b3e3f14178f | 13dbd24a020f575c3121450aad3196f91e48dd720f43e0f5f8480b3e3f14178f | 5cde63f49b7db5695bdc16b825e10a991a6f75a3da957b7ebc8806e75f133189 | 5cde63f49b7db5695bdc16b825e10a991a6f75a3da957b7ebc8806e75f133189 | no |
+| src/layouts/MainLayout.vue | fa89d4736e6571da30fb91c3bb52b7eff6dd1e4dbacb6cead82f3e4bdb6c6c02 | fa89d4736e6571da30fb91c3bb52b7eff6dd1e4dbacb6cead82f3e4bdb6c6c02 | a56df708c2777930b208a332ade8e779ba2e2e7bee483cf6fc84033766df20a3 | a56df708c2777930b208a332ade8e779ba2e2e7bee483cf6fc84033766df20a3 | no |
+
+## 67f1964fbf829775ddc169213032cc541fcce2cf726251eca22b917fa9433fce
+
+Message: Migrate legacy Files panel nodes to Document
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| public/editor/src/Kernel/Document/GraphDocument.js | 023f12bd9a1f5fe408786dc18a0093ac2e53bdeb41ec6680303441d380fc6621 | 023f12bd9a1f5fe408786dc18a0093ac2e53bdeb41ec6680303441d380fc6621 | 195aeddd2b6dae86a89e38d091d733a1885335d4f8ce7c0a969d70ae725bc049 | 195aeddd2b6dae86a89e38d091d733a1885335d4f8ce7c0a969d70ae725bc049 | no |
+
+## 14d832102043dbf293d3fa88bd45fd4287d110f210fed2970c610699923b57f3
+
+Message: Normalize Document panel formatting
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/layouts/MainLayout.vue | a56df708c2777930b208a332ade8e779ba2e2e7bee483cf6fc84033766df20a3 | a56df708c2777930b208a332ade8e779ba2e2e7bee483cf6fc84033766df20a3 | 6ca8d0abbf418d103452b1aea93d014501d4fc3aa73cc9b8f2a6dd67a572d207 | 6ca8d0abbf418d103452b1aea93d014501d4fc3aa73cc9b8f2a6dd67a572d207 | no |
+
+## 06cd84234e37cc29824579b0be3f7422a641421b2a7e07c8356c826ab8068507
+
+Message: Polish Document panel controls
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| src/layouts/MainLayout.vue | 6ca8d0abbf418d103452b1aea93d014501d4fc3aa73cc9b8f2a6dd67a572d207 | 6ca8d0abbf418d103452b1aea93d014501d4fc3aa73cc9b8f2a6dd67a572d207 | e9325a6a090e6209de6add04b208674ab99a24ced4cfd3d6c1ee879fd5e65e5a | e9325a6a090e6209de6add04b208674ab99a24ced4cfd3d6c1ee879fd5e65e5a | no |
+
+## c781fbbfd49193254a04020e2de6e350f5bf6f3ff4f54304f929fb472ca47019
+
+Message: Keep KUKA preview runtime test attached to a graph
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| scripts/test-editor-pandaui-runtime.js | ba7e6ce4bbd2ea117dd9af2971e621079457df5d62dfee8b2f506cf174f60135 | ba7e6ce4bbd2ea117dd9af2971e621079457df5d62dfee8b2f506cf174f60135 | efacf71be048835da57421c2b2c8c47c73d7886c7d70a3625637f5bcc6febb45 | efacf71be048835da57421c2b2c8c47c73d7886c7d70a3625637f5bcc6febb45 | no |
+
+## 297b7c4ff3aacfda5d27b9fc838ff26f2ebf10e9911cc4e37259a43ff8e4d204
+
+Message: Update KUKA color preview regression expectation
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| scripts/test-editor-pandaui-runtime.js | efacf71be048835da57421c2b2c8c47c73d7886c7d70a3625637f5bcc6febb45 | efacf71be048835da57421c2b2c8c47c73d7886c7d70a3625637f5bcc6febb45 | 6eb94fa5143573eeff9a20a3e003cc9fe886a3df7f15df641931229525ec3761 | 6eb94fa5143573eeff9a20a3e003cc9fe886a3df7f15df641931229525ec3761 | no |
+
+## 7bdf8a092951ba3c722e704950e2ef728eb02fbb8a141f05d2c74062815a6e95
+
+Message: Correct KUKA color preview regression expectation
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| scripts/test-editor-pandaui-runtime.js | 6eb94fa5143573eeff9a20a3e003cc9fe886a3df7f15df641931229525ec3761 | 6eb94fa5143573eeff9a20a3e003cc9fe886a3df7f15df641931229525ec3761 | 3fe31f9dc7335dff1c01027836f0d216496f9653025102586a992f140abc09af | 3fe31f9dc7335dff1c01027836f0d216496f9653025102586a992f140abc09af | no |
+
+## 97137c600c25a39955076a8ba028a8baf4879f3a99be1095863b5a10b331d7e5
+
+Message: Include attached KUKA node in graph serialization regression
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| scripts/test-editor-pandaui-runtime.js | 3fe31f9dc7335dff1c01027836f0d216496f9653025102586a992f140abc09af | 3fe31f9dc7335dff1c01027836f0d216496f9653025102586a992f140abc09af | 318eb7f2fffa2ac459409c34607cb2d995d82bf642f7fc83ef115b4dd79ab4e1 | 318eb7f2fffa2ac459409c34607cb2d995d82bf642f7fc83ef115b4dd79ab4e1 | no |
+
+## a8a1af9a1bd2da2767cc6ea8e6f9adb4403adc56ee3cd766366ba48a1bbbbe89
+
+Message: Fix graph redo count in KUKA runtime regression
+
+| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |
+| --- | --- | --- | --- | --- | --- |
+| scripts/test-editor-pandaui-runtime.js | 318eb7f2fffa2ac459409c34607cb2d995d82bf642f7fc83ef115b4dd79ab4e1 | 318eb7f2fffa2ac459409c34607cb2d995d82bf642f7fc83ef115b4dd79ab4e1 | dcdd665226674662fcc2fe85b8bcd84992f5083989f04f85a2ac59f8952d6456 | dcdd665226674662fcc2fe85b8bcd84992f5083989f04f85a2ac59f8952d6456 | no |

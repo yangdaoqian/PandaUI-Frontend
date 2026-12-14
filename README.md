@@ -2,7 +2,7 @@
 
 A browser-based 3D workspace combining CAD/model import, a visual node editor, editable scene materials, real-time rendering and progressive path tracing. Local geometry processing uses the bundled **NodeC WebAssembly** runtime and format-specific browser importers.
 
-**[Features and User Guide](docs/USER_GUIDE.md)** · [Storage format](docs/LOCAL_DOCUMENT_STORAGE.md) · [Rendering architecture](docs/PATH_TRACER_MIGRATION.md) · [Update notes](docs/RELEASE_NOTES.md)
+**[Features and User Guide](docs/USER_GUIDE.md)** · **[Feature Walkthroughs](docs/FEATURE_GUIDE.md)** · [Storage format](docs/LOCAL_DOCUMENT_STORAGE.md) · [Rendering architecture](docs/PATH_TRACER_MIGRATION.md) · [Update notes](docs/RELEASE_NOTES.md)
 
 This repository is the standalone frontend export of PandaUI. It does not include the backend, account/shared-document data, native geometry C++ sources, proprietary SDK/plugin binaries, private models, or the separate PandaUI Preview application. Prebuilt browser geometry and rendering runtimes are included.
 
@@ -21,7 +21,7 @@ This repository is the standalone frontend export of PandaUI. It does not includ
 | Local storage | Full `.panda` folders retain supported original geometry and display caches; `.panda-render` folders retain display buffers, materials, supported textures and settings. |
 | Optional services | Compatibility clients for authentication, shared documents and backend operations; requires a separately operated compatible backend. |
 
-This is an evolving implementation, not full compatibility with every CAD feature or every node in another application. The **630 nodes in seven WASM packages are registration-only**: their `SolveInstance()` methods report a pending implementation. Existing implemented frontend nodes are separate. See [WASM node packages](docs/WASM_NODE_PACKAGES.md).
+This is an evolving implementation, not full compatibility with every CAD feature or every node in another application. Of the **733 nodes in eight WASM packages, NodeCurveC Length now executes its compiled C++ `SolveInstance()` locally; 732 remain pending**. Existing implemented frontend nodes are separate. See [WASM node packages](docs/WASM_NODE_PACKAGES.md).
 
 ## Quick start
 
@@ -40,12 +40,12 @@ The current development proxy targets `http://127.0.0.1:9001` for `/api`. A back
 
 ### First model
 
-1. Add/open **Files**. Select **File processing → Frontend · NodeC WASM**.
+1. Open the **Document** panel. Select **File processing → Frontend · NodeC WASM**.
 2. Choose **Open file**, or drop a supported model into the viewport. Select external resources together with a glTF/OBJ file when needed.
-3. Inspect the imported private document, layers and instances in **Document Manager** and the document tree. Import may continue after edges first appear.
+3. Inspect the imported private document, layers and instances in **Document** and the document tree. Import may continue after edges first appear.
 4. Select objects in the viewport/tree and use Gumball or supported editing nodes. Use **Display** to adjust mesh quality, edges and display mode.
 5. Use **Scene Material** to edit imported materials. Connect Environment, lights, Quality and Render Effects descriptors to an enabled **Render Output**; choose `raster` or `pathtrace`.
-6. Select the local document in **Document Manager** and use **Save locally** or **Save render data**. Select a parent directory and grant browser write permission; the application creates a document-specific subfolder.
+6. Select the local document in **Document** and use **Save locally** or **Save render data**. Select a parent directory and grant browser write permission; the application creates a document-specific subfolder.
 
 See the [complete guide](docs/USER_GUIDE.md) for rendering, UVs, storage, troubleshooting and performance settings.
 
@@ -81,7 +81,7 @@ Path tracing needs WebGL2 and supported floating-point targets. It builds a BVH 
 | Save render data | `.panda-render` with display buffers, hierarchy/transforms, materials, supported images/HDR and render settings; no original CAD geometry. |
 | Open folder / Import render data | Reopen the corresponding archive folder with its current pointers, commits, indexes and packs. |
 
-**Current Frontend behavior:** Document Manager's save commands invoke the system directory picker, including repeated saves. Preview's destination-binding and Save/Save As policy are not part of this export. Model archives do not serialize the node graph; save graph work separately through the editor's graph controls.
+**Current Frontend behavior:** Document's save commands invoke the system directory picker, including repeated saves. Preview's destination-binding and Save/Save As policy are not part of this export. Model archives do not serialize the node graph; save graph work separately through the editor's graph controls.
 
 Folder access requires the File System Access API on **HTTPS or localhost**, typically desktop Chrome/Edge. Ordinary LAN HTTP is not a secure context. Browser permissions cannot be bypassed by the application. Successful saves write into a document-specific subfolder under the selected parent; keep the entire archive folder together.
 

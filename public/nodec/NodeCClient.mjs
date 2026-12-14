@@ -1,5 +1,5 @@
-// Stateless jobs make a hard WASM cancellation safe: no object handles survive
-// between calls. A future persistent geometry pool must include its generation.
+// Cancelling a running native call discards its worker. Package geometry
+// handles belong to that runtime session and recover from portable archives.
 export default class NodeCClient {
   constructor ({ workerUrl = '/nodec/NodeC.worker.js', createWorker = url => new Worker(url) } = {}) {
     this.workerUrl = workerUrl

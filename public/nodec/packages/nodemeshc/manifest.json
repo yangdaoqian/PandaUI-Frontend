@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "abiVersion": 1,
+  "abiVersion": 2,
   "id": "nodemeshc",
   "name": "NodeMeshC",
-  "version": "0.1.0",
-  "stage": "registration-only",
+  "version": "0.3.0",
+  "stage": "hybrid",
   "module": "NodeMeshC.wasm",
   "nodes": [
     {
@@ -13,7 +13,7 @@
       "nickname": "Flip",
       "description": "Reverse the direction of the mesh",
       "category": "MeshEdit",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -31,7 +31,13 @@
           "type": "mesh",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "3b6151d3-7907-4d4a-8761-d7d6ea2bf32c"
+      }
     },
     {
       "id": "4373a3f7-7b9a-4379-bb16-a760ba0dde4f",
@@ -39,7 +45,7 @@
       "nickname": "Explode",
       "description": "Decompose a mesh into its faces",
       "category": "MeshEdit",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -53,10 +59,26 @@
           "nickname": "I",
           "description": "Interpolate vertex Colours",
           "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false",
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Faces",
+          "nickname": "F",
+          "description": "Faces of mesh",
+          "type": "mesh",
           "access": "item"
         }
       ],
-      "outputs": []
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "4373a3f7-7b9a-4379-bb16-a760ba0dde4f"
+      }
     },
     {
       "id": "5ef8ffe8-789a-45cf-8232-46be0fc552a6",
@@ -64,7 +86,7 @@
       "nickname": "FromPoints",
       "description": "Create a mesh from a grid of points.",
       "category": "MeshEdit",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Points",
@@ -92,7 +114,8 @@
           "nickname": "C",
           "description": "Optional vertex colours",
           "type": "colour",
-          "access": "list"
+          "access": "list",
+          "optional": true
         }
       ],
       "outputs": [
@@ -103,7 +126,13 @@
           "type": "mesh",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "5ef8ffe8-789a-45cf-8232-46be0fc552a6"
+      }
     },
     {
       "id": "699b34f9-e985-4048-8b18-301210de8a3c",
@@ -111,7 +140,8 @@
       "nickname": "3DVoro",
       "description": "Computes the 3D voronoi cells of a pointcloud based on MIConvexHull by David Sehnal, Matthew Campbell",
       "category": "MeshEdit",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "The original Delaunay adjacency required by this historical Voronoi component is not available in the supplied reference. Execution is pending implementation verification.",
       "inputs": [
         {
           "name": "Points",
@@ -124,8 +154,9 @@
           "name": "Boundingbox",
           "nickname": "B",
           "description": "Calculate per cell or boundingbox",
-          "type": "generic",
-          "access": "item"
+          "type": "box",
+          "access": "item",
+          "optional": true
         }
       ],
       "outputs": [
@@ -151,7 +182,7 @@
       "nickname": "NakedEdge",
       "description": "Find naked edges",
       "category": "MeshEdit",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -183,7 +214,13 @@
           "type": "integer",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "743c7d57-100d-4418-b623-a7ca47a11d05"
+      }
     },
     {
       "id": "770b71bf-1a1d-45d1-bc55-cc2a6b097070",
@@ -191,7 +228,7 @@
       "nickname": "ExtractAttr",
       "description": "Extract attributes from a Mesh",
       "category": "MeshEdit",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -214,9 +251,16 @@
           "nickname": "0",
           "description": "Extracted attribute #0",
           "type": "generic",
-          "access": "list"
+          "access": "list",
+          "optional": true
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "770b71bf-1a1d-45d1-bc55-cc2a6b097070"
+      }
     },
     {
       "id": "84d708eb-a8dc-4afd-94eb-ba953fddfd19",
@@ -224,7 +268,8 @@
       "nickname": "Del3D",
       "description": "Computes the 3D delaunay of a pointcloud based based on MIConvexHull by David Sehnal, Matthew Campbell",
       "category": "MeshEdit",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "The original Delaunay implementation required by this historical component is not available in the supplied reference. Execution is pending implementation verification.",
       "inputs": [
         {
           "name": "Points",
@@ -257,7 +302,7 @@
       "nickname": "cullVertices",
       "description": "Cull (remove) all vertices that are currently not used by the Face list",
       "category": "MeshEdit",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -275,7 +320,13 @@
           "type": "mesh",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "98c2a1f2-5ba6-4be0-8999-c540097406c2"
+      }
     },
     {
       "id": "98c2a1f2-5ba6-4be0-8999-c540097406c5",
@@ -283,7 +334,7 @@
       "nickname": "UnifyNormals",
       "description": "Attempts to fix inconsistencies in the directions of meshfaces for a mesh",
       "category": "MeshEdit",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -301,7 +352,13 @@
           "type": "mesh",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "98c2a1f2-5ba6-4be0-8999-c540097406c5"
+      }
     },
     {
       "id": "a8395a34-6153-4357-b4d5-76e68364b9d8",
@@ -309,7 +366,7 @@
       "nickname": "Volume",
       "description": "Solve mesh Volume properties",
       "category": "MeshEdit",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -334,7 +391,13 @@
           "type": "point",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "a8395a34-6153-4357-b4d5-76e68364b9d8"
+      }
     },
     {
       "id": "b156650f-5b94-4b59-9ad5-ad466435d1bc",
@@ -342,7 +405,7 @@
       "nickname": "AddAttr2Mesh",
       "description": "Add Attributes to a Mesh",
       "category": "MeshEdit",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -356,17 +419,41 @@
           "nickname": "[C]",
           "description": "Clear all Attributes",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "false",
+          "optional": true
         },
         {
           "name": "Data 0",
           "nickname": "Data 0",
           "description": "Attribute to add #0",
           "type": "generic",
-          "access": "list"
+          "access": "list",
+          "optional": true
         }
       ],
-      "outputs": []
+      "outputs": [
+        {
+          "name": "RuntimeMessage",
+          "nickname": "out",
+          "description": "Print, Reflect and Error Streams",
+          "type": "string",
+          "access": "item"
+        },
+        {
+          "name": "Mesh",
+          "nickname": "M",
+          "description": "The constructed mesh",
+          "type": "mesh",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "b156650f-5b94-4b59-9ad5-ad466435d1bc"
+      }
     },
     {
       "id": "bd02ca11-f570-45d4-932c-3c7469902267",
@@ -374,7 +461,7 @@
       "nickname": "Area",
       "description": "Solve mesh Area properties",
       "category": "MeshEdit",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -399,7 +486,13 @@
           "type": "point",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "bd02ca11-f570-45d4-932c-3c7469902267"
+      }
     },
     {
       "id": "bef0c4be-a26d-46e2-82f7-de69680eedf5",
@@ -407,7 +500,7 @@
       "nickname": "Triangulate",
       "description": "Convert quads to triangles",
       "category": "MeshEdit",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -421,7 +514,9 @@
           "nickname": "S",
           "description": "Split along the short diagonal",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "true",
+          "optional": true
         }
       ],
       "outputs": [
@@ -432,7 +527,13 @@
           "type": "mesh",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "bef0c4be-a26d-46e2-82f7-de69680eedf5"
+      }
     },
     {
       "id": "ca8ed91e-054e-4b5d-9539-ed7d9574e497",
@@ -440,7 +541,8 @@
       "nickname": "Del3DCell",
       "description": "Computes the 3D delaunay Tetrahedron of a pointcloud based on MIConvexHull by David Sehnal, Matthew Campbell",
       "category": "MeshEdit",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "The original Delaunay cell implementation required by this historical component is not available in the supplied reference. Execution is pending implementation verification.",
       "inputs": [
         {
           "name": "Points",
@@ -473,7 +575,8 @@
       "nickname": "HullPt",
       "description": "Computes the Convex Hull points for 2D or 3D  based on MIConvexHull by David Sehnal, Matthew Campbell",
       "category": "MeshEdit",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "The original convex hull implementation required by this historical component is not available in the supplied reference. Execution is pending implementation verification.",
       "inputs": [
         {
           "name": "Points",
@@ -506,7 +609,8 @@
       "nickname": "ConvexHull",
       "description": "Computes the Convex Hull surface based on MIConvexHull by David Sehnal, Matthew Campbell",
       "category": "MeshEdit",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "The original convex hull implementation required by this historical component is not available in the supplied reference. Execution is pending implementation verification.",
       "inputs": [
         {
           "name": "Points",
@@ -532,7 +636,8 @@
       "nickname": "weldVertices",
       "description": "Merge identical or vertices in threshold range",
       "category": "MeshEdit",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "The original distance-based weld implementation required by this historical component is not available in the supplied reference. Execution is pending implementation verification.",
       "inputs": [
         {
           "name": "Mesh",
@@ -546,7 +651,9 @@
           "nickname": "t",
           "description": "Weld threshold value for Vertices",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "0.01",
+          "optional": true
         }
       ],
       "outputs": [
@@ -572,7 +679,7 @@
       "nickname": "ConvQuads",
       "description": "Convert non planar quads to triangles",
       "category": "MeshEdit",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -586,7 +693,9 @@
           "nickname": "S",
           "description": "Split along the short diagonal",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "true",
+          "optional": true
         }
       ],
       "outputs": [
@@ -604,7 +713,13 @@
           "type": "integer",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "fae7a1bf-38c0-4e49-a89f-1283ad4d1ea3"
+      }
     }
   ]
 }

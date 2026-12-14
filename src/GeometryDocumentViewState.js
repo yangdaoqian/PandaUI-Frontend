@@ -1,8 +1,11 @@
+import { brepWireVisible } from './display/BrepWireDisplay'
+import { meshEdgeLayerVisible } from './display/MeshFeatureEdges'
 const visibility = new Map()
 const sharedVisibility = new WeakMap()
 const localVisibility = new WeakMap()
 const locks = new Map()
 let isolation = null
+let isolatedObjects = null, isolationParents = null
 const key = reference => reference.objectId
   ? JSON.stringify(['shared-object', reference.objectId])
   : JSON.stringify([reference.poolGeneration || '', reference.documentId || '', reference.geometryId ? 'geometry' : reference.nodeInstanceId ? 'node' : reference.layerPath ? 'layer' : 'document', reference.geometryId || reference.nodeInstanceId || reference.layerPath || ''])
@@ -23,9 +26,23 @@ export function documentReferenceContains (parent, child) {
 }
 
 export function documentIsolationActive () { return isolation != null }
-export function setDocumentIsolation (reference) { isolation = reference ? JSON.parse(JSON.stringify(reference)) : null }
-export function documentIsolationPath (reference) { return isolation != null && documentReferenceContains(reference, isolation) }
+export function setDocumentIsolation (reference) {
+  isolation = reference && (!Array.isArray(reference) || reference.length) ? JSON.parse(JSON.stringify(reference)) : null
+  isolatedObjects = isolationParents = null
+  if (Array.isArray(isolation)) {
+    isolatedObjects = new Set(isolation.map(key))
+    isolationParents = new Set()
+    for (const object of isolation) {
+      isolationParents.add(key(object))
+      for (const parent of ancestors(object)) isolationParents.add(key(parent))
+    }
+  }
+}
+export function documentIsolationPath (reference) {
+  return isolationParents ? isolationParents.has(key(reference)) : isolation != null && documentReferenceContains(reference, isolation)
+}
 export function documentIsolationVisible (reference) {
+  if (isolatedObjects) return documentIsolationPath(reference) || reference.ancestorReferences?.some(parent => isolatedObjects.has(key(parent))) || false
   return !isolation || documentReferenceContains(isolation, reference) || documentReferenceContains(reference, isolation)
 }
 
@@ -62,7 +79,12 @@ export function sharedDocumentGeometryVisible (reference) {
 }
 
 export function documentItemLocked (reference) { return locks.get(key(reference)) === true }
-export function setDocumentItemLocked (reference, locked) { locks.set(key(reference), locked === true) }
+export const hasDocumentLocks = () => locks.size > 0
+export const hasDocumentVisibilityOverrides = () => visibility.size > 0
+export function setDocumentItemLocked (reference, locked) {
+  if (locked) locks.set(key(reference), true)
+  else locks.delete(key(reference))
+}
 export function documentGeometryLocked (reference) { return locks.size > 0 && [reference, ...ancestors(reference)].some(documentItemLocked) }
 
 export function sceneDocumentReference (object, documentId = null) {
@@ -104,10 +126,13 @@ export function applyLocalDocumentVisibility (object, document = null, sourceVis
   const reference = { ...sceneDocumentReference(object, document?.localFileLoaded ? document.documentId : null), visible: source !== false }
   let enabled = true
   if (document) {
-    if (object.isMesh) enabled = document.surfaceMeshesVisible !== false
-    if (object.userData.edgeLines) enabled = document.edgesVisible !== false && (object.userData.sharpEdge === true || document.nonSharpEdgesVisible !== false)
+    if (object.isMesh && !object.userData.cadText) enabled = document.surfaceMeshesVisible !== false
+    if (object.userData.edgeLines) enabled = brepWireVisible(object.userData, document)
     if (object.userData.surfaceWires && !object.userData.edgeLines) enabled = document.surfaceMeshesVisible === false
-    if (object.userData.meshGeometryEdges && !object.userData.surfaceWires) enabled = document.meshEdgesVisible === true
+    // Naked and crease edges are separate layers, each with its own switch.
+    if (object.userData.meshGeometryEdges && !object.userData.surfaceWires) {
+      enabled = meshEdgeLayerVisible(document, object.userData.edgeLayer)
+    }
     if (object.userData.meshFaceEdges) enabled = document.meshFaceEdgesVisible === true
   }
   object.visible = enabled && documentGeometryVisible(reference)
@@ -146,4 +171,20 @@ export function moveDocumentItemVisibility (previous, current) {
   const visible = documentItemVisible(previous)
   visibility.delete(key(previous))
   visibility.set(key(current), visible)
+}
+
+export function remapLayerView (reference, destination) {
+  const matches = path => path === reference.layerPath || path?.startsWith(reference.layerPath + '::')
+  for (const map of [locks, visibility]) {
+    for (const [encoded, value] of [...map]) {
+      const [generation, id, type, path] = JSON.parse(encoded)
+      if (id !== reference.documentId || type !== 'layer' || !matches(path)) continue
+      map.delete(encoded)
+      if (destination) map.set(JSON.stringify([generation, id, type, destination + path.slice(reference.layerPath.length)]), value)
+    }
+  }
+  if (isolation?.documentId === reference.documentId && matches(isolation.layerPath)) {
+    if (destination) isolation.layerPath = destination + isolation.layerPath.slice(reference.layerPath.length)
+    else isolation = null
+  }
 }

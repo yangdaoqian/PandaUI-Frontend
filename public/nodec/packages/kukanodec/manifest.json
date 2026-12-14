@@ -1,0 +1,4734 @@
+{
+  "schemaVersion": 1,
+  "abiVersion": 2,
+  "id": "kukanodec",
+  "name": "KukaNodeC",
+  "version": "0.2.0",
+  "stage": "hybrid",
+  "module": "KukaNodeC.wasm",
+  "nodes": [
+    {
+      "id": "01fb4a39-b0e4-4539-bcd7-da161670b908",
+      "name": "Cybertech KR22 R1610 Robot",
+      "nickname": "KR22 R1610",
+      "description": "Kinematic robot model for the KUKA Cybertech KR22 R1610 robot.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA Cybertech KR22 R1610 Robot",
+          "nickname": "KR22 R1610",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "01fb4a39-b0e4-4539-bcd7-da161670b908"
+      }
+    },
+    {
+      "id": "038498ff-17b9-4207-9bbb-9095ecc8bf66",
+      "name": "Analysis - RoboArm",
+      "nickname": "ANALYSIS",
+      "description": "Analysis data that exposes axis values and other data e.g. for automatic optimization.",
+      "category": "Utilities",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "RoboArm Analysis Data",
+          "nickname": "ANALYSIS",
+          "description": "Data from the Core component's analysis output.",
+          "type": "prc_analysisdata",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Robot Axis Values",
+          "nickname": "AXIS VALUES",
+          "description": "Axis values calculated by the RoboArm kinematic solver",
+          "type": "number",
+          "access": "tree"
+        },
+        {
+          "name": "Robot Collision Check",
+          "nickname": "COLLISION",
+          "description": "If the value is 1, RoboArm has calculated a collision at the particular robot joint.",
+          "type": "number",
+          "access": "tree"
+        },
+        {
+          "name": "Robot Reachability  Check",
+          "nickname": "REACHABILITY",
+          "description": "If the value is 1, RoboArm has calculated that the robot cannot reach a given position.",
+          "type": "number",
+          "access": "tree"
+        },
+        {
+          "name": "Command ID",
+          "nickname": "CMD ID",
+          "description": "Command ID of each simulated command.",
+          "type": "number",
+          "access": "tree"
+        },
+        {
+          "name": "Time Value",
+          "nickname": "TIME",
+          "description": "Command ID of each simulated command.",
+          "type": "number",
+          "access": "tree"
+        },
+        {
+          "name": "Planes",
+          "nickname": "PLN",
+          "description": "Planes for each movement command.",
+          "type": "plane",
+          "access": "tree"
+        },
+        {
+          "name": "Command Tags",
+          "nickname": "TAG",
+          "description": "Tag for each command (if assigned).",
+          "type": "string",
+          "access": "tree"
+        },
+        {
+          "name": "IO State",
+          "nickname": "IO",
+          "description": "IO state of each simulated command.",
+          "type": "string",
+          "access": "tree"
+        },
+        {
+          "name": "Index",
+          "nickname": "IDX",
+          "description": "Index of the currently displayed element.",
+          "type": "number",
+          "access": "item"
+        },
+        {
+          "name": "KRL",
+          "nickname": "KRL",
+          "description": "Generated KRL code - enable in Code settings first.",
+          "type": "string",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "038498ff-17b9-4207-9bbb-9095ecc8bf66"
+      }
+    },
+    {
+      "id": "046b159c-3409-4935-a069-2f0c1e04a860",
+      "name": "KMP 200 mobile platform - RoboArm",
+      "nickname": "KMP 200",
+      "description": "KMP 200 mobile platform.",
+      "category": "ExternalAxes",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "RoboArm Robot Input",
+          "nickname": "ROBOT",
+          "description": "Connect the LBR iiwa robot that is to be connected with the mobile platform.",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm LBR iiwa on mobile platform",
+          "nickname": "ROBOT",
+          "description": "Combined geometric and kinematic definition of robot and mobile platform axis.",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "046b159c-3409-4935-a069-2f0c1e04a860"
+      }
+    },
+    {
+      "id": "07e09fae-744e-4a1e-a639-d48f8bd342bb",
+      "name": "Safe Plane - RoboArm",
+      "nickname": "SAFE PLANE",
+      "description": "Adds an additional LIN movement at the beginning and/or at the end of a list of robot movement commands. The origin of the LINear movement will be projected onto a plane.",
+      "category": "Utilities",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "CMDS",
+          "description": "1 RoboArm LIN/PTP/CIR/SPL movement commands is required to offset the toolpath by Cartesian values.",
+          "type": "prc_commanddata",
+          "access": "list"
+        },
+        {
+          "name": "Safe Plane",
+          "nickname": "SAFE PLANE",
+          "description": "Safe plane to avoid collisions, do safety movements etc.",
+          "type": "plane",
+          "access": "item"
+        },
+        {
+          "name": "Offset Start",
+          "nickname": "START",
+          "description": "If enabled offset first point",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "true"
+        },
+        {
+          "name": "Offset End",
+          "nickname": "END",
+          "description": "If enabled offset last point",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "true"
+        },
+        {
+          "name": "Offset Speed",
+          "nickname": "OFFSET VEL",
+          "description": "(Optional) The speed in m/sec to move to the first position at the start, and the last offset position in the end. Set the regular process speed via the movement component's speed input.",
+          "type": "number",
+          "access": "item",
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "CMDS",
+          "description": "List of RoboArm Commands with offset start and/or end position.",
+          "type": "prc_commanddata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "07e09fae-744e-4a1e-a639-d48f8bd342bb"
+      }
+    },
+    {
+      "id": "09355197-8d41-4536-963c-da67fbe7250c",
+      "name": "KR60L30/HA Robot",
+      "nickname": "KR60L30",
+      "description": "Kinematic robot model for the KUKA KR60L30 and KR60L30 HA variant.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA KR60L30/HA Robot",
+          "nickname": "KR60L30",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "09355197-8d41-4536-963c-da67fbe7250c"
+      }
+    },
+    {
+      "id": "0e84ed12-9ebb-42bf-aab8-ddf1030ecc4c",
+      "name": "Quantec KR90-KR120 R2900 Robot",
+      "nickname": "KR90-KR120 R2900",
+      "description": "Kinematic robot model for KUKA Quantec robots with 2900mm reach, such as KR90 R2900, KR120 R2900.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA Quantec KR90-KR120 R2900 Robot",
+          "nickname": "KR90-KR120 R2900",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "0e84ed12-9ebb-42bf-aab8-ddf1030ecc4c"
+      }
+    },
+    {
+      "id": "0f932065-fb24-42bc-a358-292119064789",
+      "name": "mxA Setup - RoboArm",
+      "nickname": "mxA SETUP",
+      "description": "Setup component for direct robot control via KUKA mxAutomation",
+      "category": "mxA",
+      "status": "unavailable",
+      "unavailableReason": "mxAutomation requires a live UDP controller, unavailable in the browser.",
+      "inputs": [
+        {
+          "name": "GO",
+          "nickname": "GO",
+          "description": "Starts/Stops the server",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(false)"
+        },
+        {
+          "name": "RESET",
+          "nickname": "RESET",
+          "description": "Resets the program. Also use at startup.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(false)"
+        },
+        {
+          "name": "Robot",
+          "nickname": "ROBOT",
+          "description": "Currently connected robot.",
+          "type": "prc_robotdata",
+          "access": "item"
+        },
+        {
+          "name": "Tool",
+          "nickname": "TOOL",
+          "description": "Currently mounted tool.",
+          "type": "prc_tooldata",
+          "access": "item"
+        },
+        {
+          "name": "RoboArm Commands",
+          "nickname": "CMDS",
+          "description": "RoboArm Commands.",
+          "type": "prc_commanddata",
+          "access": "list"
+        },
+        {
+          "name": "OV Speed",
+          "nickname": "OV",
+          "description": "Override speed. Provide a value between 0 and 100",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(10)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm mxA LINK",
+          "nickname": "LINK",
+          "description": "Links the mxAutomation core component with the visualization component.",
+          "type": "mxa_reference",
+          "access": "item"
+        }
+      ]
+    },
+    {
+      "id": "11a46c3d-20c1-4a57-b704-bce0ea919cef",
+      "name": "KRL Code - RoboArm",
+      "nickname": "KRL CODE",
+      "description": "The KRL Code component will take the provided text and write it at the according position into the KRL file. Only provide valid KUKA code, as the entire file will otherwise fail to execute at the robot. For more details on KRL refer e.g. to the KUKA Expert Programming Manual (PDF via Google).",
+      "category": "Commands",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "KRL as Text",
+          "nickname": "KRL",
+          "description": "Input text will be written into the KRL file by the RoboArm Core component.",
+          "type": "string",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "COMMAND",
+          "description": "RoboArm command with a custom KRL command",
+          "type": "prc_commanddata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "11a46c3d-20c1-4a57-b704-bce0ea919cef"
+      }
+    },
+    {
+      "id": "11da9158-173b-4e68-bd8b-cb17ce06155d",
+      "name": "Digital Output - RoboArm",
+      "nickname": "DIGITAL OUT",
+      "description": "Changes the state of a digital output.",
+      "category": "Commands",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Digital Output Number",
+          "nickname": "DIGOUT",
+          "description": "Number of output to set",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "1"
+        },
+        {
+          "name": "Output State",
+          "nickname": "STATE",
+          "description": "Set the digital output to either TRUE or FALSE",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        },
+        {
+          "name": "Continuous Movement",
+          "nickname": "CONT",
+          "description": "Output will be switched without stopping the robot if this option is enabled",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        },
+        {
+          "name": "Tool State",
+          "nickname": "TOOL",
+          "description": "Changes the tool state, e.g. open and closed gripper.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "-1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "COMMAND",
+          "description": "RoboArm command setting digital outputs",
+          "type": "prc_commanddata",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "11da9158-173b-4e68-bd8b-cb17ce06155d"
+      }
+    },
+    {
+      "id": "13fde8dd-89f7-4383-a2ce-81126717165e",
+      "name": "OLD Change Tool - RoboArm",
+      "nickname": "CHANGE TOOL",
+      "description": "Changes the currently used tool at the robot. This component will not e.g. intialize a physical toolchange, but instructs the robot to use a different tool number.",
+      "category": "Tools",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Update only Geometry",
+          "nickname": "ONLY GEO",
+          "description": "If this option is enabled, only the simulation geometry will change, without affecting the robot code. Use it e.g. for changing the state of a gripper.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        },
+        {
+          "name": "RoboArm Tool",
+          "nickname": "TOOL",
+          "description": "New RoboArm Tool to change to.",
+          "type": "prc_tooldata",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "COMMAND",
+          "description": "RoboArm command instructing a tool change",
+          "type": "prc_commanddata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "13fde8dd-89f7-4383-a2ce-81126717165e"
+      }
+    },
+    {
+      "id": "19afff51-3fe1-4536-8801-72f2f932d0e6",
+      "name": "3 Points to Plane - RoboArm",
+      "nickname": "3PTS TO PLN",
+      "description": "Turns a set of three points into a plane, to be used in a RoboArm movement command",
+      "category": "Utilities",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Base Point",
+          "nickname": "BASE",
+          "description": "Base point defining the tool center point.",
+          "type": "point",
+          "access": "list"
+        },
+        {
+          "name": "Guide Point",
+          "nickname": "GUIDE",
+          "description": "Guide point. Any position along the tool axis.",
+          "type": "point",
+          "access": "list"
+        },
+        {
+          "name": "Orient Point",
+          "nickname": "ORIENT",
+          "description": "Orientation point defining the orientation around the tool axis.",
+          "type": "point",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Plane",
+          "nickname": "PLN",
+          "description": "Resulting plane.",
+          "type": "plane",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "19afff51-3fe1-4536-8801-72f2f932d0e6"
+      }
+    },
+    {
+      "id": "1a82fc84-e24d-42c8-8294-ecbdc42b6993",
+      "name": "SPLine Movement - RoboArm",
+      "nickname": "SPL MOVE",
+      "description": "Robot path interpolated as a spline through a list of planes. The robot will move along the smooth spline.",
+      "category": "Commands",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Path as List of Planes",
+          "nickname": "PLN",
+          "description": "A list of planes through which the robot will interpolate a smooth path.",
+          "type": "plane",
+          "access": "list"
+        },
+        {
+          "name": "Speed",
+          "nickname": "VEL",
+          "description": "Robot speed defined in m/sec",
+          "type": "number",
+          "access": "item"
+        },
+        {
+          "name": "External Axis 1",
+          "nickname": "E01",
+          "description": "Value of external axis 1",
+          "type": "number",
+          "access": "item"
+        },
+        {
+          "name": "External Axis 2",
+          "nickname": "E02",
+          "description": "Value of external axis 2",
+          "type": "number",
+          "access": "item"
+        },
+        {
+          "name": "External Axis 3",
+          "nickname": "E03",
+          "description": "Value of external axis 3",
+          "type": "number",
+          "access": "item"
+        },
+        {
+          "name": "External Axis 4",
+          "nickname": "E04",
+          "description": "Value of external axis 4",
+          "type": "number",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "COMMAND",
+          "description": "RoboArm command containing a SPL movement",
+          "type": "prc_commanddata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "1a82fc84-e24d-42c8-8294-ecbdc42b6993"
+      }
+    },
+    {
+      "id": "1b66ee13-7821-4992-a826-ef5be3aff328",
+      "name": "Fortec KR480 R3330 MT Robot",
+      "nickname": "KR480 R3330",
+      "description": "Kinematic robot model for the Fortec KR480 R3330 MT robot.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA Fortec KR480 R3330 MT Robot",
+          "nickname": "KR480 R3330",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "1b66ee13-7821-4992-a826-ef5be3aff328"
+      }
+    },
+    {
+      "id": "20d9c0b0-8b0e-490a-aa44-6d5fefeff682",
+      "name": "RoboArm Play",
+      "nickname": "PLAY",
+      "description": "Play-button for real-time simulation. Replaces the simulation slider by generating values between 0.0 and 1.0.",
+      "category": "Utilities",
+      "status": "unavailable",
+      "unavailableReason": "Desktop playback threads require a browser animation controller.",
+      "inputs": [
+        {
+          "name": "Simulation Time",
+          "nickname": "TIME",
+          "description": "Simulation time in seconds. If no value is set the component will use the automatically transferred value. Core component needs to run after connecting the components.",
+          "type": "number",
+          "access": "item"
+        },
+        {
+          "name": "Loop",
+          "nickname": "LOOP",
+          "description": "Loop simulation",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(false)"
+        },
+        {
+          "name": "Frame Rate",
+          "nickname": "FPS",
+          "description": "Set the frame rate in frames per second. Leave empty to use dynamic FPS.",
+          "type": "number",
+          "access": "item"
+        },
+        {
+          "name": "Reset",
+          "nickname": "RESET",
+          "description": "Reset simulation",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(false)"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "2b98a88a-bd9c-4edc-99df-d4de09283686",
+      "name": "Group/Ungroup Commands - RoboArm",
+      "nickname": "GROUP",
+      "description": "Groups and ungroups commands.",
+      "category": "Utilities",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Group Commands",
+          "nickname": "GROUP",
+          "description": "Connect commands to group.",
+          "type": "prc_commanddata",
+          "access": "list",
+          "optional": true
+        },
+        {
+          "name": "Unroup Commands",
+          "nickname": "UNGROUP",
+          "description": "Connect commands to ungroup.",
+          "type": "prc_commanddata",
+          "access": "list",
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Grouped/Ungrouped Commands",
+          "nickname": "CMDS",
+          "description": "Grouped/Ungrouped Commands",
+          "type": "prc_commanddata",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "2b98a88a-bd9c-4edc-99df-d4de09283686"
+      }
+    },
+    {
+      "id": "2bee020b-0b03-4f53-a808-b7cbc894d7ae",
+      "name": "iiwa LBR14 R820 Robot",
+      "nickname": "LBR14 R820",
+      "description": "Kinematic robot model for the KUKA iiwa LBR14 R820.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA iiwa LBR14 R820 Robot",
+          "nickname": "LBR14 R820",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "2bee020b-0b03-4f53-a808-b7cbc894d7ae"
+      }
+    },
+    {
+      "id": "2d0b8610-85a6-4aac-b47c-7087838f6a28",
+      "name": "Tangential Offset - RoboArm",
+      "nickname": "TANGENTIAL OFFSET",
+      "description": "Adds an additional LIN movement at the beginning and/or at the end of a list of robot movement commands. The LIN movement will be offset tangentially, e.g. to start a toolpath outside of the material.",
+      "category": "Utilities",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "CMDS",
+          "description": "At least 2 RoboArm LIN/PTP/CIR/SPL movement commands are required to offset the toolpath.",
+          "type": "prc_commanddata",
+          "access": "list"
+        },
+        {
+          "name": "Tangential Offset",
+          "nickname": "OFFSET",
+          "description": "Tangential offset distance",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "50.0"
+        },
+        {
+          "name": "Offset Start",
+          "nickname": "START",
+          "description": "If enabled offset first point",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "true"
+        },
+        {
+          "name": "Offset End",
+          "nickname": "END",
+          "description": "If enabled offset last point",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "true"
+        },
+        {
+          "name": "Offset Speed",
+          "nickname": "OFFSET VEL",
+          "description": "(Optional) The speed in m/sec to move to the first position at the start, and the last offset position in the end. Set the regular process speed via the movement component's speed input.",
+          "type": "number",
+          "access": "item",
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "CMDS",
+          "description": "List of RoboArm Commands with offset start and/or end position.",
+          "type": "prc_commanddata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "2d0b8610-85a6-4aac-b47c-7087838f6a28"
+      }
+    },
+    {
+      "id": "2d82c43a-32d2-4846-9b23-34db85853ea5",
+      "name": "Extract Command - RoboArm ",
+      "nickname": "EXTRACT CMD",
+      "description": "Extracts planes and axis values from RoboArm command components.",
+      "category": "Utilities",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "CMDS",
+          "description": "RoboArm command input to extract axis information and plane geometry.",
+          "type": "prc_commanddata",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Plane Output",
+          "nickname": "PLN",
+          "description": "Planes taken from LINear, PTP, or CIRcular and SPLine movements.",
+          "type": "plane",
+          "access": "tree"
+        },
+        {
+          "name": "Axis Values",
+          "nickname": "AXIS",
+          "description": "Axis values, first six items in list: A1-A6, last four items: E1-E4 (also from Cartesian movements).",
+          "type": "number",
+          "access": "tree"
+        },
+        {
+          "name": "Speed Values",
+          "nickname": "VEL",
+          "description": "Programmed speed. Defaults to -1 if not set.",
+          "type": "number",
+          "access": "tree"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "2d82c43a-32d2-4846-9b23-34db85853ea5"
+      }
+    },
+    {
+      "id": "2e389289-4ccb-4f4a-9ee3-71dc7f62ee25",
+      "name": "AXIS Movement - RoboArm",
+      "nickname": "AXIS MOVE",
+      "description": "Robot movement defined through axis values. The robot will move to the given axis position in the most efficient manner.",
+      "category": "Commands",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Axis 1",
+          "nickname": "A01",
+          "description": "Axis 1 value in degrees",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
+        },
+        {
+          "name": "Axis 2",
+          "nickname": "A02",
+          "description": "Axis 2 value in degrees",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "-90.0"
+        },
+        {
+          "name": "Axis 3",
+          "nickname": "A03",
+          "description": "Axis 3 value in degrees",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "90.0"
+        },
+        {
+          "name": "Axis 4",
+          "nickname": "A04",
+          "description": "Axis 4 value in degrees",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
+        },
+        {
+          "name": "Axis 5",
+          "nickname": "A05",
+          "description": "Axis 5 value in degrees",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
+        },
+        {
+          "name": "Axis 6",
+          "nickname": "A06",
+          "description": "Axis 6 value in degrees",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
+        },
+        {
+          "name": "Speed",
+          "nickname": "VEL",
+          "description": "Robot speed defined in percent",
+          "type": "integer",
+          "access": "item"
+        },
+        {
+          "name": "External Axis 1",
+          "nickname": "E01",
+          "description": "Value of external axis 1",
+          "type": "number",
+          "access": "item"
+        },
+        {
+          "name": "External Axis 2",
+          "nickname": "E02",
+          "description": "Value of external axis 2",
+          "type": "number",
+          "access": "item"
+        },
+        {
+          "name": "External Axis 3",
+          "nickname": "E03",
+          "description": "Value of external axis 3",
+          "type": "number",
+          "access": "item"
+        },
+        {
+          "name": "External Axis 4",
+          "nickname": "E04",
+          "description": "Value of external axis 4",
+          "type": "number",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "COMMAND",
+          "description": "RoboArm command containing an AXIS movement",
+          "type": "prc_commanddata",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "2e389289-4ccb-4f4a-9ee3-71dc7f62ee25"
+      }
+    },
+    {
+      "id": "2e8b1350-a083-4799-a26f-747591a54deb",
+      "name": "Generic NC Import - RoboArm",
+      "nickname": "IMPORT CAM",
+      "description": "Imports 5-Axis NC code.",
+      "category": "Utilities",
+      "status": "unavailable",
+      "unavailableReason": "NC path import requires a browser file adapter.",
+      "inputs": [
+        {
+          "name": "Path",
+          "nickname": "PATH",
+          "description": "Path towards NC file",
+          "type": "string",
+          "access": "item"
+        },
+        {
+          "name": "Override Feed Rate",
+          "nickname": "FEED OVERRIDE",
+          "description": "Enter a positive value (m/sec) to override the feeding rate (speed) defined in Fusion 360.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "-1.0"
+        },
+        {
+          "name": "Tolerance: Points in Cartesian Space",
+          "nickname": "REDUCE PT",
+          "description": "Tolerance similar to Reduce Polyline",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
+        },
+        {
+          "name": "Tolerance: Angle Values",
+          "nickname": "REDUCE ANG",
+          "description": "Change in tool axis in radians",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
+        },
+        {
+          "name": "Orientation Point",
+          "nickname": "ORIENT",
+          "description": "Fusion provides 5-axis data. The orientation point defines the rotation of the tool around its axis. By default the X-axis of the plane will face away from the orientation point. So placing the orientation point close to the robot's base is usually a good place to start. If you want a static orientation, provide a very large vector with a length of > 50.000mm",
+          "type": "point",
+          "access": "item"
+        },
+        {
+          "name": "External Axis",
+          "nickname": "E01",
+          "description": "External Axis E01",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Commands",
+          "nickname": "CMDS",
+          "description": "A series of RoboArm Commands (e.g. LINear, PTP, AXIS movements) that define the robot's toolpath.",
+          "type": "prc_commanddata",
+          "access": "list"
+        }
+      ]
+    },
+    {
+      "id": "35a6f1d5-4104-438e-aff8-feedeb8dce6c",
+      "name": "Cybertech nano KR10 R1420 Robot",
+      "nickname": "KR10 R1420",
+      "description": "Kinematic robot model for the KUKA Cybertech nano KR10 R1420 robot.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA Cybertech nano KR10 R1420 Robot",
+          "nickname": "KR10 R1420",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "35a6f1d5-4104-438e-aff8-feedeb8dce6c"
+      }
+    },
+    {
+      "id": "39bc1fb8-5540-4ec4-86dd-6fa36a3542e8",
+      "name": "Custom Robot",
+      "nickname": "CUSTOM ROBOT",
+      "description": "Defines the kinematic and geometric properties of a robot to be used in RoboArm",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Reference Robot",
+          "nickname": "ROBOT",
+          "description": "Reference robot (optional). Any values set in the other inputs will override the properties of the reference robot.",
+          "type": "prc_robotdata",
+          "access": "item"
+        },
+        {
+          "name": "Robot Name",
+          "nickname": "NAME",
+          "description": "Name of the Custom Robot",
+          "type": "string",
+          "access": "item",
+          "defaultExpression": "\"Custom Robot\""
+        },
+        {
+          "name": "Meshes",
+          "nickname": "MESHES",
+          "description": "Provide a list of seven groups, with each group containing the meshes of one mobile joint, from the base of the robot to its flange. Meshes may have different vertex colors.",
+          "type": "geometrygroup",
+          "access": "list"
+        },
+        {
+          "name": "Layout",
+          "nickname": "LAYOUT",
+          "description": "Axis layout - provide a list of six distance values: (1) vertically from the ground to the height of A2 (2) horizontally from A1 to A2 (3) vertically from A2 to A3 (4) horizontal distance from A3 to A5 (5) vertical height offset from A3 to the height of A4 - may be negative (6) horizontal distance from A5 to A6",
+          "type": "number",
+          "access": "list"
+        },
+        {
+          "name": "Lower Axis Limit",
+          "nickname": "AXIS MIN",
+          "description": "Provide the lower limit of the robot's six axes.",
+          "type": "number",
+          "access": "list"
+        },
+        {
+          "name": "Upper Axis Limit",
+          "nickname": "AXIS MAX",
+          "description": "Provide the upper limit of the robot's six axes.",
+          "type": "number",
+          "access": "list"
+        },
+        {
+          "name": "Speed",
+          "nickname": "SPEED",
+          "description": "Provide the maximum speed of the robot's six axes.",
+          "type": "number",
+          "access": "list"
+        },
+        {
+          "name": "RobRoot",
+          "nickname": "ROOT",
+          "description": "Set the root plane of the robot.",
+          "type": "plane",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Custom Robot",
+          "nickname": "ROBOT",
+          "description": "Custom RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "39bc1fb8-5540-4ec4-86dd-6fa36a3542e8"
+      }
+    },
+    {
+      "id": "3a9a861d-e82b-42fe-adc2-009cac096404",
+      "name": "Quantec KR120 R3900K Robot",
+      "nickname": "KR120 R3900K",
+      "description": "Kinematic robot model for the shelf-mounted KUKA KR120 R3900K robot.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA Quantec KR120 R3900K Robot",
+          "nickname": "KR120 R3900K",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "3a9a861d-e82b-42fe-adc2-009cac096404"
+      }
+    },
+    {
+      "id": "3b56c6b2-c318-4374-a77e-c044ee212854",
+      "name": "OLD CIRcular Movement - RoboArm",
+      "nickname": "CIR MOVE",
+      "description": "Robot movement defined through an arc. The robot will move along the arc.",
+      "category": "Commands",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Arc via Three Planes",
+          "nickname": "PLN",
+          "description": "Arc defined through three planes",
+          "type": "plane",
+          "access": "list"
+        },
+        {
+          "name": "Speed",
+          "nickname": "VEL",
+          "description": "Robot speed defined in m/sec",
+          "type": "number",
+          "access": "item"
+        },
+        {
+          "name": "External Axis 1",
+          "nickname": "E01",
+          "description": "Value of external axis 1",
+          "type": "number",
+          "access": "list"
+        },
+        {
+          "name": "External Axis 2",
+          "nickname": "E02",
+          "description": "Value of external axis 2",
+          "type": "number",
+          "access": "list"
+        },
+        {
+          "name": "External Axis 3",
+          "nickname": "E03",
+          "description": "Value of external axis 3",
+          "type": "number",
+          "access": "list"
+        },
+        {
+          "name": "External Axis 4",
+          "nickname": "E04",
+          "description": "Value of external axis 4",
+          "type": "number",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "COMMAND",
+          "description": "RoboArm command containing a CIR movement",
+          "type": "prc_commanddata",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "3b56c6b2-c318-4374-a77e-c044ee212854"
+      }
+    },
+    {
+      "id": "3b5ecd3c-c5e8-4957-ba29-ea64ff00725f",
+      "name": "KR200 comp Robot",
+      "nickname": "KR200 comp",
+      "description": "Kinematic robot model for the KUKA KR200 comp robot.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA KR200 comp Robot",
+          "nickname": "KR200 comp",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "3b5ecd3c-c5e8-4957-ba29-ea64ff00725f"
+      }
+    },
+    {
+      "id": "3c64b5f4-3dab-42f3-9e7b-8d56814500c0",
+      "name": "Change Tool - RoboArm",
+      "nickname": "CHANGE TOOL",
+      "description": "Changes the currently used tool at the robot. This component will not e.g. intialize a physical toolchange, but instructs the robot to use a different tool number.",
+      "category": "Tools",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "RoboArm Tool",
+          "nickname": "TOOL",
+          "description": "New RoboArm Tool to change to.",
+          "type": "prc_tooldata",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "COMMAND",
+          "description": "RoboArm command instructing a tool change.",
+          "type": "prc_commanddata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "3c64b5f4-3dab-42f3-9e7b-8d56814500c0"
+      }
+    },
+    {
+      "id": "3cc3b84c-f7f1-4a9b-a4bd-f03b05494491",
+      "name": "G-Code Import for 3D Printing - RoboArm",
+      "nickname": "IMPORT G-CODE",
+      "description": "Imports g-code for 3D Printing. Tested with Netfabb, but should work with most slicers.",
+      "category": "Utilities",
+      "status": "unavailable",
+      "unavailableReason": "G-code path import requires a browser file adapter.",
+      "inputs": [
+        {
+          "name": "Path",
+          "nickname": "PATH",
+          "description": "Path towards NC file",
+          "type": "string",
+          "access": "item"
+        },
+        {
+          "name": "Tolerance: Points in Cartesian Space",
+          "nickname": "REDUCE PT",
+          "description": "Tolerance in mm. Higher values will result in a smaller, less accurate toolpath.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
+        },
+        {
+          "name": "Tolerance: Extrusion Speed",
+          "nickname": "REDUCE E",
+          "description": "Maximum change in extrusion distance per toolpath segment length. Higher values will result in a smaller, less accurate toolpath, but extrusion speed accuracy may be negatively impacted.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
+        },
+        {
+          "name": "Extrusion Mode",
+          "nickname": "EXTRUSION MODE",
+          "description": "Sets how the extrusion speed is output. Entering \"E1\", \"E2\" etc. will map the E value to an external axis. Entering \"D1\", \"D2\", etc. will map a boolean on/off value to a digital output. Entering any other string will map the extrusion velocity (E value divided by toolpath segment length) to a variable, that needs to be create at the robot, e.g. as a global variable in $config.dat ",
+          "type": "string",
+          "access": "item",
+          "defaultExpression": "std::string(\"E1\")"
+        },
+        {
+          "name": "Orientation Point",
+          "nickname": "ORIENT",
+          "description": "Fusion provides 5-axis data. The orientation point defines the rotation of the tool around its axis. By default the X-axis of the plane will face away from the orientation point. So placing the orientation point close to the robot's base is usually a good place to start. If you want a static orientation, provide a very large vector with a length of > 50.000mm",
+          "type": "point",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Commands",
+          "nickname": "CMDS",
+          "description": "A series of RoboArm Commands (e.g. LINear, PTP, AXIS movements) that define the robot's toolpath.",
+          "type": "prc_commanddata",
+          "access": "list"
+        }
+      ]
+    },
+    {
+      "id": "3cd923ab-373a-43fe-a14c-67b091260999",
+      "name": "PTP Movement - RoboArm",
+      "nickname": "PTP MOVE",
+      "description": "Robot target defined through a plane. The robot will in the most efficient manner to the provided plane.",
+      "category": "Commands",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Target as Plane",
+          "nickname": "PLN",
+          "description": "Robot target defined as a plane",
+          "type": "plane",
+          "access": "item"
+        },
+        {
+          "name": "Status / Turn",
+          "nickname": "STATUS / TURN",
+          "description": "Separate STATUS and TURN with an empty space. You can omit TURN and only provide a three binary numbers for STATUS. Status defines the robot's posture using three binary numbers, e.g. 010 or 110. Defaults to 010. Turn consists of 6 binary numbers for each axis, starting from A6-A1. A value of 0 signifies that an axis is >=0. E.g. 010010",
+          "type": "string",
+          "access": "item"
+        },
+        {
+          "name": "Speed",
+          "nickname": "VEL",
+          "description": "Robot speed defined in percent",
+          "type": "integer",
+          "access": "item"
+        },
+        {
+          "name": "External Axis 1",
+          "nickname": "E01",
+          "description": "Value of external axis 1",
+          "type": "number",
+          "access": "item"
+        },
+        {
+          "name": "External Axis 2",
+          "nickname": "E02",
+          "description": "Value of external axis 2",
+          "type": "number",
+          "access": "item"
+        },
+        {
+          "name": "External Axis 3",
+          "nickname": "E03",
+          "description": "Value of external axis 3",
+          "type": "number",
+          "access": "item"
+        },
+        {
+          "name": "External Axis 4",
+          "nickname": "E04",
+          "description": "Value of external axis 4",
+          "type": "number",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "COMMAND",
+          "description": "RoboArm command containing a PTP movement",
+          "type": "prc_commanddata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "3cd923ab-373a-43fe-a14c-67b091260999"
+      }
+    },
+    {
+      "id": "3d03b408-45ec-4ed2-86ed-55323215d2c9",
+      "name": "Tag - RoboArm",
+      "nickname": "TAG",
+      "description": "Tags a movement component so that you can identify it in the Analysis component, use e.g. for automatic optimization.",
+      "category": "Utilities",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "RoboArm Command Tag",
+          "nickname": "TAG",
+          "description": "A tag that will be saved in the RoboArm command",
+          "type": "string",
+          "access": "item"
+        },
+        {
+          "name": "RoboArm Command",
+          "nickname": "CMD",
+          "description": "RoboArm command to tag.",
+          "type": "prc_commanddata",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "CMD",
+          "description": "Tagged RoboArm command.",
+          "type": "prc_commanddata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "3d03b408-45ec-4ed2-86ed-55323215d2c9"
+      }
+    },
+    {
+      "id": "3f29d745-ee6c-41f8-9a5b-d65805bdf8d4",
+      "name": "mxA Display - RoboArm",
+      "nickname": "mxA DISPLAY",
+      "description": "Links the visualization to a mxAutomation component. Can be disconnected afterwards to avoid 'circular' definitions - i.e. the feedback can inform the path planning.",
+      "category": "mxA",
+      "status": "unavailable",
+      "unavailableReason": "The live mxA controller is not available in the browser.",
+      "inputs": [
+        {
+          "name": "RoboArm mxA LINK",
+          "nickname": "LINK",
+          "description": "Links the visualization to a mxAutomation component.",
+          "type": "mxa_reference",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mxA Data",
+          "nickname": "DATA",
+          "description": "Communication data.",
+          "type": "string",
+          "access": "list"
+        },
+        {
+          "name": "mxA Position",
+          "nickname": "POS",
+          "description": "Current tool frame.",
+          "type": "plane",
+          "access": "item"
+        },
+        {
+          "name": "mxA Inputs",
+          "nickname": "IN",
+          "description": "Current state of digital/analog inputs.",
+          "type": "number",
+          "access": "list"
+        },
+        {
+          "name": "mxA State",
+          "nickname": "STATE",
+          "description": "Current mxA program state. Either Active or Idle. Will also display the job name (tag).",
+          "type": "string",
+          "access": "item"
+        },
+        {
+          "name": "mxA Toggle",
+          "nickname": "TOGGLE",
+          "description": "The toggle output displays the current state of $OUT[128]. You can use it e.g. to trigger a 3D scan from Grasshopper through the robot.",
+          "type": "boolean",
+          "access": "item"
+        }
+      ]
+    },
+    {
+      "id": "3fa34cbe-f9fc-48d2-bdbf-1828a851d3f9",
+      "name": "Agilus KR6-10 R1100-2 Robot",
+      "nickname": "KR6-10 R1100-2",
+      "description": "Kinematic robot model for the KUKA Agilus KR6-KR10 R1100-2 robot.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA Agilus KR6-10 R1100-2 Robot",
+          "nickname": "KR6-10 R1100-2",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "3fa34cbe-f9fc-48d2-bdbf-1828a851d3f9"
+      }
+    },
+    {
+      "id": "3ff03458-f478-4002-a140-07aac8ad319c",
+      "name": "Agilus KR6-10 R900 Robot",
+      "nickname": "KR6-10 R900",
+      "description": "Kinematic robot model for the KUKA Agilus KR6-KR10 R900 robot.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA Agilus KR6-10 R900 Robot",
+          "nickname": "KR6-10 R900",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "3ff03458-f478-4002-a140-07aac8ad319c"
+      }
+    },
+    {
+      "id": "3ff03458-f478-4002-a140-07aac9ac219c",
+      "name": "Quantec KR90-KR270 R2500 Robot",
+      "nickname": "KR90-KR270 R2500",
+      "description": "Kinematic robot model for KUKA Quantec robots with 2500mm reach, such as KR90 R2500, KR120 R2500, KR150 R2500, KR210 R2500, KR270 R2500.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA Quantec KR90-KR270 R2500 Robot",
+          "nickname": "KR90-KR270 R2500",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "3ff03458-f478-4002-a140-07aac9ac219c"
+      }
+    },
+    {
+      "id": "3ff03458-f478-4002-a140-07aac9ac319c",
+      "name": "Quantec KR90-KR270 R2700 Robot",
+      "nickname": "KR90-KR270 R2700",
+      "description": "Kinematic robot model for KUKA Quantec robots with 2700mm reach, such as KR90 R2700, KR120 R2700, KR150 R2700, KR210 R2700, KR270 R2700.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA Quantec KR90-KR270 R2700 Robot",
+          "nickname": "KR90-KR270 R2700",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "3ff03458-f478-4002-a140-07aac9ac319c"
+      }
+    },
+    {
+      "id": "3ff03458-f478-4002-a140-07aac9ad319c",
+      "name": "Quantec KR90-KR270 R3100 Robot",
+      "nickname": "KR90-KR270 R3100",
+      "description": "Kinematic robot model for KUKA Quantec robots with 3100mm reach, such as KR90 R3100, KR120 R3100, KR150 R3100, KR210 R3100, KR270 R3100.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA Quantec KR90-KR270 R3100 Robot",
+          "nickname": "KR90-KR270 R3100",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "3ff03458-f478-4002-a140-07aac9ad319c"
+      }
+    },
+    {
+      "id": "4737f9ba-52bf-124e-053f-3a0469886568",
+      "name": "RoboArm CORE",
+      "nickname": "RoboArm",
+      "description": "RoboArm core component containing all core functionality such as simulation and code generation. Provide a slider from 0.0-1.0 for controlling the simulation, a series of robot commands as well as a robot definition. Optionally provide a tool definition and geometry for collision checking.",
+      "category": "Core",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Simulation Slider",
+          "nickname": "SIM",
+          "description": "Simulation slider, providing values from 0.0 to 1.0",
+          "type": "prcnumber",
+          "access": "item",
+          "defaultExpression": "Node_PRCNumber(0.5)"
+        },
+        {
+          "name": "RoboArm Commands",
+          "nickname": "CMDS",
+          "description": "RoboArm Commands",
+          "type": "prc_commanddata",
+          "access": "list"
+        },
+        {
+          "name": "Tool",
+          "nickname": "TOOL",
+          "description": "Tool definition",
+          "type": "prc_tooldata",
+          "access": "item"
+        },
+        {
+          "name": "Robot",
+          "nickname": "ROBOT",
+          "description": "Robot definition",
+          "type": "prc_robotdata",
+          "access": "item"
+        },
+        {
+          "name": "Collision Geometry",
+          "nickname": "MESH",
+          "description": "Optional geometry for collision checking",
+          "type": "mesh",
+          "access": "list"
+        },
+        {
+          "name": "Save Toggle",
+          "nickname": "SAVE",
+          "description": "Enable/disable saving of the KRL file",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(true)"
+        },
+        {
+          "name": "Filename",
+          "nickname": "NAME",
+          "description": "Name of the KRL file",
+          "type": "string",
+          "access": "item",
+          "defaultExpression": "Node_String(\"kukaprc_project\")"
+        },
+        {
+          "name": "Robot Base",
+          "nickname": "BASE",
+          "description": "Robot base frame",
+          "type": "prc_framedata",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Robot Geometry",
+          "nickname": "GEO",
+          "description": "Path curves in branch {2}, matching Core L. Robot parts are driven by Transforms.",
+          "type": "curve",
+          "access": "tree"
+        },
+        {
+          "name": "Transforms",
+          "nickname": "Transforms",
+          "description": "Transforms",
+          "type": "transform",
+          "access": "list"
+        },
+        {
+          "name": "Colors",
+          "nickname": "Colors",
+          "description": "Colors",
+          "type": "colour",
+          "access": "list"
+        },
+        {
+          "name": "Robot",
+          "nickname": "Robot",
+          "description": "Robot",
+          "type": "string",
+          "access": "item"
+        },
+        {
+          "name": "Tool Transforms",
+          "nickname": "Tool Transforms",
+          "description": "Transforms",
+          "type": "transform",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "4737f9ba-52bf-124e-053f-3a0469886568"
+      }
+    },
+    {
+      "id": "5253d93a-eb57-46d9-961a-144acec4a767",
+      "name": "KR150-240 - 2 L130/210 Robot",
+      "nickname": "KR150-240 L130-210",
+      "description": "Kinematic robot model for the KUKA R150-2 L130, KR180-2 L150, KR210-2 L180 and KR240-2 L210 robot variants.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA KR150-240 - 2 L130/210 Robot",
+          "nickname": "KR150-240 L130-210",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "5253d93a-eb57-46d9-961a-144acec4a767"
+      }
+    },
+    {
+      "id": "52e8cea8-87e4-4bce-b1e2-0b109b1b7243",
+      "name": "Quantec-2 KR250-KR300 R2700 Robot",
+      "nickname": "KR250-KR300 R2700-2",
+      "description": "Kinematic robot model for KUKA Quantec-2 robots with 2700mm reach with the larger flange, such as KR250 R2700, KR300 R2700.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA Quantec-2 KR250-KR300 R2700 Robot",
+          "nickname": "KR250-KR300 R2700-2",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "52e8cea8-87e4-4bce-b1e2-0b109b1b7243"
+      }
+    },
+    {
+      "id": "5677b832-28e7-4a96-b888-091f29041b59",
+      "name": "Reduce Toolpath - RoboArm",
+      "nickname": "REDUCE PATH",
+      "description": "Reduces a list of LINear movements, similar to 'Reduce Polyline' but also respecting the changing angle values. Only input LINear movements.",
+      "category": "Utilities",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "CMDS",
+          "description": "1 RoboArm LIN/PTP/CIR/SPL movement commands is required to offset the toolpath by Cartesian values.",
+          "type": "prc_commanddata",
+          "access": "list"
+        },
+        {
+          "name": "Tolerance: Points in Cartesian Space",
+          "nickname": "REDUCE PT",
+          "description": "Tolerance similar to Reduce Polyline",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(0.0)"
+        },
+        {
+          "name": "Tolerance: Angle Values",
+          "nickname": "REDUCE ANG",
+          "description": "Change in AC angle values",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(0.0)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "CMDS",
+          "description": "List of RoboArm Commands with offset start and/or end position.",
+          "type": "prc_commanddata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "5677b832-28e7-4a96-b888-091f29041b59"
+      }
+    },
+    {
+      "id": "568f1091-e969-406e-b84f-f6cd77e4e089",
+      "name": "KR5 arc HW Robot",
+      "nickname": "KR5 arc HW",
+      "description": "Kinematic robot model for the KR5 arc HW robot.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA KR5 arc HW Robot",
+          "nickname": "KR5 arc HW",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "568f1091-e969-406e-b84f-f6cd77e4e089"
+      }
+    },
+    {
+      "id": "568f1091-e969-406e-b85f-f6cd77e4e089",
+      "name": "KR30/60/HA Robot",
+      "nickname": "KR30-60",
+      "description": "Kinematic robot model for the KUKA KR30, KR60, and HA variants.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA KR30/60/HA Robot",
+          "nickname": "KR30-60",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "568f1091-e969-406e-b85f-f6cd77e4e089"
+      }
+    },
+    {
+      "id": "568f1091-e969-406e-b85f-f6cd77e4f089",
+      "name": "KR6/16/20-3 Robot",
+      "nickname": "KR6-16-20",
+      "description": "Kinematic robot model for the robot models KR6, KR16, and KR20-3.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA KR6/16/20-3 Robot",
+          "nickname": "KR6-16-20",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "568f1091-e969-406e-b85f-f6cd77e4f089"
+      }
+    },
+    {
+      "id": "59376802-7b01-41ba-80ba-65322f26123e",
+      "name": "Generic Spindle - RoboArm",
+      "nickname": "SPINDLE",
+      "description": "Tool definition of the standard KUKA spindle by HSD.",
+      "category": "Tools",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Tool Length",
+          "nickname": "LENGTH",
+          "description": "Tool Length",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "100.0"
+        },
+        {
+          "name": "Tool Diameter",
+          "nickname": "DIAMETER",
+          "description": "Tool Diameter",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "10.0"
+        },
+        {
+          "name": "Tool Number",
+          "nickname": "ID",
+          "description": "Use the same tool number as the tool is saved as at the robot",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "6"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Tool",
+          "nickname": "TOOL",
+          "description": "RoboArm Tool",
+          "type": "prc_tooldata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "59376802-7b01-41ba-80ba-65322f26123e"
+      }
+    },
+    {
+      "id": "5aa69075-4ba4-450d-b0f6-b3ec2bf35c7d",
+      "name": "Quantec KR90-KR150 R3700K Robot",
+      "nickname": "KR90-KR150 R3700K",
+      "description": "Kinematic robot model for shelf-mounted KUKA Quantec robots with 3700mm reach, such as KR90 R3700K, KR150 R3700K.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA Quantec KR90-KR150 R3700K Robot",
+          "nickname": "KR90-KR150 R3700K",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "5aa69075-4ba4-450d-b0f6-b3ec2bf35c7d"
+      }
+    },
+    {
+      "id": "5c4b4e5c-2715-47f2-bebc-3ce751a5d997",
+      "name": "Multi-State Tool - RoboArm",
+      "nickname": "MS TOOL",
+      "description": "Creates a tool with multiple states, e.g. open and closed gripper. Will take XYZABC values from first tool.",
+      "category": "Tools",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "RoboArm Tool",
+          "nickname": "TOOL",
+          "description": "New RoboArm Tool to change to.",
+          "type": "prc_tooldata",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Tool",
+          "nickname": "TOOL",
+          "description": "RoboArm Tool",
+          "type": "prc_tooldata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "5c4b4e5c-2715-47f2-bebc-3ce751a5d997"
+      }
+    },
+    {
+      "id": "5c4eb1eb-a933-4075-86e1-9c73a1aa6064",
+      "name": "Wait For Digital Input - RoboArm",
+      "nickname": "WAIT FOR",
+      "description": "Stops the robot until a digital input is triggered.",
+      "category": "Utilities",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Digital Input",
+          "nickname": "DIG IN",
+          "description": "The robot stops until the digital input is triggered.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(1)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Wait For Command",
+          "nickname": "CMD",
+          "description": "RoboArm Wait For command.",
+          "type": "prc_commanddata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "5c4eb1eb-a933-4075-86e1-9c73a1aa6064"
+      }
+    },
+    {
+      "id": "5d30d176-8e98-40cd-9ae7-92098e773c11",
+      "name": "Fusion 360 NC Import - RoboArm",
+      "nickname": "IMPORT FUSION CAM",
+      "description": "Imports 5-Axis NC code from Fusion 360. Get the postprocessor by right-clicking the component and choosing the relevant option.",
+      "category": "Utilities",
+      "status": "unavailable",
+      "unavailableReason": "Fusion NC path import requires a browser file adapter.",
+      "inputs": [
+        {
+          "name": "Path",
+          "nickname": "PATH",
+          "description": "Path towards NC file",
+          "type": "string",
+          "access": "item"
+        },
+        {
+          "name": "Override Feed Rate",
+          "nickname": "FEED OVERRIDE",
+          "description": "Enter a positive value (m/sec) to override the feeding rate (speed) defined in Fusion 360.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "-1.0"
+        },
+        {
+          "name": "Tolerance: Points in Cartesian Space",
+          "nickname": "REDUCE PT",
+          "description": "Tolerance similar to Reduce Polyline",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
+        },
+        {
+          "name": "Tolerance: Angle Values",
+          "nickname": "REDUCE ANG",
+          "description": "Change in tool axis in radians",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
+        },
+        {
+          "name": "Rapid Speed",
+          "nickname": "RAPID",
+          "description": "Rapid speed in m/sec",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.5"
+        },
+        {
+          "name": "Orientation Point",
+          "nickname": "ORIENT",
+          "description": "Fusion provides 5-axis data. The orientation point defines the rotation of the tool around its axis. By default the X-axis of the plane will face away from the orientation point. So placing the orientation point close to the robot's base is usually a good place to start. If you want a static orientation, provide a very large vector with a length of > 50.000mm",
+          "type": "point",
+          "access": "item"
+        },
+        {
+          "name": "External Axis",
+          "nickname": "E01",
+          "description": "External Axis E01",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Commands",
+          "nickname": "CMDS",
+          "description": "A series of RoboArm Commands (e.g. LINear, PTP, AXIS movements) that define the robot's toolpath.",
+          "type": "prc_commanddata",
+          "access": "list"
+        }
+      ]
+    },
+    {
+      "id": "6221e982-e0a5-49ca-af4e-60e5fe4a9417",
+      "name": "Robot Cell - RoboArm",
+      "nickname": "ROBOT CELL",
+      "description": "Defines a robot cell, where the robot is placed at the global origin. Can also be used just to restrict the robot's preset axis limits.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "RoboArm Robot Input",
+          "nickname": "ROBOT",
+          "description": "Connect the robot that is to be placed inside the cell.",
+          "type": "prc_robotdata",
+          "access": "item"
+        },
+        {
+          "name": "Cell Geometry",
+          "nickname": "CELL",
+          "description": "The cell geometry as a single mesh, where the robot's location is the global origin. (Optional)",
+          "type": "mesh",
+          "access": "item"
+        },
+        {
+          "name": "Lower Axis Limit",
+          "nickname": "AXIS MIN",
+          "description": "Provide the lower limit of the robot's six axes. (Optional)",
+          "type": "number",
+          "access": "list"
+        },
+        {
+          "name": "Upper Axis Limit",
+          "nickname": "AXIS MAX",
+          "description": "Provide the upper limit of the robot's six axes. (Optional)",
+          "type": "number",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Robot in Cell",
+          "nickname": "ROBOT",
+          "description": "Combined geometric and kinematic definition of robot and linear axis.",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "6221e982-e0a5-49ca-af4e-60e5fe4a9417"
+      }
+    },
+    {
+      "id": "67e627db-f0e7-4528-9145-6cbcbf36a797",
+      "name": "CIRcular Movement - RoboArm",
+      "nickname": "CIR MOVE",
+      "description": "Robot movement defined through an arc. The robot will move along the arc.",
+      "category": "Commands",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Arc via Three Planes",
+          "nickname": "PLN",
+          "description": "Arc defined through three planes",
+          "type": "plane",
+          "access": "list"
+        },
+        {
+          "name": "Speed",
+          "nickname": "VEL",
+          "description": "Robot speed defined in m/sec",
+          "type": "number",
+          "access": "item"
+        },
+        {
+          "name": "External Axis 1",
+          "nickname": "E01",
+          "description": "Value of external axis 1",
+          "type": "number",
+          "access": "list"
+        },
+        {
+          "name": "External Axis 2",
+          "nickname": "E02",
+          "description": "Value of external axis 2",
+          "type": "number",
+          "access": "list"
+        },
+        {
+          "name": "External Axis 3",
+          "nickname": "E03",
+          "description": "Value of external axis 3",
+          "type": "number",
+          "access": "list"
+        },
+        {
+          "name": "External Axis 4",
+          "nickname": "E04",
+          "description": "Value of external axis 4",
+          "type": "number",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "COMMAND",
+          "description": "RoboArm command containing a CIR movement",
+          "type": "prc_commanddata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "67e627db-f0e7-4528-9145-6cbcbf36a797"
+      }
+    },
+    {
+      "id": "67fae6de-9fdc-412a-bd2d-df8bfc78aac4",
+      "name": "Agilus KR6-10 R1100 Robot",
+      "nickname": "KR6-10 R1100",
+      "description": "Kinematic robot model for the KUKA Agilus KR6-KR10 R1100 robot.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA Agilus KR6-10 R1100 Robot",
+          "nickname": "KR6-10 R1100",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "67fae6de-9fdc-412a-bd2d-df8bfc78aac4"
+      }
+    },
+    {
+      "id": "69206d47-f3b1-4dbc-a856-ed9e02132955",
+      "name": "Wait - RoboArm",
+      "nickname": "WAIT",
+      "description": "Stops the robot for a time provided in seconds.",
+      "category": "Utilities",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "RoboArm Wait",
+          "nickname": "WAIT",
+          "description": "The robot will stop for a given time",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(1.0)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Wait Command",
+          "nickname": "CMD",
+          "description": "RoboArm Wait command.",
+          "type": "prc_commanddata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "69206d47-f3b1-4dbc-a856-ed9e02132955"
+      }
+    },
+    {
+      "id": "6a291b3f-3543-42dd-a1f5-abf9cc9684f3",
+      "name": "Custom Tool: Plane - RoboArm",
+      "nickname": "CUSTOM TOOL: PLN",
+      "description": "Custom tool defined by a mesh and the tool frame. Either set the tool number and plane (with the plane's Z-vector defining the tool axis) or right-click and switch to direct frame input.",
+      "category": "Tools",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Tool Geometry",
+          "nickname": "GEO",
+          "description": "The geometry of the tool as a mesh. Place it as it would be placed on the flange coordinate system, i.e. with +X facing 'forward' and +Z 'downward.",
+          "type": "mesh",
+          "access": "list"
+        },
+        {
+          "name": "Tool Number",
+          "nickname": "TOOL ID",
+          "description": "Use the same tool number as the tool is saved as at the robot.",
+          "type": "integer",
+          "access": "item"
+        },
+        {
+          "name": "Tool Plane",
+          "nickname": "PLN",
+          "description": "Tool plane relating to the RoboArm plane system. The position of the frame defines how the tool would be positioned in relation to a World-XY component.",
+          "type": "plane",
+          "access": "item"
+        },
+        {
+          "name": "Tool Frame",
+          "nickname": "FRAME",
+          "description": "Defines the current toolframe of the robot.",
+          "type": "prc_framedata",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Tool",
+          "nickname": "TOOL",
+          "description": "RoboArm Tool",
+          "type": "prc_tooldata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "6a291b3f-3543-42dd-a1f5-abf9cc9684f3"
+      }
+    },
+    {
+      "id": "7cf07960-6b31-4f6f-958e-fb62fb526aa6",
+      "name": "Sunrise Set Compliance - RoboArm",
+      "nickname": "SR COMP",
+      "description": "Experimental: Sets compliant/'soft' mode for robots running Sunrise. Does not yet support all movement commands.",
+      "category": "Utilities",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "CMD",
+          "description": "RoboArm command to be set to compliant mode.",
+          "type": "prc_commanddata",
+          "access": "item"
+        },
+        {
+          "name": "Spring Stiffness",
+          "nickname": "STIFFNESS",
+          "description": "Stiffness in X, Y, and Z.",
+          "type": "vector",
+          "access": "item",
+          "defaultExpression": "Node_Vector(Vector3d(5000.0, 5000.0, 5000.0))"
+        },
+        {
+          "name": "Additional Force",
+          "nickname": "FORCE",
+          "description": "Additional force in X, Y, and Z.",
+          "type": "vector",
+          "access": "item",
+          "defaultExpression": "Node_Vector(Vector3d(0.0, 0.0, 0.0))"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "CMD",
+          "description": "Tagged RoboArm command.",
+          "type": "prc_commanddata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "7cf07960-6b31-4f6f-958e-fb62fb526aa6"
+      }
+    },
+    {
+      "id": "7f959062-b684-4b6e-ac02-db8ade19097a",
+      "name": "Fortec KR600 R2830 Robot",
+      "nickname": "KR600 R2830",
+      "description": "Kinematic robot model for the Fortec KR600 R2830 robot.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA Fortec KR600 R2830 Robot",
+          "nickname": "KR600 R2830",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "7f959062-b684-4b6e-ac02-db8ade19097a"
+      }
+    },
+    {
+      "id": "80d88b4d-3e70-4ed7-b08e-d2c43c499d54",
+      "name": "Turntable by Global Robots  - RoboArm",
+      "nickname": "GLOBAL TT",
+      "description": "Custom turntable by Global Robots based on used KUKA motors. www.globalrobots.com",
+      "category": "ExternalAxes",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "RoboArm Robot Input",
+          "nickname": "ROBOT",
+          "description": "Connect the robot that is to be connected with the rotary axis.",
+          "type": "prc_robotdata",
+          "access": "item"
+        },
+        {
+          "name": "Turntable Preview Geometry",
+          "nickname": "GEO",
+          "description": "Optional. A mesh that represents the current geometry of the output. Used only for a better visualization of the turntable movement.",
+          "type": "mesh",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Robot with turntable",
+          "nickname": "ROBOT",
+          "description": "Combined geometric and kinematic definition of robot and rotary axis.",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "80d88b4d-3e70-4ed7-b08e-d2c43c499d54"
+      }
+    },
+    {
+      "id": "87f02760-b128-45dd-8d1c-ef7eb70b9c2b",
+      "name": "OLD Digital Output - RoboArm",
+      "nickname": "DIGITAL OUT",
+      "description": "Changes the state of a digital output.",
+      "category": "Commands",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Digital Out 1",
+          "nickname": "DIG 1",
+          "description": "Set Digital Output 1 to either TRUE or FALSE",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        },
+        {
+          "name": "Digital Out 2",
+          "nickname": "DIG 2",
+          "description": "Set Digital Output 2 to either TRUE or FALSE",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        },
+        {
+          "name": "Digital Out 3",
+          "nickname": "DIG 3",
+          "description": "Set Digital Output 3 to either TRUE or FALSE",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        },
+        {
+          "name": "Digital Out 4",
+          "nickname": "DIG 4",
+          "description": "Set Digital Output 4 to either TRUE or FALSE",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        },
+        {
+          "name": "Digital Out 5",
+          "nickname": "DIG 5",
+          "description": "Set Digital Output 5 to either TRUE or FALSE",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        },
+        {
+          "name": "Digital Out 6",
+          "nickname": "DIG 6",
+          "description": "Set Digital Output 6 to either TRUE or FALSE",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        },
+        {
+          "name": "Digital Out 7",
+          "nickname": "DIG 7",
+          "description": "Set Digital Output 7 to either TRUE or FALSE",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        },
+        {
+          "name": "Digital Out 8",
+          "nickname": "DIG 8",
+          "description": "Set Digital Output 8 to either TRUE or FALSE",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        },
+        {
+          "name": "Continuous Movement",
+          "nickname": "CONT",
+          "description": "Output will be switched without stopping the robot if this option is enabled",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "COMMAND",
+          "description": "RoboArm command setting digital outputs",
+          "type": "prc_commanddata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "87f02760-b128-45dd-8d1c-ef7eb70b9c2b"
+      }
+    },
+    {
+      "id": "8b8eb233-e0d4-4676-baab-18d288131d02",
+      "name": "KR125/2-200/2 Robot",
+      "nickname": "KR125-200",
+      "description": "Kinematic robot model for the for KUKA KR125/2, KR150/2, KR200/2 variants.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA KR125/2-200/2 Robot",
+          "nickname": "KR125-200",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "8b8eb233-e0d4-4676-baab-18d288131d02"
+      }
+    },
+    {
+      "id": "8c1f2286-411f-4a50-b876-8bd265794235",
+      "name": "Quantec-2 KR120-KR210 R2700 Robot",
+      "nickname": "KR120-KR210 R2700-2",
+      "description": "Kinematic robot model for KUKA Quantec-2 robots with 2700mm reach, such as KR120 R2700, KR150 R2700, KR210 R2700.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA Quantec-2 KR120-KR210 R2700 Robot",
+          "nickname": "KR120-KR210 R2700-2",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "8c1f2286-411f-4a50-b876-8bd265794235"
+      }
+    },
+    {
+      "id": "8d137128-638c-4716-9e2a-c5bd5565f4be",
+      "name": "KRL Import - RoboArm",
+      "nickname": "IMPORT KRL",
+      "description": "Reads a KRL file (either .SRC or .DAT) and turns the code into RoboArm movement commands. Supports LIN, PTP and AXIS commands at the moment. Use the Extract Command component if you want to get e.g. the plane from a LIN command.",
+      "category": "Utilities",
+      "status": "unavailable",
+      "unavailableReason": "KRL path import requires a browser file adapter.",
+      "inputs": [
+        {
+          "name": "Path",
+          "nickname": "PATH",
+          "description": "Path towards KRL file",
+          "type": "string",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Commands",
+          "nickname": "CMDS",
+          "description": "A series of RoboArm Commands (e.g. LINear, PTP, AXIS movements) that define the robot's toolpath.",
+          "type": "prc_commanddata",
+          "access": "list"
+        }
+      ]
+    },
+    {
+      "id": "8e52d052-a0bd-4378-b5ec-565d3db64078",
+      "name": "Tool Axis Offset - RoboArm",
+      "nickname": "TOOL AXIS OFFSET",
+      "description": "Adds an additional LIN movement at the beginning and/or at the end of a list of robot movement commands. The LIN movement will be offset along the tool axis, e.g. for approach movements.",
+      "category": "Utilities",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "CMDS",
+          "description": "1 RoboArm LIN/PTP/CIR/SPL movement commands is required to offset the toolpath along the toolaxis.",
+          "type": "prc_commanddata",
+          "access": "list"
+        },
+        {
+          "name": "Offset Along Toolaxis",
+          "nickname": "OFFSET",
+          "description": "Offset Along Toolaxis",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(50.0)"
+        },
+        {
+          "name": "Offset Start",
+          "nickname": "START",
+          "description": "If enabled offset first point",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(true)"
+        },
+        {
+          "name": "Offset End",
+          "nickname": "END",
+          "description": "If enabled offset last point",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(true)"
+        },
+        {
+          "name": "Offset Speed",
+          "nickname": "OFFSET VEL",
+          "description": "(Optional) Provide a list of three speed values in m/sec. The first one defines the speed with which the robot approaches the initial, offset position (Rapid), the second one how fast it moves downwards (Approach) and the third one how fast it lifts off (Retract). If only a single value is provided, it will apply to all fields. If no value is provided, the speed from the previous movement will be selected.",
+          "type": "number",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "CMDS",
+          "description": "List of RoboArm Commands with offset start and/or end position.",
+          "type": "prc_commanddata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "8e52d052-a0bd-4378-b5ec-565d3db64078"
+      }
+    },
+    {
+      "id": "8e56c976-83b0-4ed1-9af0-de6407e2bfdd",
+      "name": "Cybertech KR12-KR20 R1810 Robot",
+      "nickname": "KR12-KR20 R1810",
+      "description": "Kinematic robot model for the KUKA Cybertech KR12 and KR20 R1810 robot.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA Cybertech KR12-KR20 R1810 Robot",
+          "nickname": "KR12-KR20 R1810",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "8e56c976-83b0-4ed1-9af0-de6407e2bfdd"
+      }
+    },
+    {
+      "id": "8e5b55b7-810a-40d1-bb3c-dc6b099c1c03",
+      "name": "Command Weaver - RoboArm",
+      "nickname": "CMD WEAVE",
+      "description": "This component will weave together RoboArm commands. You may require a certain sequence of events, e.g. move PTP, open gripper, move LIN down, close gripper, move LIN up... When using the Command Weaver, put in all move PTP commands in the first input, all open gripper commands in the second input etc. The command weaver will then take the first item from the first input, then the first item from the second input... weaving together the command structure. If you enable the tree option, weaving will take place according to tree branches, instead of individual items.",
+      "category": "Utilities",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Command 1",
+          "nickname": "CMD 1",
+          "description": "List of commands for RoboArm",
+          "type": "generic",
+          "access": "tree"
+        },
+        {
+          "name": "Command 2",
+          "nickname": "CMD 2",
+          "description": "List of commands for RoboArm",
+          "type": "generic",
+          "access": "tree"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Woven List",
+          "nickname": "WEAVE",
+          "description": "Woven list of RoboArm commands",
+          "type": "generic",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "8e5b55b7-810a-40d1-bb3c-dc6b099c1c03"
+      }
+    },
+    {
+      "id": "933be82e-92d0-4aae-9661-804c3370e409",
+      "name": "Transform Command - RoboArm ",
+      "nickname": "XFORM CMD",
+      "description": "Transforms Cartesian movement commands.",
+      "category": "Utilities",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "CMDS",
+          "description": "RoboArm command input to extract axis information and plane geometry.",
+          "type": "prc_commanddata",
+          "access": "list"
+        },
+        {
+          "name": "Geometry Transformation",
+          "nickname": "XFORM",
+          "description": "Geometry transformation from a XFORM component (move, orient...). Either provide one transformation for all commands or one for each command.",
+          "type": "transform",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Transformed RoboArm Command",
+          "nickname": "CMDS",
+          "description": "Transformed Cartesian RoboArm commands.",
+          "type": "prc_commanddata",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "933be82e-92d0-4aae-9661-804c3370e409"
+      }
+    },
+    {
+      "id": "944339be-e143-491a-acab-b1ad6c53d8d6",
+      "name": "RoboArm CORE",
+      "nickname": "RoboArm",
+      "description": "RoboArm core component containing all core functionality such as simulation and code generation. Provide a slider from 0.0-1.0 for controlling the simulation, a series of robot commands as well as a robot definition. Optionally provide a tool definition and geometry for collision checking.",
+      "category": "Core",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Simulation Slider",
+          "nickname": "SIM",
+          "description": "Simulation slider, providing values from 0.0 to 1.0",
+          "type": "prcnumber",
+          "access": "item",
+          "defaultExpression": "Node_PRCNumber(0.5)"
+        },
+        {
+          "name": "RoboArm Commands",
+          "nickname": "CMDS",
+          "description": "RoboArm Commands",
+          "type": "prc_commanddata",
+          "access": "list"
+        },
+        {
+          "name": "Tool",
+          "nickname": "TOOL",
+          "description": "Tool definition",
+          "type": "prc_tooldata",
+          "access": "item"
+        },
+        {
+          "name": "Robot",
+          "nickname": "ROBOT",
+          "description": "Robot definition",
+          "type": "prc_robotdata",
+          "access": "item"
+        },
+        {
+          "name": "Collision Geometry",
+          "nickname": "MESH",
+          "description": "Optional geometry for collision checking",
+          "type": "mesh",
+          "access": "list"
+        },
+        {
+          "name": "Save Toggle",
+          "nickname": "SAVE",
+          "description": "Enable/disable saving of the KRL file",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(true)"
+        },
+        {
+          "name": "Filename",
+          "nickname": "NAME",
+          "description": "Name of the KRL file",
+          "type": "string",
+          "access": "item",
+          "defaultExpression": "Node_String(\"kukaprc_project\")"
+        },
+        {
+          "name": "Robot Base",
+          "nickname": "BASE",
+          "description": "Robot base frame",
+          "type": "prc_framedata",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Robot Geometry",
+          "nickname": "GEO",
+          "description": "A datatree containing geometry for visualization. Branch 0 contains meshes, branch 1 the relevant colors and branch 2 the curves. Bake it or connect it to a Custom Preview component e.g. for visualization and rendering.",
+          "type": "mesh",
+          "access": "list"
+        },
+        {
+          "name": "Robot Colors",
+          "nickname": "COLORS",
+          "description": "Colors matching the meshes in Robot Geometry.",
+          "type": "colour",
+          "access": "list"
+        },
+        {
+          "name": "Robot Curves",
+          "nickname": "CURVES",
+          "description": "Curves matching the polylines in Robot Geometry.",
+          "type": "curve",
+          "access": "list"
+        },
+        {
+          "name": "Analysis Output",
+          "nickname": "ANALYSIS",
+          "description": "In-depth access to the simulation values is provided through the separate RoboArm Analysis component.",
+          "type": "prc_analysisdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "944339be-e143-491a-acab-b1ad6c53d8d6"
+      }
+    },
+    {
+      "id": "95e93d68-a9e9-4081-ab00-734bb568f844",
+      "name": "Agilus KR6-10 R1100-2 w/ AirSkin Robot",
+      "nickname": "KR6-10 R1100-2 AS",
+      "description": "Kinematic robot model for the KUKA Agilus KR6-KR10 R1100-2 robot with AirSkin.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA Agilus KR6-10 R1100-2 w/ AirSkin Robot",
+          "nickname": "KR6-10 R1100-2 AS",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "95e93d68-a9e9-4081-ab00-734bb568f844"
+      }
+    },
+    {
+      "id": "96e283aa-6578-4d36-ae0d-f2f11057e533",
+      "name": "Group/Ungroup Commands - RoboArm",
+      "nickname": "GROUP",
+      "description": "Groups and ungroups commands.",
+      "category": "Utilities",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Group/Ungroup Commands",
+          "nickname": "GROUP",
+          "description": "If the connected commands contains a grouped command, it will be ungrouped. Otherwise the connected commands will be grouped.",
+          "type": "prc_commanddata",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Grouped/Ungrouped Commands",
+          "nickname": "CMDS",
+          "description": "Grouped/Ungrouped Commands",
+          "type": "prc_commanddata",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "96e283aa-6578-4d36-ae0d-f2f11057e533"
+      }
+    },
+    {
+      "id": "9707352f-0506-4493-bc40-5ebb8566617b",
+      "name": "Quantec-2 KR210 R3100 Robot",
+      "nickname": "KR210 R3100-2",
+      "description": "Kinematic robot model for KUKA Quantec-2 KR 210-R3100 with 3100mm reach.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA Quantec-2 KR210 R3100 Robot",
+          "nickname": "KR210 R3100-2",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "9707352f-0506-4493-bc40-5ebb8566617b"
+      }
+    },
+    {
+      "id": "9d420535-0d70-43cf-947c-bd12c2220cd9",
+      "name": "Cartesian Offset - RoboArm",
+      "nickname": "CARTESIAN OFFSET",
+      "description": "Adds an additional LIN movement at the beginning and/or at the end of a list of robot movement commands. The LIN movement will be offset according to the cartesian XYZ values.",
+      "category": "Utilities",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "CMDS",
+          "description": "1 RoboArm LIN/PTP/CIR/SPL movement commands is required to offset the toolpath by Cartesian values.",
+          "type": "prc_commanddata",
+          "access": "list"
+        },
+        {
+          "name": "Cartesian X",
+          "nickname": "X",
+          "description": "X Value for Cartesian Offset",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
+        },
+        {
+          "name": "Cartesian Y",
+          "nickname": "Y",
+          "description": "Y Value for Cartesian Offset",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
+        },
+        {
+          "name": "Cartesian Z",
+          "nickname": "Z",
+          "description": "Z Value for Cartesian Offset",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "50.0"
+        },
+        {
+          "name": "Offset Start",
+          "nickname": "START",
+          "description": "If enabled offset first point",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "true"
+        },
+        {
+          "name": "Offset End",
+          "nickname": "END",
+          "description": "If enabled offset last point",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "true"
+        },
+        {
+          "name": "Offset Speed",
+          "nickname": "OFFSET VEL",
+          "description": "(Optional) The speed in m/sec to move to the first position at the start, and the last offset position in the end. Set the regular process speed via the movement component's speed input.",
+          "type": "number",
+          "access": "item",
+          "optional": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "CMDS",
+          "description": "List of RoboArm Commands with offset start and/or end position.",
+          "type": "prc_commanddata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "9d420535-0d70-43cf-947c-bd12c2220cd9"
+      }
+    },
+    {
+      "id": "9e9a1b16-bf42-44b0-8071-393f373e0e63",
+      "name": "Agilus KR6-10 R900-2 Robot",
+      "nickname": "KR6-10 R900-2",
+      "description": "Kinematic robot model for the KUKA Agilus KR6-KR10 R900-2 robot.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA Agilus KR6-10 R900-2 Robot",
+          "nickname": "KR6-10 R900-2",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "9e9a1b16-bf42-44b0-8071-393f373e0e63"
+      }
+    },
+    {
+      "id": "a0b06478-5aa3-4070-bbfb-59cd6196c8b2",
+      "name": "Dummy Axis  - RoboArm",
+      "nickname": "AXIS",
+      "description": "Kinematically not linked or simulated axis.",
+      "category": "ExternalAxes",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "RoboArm Robot Input",
+          "nickname": "ROBOT",
+          "description": "Connect the robot that is to be connected with the rotary axis.",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Robot with dummy axis",
+          "nickname": "ROBOT",
+          "description": "Combined geometric and kinematic definition of robot and dummy axis.",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "a0b06478-5aa3-4070-bbfb-59cd6196c8b2"
+      }
+    },
+    {
+      "id": "a6494c48-2fc0-4877-ad39-aaf9b8bb9c4d",
+      "name": "Elte Spindle - RoboArm",
+      "nickname": "ELTE",
+      "description": "Tool definition of the Elte spindle with custom mount as used at the University for Applied Arts (www.roboticwoodcraft.com).",
+      "category": "Tools",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Tool Length",
+          "nickname": "LENGTH",
+          "description": "Tool Length",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "100.0"
+        },
+        {
+          "name": "Tool Diameter",
+          "nickname": "DIAMETER",
+          "description": "Tool Diameter",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "10.0"
+        },
+        {
+          "name": "Tool Number",
+          "nickname": "ID",
+          "description": "Use the same tool number as the tool is saved as at the robot",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "6"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Tool",
+          "nickname": "TOOL",
+          "description": "RoboArm Tool",
+          "type": "prc_tooldata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "a6494c48-2fc0-4877-ad39-aaf9b8bb9c4d"
+      }
+    },
+    {
+      "id": "a8b87e2d-1b5f-4eb5-a32f-ec91d8ec3579",
+      "name": "Quantec-2 KR180-KR240 R2900 Robot",
+      "nickname": "KR180-KR240 R2900-2",
+      "description": "Kinematic robot model for KUKA Quantec-2 robots with 2900mm reach with the larger flange, such as KR180 R2900, KR240 R2900.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA Quantec-2 KR180-KR240 R2900 Robot",
+          "nickname": "KR180-KR240 R2900-2",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "a8b87e2d-1b5f-4eb5-a32f-ec91d8ec3579"
+      }
+    },
+    {
+      "id": "a8bf6b1c-ddb6-431e-b9c3-ba360dbcfcfa",
+      "name": "KR1000 Titan Robot",
+      "nickname": "KR1000",
+      "description": "Kinematic robot model for the KUKA KR1000 Titan robot.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA KR1000 Titan Robot",
+          "nickname": "KR1000",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "a8bf6b1c-ddb6-431e-b9c3-ba360dbcfcfa"
+      }
+    },
+    {
+      "id": "b6a88933-4020-4f9f-aca2-5a0afdfc4c21",
+      "name": "KR150-240 - 2 L110/180 Robot",
+      "nickname": "KR150-240 L110-180",
+      "description": "Kinematic robot model for the KUKA KUKA KR150-2 L110, KR180-2 L130, KR210-2 L150 and KR240-2 L180 robot variants.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA KR150-240 - 2 L110/180 Robot",
+          "nickname": "KR150-240 L110-180",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "b6a88933-4020-4f9f-aca2-5a0afdfc4c21"
+      }
+    },
+    {
+      "id": "bb6975eb-401a-48ea-b813-33cc86583e21",
+      "name": "Analog Output - RoboArm",
+      "nickname": "ANALOG OUT",
+      "description": "Changes the state of an analogue output.",
+      "category": "Commands",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Analog Output Number",
+          "nickname": "ANOUT",
+          "description": "Number of output to set",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "1"
+        },
+        {
+          "name": "Output State",
+          "nickname": "STATE",
+          "description": "Set analogue output as a value between -1.0 and 1.0",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
+        },
+        {
+          "name": "Continuous Movement",
+          "nickname": "CONT",
+          "description": "Output will be switched without stopping the robot if this option is enabled",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "COMMAND",
+          "description": "RoboArm command setting analog outputs",
+          "type": "prc_commanddata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "bb6975eb-401a-48ea-b813-33cc86583e21"
+      }
+    },
+    {
+      "id": "bb76499b-3d3b-4830-adc2-df72587fe6ac",
+      "name": "Frame - RoboArm",
+      "nickname": "FRAME",
+      "description": "Defines a frame, used e.g. for setting the base system without going through the GUI.",
+      "category": "Utilities",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Frame Number",
+          "nickname": "NUM",
+          "description": "Frame number.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "0"
+        },
+        {
+          "name": "X Value",
+          "nickname": "X",
+          "description": "X coordinate.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
+        },
+        {
+          "name": "Y Value",
+          "nickname": "Y",
+          "description": "Y coordinate.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
+        },
+        {
+          "name": "Z Value",
+          "nickname": "Z",
+          "description": "Z coordinate.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
+        },
+        {
+          "name": "A Value",
+          "nickname": "A",
+          "description": "A coordinate.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
+        },
+        {
+          "name": "B Value",
+          "nickname": "B",
+          "description": "B coordinate.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
+        },
+        {
+          "name": "C Value",
+          "nickname": "C",
+          "description": "C coordinate.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Frame",
+          "nickname": "FRAME",
+          "description": "RoboArm XYZABC Frame.",
+          "type": "prc_framedata",
+          "access": "item"
+        },
+        {
+          "name": "XYZABC as Plane",
+          "nickname": "PLN",
+          "description": "XYZABC as a plane. When importing an e.g. base frame, keep the tool axis set to Z. If you are importing geometry that was generated for tool axis X, right-click the component and switch tool axes.",
+          "type": "plane",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "bb76499b-3d3b-4830-adc2-df72587fe6ac"
+      }
+    },
+    {
+      "id": "bf9849af-b5eb-4b9a-beac-36a272bad8ef",
+      "name": "Sunrise Communicator - RoboArm",
+      "nickname": "SUNRISE",
+      "description": "Experimental: Exchange data with robots running the KUKA Sunrise platform. The robot has to be listening for UDP datagrams at port 30000. Use a Grasshopper Timer to refresh the output. Does not support all movement types yet.",
+      "category": "Utilities",
+      "status": "unavailable",
+      "unavailableReason": "Raw UDP robot communication is not available in the browser.",
+      "inputs": [
+        {
+          "name": "Go",
+          "nickname": "GO",
+          "description": "Go",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(false)"
+        },
+        {
+          "name": "RoboArm Commands",
+          "nickname": "CMDS",
+          "description": "RoboArm Commands.",
+          "type": "prc_commanddata",
+          "access": "list"
+        },
+        {
+          "name": "Local Port Number",
+          "nickname": "PORT",
+          "description": "Local port number for receiving data.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(49152)"
+        },
+        {
+          "name": "Robot IP",
+          "nickname": "IP",
+          "description": "IP of the robot to communicate with. Port is always 30000",
+          "type": "string",
+          "access": "item",
+          "defaultExpression": "Node_String(\"172.31.1.147\")"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Current axis position",
+          "nickname": "AXIS",
+          "description": "Current axis position of the connected robot. Connect the axis command to a CORE simulation component for realtime visualization, with the simulation slider set to 0.5",
+          "type": "prc_commanddata",
+          "access": "item"
+        },
+        {
+          "name": "Current Cartesian position",
+          "nickname": "POS",
+          "description": "Current Cartesian position of the connected robot.",
+          "type": "plane",
+          "access": "item"
+        },
+        {
+          "name": "Force Vector",
+          "nickname": "FORCE",
+          "description": "Force at tooltip.",
+          "type": "curve",
+          "access": "item"
+        },
+        {
+          "name": "Buffered Commands",
+          "nickname": "BUFFER",
+          "description": "Buffered commands (excluding commands that have already been executed through moveAsync()).",
+          "type": "integer",
+          "access": "item"
+        }
+      ]
+    },
+    {
+      "id": "c7e68bfd-694d-46ec-9204-a302ab9713fb",
+      "name": "Kress 1050 Spindle - RoboArm",
+      "nickname": "KRESS SPINDLE",
+      "description": "Tool definition of a Kress 1050 compact milling spindle with custom mount.",
+      "category": "Tools",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Tool Length",
+          "nickname": "LENGTH",
+          "description": "Tool Length",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "50.0"
+        },
+        {
+          "name": "Tool Diameter",
+          "nickname": "DIAMETER",
+          "description": "Tool Diameter",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "6.0"
+        },
+        {
+          "name": "Tool Number",
+          "nickname": "ID",
+          "description": "Use the same tool number as the tool is saved as at the robot",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "6"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Tool",
+          "nickname": "TOOL",
+          "description": "RoboArm Tool",
+          "type": "prc_tooldata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "c7e68bfd-694d-46ec-9204-a302ab9713fb"
+      }
+    },
+    {
+      "id": "c9d98d7d-2dae-4b43-ac0b-bb48d5fb7463",
+      "name": "KR6/16 Arc Robot",
+      "nickname": "KR6-16 Arc",
+      "description": "Kinematic robot model for the KR6/16 Arc robot.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA KR6/16 Arc Robot",
+          "nickname": "KR6-16 Arc",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "c9d98d7d-2dae-4b43-ac0b-bb48d5fb7463"
+      }
+    },
+    {
+      "id": "cb29d59c-661a-41fb-9664-8cd5d12222ba",
+      "name": "Serialize Mesh",
+      "nickname": "MESH",
+      "description": "Serializes a number of meshes to a list of PRC_MeshCollection.",
+      "category": "Utilities",
+      "status": "unavailable",
+      "unavailableReason": "Mesh library file export requires a browser file adapter.",
+      "inputs": [
+        {
+          "name": "HighresMesh",
+          "nickname": "HIGH",
+          "description": "HighresMesh",
+          "type": "mesh",
+          "access": "list"
+        },
+        {
+          "name": "LowresMesh",
+          "nickname": "LOW",
+          "description": "LowresMesh",
+          "type": "mesh",
+          "access": "list"
+        },
+        {
+          "name": "Save Path",
+          "nickname": "PATH",
+          "description": "Save Path",
+          "type": "string",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Mesh",
+          "nickname": "MESH",
+          "description": "Mesh.",
+          "type": "string",
+          "access": "item"
+        }
+      ]
+    },
+    {
+      "id": "cbfb71e7-a21e-4fff-8ab5-ca626578a3ea",
+      "name": "KR30L16 Robot",
+      "nickname": "KR30L16",
+      "description": "Kinematic robot model for the KUKA KR30L16 robot.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA KR30L16 Robot",
+          "nickname": "KR30L16",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "cbfb71e7-a21e-4fff-8ab5-ca626578a3ea"
+      }
+    },
+    {
+      "id": "cc36c78c-faaf-407d-bbd8-5004d61b3f7c",
+      "name": "LINear Movement - RoboArm",
+      "nickname": "LIN MOVE",
+      "description": "Robot target defined through a plane. The robot will move in a straight line to the provided plane.",
+      "category": "Commands",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Target as Plane",
+          "nickname": "PLN",
+          "description": "Robot target defined as a plane",
+          "type": "plane",
+          "access": "item"
+        },
+        {
+          "name": "Speed",
+          "nickname": "VEL",
+          "description": "Robot speed defined in m/sec",
+          "type": "number",
+          "access": "item"
+        },
+        {
+          "name": "External Axis 1",
+          "nickname": "E01",
+          "description": "Value of external axis 1",
+          "type": "number",
+          "access": "item"
+        },
+        {
+          "name": "External Axis 2",
+          "nickname": "E02",
+          "description": "Value of external axis 2",
+          "type": "number",
+          "access": "item"
+        },
+        {
+          "name": "External Axis 3",
+          "nickname": "E03",
+          "description": "Value of external axis 3",
+          "type": "number",
+          "access": "item"
+        },
+        {
+          "name": "External Axis 4",
+          "nickname": "E04",
+          "description": "Value of external axis 4",
+          "type": "number",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "COMMAND",
+          "description": "RoboArm command containing a LIN movement",
+          "type": "prc_commanddata",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "cc36c78c-faaf-407d-bbd8-5004d61b3f7c"
+      }
+    },
+    {
+      "id": "cd69ae56-4fbc-4309-a4f7-dcadc5d960a9",
+      "name": "Synchronize Robots - RoboArm",
+      "nickname": "SYNC",
+      "description": "Synchronizes multiple robots.",
+      "category": "Utilities",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Sync Mode",
+          "nickname": "MODE",
+          "description": "0 = Prog, 1 = Move, 2 = Fake",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(0)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Sync Command",
+          "nickname": "SYNC",
+          "description": "RoboArm sync command.",
+          "type": "prc_commanddata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "cd69ae56-4fbc-4309-a4f7-dcadc5d960a9"
+      }
+    },
+    {
+      "id": "cf20d60d-0165-484d-8aaf-2f19b35865d6",
+      "name": "DKP 400 - RoboArm",
+      "nickname": "DKP400",
+      "description": "Geometric and kinematic definition of the KUKA DKP400 two-axis positioner",
+      "category": "ExternalAxes",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "RoboArm Robot Input",
+          "nickname": "ROBOT",
+          "description": "Robot that is to be connected with the rotary axis.",
+          "type": "prc_robotdata",
+          "access": "item"
+        },
+        {
+          "name": "Turntable Preview Geometry",
+          "nickname": "GEO",
+          "description": "Optional. A mesh that represents the current geometry of the output. Used only for a better visualization of the turntable movement.",
+          "type": "mesh",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Robot with TT",
+          "nickname": "ROBOT",
+          "description": "Combined geometric and kinematic definition of robot and rotary axis.",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "cf20d60d-0165-484d-8aaf-2f19b35865d6"
+      }
+    },
+    {
+      "id": "d02c0946-4aa2-4f19-8fb8-7521c31d5180",
+      "name": "KL1500-3 Linear Axis - RoboArm",
+      "nickname": "KL1500-3 RAIL",
+      "description": "Parametric geometric and kinematic definition of the KUKA KL1500-3 linear rail",
+      "category": "ExternalAxes",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "RoboArm Robot Input",
+          "nickname": "ROBOT",
+          "description": "Connect the robot that is to be mounted on the linear axis.",
+          "type": "prc_robotdata",
+          "access": "item"
+        },
+        {
+          "name": "Positive Length",
+          "nickname": "LENGTH +",
+          "description": "Positive length of the linear axis.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(4000.0)"
+        },
+        {
+          "name": "Negative Length",
+          "nickname": "LENGTH -",
+          "description": "Negative length of the linear axis.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(-500.0)"
+        },
+        {
+          "name": "Positive Direction",
+          "nickname": "DIR +",
+          "description": "Positive direction of the linear axis in the XY plane.",
+          "type": "vector",
+          "access": "item",
+          "defaultExpression": "Node_Vector(Vector3d(1.0, 0.0, 0.0))"
+        },
+        {
+          "name": "Robot Base",
+          "nickname": "ROB BASE",
+          "description": "Plane defining the robot's position. By default the base is at (0/0/507) in an XY Plane.",
+          "type": "plane",
+          "access": "item",
+          "defaultExpression": "Node_Plane(Plane(Point3d(0.0, 0.0, 507.0), Vector3d(1.0, 0.0, 0.0), Vector3d(0.0, 1.0, 0.0)))"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Robot on Rail",
+          "nickname": "ROBOT",
+          "description": "Combined geometric and kinematic definition of robot and linear axis.",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "d02c0946-4aa2-4f19-8fb8-7521c31d5180"
+      }
+    },
+    {
+      "id": "d19a0fc6-e0dd-4a23-b2fb-5d0499ef2e3a",
+      "name": "OLD Analogue Output - RoboArm",
+      "nickname": "ANALOGUE OUT",
+      "description": "Changes the state of an analogue output.",
+      "category": "Commands",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Analogue Out 1",
+          "nickname": "AN 1",
+          "description": "Set Analogue Out Nr. 1 as a value between -1.0 and 1.0",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
+        },
+        {
+          "name": "Analogue Out 2",
+          "nickname": "AN 2",
+          "description": "Set Analogue Out Nr. 2 as a value between -1.0 and 1.0",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
+        },
+        {
+          "name": "Analogue Out 3",
+          "nickname": "AN 3",
+          "description": "Set Analogue Out Nr. 3 as a value between -1.0 and 1.0",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
+        },
+        {
+          "name": "Analogue Out 4",
+          "nickname": "AN 4",
+          "description": "Set Analogue Out Nr. 4 as a value between -1.0 and 1.0",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
+        },
+        {
+          "name": "Continuous Movement",
+          "nickname": "CONT",
+          "description": "Output will be switched without stopping the robot if this option is enabled",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "COMMAND",
+          "description": "RoboArm command setting analogue outputs",
+          "type": "prc_commanddata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "d19a0fc6-e0dd-4a23-b2fb-5d0499ef2e3a"
+      }
+    },
+    {
+      "id": "d3d7b1dd-90f2-4999-8297-59602c3d48b3",
+      "name": "OLD AXIS Movement - RoboArm",
+      "nickname": "AXIS MOVE",
+      "description": "Robot movement defined through axis values. The robot will move to the given axis position in the most efficient manner.",
+      "category": "Commands",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Axis 1",
+          "nickname": "A01",
+          "description": "Axis 1 value in degrees",
+          "type": "number",
+          "access": "list",
+          "defaultExpression": "0.0"
+        },
+        {
+          "name": "Axis 2",
+          "nickname": "A02",
+          "description": "Axis 2 value in degrees",
+          "type": "number",
+          "access": "list",
+          "defaultExpression": "-90.0"
+        },
+        {
+          "name": "Axis 3",
+          "nickname": "A03",
+          "description": "Axis 3 value in degrees",
+          "type": "number",
+          "access": "list",
+          "defaultExpression": "90.0"
+        },
+        {
+          "name": "Axis 4",
+          "nickname": "A04",
+          "description": "Axis 4 value in degrees",
+          "type": "number",
+          "access": "list",
+          "defaultExpression": "0.0"
+        },
+        {
+          "name": "Axis 5",
+          "nickname": "A05",
+          "description": "Axis 5 value in degrees",
+          "type": "number",
+          "access": "list",
+          "defaultExpression": "0.0"
+        },
+        {
+          "name": "Axis 6",
+          "nickname": "A06",
+          "description": "Axis 6 value in degrees",
+          "type": "number",
+          "access": "list",
+          "defaultExpression": "0.0"
+        },
+        {
+          "name": "Speed",
+          "nickname": "VEL",
+          "description": "Robot speed defined in percent",
+          "type": "integer",
+          "access": "list"
+        },
+        {
+          "name": "External Axis 1",
+          "nickname": "E01",
+          "description": "Value of external axis 1",
+          "type": "number",
+          "access": "list"
+        },
+        {
+          "name": "External Axis 2",
+          "nickname": "E02",
+          "description": "Value of external axis 2",
+          "type": "number",
+          "access": "list"
+        },
+        {
+          "name": "External Axis 3",
+          "nickname": "E03",
+          "description": "Value of external axis 3",
+          "type": "number",
+          "access": "list"
+        },
+        {
+          "name": "External Axis 4",
+          "nickname": "E04",
+          "description": "Value of external axis 4",
+          "type": "number",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "COMMAND",
+          "description": "RoboArm command containing an AXIS movement",
+          "type": "prc_commanddata",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "d3d7b1dd-90f2-4999-8297-59602c3d48b3"
+      }
+    },
+    {
+      "id": "d4c58b65-9143-47b7-a9d9-f3d3c515762f",
+      "name": "Quantec-2 KR120-KR150 R3100 Robot",
+      "nickname": "KR120-KR150 R3100-2",
+      "description": "Kinematic robot model for KUKA Quantec-2 robots with 3100mm reach, such as KR120 R3100, KR150 R3100.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA Quantec-2 KR120-KR150 R3100 Robot",
+          "nickname": "KR120-KR150 R3100-2",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "d4c58b65-9143-47b7-a9d9-f3d3c515762f"
+      }
+    },
+    {
+      "id": "daeb3e18-96d3-486c-9780-471e94df9021",
+      "name": "KR360-500-2 Robot",
+      "nickname": "KR360-500-2",
+      "description": "Kinematic robot model for the KUKA KR360-500-2 robot variants.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA KR360-500-2 Robot",
+          "nickname": "KR360-500-2",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "daeb3e18-96d3-486c-9780-471e94df9021"
+      }
+    },
+    {
+      "id": "dd684513-0322-429c-96cd-99332df89325",
+      "name": "Custom Turntable - RoboArm",
+      "nickname": "CUSTOM TT",
+      "description": "Customizable, vertical turntable.",
+      "category": "ExternalAxes",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "RoboArm Robot Input",
+          "nickname": "ROBOT",
+          "description": "Connect the robot that is to be connected with the rotary axis.",
+          "type": "prc_robotdata",
+          "access": "item"
+        },
+        {
+          "name": "Rotation Axis",
+          "nickname": "AXIS",
+          "description": "Vector defining the rotation axis of the rotary axis.",
+          "type": "vector",
+          "access": "item",
+          "defaultExpression": "Node_Vector(Vector3d(0.0, 0.0, 1.0))"
+        },
+        {
+          "name": "Rotary Axis Base",
+          "nickname": "BASE",
+          "description": "Mesh geometry representing the non-moving base of the vertical rotary axis.",
+          "type": "mesh",
+          "access": "item"
+        },
+        {
+          "name": "Rotary Axis Turntable",
+          "nickname": "TURNTABLE",
+          "description": "Mesh geometry representing the turntable of the vertical rotary axis.",
+          "type": "mesh",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Robot with turntable",
+          "nickname": "ROBOT",
+          "description": "Combined geometric and kinematic definition of robot and rotary axis.",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "dd684513-0322-429c-96cd-99332df89325"
+      }
+    },
+    {
+      "id": "def66533-67b4-48ed-964b-191aa2ca0180",
+      "name": "Custom Linear Axis - RoboArm",
+      "nickname": "CUSTOM RAIL",
+      "description": "Customizable geometric and kinematic definition of a linear rail",
+      "category": "ExternalAxes",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "RoboArm Robot Input",
+          "nickname": "ROBOT",
+          "description": "Connect the robot that is to be mounted on the linear axis.",
+          "type": "prc_robotdata",
+          "access": "item"
+        },
+        {
+          "name": "Robot Rail",
+          "nickname": "RAIL",
+          "description": "Single mesh representing the rail of the linear axis.",
+          "type": "mesh",
+          "access": "item"
+        },
+        {
+          "name": "Robot Platform",
+          "nickname": "PLATFORM",
+          "description": "Single mesh representing the platform of the linear axis.",
+          "type": "mesh",
+          "access": "item"
+        },
+        {
+          "name": "Positive Length",
+          "nickname": "LENGTH +",
+          "description": "Positive length of the linear axis.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(4000.0)"
+        },
+        {
+          "name": "Negative Length",
+          "nickname": "LENGTH -",
+          "description": "Negative length of the linear axis.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(-500.0)"
+        },
+        {
+          "name": "Positive Direction",
+          "nickname": "DIR +",
+          "description": "Positive direction of the linear axis in the XY plane.",
+          "type": "vector",
+          "access": "item",
+          "defaultExpression": "Node_Vector(Vector3d(1.0, 0.0, 0.0))"
+        },
+        {
+          "name": "Robot Base",
+          "nickname": "ROB BASE",
+          "description": "Plane defining the robot's position. By default the base is at (0/0/507) in an XY Plane.",
+          "type": "plane",
+          "access": "item",
+          "defaultExpression": "Node_Plane(Plane(Point3d(0.0, 0.0, 507.0), Vector3d(1.0, 0.0, 0.0), Vector3d(0.0, 1.0, 0.0)))"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Robot on Rail",
+          "nickname": "ROBOT",
+          "description": "Combined geometric and kinematic definition of robot and linear axis.",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "def66533-67b4-48ed-964b-191aa2ca0180"
+      }
+    },
+    {
+      "id": "e0658ad1-5572-44a4-a152-7fb0202f3304",
+      "name": "Custom Tool - RoboArm",
+      "nickname": "CUSTOM TOOL",
+      "description": "Defines a custom tool. Plugin a single mesh and then double-click the component to set the XYZABC values of the tool as well as its number. You can get the actual tool number and XYZABC values after you have calibrated the tool at the physical robot.",
+      "category": "Tools",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Custom Tool Geometry",
+          "nickname": "GEOMETRY",
+          "description": "Custom tool geometry, tool axis has to be along positive X-axis",
+          "type": "mesh",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Tool",
+          "nickname": "TOOL",
+          "description": "RoboArm Tool",
+          "type": "prc_tooldata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "e0658ad1-5572-44a4-a152-7fb0202f3304"
+      }
+    },
+    {
+      "id": "e30ef844-d34e-49da-9d31-d23bec022f1a",
+      "name": "OLD SPLine Movement - RoboArm",
+      "nickname": "SPL MOVE",
+      "description": "Robot path interpolated as a spline through a list of planes. The robot will move along the smooth spline.",
+      "category": "Commands",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Path as List of Planes",
+          "nickname": "PLN",
+          "description": "A list of planes through which the robot will interpolate a smooth path.",
+          "type": "plane",
+          "access": "list"
+        },
+        {
+          "name": "Speed",
+          "nickname": "VEL",
+          "description": "Robot speed defined in m/sec",
+          "type": "number",
+          "access": "item"
+        },
+        {
+          "name": "External Axis 1",
+          "nickname": "E01",
+          "description": "Value of external axis 1",
+          "type": "number",
+          "access": "item"
+        },
+        {
+          "name": "External Axis 2",
+          "nickname": "E02",
+          "description": "Value of external axis 2",
+          "type": "number",
+          "access": "item"
+        },
+        {
+          "name": "External Axis 3",
+          "nickname": "E03",
+          "description": "Value of external axis 3",
+          "type": "number",
+          "access": "item"
+        },
+        {
+          "name": "External Axis 4",
+          "nickname": "E04",
+          "description": "Value of external axis 4",
+          "type": "number",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "COMMAND",
+          "description": "RoboArm command containing a SPL movement",
+          "type": "prc_commanddata",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "e30ef844-d34e-49da-9d31-d23bec022f1a"
+      }
+    },
+    {
+      "id": "e5cdd0b7-c305-4333-ada3-0f7a90f5c94d",
+      "name": "Agilus KR3 R540 Robot",
+      "nickname": "KR3 R540",
+      "description": "Kinematic robot model for the KUKA Agilus KR3 R540 robot.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA Agilus KR3 R540 Robot",
+          "nickname": "KR3 R540",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "e5cdd0b7-c305-4333-ada3-0f7a90f5c94d"
+      }
+    },
+    {
+      "id": "e64cd877-a3e5-46f3-9056-3cfc57d13340",
+      "name": "Orient Plane - RoboArm",
+      "nickname": "ORIENT PLN",
+      "description": "Orients the -X axis of a plane to a given point.",
+      "category": "Utilities",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Plane",
+          "nickname": "PLN",
+          "description": "Plane to orient towards point",
+          "type": "plane",
+          "access": "item"
+        },
+        {
+          "name": "Orient Point",
+          "nickname": "OPOINT",
+          "description": "Point to orient to.",
+          "type": "point",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Oriented Plane",
+          "nickname": "PLN",
+          "description": "Oriented Plane",
+          "type": "plane",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "e64cd877-a3e5-46f3-9056-3cfc57d13340"
+      }
+    },
+    {
+      "id": "e70c62be-0c50-4162-a03f-bb4f97cefa20",
+      "name": "Quantec KR120 R1800 nano Robot",
+      "nickname": "KR120 R1800",
+      "description": "Kinematic robot model for the KUKA KR120 R1800 nano robot.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA Quantec KR120 R1800 nano Robot",
+          "nickname": "KR120 R1800",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "e70c62be-0c50-4162-a03f-bb4f97cefa20"
+      }
+    },
+    {
+      "id": "eec46c79-bb70-4716-b2e3-dd536a90f3ec",
+      "name": "Guitarcode",
+      "nickname": "GUITAR",
+      "description": "Internal, used for the FER project.",
+      "category": "Utilities",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Finger Robot Sequence",
+          "nickname": "FINGER",
+          "description": "Finger Robot Sequence",
+          "type": "string",
+          "access": "list"
+        },
+        {
+          "name": "Plectrum Robot Sequence",
+          "nickname": "PLECTRUM",
+          "description": "Plectrum Robot Sequence",
+          "type": "string",
+          "access": "list"
+        },
+        {
+          "name": "Y Vibrato Range",
+          "nickname": "V RANGE",
+          "description": "Y Vibrato Range",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(1.0)"
+        },
+        {
+          "name": "Finger Safety Distance",
+          "nickname": "F DIS",
+          "description": "Finger Safety Distance",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(10.0)"
+        },
+        {
+          "name": "Finger Tool",
+          "nickname": "F TOOL",
+          "description": "Finger Tool",
+          "type": "prc_tooldata",
+          "access": "item"
+        },
+        {
+          "name": "Capo Tool",
+          "nickname": "C TOOL",
+          "description": "Capo Tool",
+          "type": "prc_tooldata",
+          "access": "item"
+        },
+        {
+          "name": "Plectrum Movement",
+          "nickname": "PLECTRUM MOV",
+          "description": "Grouped plectrum movement commands.",
+          "type": "prc_commanddata",
+          "access": "list"
+        },
+        {
+          "name": "Finger Points",
+          "nickname": "F PTS",
+          "description": "Finger Points",
+          "type": "point",
+          "access": "list"
+        },
+        {
+          "name": "Finger Bend Points",
+          "nickname": "F BENDPTS",
+          "description": "Finger Bend Points",
+          "type": "point",
+          "access": "list"
+        },
+        {
+          "name": "Solenoid Down",
+          "nickname": "S Down",
+          "description": "Solenoid Down For",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(0.3)"
+        },
+        {
+          "name": "Slide Vel",
+          "nickname": "S VEL",
+          "description": "SLide Velocity",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(30.0)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Finger Robot Commands",
+          "nickname": "F CMDS",
+          "description": "Finger Robot Commands",
+          "type": "prc_commanddata",
+          "access": "list"
+        },
+        {
+          "name": "Plectrum Robot Commands",
+          "nickname": "P CMDS",
+          "description": "Plectrum Robot Commands",
+          "type": "prc_commanddata",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "eec46c79-bb70-4716-b2e3-dd536a90f3ec"
+      }
+    },
+    {
+      "id": "f028fe60-79ca-43c6-81b9-839e51637cf0",
+      "name": "KR150-240-2 Robot",
+      "nickname": "KR150-240-2",
+      "description": "Kinematic robot model for the KUKA KR150-2 to 240-2 robot variants.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA KR150-240-2 Robot",
+          "nickname": "KR150-240-2",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "f028fe60-79ca-43c6-81b9-839e51637cf0"
+      }
+    },
+    {
+      "id": "f0cd754e-c3f6-4d45-ac93-108c5791fe69",
+      "name": "Agilus KR6 R700 Robot",
+      "nickname": "KR6 R700",
+      "description": "Kinematic robot model for the KUKA Agilus KR6 R700 robot.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA Agilus KR6 R700 Robot",
+          "nickname": "KR6 R700",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "f0cd754e-c3f6-4d45-ac93-108c5791fe69"
+      }
+    },
+    {
+      "id": "f0d8914d-e3fa-40b3-9a48-33fa38266d67",
+      "name": "iiwa LBR7 R800 Robot",
+      "nickname": "LBR7 R800 Robot",
+      "description": "Kinematic robot model for the KUKA iiwa LBR7 R800 Robot.",
+      "category": "Robots",
+      "status": "implemented",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "KUKA iiwa LLBR7 R800 Robot Robot",
+          "nickname": "LBR7 R800 Robot",
+          "description": "RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "f0d8914d-e3fa-40b3-9a48-33fa38266d67"
+      }
+    },
+    {
+      "id": "f5cef657-1696-4689-8921-86f7043031e8",
+      "name": "OLD LINear Movement - RoboArm",
+      "nickname": "LIN MOVE",
+      "description": "Robot target defined through a plane. The robot will move in a straight line to the provided plane.",
+      "category": "Commands",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Target as Plane",
+          "nickname": "PLN",
+          "description": "Robot target defined as a plane",
+          "type": "plane",
+          "access": "list"
+        },
+        {
+          "name": "Speed",
+          "nickname": "VEL",
+          "description": "Robot speed defined in m/sec",
+          "type": "number",
+          "access": "list"
+        },
+        {
+          "name": "External Axis 1",
+          "nickname": "E01",
+          "description": "Value of external axis 1",
+          "type": "number",
+          "access": "list"
+        },
+        {
+          "name": "External Axis 2",
+          "nickname": "E02",
+          "description": "Value of external axis 2",
+          "type": "number",
+          "access": "list"
+        },
+        {
+          "name": "External Axis 3",
+          "nickname": "E03",
+          "description": "Value of external axis 3",
+          "type": "number",
+          "access": "list"
+        },
+        {
+          "name": "External Axis 4",
+          "nickname": "E04",
+          "description": "Value of external axis 4",
+          "type": "number",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "COMMAND",
+          "description": "RoboArm command containing a LIN movement",
+          "type": "prc_commanddata",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "f5cef657-1696-4689-8921-86f7043031e8"
+      }
+    },
+    {
+      "id": "f5cef657-1696-4689-8921-86f7043032e8",
+      "name": "OLD PTP Movement - RoboArm",
+      "nickname": "PTP MOVE",
+      "description": "Robot target defined through a plane. The robot will in the most efficient manner to the provided plane.",
+      "category": "Commands",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Target as Plane",
+          "nickname": "PLN",
+          "description": "Robot target defined as a plane",
+          "type": "plane",
+          "access": "list"
+        },
+        {
+          "name": "Status / Turn",
+          "nickname": "STATUS / TURN",
+          "description": "Separate STATUS and TURN with an empty space. You can omit TURN and only provide a three binary numbers for STATUS. Status defines the robot's posture using three binary numbers, e.g. 010 or 110. Defaults to 010. Turn consists of 6 binary numbers for each axis, starting from A6-A1. A value of 0 signifies that an axis is >=0. E.g. 010010",
+          "type": "string",
+          "access": "list"
+        },
+        {
+          "name": "Speed",
+          "nickname": "VEL",
+          "description": "Robot speed defined in percent",
+          "type": "number",
+          "access": "list"
+        },
+        {
+          "name": "External Axis 1",
+          "nickname": "E01",
+          "description": "Value of external axis 1",
+          "type": "number",
+          "access": "list"
+        },
+        {
+          "name": "External Axis 2",
+          "nickname": "E02",
+          "description": "Value of external axis 2",
+          "type": "number",
+          "access": "list"
+        },
+        {
+          "name": "External Axis 3",
+          "nickname": "E03",
+          "description": "Value of external axis 3",
+          "type": "number",
+          "access": "list"
+        },
+        {
+          "name": "External Axis 4",
+          "nickname": "E04",
+          "description": "Value of external axis 4",
+          "type": "number",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "RoboArm Command",
+          "nickname": "COMMAND",
+          "description": "RoboArm command containing a PTP movement",
+          "type": "prc_commanddata",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "kuka.solve",
+        "nodeId": "f5cef657-1696-4689-8921-86f7043032e8"
+      }
+    },
+    {
+      "id": "f9d05482-7e92-4ffa-9c51-a66d2dd1a817",
+      "name": "Custom RobotINT",
+      "nickname": "CUSTOM ROBOTINT",
+      "description": "Defines the kinematic and geometric properties of a robot to be used in RoboArm",
+      "category": "Robots",
+      "status": "unavailable",
+      "unavailableReason": "Internal robot source-code export requires a desktop filesystem.",
+      "inputs": [
+        {
+          "name": "Reference Robot",
+          "nickname": "ROBOT",
+          "description": "Reference robot (optional). Any values set in the other inputs will override the properties of the reference robot.",
+          "type": "prc_robotdata",
+          "access": "item"
+        },
+        {
+          "name": "Robot Name",
+          "nickname": "NAME",
+          "description": "Name of the Custom Robot",
+          "type": "string",
+          "access": "item",
+          "defaultExpression": "\"Custom Robot\""
+        },
+        {
+          "name": "Short Robot Name",
+          "nickname": "SHORT NAME",
+          "description": "Short name of the Custom Robot",
+          "type": "string",
+          "access": "item",
+          "defaultExpression": "\"Custom Robot\""
+        },
+        {
+          "name": "Meshes",
+          "nickname": "MESHES",
+          "description": "Provide a list of seven groups, with each group containing the meshes of one mobile joint, from the base of the robot to its flange. Meshes may have different vertex colors.",
+          "type": "geometrygroup",
+          "access": "list"
+        },
+        {
+          "name": "Layout",
+          "nickname": "LAYOUT",
+          "description": "Axis layout - provide a list of six distance values: (1) vertically from the ground to the height of A2 (2) horizontally from A1 to A2 (3) vertically from A2 to A3 (4) horizontal distance from A3 to A5 (5) vertical height offset from A3 to the height of A4 - may be negative (6) horizontal distance from A5 to A6",
+          "type": "number",
+          "access": "list"
+        },
+        {
+          "name": "Lower Axis Limit",
+          "nickname": "AXIS MIN",
+          "description": "Provide the lower limit of the robot's six axes.",
+          "type": "number",
+          "access": "list"
+        },
+        {
+          "name": "Upper Axis Limit",
+          "nickname": "AXIS MAX",
+          "description": "Provide the upper limit of the robot's six axes.",
+          "type": "number",
+          "access": "list"
+        },
+        {
+          "name": "Speed",
+          "nickname": "SPEED",
+          "description": "Provide the maximum speed of the robot's six axes.",
+          "type": "number",
+          "access": "list"
+        },
+        {
+          "name": "RobRoot",
+          "nickname": "ROOT",
+          "description": "Set the root plane of the robot.",
+          "type": "plane",
+          "access": "item"
+        },
+        {
+          "name": "File Path",
+          "nickname": "PATH",
+          "description": "Where to save files",
+          "type": "string",
+          "access": "item"
+        },
+        {
+          "name": "Save",
+          "nickname": "SAVE",
+          "description": "Enable to save",
+          "type": "boolean",
+          "access": "item"
+        },
+        {
+          "name": "Guid",
+          "nickname": "GH GUID",
+          "description": "GUID for GH",
+          "type": "string",
+          "access": "item"
+        },
+        {
+          "name": "Description",
+          "nickname": "DESCRIPTION",
+          "description": "Description",
+          "type": "string",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Custom Robot",
+          "nickname": "ROBOT",
+          "description": "Custom RoboArm Robot",
+          "type": "prc_robotdata",
+          "access": "item"
+        }
+      ]
+    }
+  ]
+}

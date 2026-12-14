@@ -1,4 +1,5 @@
 import { OBJLoader2 } from 'three/examples/jsm/loaders/OBJLoader2'
+import { meshFromGeometry } from './import/ThreeMeshBridge'
 
 let FileObj = {
   readFile (name, contents, rhino3dm) {
@@ -13,8 +14,9 @@ let FileObj = {
     try {
       threeObj.children.forEach((obj) => {
         if (obj.type === 'Mesh') {
-          let mesh = rhino3dm.Mesh.createFromThreejsJSON(obj.geometry.toJSON())
-          if (obj.material.color) {
+          let mesh = meshFromGeometry(rhino3dm, obj.geometry)
+          if (!mesh) return
+          if (obj.material && obj.material.color) {
             attrs.colorSource = rhino3dm.ObjectColorSource.ColorFromObject
             attrs.objectColor = {
               r: obj.material.color.r * 255,

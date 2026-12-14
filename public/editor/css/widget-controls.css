@@ -15,6 +15,7 @@
   scrollbar-width: thin;
 }
 .pandaui-widget-controls[hidden] { display: none; }
+.pandaui-widget-controls > :not(.pandaui-chat-thread) { flex-shrink: 0; }
 .pandaui-material-toolbar { display: flex; gap: 8px; align-items: center; }
 .pandaui-material-toolbar input { flex: 1; }
 .pandaui-material-toolbar button { min-height: 32px; padding: 5px 10px; }
@@ -42,7 +43,8 @@
   border-radius: var(--node-radius, 4px);
   background: var(--node-control-bg, rgba(240, 244, 246, 0.25));
   padding: 7px 8px;
-  height: 32px;
+  height: auto;
+  min-height: calc(var(--node-font-size, 12px) * 1.4 + 18px);
   outline: none;
   font-variant-numeric: tabular-nums;
 }
@@ -53,11 +55,11 @@
 .pandaui-widget-controls button { cursor: pointer; }
 .pandaui-widget-controls button:disabled, .pandaui-widget-controls select:disabled { opacity: 0.45; cursor: default; }
 .pandaui-widget-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.pandaui-widget-field > span { color: var(--node-text-color, #29475a); font-size: calc(var(--node-font-size, 12px) - 1px); font-weight: 600; }
+.pandaui-widget-field > span { color: var(--node-text-color, #29475a); font-size: calc(var(--node-font-size, 12px) - 1px); font-weight: 600; overflow-wrap: anywhere; }
 .pandaui-widget-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .pandaui-widget-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .pandaui-widget-number { display: grid; grid-template-columns: 28px minmax(0, 1fr) 28px; gap: 6px; align-items: end; }
-.pandaui-widget-number input { text-align: center; font-size: calc(var(--node-font-size, 12px) + 4px); font-weight: 600; appearance: textfield; }
+.pandaui-widget-number input { text-align: center; font-size: calc(var(--node-font-size, 12px) + 4px); min-height: calc((var(--node-font-size, 12px) + 4px) * 1.4 + 18px); font-weight: 600; appearance: textfield; }
 .pandaui-widget-number input::-webkit-inner-spin-button { appearance: none; }
 .pandaui-widget-step { height: 32px; padding: 0; border: var(--node-border-width, 1px) solid var(--node-border-color, #748996); background: var(--node-control-bg, rgba(240, 244, 246, 0.25)); border-radius: var(--node-radius, 4px); font-size: 20px !important; }
 .pandaui-widget-step:hover:not(:disabled) { background: var(--node-control-bg, rgba(240, 244, 246, 0.25)); }
@@ -92,58 +94,466 @@
 .pandaui-widget-controls progress::-moz-progress-bar { background: var(--widget-accent-fill); border-radius: 3px; }
 .pandaui-widget-progress-value { text-align: right; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
 
-/* AI assistant chat surface */
-.pandaui-widget-controls[data-widget="chat"] { gap: 8px; overflow: hidden; }
-.pandaui-chat-providers { display: flex; gap: 4px; flex-shrink: 0; padding: 3px; border: var(--node-border-width, 1px) solid var(--node-border-color, #748996); border-radius: var(--node-radius, 4px); background: var(--node-control-bg, rgba(240, 244, 246, 0.25)); }
-.pandaui-chat-providers button { flex: 1; padding: 6px 12px; background: transparent; border: 1px solid transparent; border-radius: var(--node-radius, 4px); font-weight: 600; }
-.pandaui-chat-providers button[aria-pressed="true"] { background: var(--widget-accent-fill); border-color: var(--widget-accent); }
-.pandaui-chat-providers button:focus-visible { outline: 2px solid var(--widget-accent); outline-offset: 1px; }
-.pandaui-chat-context { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; font-size: calc(var(--node-font-size, 12px) - 1px); }
-.pandaui-chat-context label { display: flex; align-items: center; gap: 6px; }
-.pandaui-chat-context select { width: auto; padding: 3px 6px; }
-.pandaui-chat-context-info { opacity: 0.75; }
-.pandaui-chat-earlier { padding: 5px; background: transparent; border: 1px solid var(--node-border-color, #748996); border-radius: var(--node-radius, 4px); }
-.pandaui-chat-transcript {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
+/* ── DeepSeek Harness conversation styling ─────────────────────────────────────
+   The AI assistant node borrows DSH's conversation idiom: a quiet toolbar, flat
+   assistant text with no bubble, reasoning collapsed to one dim line, and a single
+   muted stat row under the composer. Only the user gets a bubble, aligned right.
+
+   The palette below is copied from DSH's own design-platform tokens
+   (@deepseek-ai/dsh-client-ui-theme) so the panel matches the desktop app instead of
+   approximating it. Values are the light theme's; the node is always on a light panel. */
+
+.pandaui-widget-controls[data-widget="chat"] {
+  --dsw-bg-base: rgb(255, 255, 255);
+  --dsw-bg-layer: rgb(245, 246, 247);
+  --dsw-label-primary: rgb(21, 21, 23);
+  --dsw-label-secondary: rgb(97, 102, 107);
+  --dsw-label-tertiary: rgb(151, 157, 166);
+  --dsw-label-caption: rgb(173, 178, 184);
+  --dsw-separator: rgb(225, 229, 238);
+  --dsw-hover: rgba(38, 49, 72, 0.06);
+  --dsw-active: rgba(38, 49, 72, 0.1);
+  --dsw-accent: rgb(65, 118, 230);
+  --dsw-accent-soft: rgba(65, 118, 230, 0.1);
+  --dsw-danger: rgb(196, 53, 46);
+  --dsw-radius-sm: 6px;
+  --dsw-radius-md: 10px;
+  --dsh-content-font-size-secondary: calc(var(--node-font-size, 12px) - 1px);
+
+  gap: 0;
+  overflow: hidden;
+  background: var(--dsw-bg-base);
+  color: var(--dsw-label-primary);
+}
+
+/* ── header ─────────────────────────────────────────────────────────────────── */
+
+.pandaui-chat-header {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 8px;
-  border: var(--node-border-width, 1px) solid var(--node-border-color, #748996);
-  border-radius: var(--node-radius, 4px);
-  background: var(--node-control-bg, rgba(240, 244, 246, 0.25));
+  gap: 6px;
+  padding: 8px 10px 6px;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--dsw-separator);
 }
-.pandaui-chat-message { display: flex; flex-direction: column; gap: 4px; max-width: 92%; }
-.pandaui-chat-message[data-role="user"] { align-self: flex-end; align-items: flex-end; }
-.pandaui-chat-text {
-  margin: 0;
-  padding: 6px 9px;
-  border-radius: var(--node-radius, 4px);
+
+.pandaui-chat-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* Provider tabs: a quiet segmented control, not buttons. */
+.pandaui-chat-providers {
+  display: flex;
+  gap: 2px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px;
+  border-radius: var(--dsw-radius-sm);
+  background: var(--dsw-bg-layer);
+}
+
+.pandaui-chat-providers::-webkit-scrollbar { display: none; }
+
+.pandaui-chat-providers button {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--dsw-label-secondary);
+  font: inherit;
+  font-size: var(--dsh-content-font-size-secondary);
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pandaui-chat-providers button[aria-pressed="true"] {
+  background: var(--dsw-bg-base);
+  color: var(--dsw-label-primary);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(21, 21, 23, 0.08);
+}
+
+.pandaui-chat-providers button[data-unconfigured="true"] { opacity: 0.45; }
+
+@media (hover: hover) {
+  .pandaui-chat-providers button:not([aria-pressed="true"]):not(:disabled):hover {
+    background: var(--dsw-hover);
+    color: var(--dsw-label-primary);
+  }
+}
+
+.pandaui-chat-providers button:focus-visible {
+  outline: 2px solid var(--dsw-accent);
+  outline-offset: 1px;
+}
+
+/* Model picker: borderless, reads as text until hovered. */
+.pandaui-chat-model {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 46%;
+  padding: 3px 6px;
+  border: 1px solid transparent;
+  border-radius: var(--dsw-radius-sm);
+  background: transparent;
+  color: var(--dsw-label-secondary);
+  font: inherit;
+  font-size: var(--dsh-content-font-size-secondary);
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+@media (hover: hover) {
+  .pandaui-chat-model:hover:not(:disabled) { background: var(--dsw-hover); border-color: var(--dsw-separator); }
+}
+
+.pandaui-chat-context {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--dsh-content-font-size-secondary);
+  color: var(--dsw-label-tertiary);
+}
+
+.pandaui-chat-context label { display: flex; align-items: center; gap: 4px; }
+
+.pandaui-chat-context select {
+  width: auto;
+  padding: 1px 4px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .pandaui-chat-context select:hover:not(:disabled) { background: var(--dsw-hover); border-color: var(--dsw-separator); }
+}
+
+.pandaui-chat-context-info { opacity: 0.9; }
+
+/* ── transcript ─────────────────────────────────────────────────────────────── */
+
+/* The base sheet pins every direct child against shrinking:
+     .pandaui-widget-controls > :not(.pandaui-chat-thread) { flex-shrink: 0 }
+   That selector outranks a bare class, so a plain `flex: 1 1 auto` here loses, the
+   transcript grows past the panel and the root clips it -- nothing scrolls. The chat
+   prefix below wins it back; that is what makes the conversation scrollable. */
+.pandaui-widget-controls[data-widget="chat"] .pandaui-chat-transcript {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px 10px;
+  scrollbar-width: thin;
+  /* Opaque: the node body on the canvas is transparent, so the panel is the surface. */
+  background: var(--dsw-bg-base);
+}
+
+.pandaui-widget-controls[data-widget="chat"] .pandaui-chat-transcript::-webkit-scrollbar {
+  width: 8px;
+}
+
+.pandaui-widget-controls[data-widget="chat"] .pandaui-chat-transcript::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: content-box;
+  background-color: var(--dsw-label-caption);
+}
+
+.pandaui-widget-controls[data-widget="chat"] .pandaui-chat-transcript::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.pandaui-chat-message {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+/* Assistant text is the page, not a card. */
+.pandaui-chat-message[data-role="assistant"] { align-items: flex-start; }
+
+.pandaui-chat-message[data-role="assistant"] .pandaui-chat-text {
+  color: var(--dsw-label-primary);
+  font-size: var(--node-font-size, 12px);
+  line-height: 1.55;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.pandaui-chat-message[data-role="user"] .pandaui-chat-text { background: var(--widget-accent-fill); }
-.pandaui-chat-message[data-role="assistant"] .pandaui-chat-text { background: rgba(255, 255, 255, 0.35); }
-.pandaui-chat-tool {
-  font-size: calc(var(--node-font-size, 12px) - 1px);
-  opacity: 0.7;
-  padding-left: 9px;
-  border-left: 2px solid var(--widget-accent);
+
+/* Only the user gets a bubble, and it sits right. */
+.pandaui-chat-message[data-role="user"] { align-items: flex-end; }
+
+.pandaui-chat-message[data-role="user"] .pandaui-chat-text {
+  max-width: 82%;
+  padding: 6px 10px;
+  border-radius: var(--dsw-radius-md);
+  background: var(--dsw-accent-soft);
+  color: var(--dsw-label-primary);
+  font-size: var(--node-font-size, 12px);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
-.pandaui-chat-tool[data-state="error"] { color: #b3261e; border-left-color: #b3261e; opacity: 1; }
-.pandaui-chat-status { min-height: 15px; font-size: calc(var(--node-font-size, 12px) - 1px); opacity: 0.75; overflow-wrap: anywhere; }
-.pandaui-chat-status[data-state="error"] { color: #b3261e; opacity: 1; }
-.pandaui-chat-compose { display: flex; flex-direction: column; gap: 6px; }
-.pandaui-widget-controls textarea.pandaui-chat-input { height: 52px; resize: none; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
-.pandaui-chat-actions { display: flex; justify-content: flex-end; gap: 6px; }
-.pandaui-chat-actions button {
-  border: var(--node-border-width, 1px) solid var(--node-border-color, #748996);
-  border-radius: var(--node-radius, 4px);
+
+.pandaui-chat-earlier {
+  align-self: center;
+  padding: 4px 10px;
+  border: 1px solid var(--dsw-separator);
+  border-radius: 999px;
   background: transparent;
-  padding: 5px 12px;
+  color: var(--dsw-label-tertiary);
+  font: inherit;
+  font-size: var(--dsh-content-font-size-secondary);
+  cursor: pointer;
 }
-.pandaui-chat-send { background: var(--widget-accent-fill) !important; font-weight: 600; }
+
+@media (hover: hover) {
+  .pandaui-chat-earlier:hover { background: var(--dsw-hover); color: var(--dsw-label-secondary); }
+}
+
+/* ── reasoning: one dim line, opens on demand ───────────────────────────────── */
+
+.pandaui-chat-reasoning { display: flex; flex-direction: column; min-width: 0; }
+
+.pandaui-chat-reasoning-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--dsw-label-tertiary);
+  font: inherit;
+  font-size: var(--dsh-content-font-size-secondary);
+  line-height: 22px;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+}
+
+@media (hover: hover) {
+  .pandaui-chat-reasoning-toggle:hover { color: var(--dsw-label-secondary); }
+}
+
+.pandaui-chat-caret {
+  flex: none;
+  width: 12px;
+  color: var(--dsw-label-caption);
+  font-size: 11px;
+}
+
+.pandaui-chat-reasoning-label { flex: none; font-weight: 400; }
+
+.pandaui-chat-sep {
+  flex: none;
+  width: 2px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--dsw-label-caption);
+}
+
+.pandaui-chat-reasoning-preview {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pandaui-chat-reasoning-body {
+  padding: 4px 0 2px 18px;
+  color: var(--dsw-label-secondary);
+  font-size: var(--dsh-content-font-size-secondary);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pandaui-chat-reasoning-body[hidden] { display: none; }
+
+/* ── tool rows ──────────────────────────────────────────────────────────────── */
+
+.pandaui-chat-tool {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 2px 0 2px 2px;
+  color: var(--dsw-label-tertiary);
+  font-size: var(--dsh-content-font-size-secondary);
+  line-height: 20px;
+  min-width: 0;
+}
+
+.pandaui-chat-tool-dot {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--dsw-label-caption);
+}
+
+.pandaui-chat-tool-name { flex: none; color: var(--dsw-label-secondary); }
+
+.pandaui-chat-tool-args {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.9;
+}
+
+.pandaui-chat-tool[data-state="error"] {
+  color: var(--dsw-danger);
+  opacity: 1;
+}
+
+.pandaui-chat-tool[data-state="error"] .pandaui-chat-tool-dot { background: var(--dsw-danger); }
+
+/* ── status + composer ──────────────────────────────────────────────────────── */
+
+.pandaui-chat-status {
+  min-height: 0;
+  padding: 0 10px;
+  font-size: var(--dsh-content-font-size-secondary);
+  color: var(--dsw-label-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pandaui-chat-status:empty { display: none; }
+
+.pandaui-chat-status[data-state="error"] { color: var(--dsw-danger); }
+
+.pandaui-chat-compose { flex-shrink: 0; padding: 6px 10px 0; }
+
+.pandaui-chat-composer {
+  border: 1px solid var(--dsw-separator);
+  border-radius: var(--dsw-radius-md);
+  background: var(--dsw-bg-base);
+  padding: 6px 8px 6px;
+}
+
+.pandaui-chat-composer:focus-within { border-color: var(--dsw-accent); }
+
+.pandaui-widget-controls textarea.pandaui-chat-input {
+  display: block;
+  width: 100%;
+  height: 28px;
+  min-height: 28px;
+  padding: 4px 2px;
+  border: none;
+  background: transparent;
+  color: var(--dsw-label-primary);
+  font: inherit;
+  font-size: var(--node-font-size, 12px);
+  line-height: 1.5;
+  resize: none;
+  outline: none;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+.pandaui-chat-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.pandaui-chat-actions button {
+  padding: 3px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--dsw-radius-sm);
+  background: transparent;
+  color: var(--dsw-label-secondary);
+  font: inherit;
+  font-size: var(--dsh-content-font-size-secondary);
+  line-height: 20px;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .pandaui-chat-actions button:hover:not(:disabled) { background: var(--dsw-hover); color: var(--dsw-label-primary); }
+}
+
+.pandaui-chat-actions button:disabled { opacity: 0.4; cursor: default; }
+
+.pandaui-chat-send {
+  background: var(--dsw-label-primary) !important;
+  color: var(--dsw-bg-base) !important;
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .pandaui-chat-send:hover:not(:disabled) { background: var(--dsw-label-secondary) !important; color: var(--dsw-bg-base) !important; }
+}
+
+.pandaui-chat-send:disabled { background: var(--dsw-separator) !important; color: var(--dsw-label-caption) !important; }
+
+.pandaui-chat-stop { color: var(--dsw-danger) !important; }
+
+/* The stat row: one muted line under the composer, like DSH's pills. */
+.pandaui-chat-stats {
+  flex-shrink: 0;
+  padding: 4px 10px 8px;
+  color: var(--dsw-label-tertiary);
+  font-size: calc(var(--dsh-content-font-size-secondary) - 1px);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pandaui-chat-stats:empty { display: none; }
+
+/* Credentials row: two inline fields under the toolbar. The key is a password field, so
+   it is masked and never read back as plain text. */
+.pandaui-chat-credentials {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pandaui-widget-controls[data-widget="chat"] .pandaui-chat-credentials input {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 3px 8px;
+  border: 1px solid var(--dsw-separator);
+  border-radius: var(--dsw-radius-sm);
+  background: var(--dsw-bg-base);
+  color: var(--dsw-label-primary);
+  font: inherit;
+  font-size: var(--dsh-content-font-size-secondary);
+  line-height: 20px;
+}
+
+.pandaui-widget-controls[data-widget="chat"] .pandaui-chat-credentials input::placeholder {
+  color: var(--dsw-label-caption);
+}
+
+.pandaui-widget-controls[data-widget="chat"] .pandaui-chat-credentials input:focus {
+  outline: none;
+  border-color: var(--dsw-accent);
+}
+
+.pandaui-widget-controls[data-widget="chat"] .pandaui-chat-credentials input:disabled {
+  opacity: 0.55;
+}

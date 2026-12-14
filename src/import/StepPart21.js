@@ -24,11 +24,11 @@
  * Consumers must apply job.visible; OCCT mesh output alone may ignore INVISIBILITY.
  *
  * This is not a schema validator, tessellator, tolerance converter or exact NURBS
- * evaluator. OCCT owns precision, supported schemas and tessellation. Wire-only,
- * tessellated/CSG roots, external references, edition-3 sections, ambiguous inverse
- * geometry attachments and unrecognized representation layouts use the original
- * whole file, with an explicit reason. No claim of incremental output is made for
- * that fallback. Repeated instances of a body stay together in one job. Metadata
+ * evaluator. The native OpenNURBS importer owns analytic geometry conversion.
+ * Tessellated AP242 roots are grouped into bounded direct-mesh jobs. Wire-only,
+ * CSG roots, external references, edition-3 sections, ambiguous inverse geometry
+ * attachments and unrecognized representation layouts use the original whole file,
+ * with an explicit reason. Repeated instances of a body stay together in one job. Metadata
  * (including empty assembly branches) repeats across jobs: consumers must merge
  * hierarchy by path/identity, not count metadata nodes as geometry instances.
  * Use fixed absolute OCCT deflection for comparable tessellation across jobs:
@@ -45,9 +45,9 @@
  * or all-job byte buffers are retained. open() requires immutable Blob semantics.
  */
 
-const ROOT_TYPES = new Set(['MANIFOLD_SOLID_BREP', 'BREP_WITH_VOIDS', 'SHELL_BASED_SURFACE_MODEL', 'FACE_BASED_SURFACE_MODEL', 'FACETED_BREP', 'GEOMETRIC_SET', 'GEOMETRIC_CURVE_SET'])
+const ROOT_TYPES = new Set(['MANIFOLD_SOLID_BREP', 'BREP_WITH_VOIDS', 'SHELL_BASED_SURFACE_MODEL', 'FACE_BASED_SURFACE_MODEL', 'FACETED_BREP', 'TESSELLATED_SOLID', 'TESSELLATED_SHELL', 'GEOMETRIC_SET', 'GEOMETRIC_CURVE_SET'])
 const SET_TYPES = new Set(['GEOMETRIC_SET', 'GEOMETRIC_CURVE_SET'])
-const SHAPE_TYPES = new Set(['SHAPE_REPRESENTATION', 'ADVANCED_BREP_SHAPE_REPRESENTATION', 'MANIFOLD_SURFACE_SHAPE_REPRESENTATION', 'GEOMETRICALLY_BOUNDED_SURFACE_SHAPE_REPRESENTATION', 'FACETED_BREP_SHAPE_REPRESENTATION'])
+const SHAPE_TYPES = new Set(['SHAPE_REPRESENTATION', 'ADVANCED_BREP_SHAPE_REPRESENTATION', 'MANIFOLD_SURFACE_SHAPE_REPRESENTATION', 'GEOMETRICALLY_BOUNDED_SURFACE_SHAPE_REPRESENTATION', 'FACETED_BREP_SHAPE_REPRESENTATION', 'TESSELLATED_SHAPE_REPRESENTATION'])
 // A few exporters attach a wireframe representation to the product in
 // addition to the solid BREP representation. It is presentation data and
 // must not make an otherwise valid BREP partition fall back to whole-file
@@ -687,6 +687,11 @@ export class StepPart21Reader {
     // normal shape representation containing a datum curve force the entire
     // assembly into one large decode. Unassociated sets still trigger the
     // conservative fallback below; no source geometry is silently dropped.
+    const tessellatedCount = [...this._index.matching(types => types.some(t => /TESSELLATED_|COMPLEX_TRIANGULATED_FACE/.test(t)))].length
+    if (tessellatedCount) {
+      await this._planTessellated()
+      return
+    }
     const roots = [...this._index.matching(types => types.some(t => ROOT_TYPES.has(t)))].sort((a, b) => a.start - b.start)
     const topologyCount = roots.filter(row => row.types.some(t => ROOT_TYPES.has(t) && !SET_TYPES.has(t))).length
     if (topologyCount < 2) { this._whole(topologyCount ? 'Only one independent topology body; preserve original import' : 'No supported BREP/surface-model roots'); return }
@@ -785,6 +790,71 @@ export class StepPart21Reader {
     this.jobs = Object.freeze(this.jobs)
   }
 
+  // AP242 tessellated STEP files are already triangle streams. Keep their
+  // dependency index and expose one bounded source job per top-level solid or
+  // shell. The previous whole-file job returned the complete source to the
+  // worker, where the tessellation parser retained every coordinate and face
+  // until the final record iterator was consumed.
+  async _planTessellated () {
+    const roots = [...this._index.matching(types => types.some(type => type === 'TESSELLATED_SOLID' || type === 'TESSELLATED_SHELL'))]
+    if (!roots.length) {
+      this._whole('Tessellated STEP representation has no solid or shell roots')
+      return
+    }
+    const rootIds = new Set(roots.map(row => row.id))
+    const nested = new Set()
+    for (const root of roots) for (const ref of root.refs) if (rootIds.has(ref)) nested.add(ref)
+    const topLevel = roots.filter(row => !nested.has(row.id))
+    const selectedRoots = topLevel.length ? topLevel : roots
+    this._entityCount = this._index.size
+    this._tessellatedRootIds = new Set(selectedRoots.map(row => row.id))
+    const targetBytes = 8 * 1024 * 1024
+    const groups = []
+    let current = [], currentSelected = new Set(), currentBytes = 0
+    for (let index = 0; index < selectedRoots.length; index++) {
+      const root = selectedRoots[index]
+      const rootSelected = closure(this._index, [root.id])
+      let addedBytes = 0
+      for (const id of rootSelected) {
+        if (!currentSelected.has(id)) addedBytes += this._index.get(id).end - this._index.get(id).start
+      }
+      if (current.length && currentBytes + addedBytes > targetBytes) {
+        groups.push({ rootIds: current, selected: currentSelected, estimatedBytes: currentBytes })
+        current = []; currentSelected = new Set(); currentBytes = 0
+      }
+      current.push(root.id)
+      for (const id of rootSelected) {
+        if (currentSelected.has(id)) continue
+        currentSelected.add(id)
+        currentBytes += this._index.get(id).end - this._index.get(id).start
+      }
+      if (index % 128 === 0) {
+        this._progress('planning', index, selectedRoots.length)
+        await this._checkpoint()
+      }
+    }
+    if (current.length) groups.push({ rootIds: current, selected: currentSelected, estimatedBytes: currentBytes })
+    this._plans.clear()
+    this.jobs = []
+    this.fallbackReason = 'Tessellated STEP representation requires direct mesh conversion'
+    for (let index = 0; index < groups.length; index++) {
+      const group = groups[index]
+      const job = Object.freeze({
+        id: `tessellated-${index}`,
+        rootIds: Object.freeze([...group.rootIds]),
+        entityCount: group.selected.size,
+        estimatedBytes: group.estimatedBytes,
+        mode: 'tessellated',
+        visible: this._jobVisible(group.rootIds)
+      })
+      this._plans.set(job, group.rootIds)
+      this.jobs.push(job)
+      if (index % 256 === 0) this._progress('planning', index, groups.length)
+    }
+    this.jobs = Object.freeze(this.jobs)
+    this.mode = 'tessellated'
+  }
+
   _select (ids) {
     const active = closure(this._index, ids), dropped = new Set(), rewrites = new Map()
     const retainedRoots = new Set(ids)
@@ -839,6 +909,15 @@ export class StepPart21Reader {
         this._progress('reading', at + chunk.length, bytes.length)
       }
       return bytes
+    }
+    if (job.mode === 'tessellated') {
+      const closureStarted = performance.now()
+      const selected = closure(this._index, this._plans.get(job))
+      const timings = { closureMs: performance.now() - closureStarted }
+      const result = await this._emit({ selected, rewrites: new Map() }, false, 65536, timings)
+      this.lastReadTimings = { mode: 'tessellated', ...timings, outputBytes: result.byteLength, selectedRows: selected.size, ...this._readStats }
+      this._readStats = null
+      return result
     }
     const selectStarted = performance.now()
     const plan = this._select(this._plans.get(job))
@@ -985,7 +1064,7 @@ export class StepPart21Reader {
     this._file = null
     this._index.clear()
     this._plans.clear()
-    this._geometry = this._metadata = this._representations = this._rootIds = this._metadataPlan = null
+    this._geometry = this._metadata = this._representations = this._rootIds = this._metadataPlan = this._tessellatedRootIds = null
     this._visibilityInfo = null
     this._sourcePageCache.clear()
     this._sourcePageCacheBytes = 0

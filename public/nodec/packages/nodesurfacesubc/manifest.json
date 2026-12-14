@@ -1,0 +1,4377 @@
+{
+  "schemaVersion": 1,
+  "abiVersion": 2,
+  "id": "nodesurfacesubc",
+  "name": "NodeSurfaceSubC",
+  "version": "0.3.0",
+  "stage": "hybrid",
+  "module": "NodeSurfaceSubC.wasm",
+  "nodes": [
+    {
+      "id": "04b95f89-44fd-4b85-9739-65b88b19d9c4",
+      "name": "Triangle Panels C",
+      "nickname": "TriC",
+      "description": "Creates triangular panels on a surface.",
+      "category": "Panels",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Surface",
+          "nickname": "Srf",
+          "description": "A surface to panelize",
+          "type": "surface",
+          "access": "item"
+        },
+        {
+          "name": "U Divisions",
+          "nickname": "U",
+          "description": "Divisions in the surface U direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        },
+        {
+          "name": "V Divisions",
+          "nickname": "V",
+          "description": "Divisions in the surface V direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Panels",
+          "nickname": "Panels",
+          "description": "Panel system.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "04b95f89-44fd-4b85-9739-65b88b19d9c4"
+      }
+    },
+    {
+      "id": "08967d3b-40fa-4f87-800f-ca3ca2c37a61",
+      "name": "Patch Surface",
+      "nickname": "Patch",
+      "description": "Returns a patch surface using a list of edge curves. (Rhino 5 only)",
+      "category": "Util",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Edge Curves",
+          "nickname": "Crvs",
+          "description": "Edge curves defining the patch.",
+          "type": "curve",
+          "access": "list"
+        },
+        {
+          "name": "U",
+          "nickname": "U",
+          "description": "U spans of the patch.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "2"
+        },
+        {
+          "name": "V",
+          "nickname": "V",
+          "description": "V spans of the patch.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "2"
+        },
+        {
+          "name": "Tolerance",
+          "nickname": "t",
+          "description": "Patch tolerance.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.001"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Patch Surface",
+          "nickname": "Patch",
+          "description": "A patch surface.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "08967d3b-40fa-4f87-800f-ca3ca2c37a61"
+      }
+    },
+    {
+      "id": "0c252dd0-e91e-4e99-9315-8f15edf068da",
+      "name": "Create JSON",
+      "nickname": "JSON",
+      "description": "Create JSON from a DataSet",
+      "category": "Data",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Write JSON",
+          "nickname": "Write",
+          "description": "Boolean value to write the JSON file.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        },
+        {
+          "name": "File Path",
+          "nickname": "Path",
+          "description": "Path to save the XML file.",
+          "type": "string",
+          "access": "item",
+          "defaultExpression": "\"\""
+        },
+        {
+          "name": "DataSet",
+          "nickname": "DataSet",
+          "description": "The DataSet to serialize as JSON",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "JSON",
+          "nickname": "JSON",
+          "description": "JSON as text.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "0c252dd0-e91e-4e99-9315-8f15edf068da"
+      }
+    },
+    {
+      "id": "12faf0dd-a4d1-4088-b80b-372025daaecd",
+      "name": "Random Split List",
+      "nickname": "RandomSplit",
+      "description": "Randomly splits a list into two lists.",
+      "category": "Util",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Master List",
+          "nickname": "L",
+          "description": "A list to randomly split.",
+          "type": "generic",
+          "access": "list"
+        },
+        {
+          "name": "Seed",
+          "nickname": "R",
+          "description": "Random seed value.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "2"
+        },
+        {
+          "name": "Split",
+          "nickname": "S",
+          "description": "A value between 0 and 1.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.5"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "List A",
+          "nickname": "A",
+          "description": "List A after the split.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "List B",
+          "nickname": "B",
+          "description": "List B after the split.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "12faf0dd-a4d1-4088-b80b-372025daaecd"
+      }
+    },
+    {
+      "id": "1429b57c-873a-443e-93ad-f11217baa47a",
+      "name": "Rebuild Surface",
+      "nickname": "RebuildSrf",
+      "description": "Rebuilds an untrimmed surface using U and V parameters.",
+      "category": "Util",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Surface",
+          "nickname": "Srf",
+          "description": "A surface to rebuild.",
+          "type": "surface",
+          "access": "item"
+        },
+        {
+          "name": "U Degree",
+          "nickname": "uDeg",
+          "description": "Degree in the U direction",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "3"
+        },
+        {
+          "name": "V Degree",
+          "nickname": "vDeg",
+          "description": "Degree in the V direction",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "3"
+        },
+        {
+          "name": "U Number",
+          "nickname": "U",
+          "description": "Number of points in the U direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        },
+        {
+          "name": "V Number",
+          "nickname": "V",
+          "description": "Number of points in the V direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Rebuilt Surface",
+          "nickname": "RebSrf",
+          "description": "The rebuilt surface result.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "1429b57c-873a-443e-93ad-f11217baa47a"
+      }
+    },
+    {
+      "id": "146eeff7-41e4-4218-826a-138b2664911b",
+      "name": "Space Truss Structure 2",
+      "nickname": "SpaceTruss 2",
+      "description": "Creates a space truss structure using two driver surfaces",
+      "category": "Structure",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Surface A",
+          "nickname": "Srf-A",
+          "description": "The first surface for the space truss.",
+          "type": "surface",
+          "access": "item"
+        },
+        {
+          "name": "Surface B",
+          "nickname": "Srf-B",
+          "description": "The second surface for the space truss.",
+          "type": "surface",
+          "access": "item"
+        },
+        {
+          "name": "U Divisions",
+          "nickname": "U",
+          "description": "Divisions in the surface U direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        },
+        {
+          "name": "V Divisions",
+          "nickname": "V",
+          "description": "Divisions in the surface V direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Primary Lines",
+          "nickname": "LinesA",
+          "description": "Centerlines of the primary structure.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Primary Lines",
+          "nickname": "LinesB",
+          "description": "Centerlines of the primary structure.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Web Lines",
+          "nickname": "Web",
+          "description": "Centerlines of the web structure.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Structure Nodes",
+          "nickname": "Nodes",
+          "description": "Connection nodes of the structure.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "146eeff7-41e4-4218-826a-138b2664911b"
+      }
+    },
+    {
+      "id": "19d2bedb-3306-4466-a0e1-7f8beb3c807b",
+      "name": "Hexagonal Structure",
+      "nickname": "Hex",
+      "description": "Creates a hexagonal structure on a surface.",
+      "category": "Structure",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Surface",
+          "nickname": "Srf",
+          "description": "A surface to panelize",
+          "type": "surface",
+          "access": "item"
+        },
+        {
+          "name": "U Divisions",
+          "nickname": "U",
+          "description": "Divisions in the surface U direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        },
+        {
+          "name": "V Divisions",
+          "nickname": "V",
+          "description": "Divisions in the surface V direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        },
+        {
+          "name": "Adjust Shape",
+          "nickname": "A",
+          "description": "Adjusts shape of hexagon.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.3"
+        },
+        {
+          "name": "Type",
+          "nickname": "T",
+          "description": "Toggle hexagon grid type.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Structure Lines",
+          "nickname": "Lines",
+          "description": "Centerlines of the structure.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Structure Nodes",
+          "nickname": "Nodes",
+          "description": "Connection nodes of the structure.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "19d2bedb-3306-4466-a0e1-7f8beb3c807b"
+      }
+    },
+    {
+      "id": "1a94ee6b-7fec-4484-bd54-1e8376770b9b",
+      "name": "Braced Grid 1-D Structure",
+      "nickname": "GridBraced1D",
+      "description": "Creates a 1-Direction braced grid structure on a surface.",
+      "category": "Structure",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Surface",
+          "nickname": "Srf",
+          "description": "A surface to panelize",
+          "type": "surface",
+          "access": "item"
+        },
+        {
+          "name": "U Divisions",
+          "nickname": "U",
+          "description": "Divisions in the surface U direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        },
+        {
+          "name": "V Divisions",
+          "nickname": "V",
+          "description": "Divisions in the surface V direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Primary Lines",
+          "nickname": "LinesA",
+          "description": "Centerlines of the Primary structure.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Brace Lines",
+          "nickname": "LinesB",
+          "description": "Centerlines of the Brace structure.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Structure Nodes",
+          "nickname": "Nodes",
+          "description": "Connection nodes of the structure.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "1a94ee6b-7fec-4484-bd54-1e8376770b9b"
+      }
+    },
+    {
+      "id": "1d27e28c-c3e9-4371-ac6a-416bac497b78",
+      "name": "Platonic Tetrahedron",
+      "nickname": "PlatoTetra",
+      "description": "Create a parametric tetrahedron with a truncation parameter.",
+      "category": "Math",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Plane",
+          "nickname": "Pln",
+          "description": "Orientation plane.",
+          "type": "plane",
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
+        },
+        {
+          "name": "Radius",
+          "nickname": "Rad",
+          "description": "Spherical radius.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "10.0"
+        },
+        {
+          "name": "Truncation",
+          "nickname": "Trunc",
+          "description": "The truncation parameter (a value between 0 and 1).",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Platonic Solid",
+          "nickname": "Plato",
+          "description": "The platonic solid",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "1d27e28c-c3e9-4371-ac6a-416bac497b78"
+      }
+    },
+    {
+      "id": "20b86e86-2311-465d-9f3a-9e2f9cb662c9",
+      "name": "Mobius Surface",
+      "nickname": "Mobius",
+      "description": "Create a parametric Mobius surface.",
+      "category": "Math",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "U Divisions",
+          "nickname": "U",
+          "description": "Divisions in the surface U direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "100"
+        },
+        {
+          "name": "V Divisions",
+          "nickname": "V",
+          "description": "Divisions in the surface V direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "100"
+        },
+        {
+          "name": "R Parameter",
+          "nickname": "R",
+          "description": "R parameter for the form.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "4.0"
+        },
+        {
+          "name": "T Parameter",
+          "nickname": "T",
+          "description": "T parameter for the form",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.5"
+        },
+        {
+          "name": "Scale",
+          "nickname": "S",
+          "description": "Scale parameter for the form",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "5.0"
+        },
+        {
+          "name": "Domain 1",
+          "nickname": "D1",
+          "description": "Domain in the U direction",
+          "type": "interval",
+          "access": "item",
+          "defaultExpression": "Node_Interval(ON_Interval(-ON_PI, ON_PI))"
+        },
+        {
+          "name": "Domain 2",
+          "nickname": "D2",
+          "description": "Domain in the V direction",
+          "type": "interval",
+          "access": "item",
+          "defaultExpression": "Node_Interval(ON_Interval(-1.0, 1.0))"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Surface",
+          "nickname": "Srf",
+          "description": "The math surface.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "20b86e86-2311-465d-9f3a-9e2f9cb662c9"
+      }
+    },
+    {
+      "id": "259e0d29-431e-47e3-b556-2ed9bd797b00",
+      "name": "Flatness Check",
+      "nickname": "Flat",
+      "description": "Checks the flatness of a quad panel.",
+      "category": "Util",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Panel List",
+          "nickname": "Panels",
+          "description": "A list of quad panels to check.",
+          "type": "surface",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Flat Panels",
+          "nickname": "F",
+          "description": "flat panel projections",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Planes",
+          "nickname": "P",
+          "description": "Projection planes",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Deviations",
+          "nickname": "D",
+          "description": "Amount of flatness deviation.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "259e0d29-431e-47e3-b556-2ed9bd797b00"
+      }
+    },
+    {
+      "id": "26e5dee7-a353-4d76-b0ee-48814b6ea92d",
+      "name": "Create XML",
+      "nickname": "XML",
+      "description": "Create XML from a Grasshopper tree containing text or numbers.",
+      "category": "Data",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Write XML",
+          "nickname": "Write",
+          "description": "Boolean value to write the XML file.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        },
+        {
+          "name": "File Path",
+          "nickname": "Path",
+          "description": "Path to save the XML file.",
+          "type": "string",
+          "access": "item",
+          "defaultExpression": "\"\""
+        },
+        {
+          "name": "DataTree",
+          "nickname": "Tree",
+          "description": "The Grasshopper Datatree",
+          "type": "string",
+          "access": "tree"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "XML",
+          "nickname": "XML",
+          "description": "XML as text.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "26e5dee7-a353-4d76-b0ee-48814b6ea92d"
+      }
+    },
+    {
+      "id": "302feaef-a1f1-4089-8b09-4892dc6fce16",
+      "name": "Read XML by Tag",
+      "nickname": "XML",
+      "description": "Read XML data by tag.",
+      "category": "Data",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "XML",
+          "nickname": "XML",
+          "description": "The XML data to parse.",
+          "type": "string",
+          "access": "item",
+          "defaultExpression": "\"\""
+        },
+        {
+          "name": "XML Tag",
+          "nickname": "Tag",
+          "description": "Tag to search for.",
+          "type": "string",
+          "access": "item",
+          "defaultExpression": "\"\""
+        }
+      ],
+      "outputs": [
+        {
+          "name": "XML InnerText",
+          "nickname": "InnerText",
+          "description": "Gets concatenated values in the node and all child nodes.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "XML Inner XML",
+          "nickname": "InnerXML",
+          "description": "Gets the markup of the child nodes.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "302feaef-a1f1-4089-8b09-4892dc6fce16"
+      }
+    },
+    {
+      "id": "35644787-bd9d-4440-b1d5-b8879699afcd",
+      "name": "Create DataSet",
+      "nickname": "DataSet",
+      "description": "Create a DataSet",
+      "category": "Data",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "DataSet Name",
+          "nickname": "Name",
+          "description": "Name of the DataSet.",
+          "type": "string",
+          "access": "item",
+          "defaultExpression": "\"\""
+        },
+        {
+          "name": "DataTables",
+          "nickname": "Tables",
+          "description": "A list of DataTables for the DataSet",
+          "type": "generic",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "DataSet",
+          "nickname": "DataSet",
+          "description": "The DataSet object.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "35644787-bd9d-4440-b1d5-b8879699afcd"
+      }
+    },
+    {
+      "id": "370e8c20-a977-45d1-987d-d26c4a4df0ca",
+      "name": "Diagrid Structure",
+      "nickname": "Diagrid",
+      "description": "Creates a diagrid structure on a surface.",
+      "category": "Structure",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Surface",
+          "nickname": "Srf",
+          "description": "A surface to panelize",
+          "type": "surface",
+          "access": "item"
+        },
+        {
+          "name": "U Divisions",
+          "nickname": "U",
+          "description": "Divisions in the surface U direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        },
+        {
+          "name": "V Divisions",
+          "nickname": "V",
+          "description": "Divisions in the surface V direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        },
+        {
+          "name": "Type",
+          "nickname": "T",
+          "description": "Toggle diagrid type.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "true"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Structure Lines",
+          "nickname": "Lines",
+          "description": "Centerlines of the structure.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Structure Nodes",
+          "nickname": "Nodes",
+          "description": "Connection nodes of the structure.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "370e8c20-a977-45d1-987d-d26c4a4df0ca"
+      }
+    },
+    {
+      "id": "38a071b4-9887-4828-86fb-d301d7f61fd6",
+      "name": "Conoid Surface",
+      "nickname": "Conoid",
+      "description": "Create Plucker's Conoid surface.",
+      "category": "Math",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "U Divisions",
+          "nickname": "U",
+          "description": "Divisions in the surface U direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "100"
+        },
+        {
+          "name": "V Divisions",
+          "nickname": "V",
+          "description": "Divisions in the surface V direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "100"
+        },
+        {
+          "name": "R Parameter",
+          "nickname": "R",
+          "description": "R parameter for the form.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "7.0"
+        },
+        {
+          "name": "T Parameter",
+          "nickname": "T",
+          "description": "T parameter for the form",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "1.0"
+        },
+        {
+          "name": "Scale",
+          "nickname": "S",
+          "description": "Scale parameter for the form",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "5.0"
+        },
+        {
+          "name": "Domain 1",
+          "nickname": "D1",
+          "description": "Domain in the U direction",
+          "type": "interval",
+          "access": "item",
+          "defaultExpression": "Node_Interval(ON_Interval(-4.8380526865282816, 4.8380526865282816))"
+        },
+        {
+          "name": "Domain 2",
+          "nickname": "D2",
+          "description": "Domain in the V direction",
+          "type": "interval",
+          "access": "item",
+          "defaultExpression": "Node_Interval(ON_Interval(-ON_PI / 2.0, ON_PI / 2.0))"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Surface",
+          "nickname": "Srf",
+          "description": "The math surface.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "38a071b4-9887-4828-86fb-d301d7f61fd6"
+      }
+    },
+    {
+      "id": "390c8a3b-9f14-4c66-bacd-13410333c118",
+      "name": "Enneper Surface",
+      "nickname": "Enneper",
+      "description": "Create a parametric Enneper surface.",
+      "category": "Math",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "U Divisions",
+          "nickname": "U",
+          "description": "Divisions in the surface U direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "100"
+        },
+        {
+          "name": "V Divisions",
+          "nickname": "V",
+          "description": "Divisions in the surface V direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "100"
+        },
+        {
+          "name": "R Parameter",
+          "nickname": "a",
+          "description": "a parameter for the form.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "3"
+        },
+        {
+          "name": "Scale",
+          "nickname": "S",
+          "description": "Scale parameter for the form",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "15.0"
+        },
+        {
+          "name": "Domain 1",
+          "nickname": "D1",
+          "description": "Domain in the U direction",
+          "type": "interval",
+          "access": "item",
+          "defaultExpression": "Node_Interval(ON_Interval(0.0, 1.0))"
+        },
+        {
+          "name": "Domain 2",
+          "nickname": "D2",
+          "description": "Domain in the V direction",
+          "type": "interval",
+          "access": "item",
+          "defaultExpression": "Node_Interval(ON_Interval(-ON_PI, ON_PI))"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Surface",
+          "nickname": "Srf",
+          "description": "The math surface.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "390c8a3b-9f14-4c66-bacd-13410333c118"
+      }
+    },
+    {
+      "id": "3c822206-4de9-484f-9ccb-8bc5b563ccff",
+      "name": "Rhino Command",
+      "nickname": "RhCOM",
+      "description": "Sends a command to the Rhino command-line.",
+      "category": "Workflow",
+      "status": "unavailable",
+      "unavailableReason": "This SurfaceSub component has no browser solver yet.",
+      "inputs": [
+        {
+          "name": "Send Command Toggle",
+          "nickname": "Send",
+          "description": "Set to 'True' to send a command.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        },
+        {
+          "name": "Command String",
+          "nickname": "Command",
+          "description": "The command to execute.",
+          "type": "string",
+          "access": "item"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "4142e474-4707-4d9e-af4e-f4bbed4d9279",
+      "name": "Create Data Grid",
+      "nickname": "DataGrid",
+      "description": "Creates a Data Grid view of data.  Data can be saved as CSV file.",
+      "category": "Data",
+      "status": "unavailable",
+      "unavailableReason": "This SurfaceSub component has no browser solver yet.",
+      "inputs": [
+        {
+          "name": "Data Grid Headers",
+          "nickname": "Headers",
+          "description": "A list of Header names for the Data Grid.",
+          "type": "string",
+          "access": "list"
+        },
+        {
+          "name": "Value Tree",
+          "nickname": "Values",
+          "description": "A tree of numeric values.  Branch order should correspond to a column header",
+          "type": "string",
+          "access": "tree"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "41910ccd-37aa-4c63-ba32-34632cd01f82",
+      "name": "Klein Surface",
+      "nickname": "Klein",
+      "description": "Create a parametric Klein surface.",
+      "category": "Math",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "U Divisions",
+          "nickname": "U",
+          "description": "Divisions in the surface U direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "96"
+        },
+        {
+          "name": "V Divisions",
+          "nickname": "V",
+          "description": "Divisions in the surface V direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "91"
+        },
+        {
+          "name": "R Parameter",
+          "nickname": "R",
+          "description": "R parameter for the form.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "3.0"
+        },
+        {
+          "name": "T Parameter",
+          "nickname": "T",
+          "description": "T parameter for the form",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.5"
+        },
+        {
+          "name": "Scale",
+          "nickname": "S",
+          "description": "Scale parameter for the form",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "5.0"
+        },
+        {
+          "name": "Domain 1",
+          "nickname": "D1",
+          "description": "Domain in the U direction",
+          "type": "interval",
+          "access": "item",
+          "defaultExpression": "Node_Interval(ON_Interval(0.0, ON_PI * 4.0))"
+        },
+        {
+          "name": "Domain 2",
+          "nickname": "D2",
+          "description": "Domain in the V direction",
+          "type": "interval",
+          "access": "item",
+          "defaultExpression": "Node_Interval(ON_Interval(0.0, ON_PI))"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Surface",
+          "nickname": "Srf",
+          "description": "The math surface.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "41910ccd-37aa-4c63-ba32-34632cd01f82"
+      }
+    },
+    {
+      "id": "435f31b6-89bf-4825-8d8d-a3f663bc01b1",
+      "name": "Subdivide Triangle",
+      "nickname": "TriSub",
+      "description": "Subdivides a triangle into self-similar cells.",
+      "category": "Generate",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Triangular Curve",
+          "nickname": "Tri",
+          "description": "A closed triangular curve or surface to subdivide",
+          "type": "curve",
+          "access": "item"
+        },
+        {
+          "name": "Subdivide",
+          "nickname": "N",
+          "description": "Number of subdivisions.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "2"
+        },
+        {
+          "name": "Boolean 1",
+          "nickname": "B1",
+          "description": "The first boolean.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "true"
+        },
+        {
+          "name": "Boolean 2",
+          "nickname": "B2",
+          "description": "The second boolean.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "true"
+        },
+        {
+          "name": "Boolean 3",
+          "nickname": "B3",
+          "description": "The third boolean.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "true"
+        },
+        {
+          "name": "Boolean 4",
+          "nickname": "B4",
+          "description": "The fourth boolean.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "true"
+        },
+        {
+          "name": "Wires",
+          "nickname": "Wires",
+          "description": "When set to true, the component will return polylines (faster), when set to false, the component will return surfaces (slower)",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "true"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Triangle Cells A",
+          "nickname": "TriA",
+          "description": "List of triangle cells.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Triangle Cells B",
+          "nickname": "TriB",
+          "description": "List of triangle cells.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "435f31b6-89bf-4825-8d8d-a3f663bc01b1"
+      }
+    },
+    {
+      "id": "4d2c84ed-e155-4a98-a629-1e9a4ed46c8f",
+      "name": "Excel Reader LEGACY",
+      "nickname": "ExcelRead",
+      "description": "Reads an open Excel file.",
+      "category": "Workflow",
+      "status": "unavailable",
+      "unavailableReason": "This SurfaceSub component has no browser solver yet.",
+      "inputs": [
+        {
+          "name": "Read Toggle",
+          "nickname": "Read",
+          "description": "Set to 'True' to read information from an open Excel file.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        },
+        {
+          "name": "Worksheet",
+          "nickname": "Worksheet",
+          "description": "The worksheet number.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "1"
+        },
+        {
+          "name": "Column",
+          "nickname": "Column",
+          "description": "The column to read.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "1"
+        },
+        {
+          "name": "Row Start",
+          "nickname": "RowStart",
+          "description": "The row to start reading",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "1"
+        },
+        {
+          "name": "Row End",
+          "nickname": "RowEnd",
+          "description": "The row to end reading",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Exceptions",
+          "nickname": "out",
+          "description": "Prints error or success streams.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Excel Data",
+          "nickname": "Data",
+          "description": "Data from the Excel Spreadsheet.",
+          "type": "generic",
+          "access": "item"
+        }
+      ]
+    },
+    {
+      "id": "5186d211-40eb-4af0-a2fb-a4fb640f4ca3",
+      "name": "Launch Application",
+      "nickname": "LaunchApp",
+      "description": "Launch an external application or file",
+      "category": "Workflow",
+      "status": "unavailable",
+      "unavailableReason": "This SurfaceSub component has no browser solver yet.",
+      "inputs": [
+        {
+          "name": "Launch Toggle",
+          "nickname": "Launch",
+          "description": "Set to 'True' to read information from an open Excel file.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        },
+        {
+          "name": "Application Path",
+          "nickname": "Path",
+          "description": "The file path for the application or file.",
+          "type": "string",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Exceptions",
+          "nickname": "out",
+          "description": "Prints error or success streams.",
+          "type": "generic",
+          "access": "item"
+        }
+      ]
+    },
+    {
+      "id": "521f5358-c59b-4a64-be84-3a88e5aef29d",
+      "name": "2D Truss",
+      "nickname": "Truss",
+      "description": "Creates a 2-D Truss using a set of edge curves.",
+      "category": "Structure",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Curve A",
+          "nickname": "CrvA",
+          "description": "Curve defining the top of the truss.",
+          "type": "curve",
+          "access": "item"
+        },
+        {
+          "name": "Curve B",
+          "nickname": "CrvB",
+          "description": "Curve defining the bottom of the truss.",
+          "type": "curve",
+          "access": "item"
+        },
+        {
+          "name": "Divisions",
+          "nickname": "N",
+          "description": "Number of divisions",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        },
+        {
+          "name": "Truss Toggle",
+          "nickname": "T",
+          "description": "Toggle between truss web configurations. 0 = Two direction Web, 1 = Single Direction Web, 2 = Reversed Single Direction Web",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "0"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Primary Lines",
+          "nickname": "LinesA",
+          "description": "Centerlines of the Primary structure.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Brace Lines",
+          "nickname": "LinesB",
+          "description": "Centerlines of the Brace structure.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Vertical Lines",
+          "nickname": "LinesC",
+          "description": "Centerlines of the Vertical structure.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Structure Nodes",
+          "nickname": "Nodes",
+          "description": "Connection nodes of the structure.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "521f5358-c59b-4a64-be84-3a88e5aef29d"
+      }
+    },
+    {
+      "id": "537d4d9a-a8a8-4aa1-87fa-2aedbd07e6bd",
+      "name": "Create XML",
+      "nickname": "XML",
+      "description": "Create XML from a DataSet",
+      "category": "Data",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Write XML",
+          "nickname": "Write",
+          "description": "Boolean value to write the XML file.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        },
+        {
+          "name": "File Path",
+          "nickname": "Path",
+          "description": "Path to save the XML file.",
+          "type": "string",
+          "access": "item",
+          "defaultExpression": "\"\""
+        },
+        {
+          "name": "DataSet",
+          "nickname": "DataSet",
+          "description": "The DataSet to serialize as XML",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "XML",
+          "nickname": "XML",
+          "description": "XML as text.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "537d4d9a-a8a8-4aa1-87fa-2aedbd07e6bd"
+      }
+    },
+    {
+      "id": "5474b0d2-3c33-4d37-b60a-498b95c6e227",
+      "name": "Triangle Panels B",
+      "nickname": "TriB",
+      "description": "Creates triangular panels on a surface.",
+      "category": "Panels",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Surface",
+          "nickname": "Srf",
+          "description": "A surface to panelize",
+          "type": "surface",
+          "access": "item"
+        },
+        {
+          "name": "U Divisions",
+          "nickname": "U",
+          "description": "Divisions in the surface U direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        },
+        {
+          "name": "V Divisions",
+          "nickname": "V",
+          "description": "Divisions in the surface V direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Panels",
+          "nickname": "Panels",
+          "description": "Panel system.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "5474b0d2-3c33-4d37-b60a-498b95c6e227"
+      }
+    },
+    {
+      "id": "55bd2794-8fb8-4752-9014-8ecea132a611",
+      "name": "Mesh Edges (with Tolerance)",
+      "nickname": "MshEdge",
+      "description": "Finds naked mesh edges and edges between faces greater than a specified angle.",
+      "category": "Util",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Mesh",
+          "nickname": "Mesh",
+          "description": "A mesh object.",
+          "type": "mesh",
+          "access": "item"
+        },
+        {
+          "name": "Angle Threshold",
+          "nickname": "Angle",
+          "description": "Edges between faces that are greater than this angle will be returned.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "45.0"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Interior Edges",
+          "nickname": "IntEdges",
+          "description": "Interior edges.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Naked Edges",
+          "nickname": "NakedEdges",
+          "description": "Naked edges.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "55bd2794-8fb8-4752-9014-8ecea132a611"
+      }
+    },
+    {
+      "id": "56dba203-8834-40e4-8e98-cf64f2b791a6",
+      "name": "Hexagon Cells",
+      "nickname": "Hex",
+      "description": "Creates hexagonal cells on surface.",
+      "category": "Panels",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Surface",
+          "nickname": "Srf",
+          "description": "A surface to panelize",
+          "type": "surface",
+          "access": "item"
+        },
+        {
+          "name": "U Divisions",
+          "nickname": "U",
+          "description": "Divisions in the surface U direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        },
+        {
+          "name": "V Divisions",
+          "nickname": "V",
+          "description": "Divisions in the surface V direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        },
+        {
+          "name": "t Parameter",
+          "nickname": "t",
+          "description": "A parameter value to transform the hexagon angle.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.25"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Hexagon Cells",
+          "nickname": "Cells",
+          "description": "Closed Polyline Cells.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Centers",
+          "nickname": "Centers",
+          "description": "Centers of the hexagon cells",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "56dba203-8834-40e4-8e98-cf64f2b791a6"
+      }
+    },
+    {
+      "id": "5b7d8c5f-6be2-478f-9602-91ef21f0ef07",
+      "name": "Braced Grid 2-D Structure",
+      "nickname": "GridBraced2D",
+      "description": "Creates a 2-Direction braced grid structure on a surface.",
+      "category": "Structure",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Surface",
+          "nickname": "Srf",
+          "description": "A surface to panelize",
+          "type": "surface",
+          "access": "item"
+        },
+        {
+          "name": "U Divisions",
+          "nickname": "U",
+          "description": "Divisions in the surface U direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        },
+        {
+          "name": "V Divisions",
+          "nickname": "V",
+          "description": "Divisions in the surface V direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Primary Lines",
+          "nickname": "LinesA",
+          "description": "Centerlines of the Primary structure.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Brace Lines",
+          "nickname": "LinesB",
+          "description": "Centerlines of the Brace structure.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Structure Nodes",
+          "nickname": "Nodes",
+          "description": "Connection nodes of the structure.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "5b7d8c5f-6be2-478f-9602-91ef21f0ef07"
+      }
+    },
+    {
+      "id": "5e42bffd-677b-4db5-9358-24079f0b80fb",
+      "name": "Excel Write",
+      "nickname": "ExcelWrite",
+      "description": "Write to an open Excel file.",
+      "category": "Workflow",
+      "status": "unavailable",
+      "unavailableReason": "This SurfaceSub component has no browser solver yet.",
+      "inputs": [
+        {
+          "name": "Write Excel Data",
+          "nickname": "Write",
+          "description": "Set to 'True' to write information to an open Excel file.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        },
+        {
+          "name": "Workbook Path",
+          "nickname": "Path",
+          "description": "The path to the Excel workbook.",
+          "type": "string",
+          "access": "item",
+          "defaultExpression": "\"\""
+        },
+        {
+          "name": "Worksheet Name",
+          "nickname": "Worksheet",
+          "description": "The name of the worksheet to write to.",
+          "type": "string",
+          "access": "item",
+          "defaultExpression": "\"Sheet1\""
+        },
+        {
+          "name": "Column Headings",
+          "nickname": "Headings",
+          "description": "The column headings.",
+          "type": "string",
+          "access": "list"
+        },
+        {
+          "name": "Data",
+          "nickname": "Data",
+          "description": "Column data organized as data tree branches",
+          "type": "string",
+          "access": "tree"
+        },
+        {
+          "name": "Clear Sheet",
+          "nickname": "Clear",
+          "description": "Set to 'True' to clear existing information on the worksheet.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Exceptions",
+          "nickname": "out",
+          "description": "Prints error or success streams.",
+          "type": "generic",
+          "access": "item"
+        }
+      ]
+    },
+    {
+      "id": "5eb96a5f-25c4-4e53-8d8f-d31479da272e",
+      "name": "Grid Structure",
+      "nickname": "Grid",
+      "description": "Creates a simple grid structure on a surface.",
+      "category": "Structure",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Surface",
+          "nickname": "Srf",
+          "description": "A surface to panelize",
+          "type": "surface",
+          "access": "item"
+        },
+        {
+          "name": "U Divisions",
+          "nickname": "U",
+          "description": "Divisions in the surface U direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        },
+        {
+          "name": "V Divisions",
+          "nickname": "V",
+          "description": "Divisions in the surface V direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Structure Lines",
+          "nickname": "Lines",
+          "description": "Centerlines of the structure.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Structure Nodes",
+          "nickname": "Nodes",
+          "description": "Connection nodes of the structure.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "5eb96a5f-25c4-4e53-8d8f-d31479da272e"
+      }
+    },
+    {
+      "id": "5fd8fe11-afdd-4c02-ba21-2791b88ee04c",
+      "name": "Object Bake",
+      "nickname": "Bake",
+      "description": "Bake objects to a layer in the active Rhino document.",
+      "category": "Workflow",
+      "status": "unavailable",
+      "unavailableReason": "This SurfaceSub component has no browser solver yet.",
+      "inputs": [
+        {
+          "name": "Bake Toggle",
+          "nickname": "Bake",
+          "description": "Set to 'True' to bake objects.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        },
+        {
+          "name": "Geometry Objects",
+          "nickname": "Objects",
+          "description": "Geometry to bake.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Layer",
+          "nickname": "Layer",
+          "description": "Bake geometry to a layer.",
+          "type": "string",
+          "access": "item",
+          "defaultExpression": "\"GH_Bake\""
+        },
+        {
+          "name": "Object Name",
+          "nickname": "ObjName",
+          "description": "Name of the geometry object.",
+          "type": "string",
+          "access": "item",
+          "defaultExpression": "\"GH_Obj\""
+        },
+        {
+          "name": "Object Color",
+          "nickname": "ObjColor",
+          "description": "Color of the geometry object.",
+          "type": "colour",
+          "access": "item",
+          "defaultExpression": "Node_Colour(Node_Color::White())"
+        },
+        {
+          "name": "Layer Color",
+          "nickname": "LayerColor",
+          "description": "Color of the geometry layer.",
+          "type": "colour",
+          "access": "item",
+          "defaultExpression": "Node_Colour(Node_Color::White())"
+        },
+        {
+          "name": "User String",
+          "nickname": "UserStrings",
+          "description": "User string data for the object.",
+          "type": "string",
+          "access": "list",
+          "defaultExpression": "std::vector<std::string>{\"\"}"
+        },
+        {
+          "name": "User Keys",
+          "nickname": "UserKeys",
+          "description": "Matching unique keys for user strings.",
+          "type": "string",
+          "access": "list",
+          "defaultExpression": "std::vector<std::string>{\"\"}"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "6602d641-c18d-47a7-b95f-f8ba8978cccf",
+      "name": "3D Supershape",
+      "nickname": "3DSupershape",
+      "description": "Create a parametric 3D supsershape",
+      "category": "Math",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "U Divisions",
+          "nickname": "U",
+          "description": "Divisions in the surface U direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "80"
+        },
+        {
+          "name": "V Divisions",
+          "nickname": "V",
+          "description": "Divisions in the surface V direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "80"
+        },
+        {
+          "name": "m Parameter",
+          "nickname": "m",
+          "description": "R parameter for the form.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "14.074"
+        },
+        {
+          "name": "a Parameter",
+          "nickname": "a",
+          "description": "T parameter for the form",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "-0.06"
+        },
+        {
+          "name": "b Parameter",
+          "nickname": "b",
+          "description": "Scale parameter for the form",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "2.75"
+        },
+        {
+          "name": "n1 Parameter",
+          "nickname": "n1",
+          "description": "Domain in the U direction",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "3.75"
+        },
+        {
+          "name": "n2 Parameter",
+          "nickname": "n2",
+          "description": "Domain in the V direction",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "-0.48"
+        },
+        {
+          "name": "n3 Parameter",
+          "nickname": "n3",
+          "description": "Domain in the V direction",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "1.46"
+        },
+        {
+          "name": "Scale Parameter",
+          "nickname": "S",
+          "description": "Scale of the Supershape",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "10.0"
+        },
+        {
+          "name": "D1 Interval",
+          "nickname": "D1",
+          "description": "Domain in the U direction",
+          "type": "interval",
+          "access": "item",
+          "defaultExpression": "Node_Interval(ON_Interval(-ON_PI, ON_PI))"
+        },
+        {
+          "name": "D2 Interval",
+          "nickname": "D2",
+          "description": "Domain in the V direction",
+          "type": "interval",
+          "access": "item",
+          "defaultExpression": "Node_Interval(ON_Interval(-ON_PI / 2.0, ON_PI / 2.0))"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Surface",
+          "nickname": "Srf",
+          "description": "The math surface.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "6602d641-c18d-47a7-b95f-f8ba8978cccf"
+      }
+    },
+    {
+      "id": "6829530f-10ad-4d1b-9a41-8d110c9439a4",
+      "name": "Sort Duplicate Curves",
+      "nickname": "Sort Crv",
+      "description": "Sort a list of curves based on duplicates using document tolerances.",
+      "category": "Util",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Curves",
+          "nickname": "Crvs",
+          "description": "Curve list to sort for duplicates.",
+          "type": "curve",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Unique Curves",
+          "nickname": "Unique",
+          "description": "List of unique curves.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Indices",
+          "nickname": "Indices",
+          "description": "Sorted indices.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "6829530f-10ad-4d1b-9a41-8d110c9439a4"
+      }
+    },
+    {
+      "id": "6979c478-e349-46f8-89f2-202310f599f4",
+      "name": "Object Save",
+      "nickname": "Save",
+      "description": "Saves geometry to a specified file location.",
+      "category": "Workflow",
+      "status": "unavailable",
+      "unavailableReason": "This SurfaceSub component has no browser solver yet.",
+      "inputs": [
+        {
+          "name": "Bake Toggle",
+          "nickname": "Bake",
+          "description": "Set to 'True' to bake objects.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        },
+        {
+          "name": "File Directory",
+          "nickname": "Dir",
+          "description": "Target directory of the file",
+          "type": "string",
+          "access": "item"
+        },
+        {
+          "name": "File Name",
+          "nickname": "File",
+          "description": "Name of the file with extension (*.3dm, *.dwg, *.sat, *.stl, *.obj, etc).",
+          "type": "string",
+          "access": "item",
+          "defaultExpression": "\"GH_Obj.3dm\""
+        },
+        {
+          "name": "Geometry Objects",
+          "nickname": "Objects",
+          "description": "Geometry to save.",
+          "type": "generic",
+          "access": "list"
+        },
+        {
+          "name": "Layer",
+          "nickname": "Layer",
+          "description": "Bake geometry to a layer.",
+          "type": "string",
+          "access": "item",
+          "defaultExpression": "\"GH_Export\""
+        },
+        {
+          "name": "Object Name",
+          "nickname": "objName",
+          "description": "Name of the geometry object.",
+          "type": "string",
+          "access": "item",
+          "defaultExpression": "\"GH_Obj\""
+        },
+        {
+          "name": "Object Color",
+          "nickname": "objColor",
+          "description": "Color of the geometry object.",
+          "type": "colour",
+          "access": "item",
+          "defaultExpression": "Node_Colour(Node_Color::White())"
+        },
+        {
+          "name": "Layer Color",
+          "nickname": "layerColor",
+          "description": "Color of the geometry layer.",
+          "type": "colour",
+          "access": "item",
+          "defaultExpression": "Node_Colour(Node_Color::White())"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "70de1114-9a0d-49a1-a101-f2d26374e161",
+      "name": "Unroll Brep",
+      "nickname": "Unroll",
+      "description": "Unroll a brep or surface.",
+      "category": "Util",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Brep",
+          "nickname": "Brep",
+          "description": "The Brep or Surface to unroll.",
+          "type": "brep",
+          "access": "item"
+        },
+        {
+          "name": "Join Unrolled",
+          "nickname": "Join",
+          "description": "Join unrolled Brep pieces?",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Unrolled Brep",
+          "nickname": "Unrolled",
+          "description": "The unrolled surface or Brep.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "70de1114-9a0d-49a1-a101-f2d26374e161"
+      }
+    },
+    {
+      "id": "7539614d-dee1-44b4-a781-95accee71c8c",
+      "name": "Reverse Surface Direction",
+      "nickname": "RevSrf",
+      "description": "Reverse the UV directions of a surface.",
+      "category": "Util",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Surface",
+          "nickname": "Srf",
+          "description": "A surface to reverse.",
+          "type": "surface",
+          "access": "item"
+        },
+        {
+          "name": "Reverse Option",
+          "nickname": "R",
+          "description": "0=Do nothing, 1=Reverse U, 2=Reverse V, 3=Reverse UV",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "0"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Reversed Surface",
+          "nickname": "RevSrf",
+          "description": "The reversed surface result.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "7539614d-dee1-44b4-a781-95accee71c8c"
+      }
+    },
+    {
+      "id": "78ab7d1a-51c8-43a8-b17a-fe42d699f938",
+      "name": "Create DataTable",
+      "nickname": "DataTable",
+      "description": "Create a DataTable",
+      "category": "Data",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Table Name",
+          "nickname": "Name",
+          "description": "Name of the data table.",
+          "type": "string",
+          "access": "item",
+          "defaultExpression": "\"\""
+        },
+        {
+          "name": "Table Headers",
+          "nickname": "Headers",
+          "description": "A list of header names corresponding to the data.",
+          "type": "string",
+          "access": "list"
+        },
+        {
+          "name": "Value Tree",
+          "nickname": "Values",
+          "description": "A tree of numeric or text values.  Branch order should correspond to the header list.",
+          "type": "string",
+          "access": "tree"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "DataTable",
+          "nickname": "DataTable",
+          "description": "The DataTable object.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "78ab7d1a-51c8-43a8-b17a-fe42d699f938"
+      }
+    },
+    {
+      "id": "797e3a90-16e6-4cfc-9a0b-d0d494d9d598",
+      "name": "Staggered Quad Panels",
+      "nickname": "QuadStag",
+      "description": "Creates staggered quad panels on a surface.",
+      "category": "Panels",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Surface",
+          "nickname": "Srf",
+          "description": "A surface to panelize",
+          "type": "surface",
+          "access": "item"
+        },
+        {
+          "name": "U Divisions",
+          "nickname": "U",
+          "description": "Divisions in the surface U direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        },
+        {
+          "name": "V Divisions",
+          "nickname": "V",
+          "description": "Divisions in the surface V direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Panels",
+          "nickname": "Panels",
+          "description": "Panel system.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "797e3a90-16e6-4cfc-9a0b-d0d494d9d598"
+      }
+    },
+    {
+      "id": "7cf46619-66b8-4313-a493-edd54e7133b9",
+      "name": "Diamond Grid",
+      "nickname": "DGrid",
+      "description": "Creates a diamond corner point grid on a surface.",
+      "category": "Panels",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Surface",
+          "nickname": "Srf",
+          "description": "A surface to panelize",
+          "type": "surface",
+          "access": "item"
+        },
+        {
+          "name": "U Divisions",
+          "nickname": "U",
+          "description": "Divisions in the surface U direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        },
+        {
+          "name": "V Divisions",
+          "nickname": "V",
+          "description": "Divisions in the surface V direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Corner Point 1",
+          "nickname": "C1",
+          "description": "The first corner point",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Corner Point 2",
+          "nickname": "C2",
+          "description": "The second corner point",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Corner Point 3",
+          "nickname": "C3",
+          "description": "The third corner point",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Corner Point 4",
+          "nickname": "C4",
+          "description": "The fourth corner point",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Mid Point",
+          "nickname": "MPt",
+          "description": "The midpoint of the quad.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Normals",
+          "nickname": "N",
+          "description": "Normal vector at midpoint.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "7cf46619-66b8-4313-a493-edd54e7133b9"
+      }
+    },
+    {
+      "id": "8582bf30-b78b-4d21-b4cf-f744a84af497",
+      "name": "Diamond Panels",
+      "nickname": "Diamond",
+      "description": "Creates diamond panels on a surface.",
+      "category": "Panels",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Surface",
+          "nickname": "Srf",
+          "description": "A surface to panelize",
+          "type": "surface",
+          "access": "item"
+        },
+        {
+          "name": "U Divisions",
+          "nickname": "U",
+          "description": "Divisions in the surface U direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        },
+        {
+          "name": "V Divisions",
+          "nickname": "V",
+          "description": "Divisions in the surface V direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Diamond Panels",
+          "nickname": "Diamonds",
+          "description": "Full panel conditions (diamond quads)",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Tri Panels",
+          "nickname": "Triangles",
+          "description": "End panel conditions (triangular)",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "8582bf30-b78b-4d21-b4cf-f744a84af497"
+      }
+    },
+    {
+      "id": "888d89c6-8580-4f8e-96ea-41225c33e883",
+      "name": "Convert XML to JSON",
+      "nickname": "XML-JSON",
+      "description": "Converts a XML string to JSON",
+      "category": "Data",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "XML String",
+          "nickname": "XML",
+          "description": "A XML String.",
+          "type": "string",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "JSON String",
+          "nickname": "JSON",
+          "description": "Converted JSON String.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "888d89c6-8580-4f8e-96ea-41225c33e883"
+      }
+    },
+    {
+      "id": "894ce9f3-45c4-41b4-9301-501bef0a84fa",
+      "name": "Create CSV",
+      "nickname": "CSV",
+      "description": "Create a CSV string",
+      "category": "Data",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Data Grid Headers",
+          "nickname": "Headers",
+          "description": "A list of Header names for the Data Grid.",
+          "type": "string",
+          "access": "list"
+        },
+        {
+          "name": "Value Tree",
+          "nickname": "Values",
+          "description": "A tree of numeric values.  Branch order should correspond to a column header",
+          "type": "string",
+          "access": "tree"
+        },
+        {
+          "name": "Delimiter",
+          "nickname": "Delimit",
+          "description": "A delimiting value for the CSV string. (typically a comma)",
+          "type": "string",
+          "access": "item",
+          "defaultExpression": "\",\""
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CSV String",
+          "nickname": "CSV",
+          "description": "The CSV String.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "894ce9f3-45c4-41b4-9301-501bef0a84fa"
+      }
+    },
+    {
+      "id": "93705de7-bc3e-414f-a201-824b40e828b8",
+      "name": "Sort Duplicate Breps",
+      "nickname": "Sort Brep",
+      "description": "Sort a list of Breps based on duplicates.",
+      "category": "Util",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Breps",
+          "nickname": "Breps",
+          "description": "Brep list to sort for duplicates.",
+          "type": "brep",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Unique Breps",
+          "nickname": "Unique",
+          "description": "List of unique Breps.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Indices",
+          "nickname": "Indices",
+          "description": "Sorted indices.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "93705de7-bc3e-414f-a201-824b40e828b8"
+      }
+    },
+    {
+      "id": "9a4d18a1-87f0-428d-8c01-da8530f5fb7a",
+      "name": "Platonic Octahedron",
+      "nickname": "PlatoOcta",
+      "description": "Create a parametric octrahedron with a truncation parameter.",
+      "category": "Math",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Plane",
+          "nickname": "Pln",
+          "description": "Orientation plane.",
+          "type": "plane",
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
+        },
+        {
+          "name": "Radius",
+          "nickname": "Rad",
+          "description": "Spherical radius.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "10.0"
+        },
+        {
+          "name": "Truncation",
+          "nickname": "Trunc",
+          "description": "The truncation parameter (a value between 0 and 1).",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Platonic Solid",
+          "nickname": "Plato",
+          "description": "The platonic solid",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "9a4d18a1-87f0-428d-8c01-da8530f5fb7a"
+      }
+    },
+    {
+      "id": "9e8f42f8-8688-4718-a498-522d2263bf37",
+      "name": "Read CSV",
+      "nickname": "CSV",
+      "description": "Read a CSV string. (Comma Separated Value)",
+      "category": "Data",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "CSV String",
+          "nickname": "CSV",
+          "description": "A CSV string (comma separated values).",
+          "type": "string",
+          "access": "list"
+        },
+        {
+          "name": "Delimiter",
+          "nickname": "Delimit",
+          "description": "A delimiting value for the CSV string. (typically a comma)",
+          "type": "string",
+          "access": "item",
+          "defaultExpression": "\",\""
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Headers",
+          "nickname": "Headers",
+          "description": "Header names for each column.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Values",
+          "nickname": "Values",
+          "description": "Parse values from the CSV.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "9e8f42f8-8688-4718-a498-522d2263bf37"
+      }
+    },
+    {
+      "id": "9f70a5df-1b33-4fbc-abb0-90a9ce789c38",
+      "name": "Excel Write LEGACY",
+      "nickname": "ExcelWrite",
+      "description": "Write to an open Excel file.",
+      "category": "Workflow",
+      "status": "unavailable",
+      "unavailableReason": "This SurfaceSub component has no browser solver yet.",
+      "inputs": [
+        {
+          "name": "Write Toggle",
+          "nickname": "UpdateExcel",
+          "description": "Set to 'True' to write information to an open Excel file.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        },
+        {
+          "name": "Write Heading",
+          "nickname": "WriteHeading",
+          "description": "Set to 'True' to write column headings.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        },
+        {
+          "name": "Clear Sheet",
+          "nickname": "ClearSheet",
+          "description": "Set to 'True' to clear information on the worksheet.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        },
+        {
+          "name": "Worksheet",
+          "nickname": "Worksheet",
+          "description": "The worksheet number to write to.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "1"
+        },
+        {
+          "name": "Column Start",
+          "nickname": "ColumnStart",
+          "description": "The starting column.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "1"
+        },
+        {
+          "name": "Row Start",
+          "nickname": "RowStart",
+          "description": "The starting row.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "1"
+        },
+        {
+          "name": "Column Headings",
+          "nickname": "Headings",
+          "description": "The column headings.",
+          "type": "string",
+          "access": "list"
+        },
+        {
+          "name": "Column 1",
+          "nickname": "C1",
+          "description": "Data in the first column",
+          "type": "string",
+          "access": "list",
+          "defaultExpression": "\"\""
+        },
+        {
+          "name": "Column 2",
+          "nickname": "C2",
+          "description": "Data in the first column",
+          "type": "string",
+          "access": "list",
+          "defaultExpression": "\"\""
+        },
+        {
+          "name": "Column 3",
+          "nickname": "C3",
+          "description": "Data in the first column",
+          "type": "string",
+          "access": "list",
+          "defaultExpression": "\"\""
+        },
+        {
+          "name": "Column 4",
+          "nickname": "C4",
+          "description": "Data in the first column",
+          "type": "string",
+          "access": "list",
+          "defaultExpression": "\"\""
+        },
+        {
+          "name": "Column 5",
+          "nickname": "C5",
+          "description": "Data in the first column",
+          "type": "string",
+          "access": "list",
+          "defaultExpression": "\"\""
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Exceptions",
+          "nickname": "out",
+          "description": "Prints error or success streams.",
+          "type": "generic",
+          "access": "item"
+        }
+      ]
+    },
+    {
+      "id": "a03f42ff-54fd-47ce-a693-0857864247c3",
+      "name": "Create Chart",
+      "nickname": "Chart",
+      "description": "Creates a saveable Winform chart.",
+      "category": "Data",
+      "status": "unavailable",
+      "unavailableReason": "This SurfaceSub component has no browser solver yet.",
+      "inputs": [
+        {
+          "name": "Chart Name",
+          "nickname": "Name",
+          "description": "The name of the chart",
+          "type": "string",
+          "access": "item",
+          "defaultExpression": "\"My Chart\""
+        },
+        {
+          "name": "Chart Series",
+          "nickname": "Series",
+          "description": "A list of Series names for the chart. (Should be a list equal to the number of tree branches used for values.",
+          "type": "string",
+          "access": "list"
+        },
+        {
+          "name": "Chart X-Axis Labels",
+          "nickname": "X-Axis Labels",
+          "description": "A list of X-Axis Label names. (Should be equal to the number of items in a branch.)",
+          "type": "string",
+          "access": "list"
+        },
+        {
+          "name": "Value Tree",
+          "nickname": "Values",
+          "description": "A tree of numeric values.  Branch order should correspond to the chart series names.",
+          "type": "number",
+          "access": "tree"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "a16a3c53-7ae9-4bb0-a0c2-fcc67e0c432c",
+      "name": "Hyperbolic Paraboloid",
+      "nickname": "Paraboloid",
+      "description": "Create a parametric paraboloid surface.",
+      "category": "Math",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "U Divisions",
+          "nickname": "U",
+          "description": "Divisions in the surface U direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "100"
+        },
+        {
+          "name": "V Divisions",
+          "nickname": "V",
+          "description": "Divisions in the surface V direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "100"
+        },
+        {
+          "name": "R Parameter",
+          "nickname": "a",
+          "description": "a parameter for the form.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "2.0"
+        },
+        {
+          "name": "R Parameter",
+          "nickname": "b",
+          "description": "a parameter for the form.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "2.0"
+        },
+        {
+          "name": "Scale",
+          "nickname": "S",
+          "description": "Scale parameter for the form",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "5.0"
+        },
+        {
+          "name": "Domain 1",
+          "nickname": "D1",
+          "description": "Domain in the U direction",
+          "type": "interval",
+          "access": "item",
+          "defaultExpression": "Node_Interval(ON_Interval(-4.0, 4.0))"
+        },
+        {
+          "name": "Domain 2",
+          "nickname": "D2",
+          "description": "Domain in the V direction",
+          "type": "interval",
+          "access": "item",
+          "defaultExpression": "Node_Interval(ON_Interval(-4.0, 4.0))"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Surface",
+          "nickname": "Srf",
+          "description": "The math surface.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "a16a3c53-7ae9-4bb0-a0c2-fcc67e0c432c"
+      }
+    },
+    {
+      "id": "a1b5310f-eb7d-4534-9ca1-c0acad970a28",
+      "name": "Triangular Panels A",
+      "nickname": "TriA",
+      "description": "Creates triangular panels on a surface.",
+      "category": "Panels",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Surface",
+          "nickname": "Srf",
+          "description": "A surface to panelize",
+          "type": "surface",
+          "access": "item"
+        },
+        {
+          "name": "U Divisions",
+          "nickname": "U",
+          "description": "Divisions in the surface U direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        },
+        {
+          "name": "V Divisions",
+          "nickname": "V",
+          "description": "Divisions in the surface V direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Panels",
+          "nickname": "Panels",
+          "description": "Panel system.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "a1b5310f-eb7d-4534-9ca1-c0acad970a28"
+      }
+    },
+    {
+      "id": "a3c33654-0db2-4aeb-8551-d7a48b763128",
+      "name": "Mesh Reduce",
+      "nickname": "MshReduce",
+      "description": "Reduce mesh polygons to simplify.",
+      "category": "Util",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Mesh",
+          "nickname": "Mesh",
+          "description": "A mesh to reduce.",
+          "type": "mesh",
+          "access": "item"
+        },
+        {
+          "name": "Target Size",
+          "nickname": "Size",
+          "description": "Reduce to desired target face count.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "2000"
+        },
+        {
+          "name": "Distort",
+          "nickname": "Dist",
+          "description": "Distort the mesh after reducing.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "true"
+        },
+        {
+          "name": "Accuracy",
+          "nickname": "Accuracy",
+          "description": "Accuracy of the new mesh. (0 = Less accurate, 10 = More accurate.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "5.0"
+        },
+        {
+          "name": "Normalize Size",
+          "nickname": "Normalize",
+          "description": "Normalize the mesh after reducing.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Reduced Mesh",
+          "nickname": "RedMsh",
+          "description": "The reduced mesh.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "a3c33654-0db2-4aeb-8551-d7a48b763128"
+      }
+    },
+    {
+      "id": "a9d8bc14-3bbf-4030-993f-d98820e1561f",
+      "name": "Platonic Dodecahedron",
+      "nickname": "PlatoDodec",
+      "description": "Create a dodecahedron.",
+      "category": "Math",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Plane",
+          "nickname": "Pln",
+          "description": "Orientation plane.",
+          "type": "plane",
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
+        },
+        {
+          "name": "Radius",
+          "nickname": "Rad",
+          "description": "Spherical radius.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "10.0"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Platonic Solid",
+          "nickname": "Plato",
+          "description": "The platonic solid",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "a9d8bc14-3bbf-4030-993f-d98820e1561f"
+      }
+    },
+    {
+      "id": "ac6fecd0-7d12-49dc-a8c0-052b274f00f8",
+      "name": "Panel Frame",
+      "nickname": "Frame",
+      "description": "Creates an offset frame using a panel.",
+      "category": "Generate",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Panel",
+          "nickname": "Panel",
+          "description": "The panel to frame.",
+          "type": "brep",
+          "access": "item"
+        },
+        {
+          "name": "Scale Factor",
+          "nickname": "S",
+          "description": "A scale factor value between 0 and 1",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.5"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Panel Frame",
+          "nickname": "Frame",
+          "description": "The panel frame.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Panel",
+          "nickname": "Panel",
+          "description": "The scaled interior panel",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "ac6fecd0-7d12-49dc-a8c0-052b274f00f8"
+      }
+    },
+    {
+      "id": "b8638f51-30ef-4d90-9da7-b44e4e755848",
+      "name": "Sort Duplicate Values",
+      "nickname": "Sort Val",
+      "description": "Sort a list of numbers or strings based on duplicates.",
+      "category": "Util",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Value List",
+          "nickname": "Values",
+          "description": "Number or string list to sort for duplicates.",
+          "type": "string",
+          "access": "tree"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Unique Values",
+          "nickname": "Unique",
+          "description": "Unique values in a list.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Indices",
+          "nickname": "Indices",
+          "description": "Sorted indices.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "b8638f51-30ef-4d90-9da7-b44e4e755848"
+      }
+    },
+    {
+      "id": "b93b4e57-422b-43e2-b152-7ca71525f5af",
+      "name": "Torus Surface",
+      "nickname": "Torus",
+      "description": "Create a parametric torus surface.",
+      "category": "Math",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "U Divisions",
+          "nickname": "U",
+          "description": "Divisions in the surface U direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "90"
+        },
+        {
+          "name": "V Divisions",
+          "nickname": "V",
+          "description": "Divisions in the surface V direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "96"
+        },
+        {
+          "name": "C Parameter",
+          "nickname": "C",
+          "description": "C parameter for the form.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "4.0"
+        },
+        {
+          "name": "R Parameter",
+          "nickname": "R",
+          "description": "R parameter for the form.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "2.0"
+        },
+        {
+          "name": "T Parameter",
+          "nickname": "T",
+          "description": "T parameter for the form",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "1.0"
+        },
+        {
+          "name": "Scale",
+          "nickname": "S",
+          "description": "Scale parameter for the form",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "5.0"
+        },
+        {
+          "name": "Domain 1",
+          "nickname": "D1",
+          "description": "Domain in the U direction",
+          "type": "interval",
+          "access": "item",
+          "defaultExpression": "Node_Interval(ON_Interval(0.0, ON_PI * 2.0))"
+        },
+        {
+          "name": "Domain 2",
+          "nickname": "D2",
+          "description": "Domain in the V direction",
+          "type": "interval",
+          "access": "item",
+          "defaultExpression": "Node_Interval(ON_Interval(-ON_PI, ON_PI))"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Surface",
+          "nickname": "Srf",
+          "description": "The math surface.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "b93b4e57-422b-43e2-b152-7ca71525f5af"
+      }
+    },
+    {
+      "id": "baec1561-6b4d-43f1-a0a5-6bdc5e7a4546",
+      "name": "Random Quad Panels",
+      "nickname": "QuadRand",
+      "description": "Creates randomly staggered quad panels on a surface",
+      "category": "Panels",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Surface",
+          "nickname": "Srf",
+          "description": "A surface to panelize",
+          "type": "surface",
+          "access": "item"
+        },
+        {
+          "name": "U Divisions",
+          "nickname": "U",
+          "description": "Divisions in the surface U direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        },
+        {
+          "name": "V Divisions",
+          "nickname": "V",
+          "description": "Divisions in the surface V direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        },
+        {
+          "name": "Random Seed",
+          "nickname": "S",
+          "description": "Seed value for randomization.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Panels",
+          "nickname": "Panels",
+          "description": "Panel system.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "baec1561-6b4d-43f1-a0a5-6bdc5e7a4546"
+      }
+    },
+    {
+      "id": "bbfd3f3f-7c53-4842-b980-ecfd6de033e1",
+      "name": "Quad Grid",
+      "nickname": "QGrid",
+      "description": "Creates a quad corner point grid on a surface.",
+      "category": "Panels",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Surface",
+          "nickname": "Srf",
+          "description": "A surface to panelize",
+          "type": "surface",
+          "access": "item"
+        },
+        {
+          "name": "U Divisions",
+          "nickname": "U",
+          "description": "Divisions in the surface U direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        },
+        {
+          "name": "V Divisions",
+          "nickname": "V",
+          "description": "Divisions in the surface V direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Corner Point 1",
+          "nickname": "C1",
+          "description": "The first corner point",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Corner Point 2",
+          "nickname": "C2",
+          "description": "The second corner point",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Corner Point 3",
+          "nickname": "C3",
+          "description": "The third corner point",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Corner Point 4",
+          "nickname": "C4",
+          "description": "The fourth corner point",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Mid Point",
+          "nickname": "MPt",
+          "description": "The midpoint of the quad.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Normals",
+          "nickname": "N",
+          "description": "Normal vector at midpoint.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "bbfd3f3f-7c53-4842-b980-ecfd6de033e1"
+      }
+    },
+    {
+      "id": "bceb3de2-af5b-44d1-863e-3d172a460e40",
+      "name": "Arc Divide",
+      "nickname": "ArcDivide",
+      "description": "Divides a spline curve into tangent arc segments.",
+      "category": "Util",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Curve",
+          "nickname": "C",
+          "description": "A spline curve to divide into arcs.",
+          "type": "curve",
+          "access": "item"
+        },
+        {
+          "name": "t Parameters",
+          "nickname": "t",
+          "description": "A list of 't' Parameters",
+          "type": "number",
+          "access": "list",
+          "defaultExpression": "2.0"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Arcs",
+          "nickname": "Arcs",
+          "description": "Arc segements",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Centers",
+          "nickname": "Centers",
+          "description": "Arc centerpoints.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "bceb3de2-af5b-44d1-863e-3d172a460e40"
+      }
+    },
+    {
+      "id": "c311580b-a32b-43e3-b594-e313b313fe28",
+      "name": "Deconstruct Wireframe",
+      "nickname": "DeWire",
+      "description": "Organizes a wireframe curve structure into nodes and centerlines",
+      "category": "Util",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Curves",
+          "nickname": "Crvs",
+          "description": "Curve network to organize.",
+          "type": "curve",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Nodes",
+          "nickname": "Nodes",
+          "description": "List of nodes.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Curve Definition",
+          "nickname": "CrvDef",
+          "description": "Definition of curve by end point index.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "c311580b-a32b-43e3-b594-e313b313fe28"
+      }
+    },
+    {
+      "id": "c350624c-c060-4562-b77c-ea0b99ea17dc",
+      "name": "Sort Duplicate Points",
+      "nickname": "Sort Pts",
+      "description": "Sort a list of points based on duplicates.",
+      "category": "Util",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Points",
+          "nickname": "Pts",
+          "description": "Point list to sort for duplicates.",
+          "type": "point",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Unique Points",
+          "nickname": "Unique",
+          "description": "List of unique points.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Indices",
+          "nickname": "Indices",
+          "description": "Sorted indices.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "c350624c-c060-4562-b77c-ea0b99ea17dc"
+      }
+    },
+    {
+      "id": "c8fc4bbe-2107-499d-bdd8-5acca1c5b985",
+      "name": "Excel Reader",
+      "nickname": "ExcelRead",
+      "description": "Reads an open Excel file.",
+      "category": "Workflow",
+      "status": "unavailable",
+      "unavailableReason": "This SurfaceSub component has no browser solver yet.",
+      "inputs": [
+        {
+          "name": "Read Excel Data",
+          "nickname": "Read",
+          "description": "Set to 'True' to read information from an open Excel file.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        },
+        {
+          "name": "Workbook Path",
+          "nickname": "Path",
+          "description": "The path to the Excel workbook.",
+          "type": "string",
+          "access": "item",
+          "defaultExpression": "\"\""
+        },
+        {
+          "name": "Worksheet Name",
+          "nickname": "Worksheet",
+          "description": "The name of the worksheet to write to.",
+          "type": "string",
+          "access": "item",
+          "defaultExpression": "\"Sheet1\""
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Exceptions",
+          "nickname": "out",
+          "description": "Prints error or success streams.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Excel Data",
+          "nickname": "Data",
+          "description": "Data from the Excel Spreadsheet.",
+          "type": "generic",
+          "access": "item"
+        }
+      ]
+    },
+    {
+      "id": "cb95ce32-70bd-4d98-8de8-80d73a4f78e4",
+      "name": "Platonic Icosahedron",
+      "nickname": "PlatoIcosa",
+      "description": "Create a parametric icosahedron with a truncation parameter.",
+      "category": "Math",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Plane",
+          "nickname": "Pln",
+          "description": "Orientation plane.",
+          "type": "plane",
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
+        },
+        {
+          "name": "Radius",
+          "nickname": "Rad",
+          "description": "Spherical radius.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "10.0"
+        },
+        {
+          "name": "Truncation",
+          "nickname": "Trunc",
+          "description": "The truncation parameter (a value between 0 and 1).",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.38198"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Platonic Solid",
+          "nickname": "Plato",
+          "description": "The platonic solid",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "cb95ce32-70bd-4d98-8de8-80d73a4f78e4"
+      }
+    },
+    {
+      "id": "cc5c4ff9-e4a6-472c-8f75-8ccbef3838eb",
+      "name": "Helicoid Surface",
+      "nickname": "Helicoid",
+      "description": "Create a parametric Helicoid surface.",
+      "category": "Math",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "U Divisions",
+          "nickname": "U",
+          "description": "Divisions in the surface U direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "100"
+        },
+        {
+          "name": "V Divisions",
+          "nickname": "V",
+          "description": "Divisions in the surface V direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "100"
+        },
+        {
+          "name": "R Parameter",
+          "nickname": "R",
+          "description": "R parameter for the form.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "2.0"
+        },
+        {
+          "name": "T Parameter",
+          "nickname": "T",
+          "description": "T parameter for the form",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "1.0"
+        },
+        {
+          "name": "Scale",
+          "nickname": "S",
+          "description": "Scale parameter for the form",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "5.0"
+        },
+        {
+          "name": "Domain 1",
+          "nickname": "D1",
+          "description": "Domain in the U direction",
+          "type": "interval",
+          "access": "item",
+          "defaultExpression": "Node_Interval(ON_Interval(ON_PI * -2.0, ON_PI * 2.0))"
+        },
+        {
+          "name": "Domain 2",
+          "nickname": "D2",
+          "description": "Domain in the V direction",
+          "type": "interval",
+          "access": "item",
+          "defaultExpression": "Node_Interval(ON_Interval(-ON_PI, ON_PI))"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Surface",
+          "nickname": "Srf",
+          "description": "The math surface.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "cc5c4ff9-e4a6-472c-8f75-8ccbef3838eb"
+      }
+    },
+    {
+      "id": "ceb676b3-969f-4a6a-a332-8fc4a5586f44",
+      "name": "Attractor Wave",
+      "nickname": "AttWave",
+      "description": "Generates a wave attractor effect using lists of attractors and targets.",
+      "category": "Generate",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Attractor Points",
+          "nickname": "Attractors",
+          "description": "A list of one or more attractor points.",
+          "type": "point",
+          "access": "list"
+        },
+        {
+          "name": "Target Points",
+          "nickname": "Targets",
+          "description": "A list of one or more targets.",
+          "type": "point",
+          "access": "list"
+        },
+        {
+          "name": "Attractor Domain",
+          "nickname": "Domain",
+          "description": "A domain for the attractor values",
+          "type": "interval",
+          "access": "item",
+          "defaultExpression": "Node_Interval(ON_Interval(-1.0, 1.0))"
+        },
+        {
+          "name": "Frequency",
+          "nickname": "Freq",
+          "description": "Attractor frequency",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.5"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Values",
+          "nickname": "Values",
+          "description": "Attractor values scaled to the domain.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Vectors",
+          "nickname": "Vectors",
+          "description": "Attractor vectors scaled to the domain.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Distances",
+          "nickname": "Distances",
+          "description": "A list of distances.  If there is more than one attractor, this will be an average.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "ceb676b3-969f-4a6a-a332-8fc4a5586f44"
+      }
+    },
+    {
+      "id": "d1d89898-a64a-4ec4-89bb-b7148f699040",
+      "name": "Layer Reference",
+      "nickname": "Layer Ref",
+      "description": "Reference geometry on layers with GUIDs and Names.",
+      "category": "Workflow",
+      "status": "unavailable",
+      "unavailableReason": "This SurfaceSub component has no browser solver yet.",
+      "inputs": [
+        {
+          "name": "Reference Toggle",
+          "nickname": "Toggle",
+          "description": "Toggle for referencing objects by layer.",
+          "type": "boolean",
+          "access": "item"
+        },
+        {
+          "name": "Layer Name",
+          "nickname": "Layer",
+          "description": "The name of the layer to reference.",
+          "type": "string",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Geometry",
+          "nickname": "Geo",
+          "description": "Geometry on the Layer",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Name",
+          "nickname": "Name",
+          "description": "Name of the Geometry",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "User Strings",
+          "nickname": "UserStrings",
+          "description": "User Strings assigned to the object.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "GUID",
+          "nickname": "ID",
+          "description": "The geometry GUID.",
+          "type": "generic",
+          "access": "item"
+        }
+      ]
+    },
+    {
+      "id": "d4297f2f-42d3-48f0-92a7-0e44cb5691c5",
+      "name": "Convert JSON to XML",
+      "nickname": "JSON-XML",
+      "description": "Converts a JSON string to XML.",
+      "category": "Data",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "JSON String",
+          "nickname": "JSON",
+          "description": "A JSON String (JavaScript Object Notation).",
+          "type": "string",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "XML String",
+          "nickname": "XML",
+          "description": "Converted XML String.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d4297f2f-42d3-48f0-92a7-0e44cb5691c5"
+      }
+    },
+    {
+      "id": "dc53c0a1-80ee-49f3-83d8-19bebbe273ea",
+      "name": "Attractor",
+      "nickname": "Attract",
+      "description": "Generates a attractor values using lists of attractors and targets.",
+      "category": "Generate",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Attractor Points",
+          "nickname": "Attractors",
+          "description": "A list of one or more attractor points.",
+          "type": "point",
+          "access": "list"
+        },
+        {
+          "name": "Target Points",
+          "nickname": "Targets",
+          "description": "A list of one or more targets.",
+          "type": "point",
+          "access": "list"
+        },
+        {
+          "name": "Attractor Domain",
+          "nickname": "Domain",
+          "description": "A domain for the attractor values",
+          "type": "interval",
+          "access": "item",
+          "defaultExpression": "Node_Interval(ON_Interval(0.0, 1.0))"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Values",
+          "nickname": "Values",
+          "description": "Attractor values scaled to the domain.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Vectors",
+          "nickname": "Vectors",
+          "description": "Attractor vectors scaled to the domain.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Distances",
+          "nickname": "Distances",
+          "description": "A list of distances.  If there is more than one attractor, this will be an average.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "dc53c0a1-80ee-49f3-83d8-19bebbe273ea"
+      }
+    },
+    {
+      "id": "dcbff0dc-0149-4dfb-974a-3c7547a6e848",
+      "name": "Subdivide Quad",
+      "nickname": "QuadSub",
+      "description": "Subdivides a quad into self-similar cells.",
+      "category": "Generate",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Quad Surface",
+          "nickname": "Quad",
+          "description": "An untrimmed quad surface to subdivide",
+          "type": "surface",
+          "access": "item"
+        },
+        {
+          "name": "Subdivide",
+          "nickname": "N",
+          "description": "Number of subdivisions.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "2"
+        },
+        {
+          "name": "Boolean 1",
+          "nickname": "B1",
+          "description": "The first boolean.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "true"
+        },
+        {
+          "name": "Boolean 2",
+          "nickname": "B2",
+          "description": "The second boolean.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "true"
+        },
+        {
+          "name": "Boolean 3",
+          "nickname": "B3",
+          "description": "The third boolean.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "true"
+        },
+        {
+          "name": "Boolean 4",
+          "nickname": "B4",
+          "description": "The fourth boolean.",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "true"
+        },
+        {
+          "name": "Wires",
+          "nickname": "Wires",
+          "description": "When set to true, the component will return polylines (faster), when set to false, the component will return surfaces (slower)",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "true"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Quad Cells A",
+          "nickname": "QuadA",
+          "description": "List of quad cells.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Quad Cells B",
+          "nickname": "QuadB",
+          "description": "List of quad cells.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "dcbff0dc-0149-4dfb-974a-3c7547a6e848"
+      }
+    },
+    {
+      "id": "e2607438-8337-4885-a831-3c0d58a3f784",
+      "name": "Platonic Cube",
+      "nickname": "PlatoCube",
+      "description": "Create a parametric cube with a truncation parameter.",
+      "category": "Math",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Plane",
+          "nickname": "Pln",
+          "description": "Orientation plane.",
+          "type": "plane",
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
+        },
+        {
+          "name": "Radius",
+          "nickname": "Rad",
+          "description": "Spherical radius.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "10.0"
+        },
+        {
+          "name": "Truncation",
+          "nickname": "Trunc",
+          "description": "The truncation parameter (a value between 0 and 1).",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Platonic Solid",
+          "nickname": "Plato",
+          "description": "The platonic solid",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "e2607438-8337-4885-a831-3c0d58a3f784"
+      }
+    },
+    {
+      "id": "ebc4f408-1953-48b2-8b7b-dbda75f5ab09",
+      "name": "Layer Information",
+      "nickname": "Layer Info",
+      "description": "Get layer information from the current document.",
+      "category": "Workflow",
+      "status": "unavailable",
+      "unavailableReason": "This SurfaceSub component has no browser solver yet.",
+      "inputs": [
+        {
+          "name": "Reference Toggle",
+          "nickname": "Toggle",
+          "description": "Toggle for referencing objects by layer.",
+          "type": "boolean",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Names",
+          "nickname": "Names",
+          "description": "Name of the layers.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Display Colors",
+          "nickname": "Colors",
+          "description": "Layer display color.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "GUID",
+          "nickname": "ID",
+          "description": "Name of the layers.",
+          "type": "generic",
+          "access": "item"
+        }
+      ]
+    },
+    {
+      "id": "ed9b12ed-a533-4a67-a342-4eea8f172fcf",
+      "name": "Create Layers",
+      "nickname": "Layer",
+      "description": "Create a list of layers in Rhino.",
+      "category": "Workflow",
+      "status": "unavailable",
+      "unavailableReason": "This SurfaceSub component has no browser solver yet.",
+      "inputs": [
+        {
+          "name": "Create Toggle",
+          "nickname": "Create",
+          "description": "Toggle the creation of layers.",
+          "type": "boolean",
+          "access": "item"
+        },
+        {
+          "name": "Layer Names",
+          "nickname": "Names",
+          "description": "A list of layer names.",
+          "type": "string",
+          "access": "item"
+        },
+        {
+          "name": "Layer Colors",
+          "nickname": "Colors",
+          "description": "A list of layer colors.",
+          "type": "colour",
+          "access": "item"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "f118f3f8-1164-4248-9189-149d9699694c",
+      "name": "Constant Quad Subdivide",
+      "nickname": "ConstQuad",
+      "description": "Subdivides a triangular panel into quadrangular cells",
+      "category": "Generate",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Quad Surface",
+          "nickname": "Quad",
+          "description": "An untrimmed quad surface to subdivide",
+          "type": "surface",
+          "access": "item"
+        },
+        {
+          "name": "Subdivide",
+          "nickname": "N",
+          "description": "Number of subdivisions.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "2"
+        },
+        {
+          "name": "Recursion Toggle",
+          "nickname": "R",
+          "description": "Toggles between two recursive subdivision options",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "true"
+        },
+        {
+          "name": "Wires",
+          "nickname": "Wires",
+          "description": "When set to true, the component will return polylines (faster), when set to false, the component will return surfaces (slower)",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "true"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Quad Cells",
+          "nickname": "Quad",
+          "description": "List of quad cells.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "f118f3f8-1164-4248-9189-149d9699694c"
+      }
+    },
+    {
+      "id": "f69c2fef-13af-4cd4-b45a-d6db4cf17025",
+      "name": "Relative Coordinates",
+      "nickname": "Relative",
+      "description": "Returns coordinates of a point relative to a plane.",
+      "category": "Util",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Plane",
+          "nickname": "Pln",
+          "description": "A plane to measure the coordinate against.",
+          "type": "plane",
+          "access": "item"
+        },
+        {
+          "name": "Point",
+          "nickname": "Pt",
+          "description": "A point to get relative coordinates for.",
+          "type": "point",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Relative Point",
+          "nickname": "rPt",
+          "description": "The relative point using the world plane.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Relative X",
+          "nickname": "rX",
+          "description": "The relative X location.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Relative Y",
+          "nickname": "rY",
+          "description": "The relative Y location.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Relative Z",
+          "nickname": "rZ",
+          "description": "The relative Z location.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "f69c2fef-13af-4cd4-b45a-d6db4cf17025"
+      }
+    },
+    {
+      "id": "f833bc29-9335-4915-abd3-56274c940e4f",
+      "name": "Quad Panels",
+      "nickname": "Quads",
+      "description": "Creates quadrangular panels on a surface",
+      "category": "Panels",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Surface",
+          "nickname": "Srf",
+          "description": "A surface to panelize",
+          "type": "surface",
+          "access": "item"
+        },
+        {
+          "name": "U Divisions",
+          "nickname": "U",
+          "description": "Divisions in the surface U direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        },
+        {
+          "name": "V Divisions",
+          "nickname": "V",
+          "description": "Divisions in the surface V direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Panels",
+          "nickname": "Panels",
+          "description": "Panel system.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "f833bc29-9335-4915-abd3-56274c940e4f"
+      }
+    },
+    {
+      "id": "f8895db4-74e9-40b6-a8dc-1ec8bb5bb6a3",
+      "name": "Skewed Quads",
+      "nickname": "SQuads",
+      "description": "Creates 'skewed' quadrangular panels on a surface",
+      "category": "Panels",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Surface",
+          "nickname": "Srf",
+          "description": "A surface to panelize",
+          "type": "surface",
+          "access": "item"
+        },
+        {
+          "name": "U Divisions",
+          "nickname": "U",
+          "description": "Divisions in the surface U direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        },
+        {
+          "name": "V Divisions",
+          "nickname": "V",
+          "description": "Divisions in the surface V direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        },
+        {
+          "name": "t Parameter",
+          "nickname": "t",
+          "description": "A parameter value to set the amount of skew.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Full Panels",
+          "nickname": "PanelsA",
+          "description": "Panel system.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Edge Panels",
+          "nickname": "PanelsB",
+          "description": "Panel system.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "f8895db4-74e9-40b6-a8dc-1ec8bb5bb6a3"
+      }
+    },
+    {
+      "id": "fe7df5b4-a8c8-4003-a614-d62e20f80776",
+      "name": "Space Truss Structure 1",
+      "nickname": "SpaceTruss 1",
+      "description": "Creates a space truss structure on a surface.",
+      "category": "Structure",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Surface",
+          "nickname": "Srf",
+          "description": "A surface to panelize",
+          "type": "surface",
+          "access": "item"
+        },
+        {
+          "name": "U Divisions",
+          "nickname": "U",
+          "description": "Divisions in the surface U direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        },
+        {
+          "name": "V Divisions",
+          "nickname": "V",
+          "description": "Divisions in the surface V direction.",
+          "type": "integer",
+          "access": "item",
+          "defaultExpression": "10"
+        },
+        {
+          "name": "Truss Depth",
+          "nickname": "D",
+          "description": "The depth of the truss.",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "5.0"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Primary Lines",
+          "nickname": "LinesA",
+          "description": "Centerlines of the primary structure.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Primary Lines",
+          "nickname": "LinesB",
+          "description": "Centerlines of the primary structure.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Web Lines",
+          "nickname": "Web",
+          "description": "Centerlines of the web structure.",
+          "type": "generic",
+          "access": "item"
+        },
+        {
+          "name": "Structure Nodes",
+          "nickname": "Nodes",
+          "description": "Connection nodes of the structure.",
+          "type": "generic",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "fe7df5b4-a8c8-4003-a614-d62e20f80776"
+      }
+    }
+  ]
+}

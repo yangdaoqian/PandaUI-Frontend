@@ -48,7 +48,7 @@
     if (!entry || !entry.isParam) return null
     var type = String(entry.outputs && entry.outputs[0] && entry.outputs[0].type || '').toLowerCase()
     if (entry.name === 'Mesh Face') return null
-    return ['circle', 'line', 'point', 'brep', 'surface', 'mesh', 'curve', 'geometry'].indexOf(type) !== -1 ? type : null
+    return ['circle', 'line', 'point', 'brep', 'surface', 'mesh', 'pnurbs', 'curve', 'geometry', 'rectangle'].indexOf(type) !== -1 ? type : null
   }
   function commitParameterValues (node, values) {
     node.properties.sceneValues = values
@@ -57,6 +57,43 @@
       node.graph.commitHistory('parameter-scene-values', node)
     }
     node.setDirtyCanvas(true)
+    refreshParameterScenePreview(node, values)
+  }
+
+  // Show a parameter's stored value in the viewport.
+  //
+  // A value picked from the scene is a geometryRef, and the display pipeline can snapshot it back out
+  // of the scene on demand. A value DRAWN on a construction plane is the opposite case: it is inline
+  // geometry ({__geo, data}) that exists only in the document, so there is nothing in the scene to
+  // snapshot. Nothing else pushed such a value to the viewport, which is why a drawn curve stayed
+  // invisible after Finish even though it was stored correctly: the node only renders its value as
+  // text, and the draw session removes its own preview when it ends.
+  //
+  // The port's preview path already knows how to send inline geometry to the host
+  // (notifyParentGeometry -> pandaui-set-geometry -> setGraphGeometry -> RhinoGeometryConverter), so it
+  // is reused here rather than posting a second, parallel message. Clearing first keeps a redraw from
+  // stacking a new object on top of the previous one.
+  function refreshParameterScenePreview (node, values) {
+    if (!node || window.parent === window) return
+    var output = node.outputs && node.outputs[0]
+    if (!output) return
+    var marker = { nodeId: String(node.id), direction: 'output', portIndex: 0, portName: output.name }
+    global.PandaUIPostNodePreview(node, { type: 'pandaui-clear-param-preview', marker: marker, role: null })
+    var datas = Array.isArray(values) ? values.filter(function (value) { return value && value.__geo }) : []
+    if (!datas.length) return
+    var attributes = typeof output.getPreviewAttributes === 'function' ? output.getPreviewAttributes() : { visible: true, meshVisible: true, wireVisible: true }
+    if (attributes.visible === false || attributes.wireVisible === false) return
+    // Hand the inline values to the same dispatcher the output port uses, by presenting them in the
+    // shape it expects (display.treeData.datas).
+    notifyParentGeometry(node, 0, output, {
+      display: {
+        treeData: { datas: datas },
+        color: defaultPreviewColor,
+        edgesColor: defaultPreviewColor,
+        opacity: defaultPreviewOpacity,
+        type: datas[0].__geo
+      }
+    })
   }
   global.addEventListener('message', function (event) {
     var message = event.data
@@ -217,6 +254,7 @@
   }
 
   function backendDefinitionId (node) {
+    if (node && node._catalogUnavailable) return null
     var definition = componentDefinition(node)
     var entry = ghEntryForNode(node)
     if (!entry) return null
@@ -360,9 +398,20 @@
   global.syncPandaUIGhNodeInstances = syncBackendNodes
   global.closePandaUIGhNodeDocument = closeBackendDocument
 
+  function isLegacyKukaEntry (entry) {
+    if (!entry) return false
+    var library = String(entry.libraryName || entry.library || '').toLowerCase()
+    var assembly = String(entry.assemblyId || '').toLowerCase()
+    return library === 'roboarm' || library === 'kuka|prc' || assembly === 'kukaprcgh' || assembly === 'kukaprcore'
+  }
+
    function registerGhCatalog (catalog) {
-      
-    var entries = Array.isArray(catalog) ? catalog : []
+    // RoboArm is owned by KukaNodeC WASM. Keep legacy backend catalog
+    // entries out of the editor even if an old server or cached catalog sends
+    // them after the normal frontend filter.
+    var entries = (Array.isArray(catalog) ? catalog : []).filter(function (entry) {
+      return !isLegacyKukaEntry(entry)
+    })
     var skipped = 0
 
     // Ensure there is a GH catalog plugin entry so discovered components show up
@@ -472,7 +521,7 @@
         }
         var options = [{ content: 'Pick Object from Scene', callback: function () { start('pick') } }]
         if (['point', 'line', 'circle', 'curve'].indexOf(type) !== -1) {
-          options.push({ content: type === 'curve' ? 'Draw Polyline' : 'Draw ' + type.charAt(0).toUpperCase() + type.slice(1), callback: function () { start('draw') } })
+          options.push({ content: type === 'curve' ? 'Draw Curve' : 'Draw ' + type.charAt(0).toUpperCase() + type.slice(1), callback: function () { start('draw') } })
         }
         options.push({ content: 'Clear Persistent Values', callback: function () { commitParameterValues(node, []) } })
         return options
@@ -486,15 +535,13 @@
         }
         if (this._executionAbort) this._executionAbort.abort()
         this._executionAbort = null
-        if (window.parent !== window) {
-          window.parent.postMessage({ type: 'pandaui-clear-param-preview', marker: { nodeId: String(this.id) } }, window.location.origin)
-        }
         removeBackendNode(this)
       }
 
       function executeGhBackend (executionContext, forceFullInputs) {
         var node = executionContext && executionContext.node
         if (!node) throw new Error('GH backend execution requires a node context.')
+        if (node._catalogUnavailable) throw new Error('The backend node library is no longer installed.')
         // Geometry parameters preserve scene identity for render/UV nodes. No
         // backend round trip (or conversion to a disposable preview) is needed.
         if (ghEntryForNode(node).isParam && String(ghEntryForNode(node).name).toLowerCase() === 'geometry') {
@@ -607,6 +654,7 @@
               if (parameterName === 'geometry') return true
               if (parameterName === 'curve') return edge || /curve/.test(type)
               if (parameterName === 'mesh') return type === 'mesh'
+              if (parameterName === 'pnurbs') return /pnurbs|subd/.test(type)
               return (parameterName === 'brep' || parameterName === 'surface') && !edge && /brep|surface/.test(type)
             })
             if (compatible) scenePreviews = window.parent.PandaUICaptureScenePreview(sceneReferences)
@@ -847,8 +895,31 @@
     })
 
     // Update GH plugin and notify UI
-    plugins[ghPluginIndex].types = Array.from(new Set((plugins[ghPluginIndex].types || []).concat(ghTypes)))
+    // A catalog is a snapshot, not an append-only cache. In particular, an
+    // empty installed-library list must remove old menu/search registrations.
+    var currentTypes = new Set(ghTypes)
+    Object.keys(PandaUI.nodeTypes).forEach(function (type) {
+      var definition = PandaUI.nodeTypes[type].pandauiDefinition
+      if (!definition || definition.pluginId !== 'gh-catalog' || currentTypes.has(type)) return
+      PandaUI.unregisterNode(type)
+      Object.keys(PandaUI.searchbox_extras || {}).forEach(function (key) {
+        var extra = PandaUI.searchbox_extras[key]
+        if (key === type || extra && extra.type === type) delete PandaUI.searchbox_extras[key]
+      })
+      ;(global.graph && global.graph._nodes || []).forEach(function (node) {
+        if (node.type !== type) return
+        releaseBackendInputs(node)
+        node._catalogUnavailable = true
+        ;(node.outputs || []).forEach(function (_, i) { node.setOutputData(i, undefined) })
+        setNodeExecutionState(node, 'error', 'The backend node library is no longer installed.')
+      })
+    })
+    plugins[ghPluginIndex].types = ghTypes
     plugins[ghPluginIndex].groups = groups
+    ;(global.graph && global.graph._nodes || []).forEach(function (node) {
+      if (currentTypes.has(node.type)) node._catalogUnavailable = false
+    })
+    if (!ghTypes.length) plugins.splice(ghPluginIndex, 1)
     console.log('[gh-catalog] received', entries.length, 'entries, registered', ghTypes.length, 'node types, skipped', skipped, 'groups:', groups.length)
     global.dispatchEvent(new CustomEvent('pandaui-node-plugins-changed'))
   }
@@ -907,7 +978,7 @@
   function isGeometryPort (port) {
     if (!port || !port.type) return false
     var t = String(port.type).toLowerCase()
-    var geoTypes = ['mesh', 'brep', 'subd', 'curve', 'surface', 'point', 'vector', 'plane', 'line', 'box', 'circle', 'arc', 'rectangle', 'transform', 'matrix', 'meshface', 'geometry']
+    var geoTypes = ['mesh', 'brep', 'pnurbs', 'subd', 'curve', 'surface', 'point', 'vector', 'plane', 'line', 'box', 'circle', 'arc', 'rectangle', 'transform', 'matrix', 'meshface', 'geometry']
     return geoTypes.indexOf(t) !== -1
   }
 
@@ -917,37 +988,62 @@
     return []
   }
 
-  function packPreview (preview, chunks, state) {
-    if (preview == null || typeof preview !== 'object') return null
+  var previewPackBytes = 10 * 1024 * 1024
+
+  function previewByteLength (preview) {
+    if (!preview) return 0
+    var positions = numericValues(preview.positions).length
+    if (positions < 3) return 0
+    var normals = numericValues(preview.normals).length
+    return 4 * (positions + (normals === positions ? normals : 0) + numericValues(preview.indices).length)
+  }
+
+  // One append-only pack can serve several ports and nodes in the same solution.
+  // Offsets stay valid when the tail pack grows. Large objects own a whole pack.
+  function reservePreviewPack (writer, bytes) {
+    var pack = writer.previewPack
+    if (!pack || pack.used + bytes > previewPackBytes) {
+      pack = { data: new ArrayBuffer(bytes), used: 0 }
+      writer.previewPack = pack
+    } else if (pack.data.byteLength < pack.used + bytes) {
+      var capacity = Math.max(pack.used + bytes, Math.min(previewPackBytes, pack.data.byteLength * 2))
+      var data = new ArrayBuffer(capacity)
+      new Uint8Array(data, 0, pack.used).set(new Uint8Array(pack.data, 0, pack.used))
+      pack.data = data
+    }
+    return pack
+  }
+
+  function writePreviewArray (pack, Type, values) {
+    var offset = pack.used
+    var array = new Type(pack.data, offset, values.length)
+    array.set(values)
+    pack.used += array.byteLength
+    return offset
+  }
+
+  function packPreview (preview, pack) {
+    if (!preview) return null
     var positions = numericValues(preview.positions)
     if (positions.length < 3) return null
     var descriptor = {
       type: String(preview.type || 'polyline'),
-      positionByteOffset: state.byteLength,
+      positionByteOffset: writePreviewArray(pack, Float32Array, positions),
       positionCount: positions.length,
       indexByteOffset: 0,
       indexCount: 0
     }
-    var positionValues = new Float32Array(positions)
-    chunks.push({ byteOffset: state.byteLength, values: positionValues })
-    state.byteLength += positionValues.byteLength
-
+    if (preview.type === 'textDots' && Array.isArray(preview.texts) && preview.texts.length === positions.length / 3) descriptor.texts = preview.texts.map(String)
+    if (descriptor.texts && preview.dotHeight) descriptor.dotHeight = preview.dotHeight
     var normals = numericValues(preview.normals)
     if (normals.length === positions.length) {
-      descriptor.normalByteOffset = state.byteLength
+      descriptor.normalByteOffset = writePreviewArray(pack, Float32Array, normals)
       descriptor.normalCount = normals.length
-      var normalValues = new Float32Array(normals)
-      chunks.push({ byteOffset: state.byteLength, values: normalValues })
-      state.byteLength += normalValues.byteLength
     }
-
     var indices = numericValues(preview.indices)
-    if (indices.length > 0) {
-      descriptor.indexByteOffset = state.byteLength
+    if (indices.length) {
+      descriptor.indexByteOffset = writePreviewArray(pack, Uint32Array, indices)
       descriptor.indexCount = indices.length
-      var indexValues = new Uint32Array(indices)
-      chunks.push({ byteOffset: state.byteLength, values: indexValues })
-      state.byteLength += indexValues.byteLength
     }
     return descriptor
   }
@@ -969,54 +1065,151 @@
     }
   }
 
+  function straightLineEndpoints (geometry, preview) {
+    if (!geometry || isGeometryReference(geometry) || geometry.pickTransform) return null
+    var type = geometryDataType(geometry.__geo)
+    if (type !== 'panda.line' && type !== 'panda.curve' && type !== 'panda.polyline') return null
+    if (preview) {
+      if (preview.parameterPreview || preview.origin || (preview.indices && preview.indices.length) ||
+          (preview.type !== 'polyline' && preview.type !== 'lineSegments')) return null
+      var points = numericValues(preview.positions)
+      return points.length === 6 && points.every(Number.isFinite) ? points : null
+    }
+    var data = numericValues(geometry.data)
+    if (type === 'panda.polyline' && data.length === 2 && data.every(function (p) { return Array.isArray(p) && p.length === 3 && p.every(Number.isFinite) })) {
+      return data[0].concat(data[1])
+    }
+    return data.length === 6 && data.every(Number.isFinite) ? data : null
+  }
+
   function buildPortDisplayBuffer (treeData, previews, renderParts, node, portIndex, scenePreviews) {
-    var chunks = []
-    var state = { byteLength: 0 }
+    var packs = []
+    var byteLength = 0
+    var scheduler = node.graph && node.graph.scheduler
+    var writer = scheduler && scheduler.previewsReady ? scheduler : {}
     var items = []
     var datas = treeData && Array.isArray(treeData.datas) ? treeData.datas : []
     var baseId = 'node_' + node.id + '_p' + portIndex
     var inlinePickValues = datas.filter(function (item) {
       return item && ['panda.point', 'panda.line', 'panda.circle', 'panda.polyline'].indexOf(geometryDataType(item.__geo)) !== -1 && Array.isArray(item.data)
     })
+    var inlinePickSet = new Set(inlinePickValues)
+    // A batch is one LineSegments draw owned by this port. Its original tree
+    // remains available to downstream nodes and its segment order is the pick map.
+    function newBatch () { return { sources: [], positions: [], arcRanges: [], floats: 0 } }
+    var lines = newBatch()
+    var points = newBatch()
+    function append (batch, index, positions, floats, isPoint, arc) {
+      if (batch.floats + floats > previewPackBytes / 4) flush(batch, isPoint)
+      if (arc) batch.arcRanges.push({ start: batch.floats / 3, end: (batch.floats + floats) / 3, arc: arc })
+      batch.sources.push(index)
+      batch.positions.push(positions)
+      batch.floats += floats
+    }
+    function flush (batch, isPoint) {
+      if (!batch.sources.length) return
+      var pack = reservePreviewPack(writer, batch.floats * 4)
+      var offset = pack.used
+      var target = new Float32Array(pack.data, offset, batch.floats)
+      var cursor = 0
+      var segmentEnds = []
+      var picks = []
+      batch.positions.forEach(function (positions, index) {
+        if (isPoint || positions.length === 6) {
+          target.set(positions, cursor)
+          cursor += positions.length
+        } else {
+          // Each consecutive pair forms a separate segment. Never join two source curves.
+          for (var k = 0; k + 5 < positions.length; k += 3) {
+            for (var axis = 0; axis < 6; axis++) target[cursor++] = positions[k + axis]
+          }
+        }
+        if (!isPoint) {
+          segmentEnds.push(cursor / 6)
+          var original = datas[batch.sources[index]]
+          var flatCurve = geometryDataType(original.__geo) === 'panda.curve' && numericValues(original.data).length === 6
+          picks.push(flatCurve || ArrayBuffer.isView(original.data) ? { __geo: 'panda.line', data: Array.from(positions) } : original)
+        }
+      })
+      pack.used += target.byteLength
+      byteLength += target.byteLength
+      var packIndex = packs.indexOf(pack)
+      if (packIndex === -1) packIndex = packs.push(pack) - 1
+      items.push({
+        id: baseId + '_' + batch.sources[0], sourceIndex: batch.sources[0], sourceIndices: batch.sources,
+        packIndex: packIndex, geometryType: isPoint ? 'panda.point' : (batch.floats === batch.sources.length * 6 ? 'panda.line' : 'panda.curve'),
+        renderParts: [], pointBatch: isPoint, segmentPick: isPoint ? false : (cursor === batch.sources.length * 6 ? true : segmentEnds),
+        pickValues: isPoint ? null : picks,
+        preview: { type: isPoint ? 'points' : 'lineSegments', positionByteOffset: offset, positionCount: batch.floats, indexCount: 0,
+          curveSnaps: batch.arcRanges.length ? { ranges: batch.arcRanges } : undefined }
+      })
+      batch.sources = []
+      batch.positions = []
+      batch.arcRanges = []
+      batch.floats = 0
+    }
     for (var i = 0; i < datas.length; i++) {
       var geometry = datas[i]
       if (!geometry || (!geometry.__geo && !isGeometryReference(geometry))) continue
       var geometryType = geometryDataType(geometry.geometryType || geometry.__geo)
-      var preview = previews && previews[i]
+      var preview = previews && previews[i] || geometry.preview
       if (!preview && geometryDataType(geometry.__geo) === 'panda.point' && numericValues(geometry.data).length >= 3) {
         preview = { type: 'points', positions: numericValues(geometry.data).slice(0, 3) }
       }
-      var previewDescriptor = packPreview(preview, chunks, state)
+      var parts = (renderParts && renderParts[i]) || geometry.renderParts
+      if (!(parts && parts.length) && !(scenePreviews && scenePreviews[i]) && !geometry.pickTransform && !isGeometryReference(geometry)) {
+        if (geometryType === 'panda.point' && preview && preview.type === 'points' && !preview.parameterPreview && preview.positions.length === 3) {
+          append(points, i, preview.positions, 3, true)
+          continue
+        }
+        var positions = straightLineEndpoints(geometry, preview)
+        var snapInfo = null
+        if (!positions && !preview && geometryType === 'panda.curve' && geometry.data && geometry.data.data &&
+            typeof global.parent.PandaUISampleArchiveCurve === 'function') {
+          snapInfo = {}
+          positions = global.parent.PandaUISampleArchiveCurve(geometry.data, snapInfo)
+        }
+        if (positions && positions.length >= 6 && positions.length % 3 === 0) {
+          append(lines, i, positions, (positions.length / 3 - 1) * 6, false, snapInfo && snapInfo.arc)
+          continue
+        }
+      }
+      var bytes = previewByteLength(preview)
+      if (Array.isArray(parts)) parts.forEach(function (part) { bytes += previewByteLength(part && part.preview) })
+      var sceneGeometry = scenePreviews && scenePreviews[i]
+      if (!bytes && !sceneGeometry) continue
+      var pack = reservePreviewPack(writer, bytes)
+      if (packs[packs.length - 1] !== pack) packs.push(pack)
+      byteLength += bytes
+      var previewDescriptor = packPreview(preview, pack)
       var partDescriptors = []
-      var parts = renderParts && renderParts[i]
       if (Array.isArray(parts)) {
         parts.forEach(function (part) {
-          var partPreview = packPreview(part && part.preview, chunks, state)
+          var partPreview = packPreview(part && part.preview, pack)
           if (partPreview) partDescriptors.push({ role: part.role || 'surface', preview: partPreview })
         })
       }
-      var sceneGeometry = scenePreviews && scenePreviews[i]
-      if (!previewDescriptor && partDescriptors.length === 0 && !sceneGeometry) continue
+
       var aggregated = preview && preview.parameterPreview || sceneGeometry && sceneGeometry.parameterPreview || Array.isArray(parts) && parts.some(function (part) { return part.preview && part.preview.parameterPreview })
       items.push({
+        packIndex: packs.length - 1,
         sourceIndex: i,
         sceneGeometry: sceneGeometry,
         id: baseId + '_' + i,
         geometryType: geometryType,
+        annotationPreview: !!geometry.modelAnnotation,
+        annotationColor: geometry.modelAnnotation && geometry.modelAnnotation.color,
         geometryRef: cloneGeometryReference(geometry),
-        pickValues: isGeometryReference(geometry) ? null : aggregated ? inlinePickValues : inlinePickValues.indexOf(geometry) !== -1 ? [geometry] : null,
+        pickValues: isGeometryReference(geometry) ? null : aggregated ? inlinePickValues : inlinePickSet.has(geometry) ? [geometry] : null,
         pickAmbiguous: !!aggregated && datas.length > 1 && datas.some(isGeometryReference),
         preview: previewDescriptor,
         renderParts: partDescriptors
       })
     }
+    flush(lines, false)
+    flush(points, true)
     if (items.length === 0) return null
-    var data = new ArrayBuffer(state.byteLength)
-    chunks.forEach(function (chunk) {
-      new Uint8Array(data, chunk.byteOffset, chunk.values.byteLength).set(new Uint8Array(chunk.values.buffer, chunk.values.byteOffset, chunk.values.byteLength))
-    })
-
-    return { version: 1, byteLength: state.byteLength, data: data, items: items }
+    return { version: 1, byteLength: byteLength, get data () { return packs[0].data }, packs: packs, items: items }
   }
 
   function paramPreviewStyle (color) {
@@ -1045,6 +1238,11 @@
     if (edges && numericValues(edges.positions).length >= 6) {
       renderParts[targetIndex] = [{ role: 'edge', preview: { type: 'lineSegments', positions: edges.positions, parameterPreview: true } }]
     }
+    var labels = paramPreview.labels
+    if (labels && numericValues(labels.positions).length >= 3 && Array.isArray(labels.texts)) {
+      if (!renderParts[targetIndex]) renderParts[targetIndex] = []
+      renderParts[targetIndex].push({ role: 'edge', preview: { type: 'textDots', positions: labels.positions, texts: labels.texts, parameterPreview: true } })
+    }
   }
 
   function sceneSnapshotsForPreview (preview, treeData, available) {
@@ -1064,25 +1262,39 @@
 
   function syncDirectPreview (node, paramPreview, direction, portIndex, portName, available) {
     if (!node || window.parent === window) return
+    if (direction === 'component' && global.PandaUIDeferNodePreview(node, portIndex, function () {
+      syncDirectPreview(node, paramPreview, direction, portIndex, portName, available)
+    })) return
     var marker = { nodeId: String(node.id), direction: direction, portIndex: portIndex, portName: portName }
-    window.parent.postMessage({ type: 'pandaui-clear-param-preview', marker: marker }, window.location.origin)
     var input = direction === 'input' ? node.inputs[-1000 - portIndex] : null
-    if (input) input._directPreviewData = null
-    if (paramPreview == null || typeof paramPreview !== 'object') return
+    if (paramPreview == null || typeof paramPreview !== 'object') {
+      global.PandaUIPostNodePreview(node, { type: 'pandaui-clear-param-preview', marker: marker })
+      if (input) input._directPreviewData = null
+      return
+    }
     var treeData = { datas: [{ __geo: 'panda.geometry' }] }
     var previews = [null]
     var renderParts = [null]
     applyParamPreview(treeData, previews, renderParts, paramPreview)
-    var displayBuffer = buildPortDisplayBuffer(treeData, previews, renderParts, node, portIndex, sceneSnapshotsForPreview(paramPreview, treeData, available))
-    if (!displayBuffer) return
+    var snapshots = sceneSnapshotsForPreview(paramPreview, treeData, available)
+    var displayBuffer
     var style = paramPreviewStyle(paramPreview.color)
     if (input) {
-      input._directPreviewData = { _isDualData: true, display: { type: 'panda.geometry', buffer: displayBuffer, treeData: treeData, color: style.color, edgesColor: style.color, opacity: style.opacity } }
+      input.clearPreview()
+      input._directPreviewData = { _isDualData: true, display: {
+        type: 'panda.geometry', treeData: treeData, color: style.color, edgesColor: style.color, opacity: style.opacity,
+        get buffer () {
+          if (displayBuffer === undefined) displayBuffer = buildPortDisplayBuffer(treeData, previews, renderParts, node, portIndex, snapshots)
+          return displayBuffer
+        }
+      } }
       input.drawPreviewMesh()
       input.drawPreviewWire()
       return
     }
-    window.parent.postMessage({
+    displayBuffer = buildPortDisplayBuffer(treeData, previews, renderParts, node, portIndex, snapshots)
+    if (!displayBuffer) return
+    global.PandaUIPostNodePreview(node, {
       type: 'pandaui-set-geometry-buffer',
       buffer: displayBuffer,
       display: {
@@ -1096,7 +1308,7 @@
         opacity: style.opacity,
         previewVisibility: previewAttributesForNode(node)
       }
-    }, window.location.origin)
+    })
   }
 
   function buildDualData (port, treeData, node, portIndex, renderById, paramPreview, scenePreviews) {
@@ -1117,7 +1329,7 @@
       })
       applyParamPreview(treeData, previews, renderParts, paramPreview)
       var displayPreviews = previews.some(Boolean) ? previews : (treeData.previews || [])
-      var displayBuffer = buildPortDisplayBuffer(treeData, displayPreviews, renderParts, node, portIndex, scenePreviews)
+      var displayBuffer
       return {
         _isDualData: true,
         raw: raw,
@@ -1131,7 +1343,10 @@
           edgesColor: style.color,
           opacity: style.opacity,
           treeData: treeData,
-          buffer: displayBuffer
+          get buffer () {
+            if (displayBuffer === undefined) displayBuffer = buildPortDisplayBuffer(treeData, displayPreviews, renderParts, node, portIndex, scenePreviews)
+            return displayBuffer
+          }
         }
       }
     } else {
@@ -1167,7 +1382,7 @@
       return Object.assign({}, item, { preview: preview, renderParts: renderParts, sceneGeometry: snapshots })
     }).filter(Boolean)
     if (items.length === 0) return null
-    return { version: displayBuffer.version, byteLength: displayBuffer.byteLength, data: displayBuffer.data, items: items }
+    return Object.assign({}, displayBuffer, { items: items })
   }
 
   function portPreviewBounds (value) {
@@ -1198,9 +1413,10 @@
     var buffer = display.buffer
     ;(buffer && buffer.items || []).forEach(function (item) {
       ;[item.preview].concat((item.renderParts || []).map(function (part) { return part.preview })).forEach(function (preview) {
-        if (!preview || !(buffer.data instanceof ArrayBuffer)) return
-        var positions = new Float32Array(buffer.data, preview.positionByteOffset, preview.positionCount)
-        var indices = preview.indexCount ? new Uint32Array(buffer.data, preview.indexByteOffset, preview.indexCount) : null
+        var data = buffer.packs ? buffer.packs[item.packIndex].data : buffer.data
+        if (!preview || !(data instanceof ArrayBuffer)) return
+        var positions = new Float32Array(data, preview.positionByteOffset, preview.positionCount)
+        var indices = preview.indexCount ? new Uint32Array(data, preview.indexByteOffset, preview.indexCount) : null
         include(positions, 3, indices)
       })
       ;(item.sceneGeometry || []).forEach(function (snapshot) {
@@ -1240,15 +1456,22 @@
       return true
     }
     if (command.action === 'clear') {
-      window.parent.postMessage({ type: 'pandaui-clear-param-preview', marker: marker, role: command.role }, window.location.origin)
+      global.PandaUIPostNodePreview(node, { type: 'pandaui-clear-param-preview', marker: marker, role: command.role })
       return true
     }
     if (command.action === 'bake') {
-      if (param.direction !== 'output') return null
-      window.parent.postMessage({ type: 'pandaui-bake-param-preview', marker: marker }, window.location.origin)
+      var sceneValue = param.direction === 'input' ? node.getInputData(param.index) : param.rawValue
+      if (sceneValue == null && node.parameterType) sceneValue = node.getInputData(0) ?? node.properties.value
+      var items = normalizeToTreeData(sceneValue).datas.filter(item => item != null)
+      var sourceValues = items.length && items.every(item => typeof item.data?.data === 'string' ||
+        (param.direction === 'input' && isGeometryReference(item)) || /^(panda|rhino)\.(point|line|polyline|curve|circle|rectangle|arc|box)$/i.test(item.__geo))
+      window.parent.postMessage({ type: 'pandaui-bake-param-preview', marker: marker,
+        annotations: items.length && items.every(item => item.modelAnnotation) ? items.map(item => item.modelAnnotation) : undefined,
+        values: sourceValues ? items : undefined }, window.location.origin)
       return true
     }
     if (command.action !== 'draw') return null
+    if (global.PandaUIDeferNodePreview(node, marker.portIndex, function () { postParamPreviewCommand(param, command) })) return true
     var outputData = param.direction === 'input' ? (param._directPreviewData || node.getInputData(param.index)) : param.rawValue
     if (param.direction === 'input' && outputData && !outputData._isDualData) outputData = buildDualData(param, normalizeToTreeData(outputData), node, marker.portIndex)
     var display = outputData && outputData._isDualData && outputData.display
@@ -1262,7 +1485,7 @@
     filteredBuffer = Object.assign({}, filteredBuffer, { items: filteredBuffer.items.map(function (item) {
       return Object.assign({}, item, { id: 'node_' + node.id + '_p' + marker.portIndex + '_' + item.sourceIndex })
     }) })
-    window.parent.postMessage({
+    global.PandaUIPostNodePreview(node, {
       type: 'pandaui-draw-param-preview',
       marker: marker,
       role: command.role,
@@ -1277,25 +1500,33 @@
         previewRole: command.role,
         previewVisibility: command.attributes
       })
-    }, window.location.origin)
+    })
     return filteredBuffer.items.length
   }
 
   // 通知父窗口在 Three.js 场景中创建几何体显示
   function notifyParentGeometry (node, portIndex, port, outputData) {
     if (window.parent === window) return
+    if (global.PandaUIDeferNodePreview(node, portIndex, function () {
+      notifyParentGeometry(node, portIndex, port, outputData)
+    })) return
     var treeData = outputData.display && outputData.display.treeData
     if (!treeData || !treeData.datas) return
 
     var baseId = 'node_' + node.id + '_p' + portIndex
     var datas = treeData.datas
-    var displayBuffer = outputData.display && outputData.display.buffer
     var previewVisibility = typeof port.getPreviewAttributes === 'function' ? port.getPreviewAttributes() : previewAttributesForNode(node)
+    if (previewVisibility.visible === false || (previewVisibility.meshVisible === false && previewVisibility.wireVisible === false)) return
+    var displayBuffer = outputData.display && outputData.display.buffer
+    if (!('buffer' in outputData.display)) displayBuffer = buildPortDisplayBuffer(treeData, treeData.previews, null, node, portIndex)
     var bufferedIndices = {}
 
     if (displayBuffer && displayBuffer.data instanceof ArrayBuffer && Array.isArray(displayBuffer.items)) {
-      displayBuffer.items.forEach(function (item) { bufferedIndices[item.sourceIndex] = true })
-      window.parent.postMessage({
+      displayBuffer.items.forEach(function (item) {
+        if (item.sourceIndices) item.sourceIndices.forEach(function (index) { bufferedIndices[index] = true })
+        else bufferedIndices[item.sourceIndex] = true
+      })
+      global.PandaUIPostNodePreview(node, {
         type: 'pandaui-set-geometry-buffer',
         buffer: Object.assign({}, displayBuffer, { items: displayBuffer.items.map(function (item) {
           return Object.assign({}, item, { id: baseId + '_' + item.sourceIndex })
@@ -1311,7 +1542,7 @@
           opacity: outputData.display.opacity,
           previewVisibility: previewVisibility
         }
-      }, window.location.origin)
+      })
     }
 
     for (var i = 0; i < datas.length; i++) {
@@ -1320,12 +1551,13 @@
       if (!geo || (!geo.__geo && !isGeometryReference(geo))) continue
       var id = baseId + '_' + i
       var geometryType = geometryDataType(geo.geometryType || geo.__geo)
+      if (geometryType === 'panda.interval' || geometryType === 'panda.interval2d') continue
       var color = outputData.display.color ?? defaultPreviewColor
       var opacity = outputData.display.opacity ?? defaultPreviewOpacity
       if (geometryDataType(geo.__geo) === 'panda.point' && Array.isArray(geo.data) && geo.data.length >= 3) {
         // Points use the dedicated graph-point layer so the global point-size setting
         // keeps them visible and they render above imported geometry.
-        window.parent.postMessage({
+        global.PandaUIPostNodePreview(node, {
           type: 'pandaui-draw-point',
           id: id,
           x: Number(geo.data[0]) || 0,
@@ -1338,10 +1570,10 @@
           portIndex: portIndex,
           portName: port.name || ('out' + portIndex),
           previewVisibility: previewVisibility
-        }, window.location.origin)
+        })
         continue
       }
-      window.parent.postMessage({
+      global.PandaUIPostNodePreview(node, {
 
         type: 'pandaui-set-geometry',
         id: id,
@@ -1360,7 +1592,7 @@
           opacity: opacity,
           previewVisibility: previewVisibility
         }
-      }, window.location.origin)
+      })
     }
   }
 
@@ -1368,8 +1600,13 @@
   global.PandaUIParamPreviewDispatcher = postParamPreviewCommand
   global.PandaUIGeometryOutputDispatcher = notifyParentGeometry
   global.PandaUIBuildPortDisplayBuffer = buildPortDisplayBuffer
+  global.PandaUISyncNativeComponentPreviews = function (node, previews) {
+    var count = Math.max(node._nativeComponentPreviewCount || 0, previews.length)
+    for (var i = 0; i < count; i++) syncDirectPreview(node, previews[i], 'component', -2000 - i, 'Component ' + i)
+    node._nativeComponentPreviewCount = previews.length
+  }
   global.PandaUIBuildNativeNodeOutput = function (node, portIndex, treeData) {
-    return buildDualData(node.outputs[portIndex], treeData, node, portIndex)
+    return buildDualData(node.outputs[portIndex], normalizeToTreeData(treeData), node, portIndex)
   }
   global.getPandaUINodePluginCatalog = catalog
   global.applyPandaUINodePluginStates = applyStates

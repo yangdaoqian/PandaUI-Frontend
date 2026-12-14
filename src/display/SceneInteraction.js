@@ -1,15 +1,73 @@
 import * as THREE from 'three'
-import ParameterScenePicker, { scenePickAccessError } from '../ParameterScenePicker.js'
+import { viewportSnap } from './ObjectSnaps'
+import ParameterScenePicker, { drawingPreviewColor, scenePickAccessError } from '../ParameterScenePicker.js'
 import { isDisplayOnlySharedObject } from './SharedSelectionPolicy'
 import { rangeAtIntersection, createBrepSelection, materializeBrepSelection } from '../BrepDisplayRanges'
 import GumballController from '../modeling/GumballController'
 import { sceneObjectLocked } from '../GeometryDocumentViewState'
+
+const cursorCross = 'M8.5 1v15M1 8.5h15'
+const drawingCursor = 'url("data:image/svg+xml,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none"><path d="' + cursorCross + '" stroke="white" stroke-width="3"/><path d="' + cursorCross + '" stroke="#203039"/></svg>'
+) + '") 8 8, crosshair'
+
+// Refine boundary hits against the displayed primitives. A long diagonal line
+// or a hollow mesh can have a bounding box covering a large empty screen area.
+function intersectsSelection (part, planes) {
+  const geometry = part.geometry
+  const position = geometry.attributes.position
+  if (!position) return false
+  const index = geometry.index
+  const start = geometry.drawRange.start
+  const end = Math.min(index ? index.count : position.count, start + geometry.drawRange.count)
+  if (end <= start) return false
+  const box = geometry.boundingBox
+  const corner = new THREE.Vector3()
+  const inverse = new THREE.Matrix4().getInverse(part.matrixWorld)
+  const boundary = []
+  for (const world of planes) {
+    const plane = world.clone().applyMatrix4(inverse)
+    const { x, y, z } = plane.normal
+    corner.set(x >= 0 ? box.max.x : box.min.x, y >= 0 ? box.max.y : box.min.y, z >= 0 ? box.max.z : box.min.z)
+    if (plane.distanceToPoint(corner) < 0) return false
+    corner.set(x >= 0 ? box.min.x : box.max.x, y >= 0 ? box.min.y : box.max.y, z >= 0 ? box.min.z : box.max.z)
+    if (plane.distanceToPoint(corner) < 0) boundary.push(plane)
+  }
+  if (!boundary.length) return true
+  const count = part.isMesh ? 3 : part.isLine ? 2 : 1
+  const step = part.isLine && !part.isLineSegments ? 1 : count
+  const limit = part.isLineLoop ? end : end - count + 1
+  for (let i = start; i < limit; i += step) {
+    let polygon = []
+    for (let j = 0; j < count; j++) {
+      const n = i + j === end ? start : i + j
+      polygon.push(new THREE.Vector3().fromBufferAttribute(position, index ? index.getX(n) : n))
+    }
+    for (const plane of boundary) {
+      const inside = []
+      let previous = polygon[polygon.length - 1]
+      let a = plane.distanceToPoint(previous)
+      for (const vertex of polygon) {
+        const b = plane.distanceToPoint(vertex)
+        if ((a < 0) !== (b < 0)) inside.push(previous.clone().lerp(vertex, a / (a - b)))
+        if (b >= 0) inside.push(vertex)
+        previous = vertex
+        a = b
+      }
+      polygon = inside
+      if (!polygon.length) break
+    }
+    if (polygon.length) return true
+  }
+  return false
+}
 
 export default class SceneInteraction {
   #services
   #raycaster = new THREE.Raycaster()
   #pointer = new THREE.Vector2()
   #pointerDown = null
+  #windowDrag = null
   #contextPointerDown = null
   #curvePickHandler = null
   #objectPickHandler = null
@@ -28,11 +86,11 @@ export default class SceneInteraction {
       parentElement: this.#services.parentElement,
       scene: this.#services.helperScene,
       orbitControls: this.#services.controls,
+      onModeChange: services.onGumballMode,
       getMarker: object => this.createSceneObjectMarker(object),
       onChange: () => {
         this.#services.controlPoints?.handleChanged()
-        this.#services.syncClippingPlaneTransform?.(this.#services.getSelectedObject())
-        this.#services.setDirtyFlag()
+        if (!this.#services.syncClippingPlaneTransform?.(this.#services.getSelectedObject())) this.#services.setDirtyFlag()
       },
       onDragState: dragging => {
         if (dragging) materializeBrepSelection(this.#services.getSelectedObject())
@@ -45,8 +103,9 @@ export default class SceneInteraction {
 
   setModelingTool (tool) {
     if (tool) this.#services.controlPoints?.stop()
+    this.#services.ui.state.snapHit = null
     this.#modelingTool = tool || null
-    this.#services.domElement.style.cursor = this.#modelingTool == null ? '' : 'crosshair'
+    this.#services.domElement.style.cursor = this.#modelingTool == null ? '' : drawingCursor
     if (this.#modelingTool == null) this.clearModelingPreview()
     this.updateModelingPanel()
   }
@@ -54,27 +113,38 @@ export default class SceneInteraction {
   updateModelingPanel () {
     const settings = this.#modelingTool?.getSnapSettings?.() || {}
     this.#services.ui.state.modeling = this.#modelingTool ? {
+      title: this.#modelingTool.title,
+      pickModelSurface: !!this.#modelingTool.pickModelSurface,
       plane: this.#modelingTool.getConstructionPlane?.() || 'XY',
       gridSnap: settings.gridSnap !== false,
       gridSize: Number(settings.gridSize) || 1,
-      endpointSnap: settings.endpointSnap !== false
+      endpointSnap: this.#services.ui.state.snaps?.End === true
     } : null
   }
 
-  setModelingLinePreview (start, end) {
+  setModelingLinePreview (start, end, corners = null) {
     if (start == null || end == null) return
     if (this.#modelingPreviewLine == null) {
       const geometry = new THREE.BufferGeometry()
       geometry.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, 0, 0, 0], 3))
-      const material = new THREE.LineDashedMaterial({ color: 0x31ccec, dashSize: 0.8, gapSize: 0.4, depthTest: false, depthWrite: false, transparent: true, opacity: 0.9 })
+      const material = new THREE.LineDashedMaterial({ color: drawingPreviewColor, dashSize: 0.8, gapSize: 0.4, depthTest: false, depthWrite: false })
       this.#modelingPreviewLine = new THREE.Line(geometry, material)
+      this.#modelingPreviewLine.userData.nonselectable = true
       this.#modelingPreviewLine.frustumCulled = false
       this.#modelingPreviewLine.renderOrder = 2000
       this.#services.getPreviewScene().add(this.#modelingPreviewLine)
     }
-    const position = this.#modelingPreviewLine.geometry.getAttribute('position')
-    position.setXYZ(0, start.x, start.y, start.z)
-    position.setXYZ(1, end.x, end.y, end.z)
+    const geometry = this.#modelingPreviewLine.geometry
+    const count = (corners?.length || 1) + 1
+    let position = geometry.getAttribute('position')
+    if (position.count !== count) {
+      geometry.dispose()
+      position = new THREE.Float32BufferAttribute(new Float32Array(count * 3), 3)
+      geometry.setAttribute('position', position)
+    }
+    if (corners) corners.forEach((point, i) => position.setXYZ(i, point.x, point.y, point.z))
+    else position.setXYZ(0, start.x, start.y, start.z)
+    position.setXYZ(count - 1, end.x, end.y, end.z)
     position.needsUpdate = true
     this.#modelingPreviewLine.geometry.computeBoundingSphere()
     this.#modelingPreviewLine.computeLineDistances()
@@ -103,14 +173,12 @@ export default class SceneInteraction {
     }
     if (this.parameterPicker) { this.parameterPicker.finish(false); return }
     if (this.#objectSelection) { this.finishObjectSelection(false); return }
-    if (this.#services.getSelectedObject() == null) {
+    if (this.#services.showContextMenu(event.clientX, event.clientY) === false) {
       this.hideContextMenu()
       window.dispatchEvent(new CustomEvent('pandaui-switch-editor-mode', {
         detail: { active: true, addNodeMenu: { clientX: event.clientX, clientY: event.clientY } }
       }))
-      return
     }
-    this.#services.showContextMenu(event.clientX, event.clientY)
   }
 
   onDocumentPointerDown = (event) => {
@@ -118,8 +186,26 @@ export default class SceneInteraction {
   }
 
   onDocumentKeyDown = (event) => {
+    if (event.key === 'Escape' && this.#services.ui.state.menu) {
+      this.hideContextMenu()
+      event.preventDefault()
+      event.stopImmediatePropagation()
+      return
+    }
+    if (event.key === 'Escape' && this.#windowDrag) {
+      this.cancelWindowSelection()
+      event.preventDefault()
+      event.stopImmediatePropagation()
+      return
+    }
     const points = this.#services.controlPoints
     const textInput = event.target?.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(event.target?.tagName || '')
+    if (event.key === 'Enter' && points?.appendPick && !textInput) {
+      event.preventDefault()
+      event.stopImmediatePropagation()
+      points.finishAppend()
+      return
+    }
     if (event.key === 'Escape' && points?.active && !textInput) {
       event.preventDefault()
       event.stopImmediatePropagation()
@@ -222,7 +308,7 @@ export default class SceneInteraction {
   }
 
   onAuxiliaryClick = (event) => {
-    if (event.button >= 2) event.preventDefault()
+    if (event.button >= 1) event.preventDefault()
   }
 
   onNavigationMouseButton = (event) => {
@@ -248,22 +334,128 @@ export default class SceneInteraction {
     this.#pointerDown = { x: event.clientX, y: event.clientY }
   }
 
+  startWindowSelection (event) {
+    if (event.button !== 1 || this.#windowDrag || this.isPicking() || this.#modelingTool ||
+      this.#objectPickHandler || this.#curvePickHandler || this.#services.controlPoints?.active ||
+      this.#gumballController?.isTransforming()) return
+    const element = this.#services.domElement
+    const box = element.ownerDocument.createElement('div')
+    Object.assign(box.style, {
+      position: 'fixed',
+      pointerEvents: 'none',
+      display: 'none',
+      boxSizing: 'border-box',
+      border: '1px solid #347da0',
+      background: 'rgba(64,155,204,.15)',
+      zIndex: '1001'
+    })
+    element.setPointerCapture(event.pointerId)
+    element.focus({ preventScroll: true })
+    element.ownerDocument.body.appendChild(box)
+    this.#windowDrag = { x: event.clientX, y: event.clientY, id: event.pointerId, box }
+    event.preventDefault()
+    event.stopImmediatePropagation()
+  }
+
+  windowRectangle (event) {
+    const bounds = this.#services.domElement.getBoundingClientRect()
+    const x = THREE.MathUtils.clamp(event.clientX, bounds.left, bounds.right)
+    const y = THREE.MathUtils.clamp(event.clientY, bounds.top, bounds.bottom)
+    const drag = this.#windowDrag
+    return { left: Math.min(x, drag.x), top: Math.min(y, drag.y), width: Math.abs(x - drag.x), height: Math.abs(y - drag.y) }
+  }
+
+  cancelWindowSelection (pointerId) {
+    const drag = this.#windowDrag
+    if (!drag || (pointerId != null && drag.id !== pointerId)) return
+    this.#windowDrag = null
+    drag.box.remove()
+    const element = this.#services.domElement
+    if (element.hasPointerCapture(drag.id)) element.releasePointerCapture(drag.id)
+  }
+
+  selectWindow (rect) {
+    const bounds = this.#services.domElement.getBoundingClientRect()
+    const sx = bounds.width / rect.width, sy = bounds.height / rect.height
+    const cx = 2 * (rect.left + rect.width / 2 - bounds.left) / bounds.width - 1
+    const cy = 1 - 2 * (rect.top + rect.height / 2 - bounds.top) / bounds.height
+    // Crop the current camera projection into a selection frustum, including
+    // its near and far planes. This also works for orthographic views.
+    const camera = this.#services.getCamera()
+    camera.updateMatrixWorld(true)
+    const projection = new THREE.Matrix4().set(sx, 0, 0, -sx * cx, 0, sy, 0, -sy * cy, 0, 0, 1, 0, 0, 0, 0, 1)
+    projection.multiply(camera.projectionMatrix).multiply(camera.matrixWorldInverse)
+    const frustum = new THREE.Frustum().setFromProjectionMatrix(projection)
+    const planes = frustum.planes.concat(this.#services.getClippingPlanes())
+    const box = new THREE.Box3()
+    const selected = new Set()
+    const visit = part => {
+      if (!part.geometry || part.userData.renderBatch || !this.isSelectable(part)) return
+      const geometry = part.geometry
+      if (!geometry.boundingBox) geometry.computeBoundingBox()
+      if (!geometry.boundingBox || geometry.boundingBox.isEmpty()) return
+      box.copy(geometry.boundingBox).applyMatrix4(part.matrixWorld)
+      if (!frustum.intersectsBox(box)) return
+      const target = this.#services.getTransformTarget(part)
+      if (target && !selected.has(target) && intersectsSelection(part, planes)) selected.add(target)
+    }
+    for (const root of [this.#services.getActiveModel()?.three.middleground, this.#services.getPreviewScene()]) {
+      root?.updateMatrixWorld(true)
+      root?.traverseVisible(visit)
+    }
+    for (const hit of this.textDotHits(rect)) selected.add(this.#services.getTransformTarget(hit.object))
+    this.#services.setWindowSelection([...selected])
+  }
+
   onPointerCancel = () => {
+    this.cancelWindowSelection()
     this.#pointerDown = null
     this.#contextPointerDown = null
   }
 
   onPointerMove = (event) => {
+    if (this.#windowDrag && this.#windowDrag.id === event.pointerId) {
+      const rect = this.windowRectangle(event)
+      Object.assign(this.#windowDrag.box.style, { display: 'block', left: rect.left + 'px', top: rect.top + 'px', width: rect.width + 'px', height: rect.height + 'px' })
+      return
+    }
     if (this.parameterPicker) { this.parameterPicker.move(event); return }
-    if (this.#modelingTool == null || typeof this.#modelingTool.pointerMove !== 'function') return
+    const append = this.#services.controlPoints?.appendPick
+    if (append?.points.length) {
+      const point = this.appendPointAtPointer(event)
+      if (point) this.setModelingLinePreview(append.points[0], point, append.points)
+      return
+    }
+    const knife = this.#services.controlPoints?.knifePick
+    if (knife?.start) {
+      const rect = this.#services.domElement.getBoundingClientRect()
+      const camera = this.#services.getCamera()
+      const world = (x, y) => new THREE.Vector3(x * 2 / rect.width - 1, 1 - y * 2 / rect.height, 0).unproject(camera)
+      this.setModelingLinePreview(world(knife.start.x, knife.start.y), world(event.clientX - rect.left, event.clientY - rect.top))
+      return
+    }
+    const extrusion = this.#services.controlPoints?.extrusionPick
+    if (extrusion?.base) {
+      const point = this.modelingPointAtPointer(event.clientX, event.clientY, extrusion.plane)
+      if (point) this.setModelingLinePreview(extrusion.base, point)
+      else this.clearModelingPreview()
+      return
+    }
+    if (!this.#modelingTool) return
     const point = this.modelingPointAtPointer(event.clientX, event.clientY)
     if (point != null) {
       this.updateModelingCoordinateReadout(point)
-      this.#modelingTool.pointerMove(point, event)
+      this.#modelingTool.pointerMove?.(point, event)
     }
   }
 
   onPointerUp = (event) => {
+    if (this.#windowDrag && this.#windowDrag.id === event.pointerId) {
+      const rect = this.windowRectangle(event)
+      this.cancelWindowSelection(event.pointerId)
+      if (rect.width >= 3 && rect.height >= 3) this.selectWindow(rect)
+      return
+    }
     if (this.#objectSelection) {
       if (event.button !== 0 || !this.#pointerDown) return
       const distance = Math.hypot(event.clientX - this.#pointerDown.x, event.clientY - this.#pointerDown.y)
@@ -291,7 +483,28 @@ export default class SceneInteraction {
     this.#pointerDown = null
     if (distance > 4) return
     if (this.#services.controlPoints?.active) {
-      this.#services.controlPoints.pick(event.clientX, event.clientY)
+      const editor = this.#services.controlPoints
+      if (editor.appendPick) {
+        editor.pickAppendPoint(this.appendPointAtPointer(event))
+        return
+      }
+      if (editor.knifePick) {
+        editor.pickKnifePoint(event.clientX, event.clientY)
+        return
+      }
+      if (editor.extrusionPick && !editor.extrusionPick.alongPath) {
+        editor.pickExtrusionPoint(this.modelingPointAtPointer(event.clientX, event.clientY, editor.extrusionPick.plane))
+        return
+      }
+      if (editor.extrusionPick?.alongPath || (editor.session?.targets && !editor.busy)) {
+        const hits = this.intersectionsAtPointer(event.clientX, event.clientY)
+          .map(hit => this.#services.resolveRenderBatchHit?.(hit) || hit)
+          .filter(hit => this.isSelectable(hit.object))
+        if (editor.extrusionPick?.alongPath) editor.pickExtrusionPath(hits.filter(hit => !scenePickAccessError(hit.object)))
+        else editor.pickPullTarget(hits, event.shiftKey)
+        return
+      }
+      this.#services.controlPoints.pick(event.clientX, event.clientY, event.shiftKey, event.altKey)
       return
     }
     if (this.#modelingTool != null && typeof this.#modelingTool.pointerClick === 'function') {
@@ -306,18 +519,37 @@ export default class SceneInteraction {
     return this.modelingPointAtPointer(clientX, clientY, plane)
   }
 
+  // The parameter picker reaches geometry through this object. Forward the curve builder so a drawn
+  // Curve parameter can store a NURBS curve instead of a polyline; null when this host has no
+  // compiled node runtime, which the picker treats as "use the polyline".
+  buildDrawnCurve (points) {
+    const build = this.#services.buildDrawnCurve
+    return typeof build === 'function' ? build(points) : Promise.resolve(null)
+  }
+
   beginParameterPick (options, complete) {
     this.finishObjectSelection(true)
     this.parameterPicker?.finish(true)
     this.#modelingTool?.deactivate?.()
     this.hideContextMenu()
     this.clearCurveHighlight()
+    const viewport = this.#services.domElement
+    const previousCursor = viewport.style.cursor
     const picker = new ParameterScenePicker(this, options, result => {
       if (this.parameterPicker === picker) this.parameterPicker = null
+      if (options.mode === 'draw') viewport.style.cursor = previousCursor
+      this.#services.ui.state.snapHit = null
       this.setSelectedObject(null)
       complete(result)
     })
     this.parameterPicker = picker
+    if (options.mode === 'draw') viewport.style.cursor = drawingCursor
+  }
+
+  resolvePickedGeometry (value, signal) { return this.#services.resolvePickedGeometry(value, signal) }
+
+  resolvePackageCurve (value, signal) {
+    return this.#services.resolvePackageCurve(value, signal)
   }
 
   beginObjectSelection (complete) {
@@ -348,6 +580,11 @@ export default class SceneInteraction {
     selection.complete?.({ cancelled })
   }
 
+  appendPointAtPointer ({ clientX, clientY }) {
+    return this.#services.controlPoints.appendSnapPoint(clientX, clientY) ||
+      this.modelingPointAtPointer(clientX, clientY, 'Surface') || this.modelingPointAtPointer(clientX, clientY)
+  }
+
   modelingPointAtPointer (clientX, clientY, planeOverride = null) {
     const rect = this.#services.domElement.getBoundingClientRect()
     this.#pointer.set(
@@ -355,7 +592,26 @@ export default class SceneInteraction {
       -((clientY - rect.top) / rect.height) * 2 + 1
     )
     this.#raycaster.setFromCamera(this.#pointer, this.#services.getCamera())
-    const constructionPlane = planeOverride || this.#modelingTool?.getConstructionPlane?.() || 'XY'
+    const activePlane = this.#modelingTool?.getConstructionPlane?.() || this.parameterPicker?.plane || 'XY'
+    const constructionPlane = planeOverride && planeOverride !== 'Surface' ? planeOverride : activePlane
+    const modes = this.#services.ui.state.snaps
+    if (modes) {
+      const previous = this.#modelingTool?.getSnapAnchor?.() || this.#modelingTool?.startPoint || this.parameterPicker?.points.slice(-1)[0]
+      const anchor = Array.isArray(previous) ? new THREE.Vector3(...previous) : previous
+      const hit = this.objectSnapAtPointer(clientX, clientY, modes, anchor)
+      if (hit) {
+        if (modes.Project) hit.point[constructionPlane === 'XZ' ? 'y' : constructionPlane === 'YZ' ? 'x' : 'z'] = 0
+        const projected = hit.point.clone().project(this.#services.getCamera())
+        this.#services.ui.state.snapHit = { mode: hit.mode, x: rect.left + (1 + projected.x) * rect.width / 2, y: rect.top + (1 - projected.y) * rect.height / 2 }
+        return hit.point
+      }
+      this.#services.ui.state.snapHit = null
+    }
+    if (planeOverride === 'Surface' || (this.#modelingTool?.pickModelSurface && !planeOverride)) {
+      const hit = this.intersectionsAtPointer(clientX, clientY).find(hit => !hit.object.userData.clippingHelper && this.isSelectable(hit.object))
+      if (hit) return hit.point.clone()
+      if (planeOverride === 'Surface') return null
+    }
     const normal = constructionPlane === 'XZ'
       ? new THREE.Vector3(0, 1, 0)
       : constructionPlane === 'YZ'
@@ -374,45 +630,17 @@ export default class SceneInteraction {
       if (constructionPlane !== 'XZ') snapped.y = Math.round(snapped.y / gridSize) * gridSize
       if (constructionPlane !== 'XY') snapped.z = Math.round(snapped.z / gridSize) * gridSize
     }
-    if (settings.endpointSnap !== false) return this.endpointAtPointer(clientX, clientY, 12) || snapped
     return snapped
   }
 
   endpointAtPointer (clientX, clientY, pixelRadius) {
-    const rect = this.#services.domElement.getBoundingClientRect()
-    const roots = [this.#services.getPreviewScene()]
-    const activeModel = this.#services.getActiveModel()
-    if (activeModel != null) roots.push(activeModel.three.middleground)
-    roots.forEach(root => root.updateMatrixWorld(true))
+    return this.objectSnapAtPointer(clientX, clientY, { End: true }, null, pixelRadius)?.point || null
+  }
 
-    let closest = null
-    let closestDistance = pixelRadius
-    let scanned = 0
-    const localPoint = new THREE.Vector3()
-    const worldPoint = new THREE.Vector3()
-    const projected = new THREE.Vector3()
-    for (const root of roots) {
-      root.traverse(object => {
-        if (scanned >= 5000 || object === this.#modelingPreviewLine || object.visible === false) return
-        if ((!object.isLine && !object.isLineSegments) || object.geometry == null) return
-        const position = object.geometry.getAttribute('position')
-        if (position == null) return
-        for (let index = 0; index < position.count && scanned < 5000; index++, scanned++) {
-          localPoint.fromBufferAttribute(position, index)
-          worldPoint.copy(localPoint).applyMatrix4(object.matrixWorld)
-          projected.copy(worldPoint).project(this.#services.getCamera())
-          if (projected.z < -1 || projected.z > 1) continue
-          const screenX = rect.left + (projected.x + 1) * rect.width * 0.5
-          const screenY = rect.top + (1 - projected.y) * rect.height * 0.5
-          const distance = Math.hypot(screenX - clientX, screenY - clientY)
-          if (distance > closestDistance) continue
-          closestDistance = distance
-          closest = worldPoint.clone()
-        }
-      })
-      if (scanned >= 5000) break
-    }
-    return closest
+  objectSnapAtPointer (clientX, clientY, modes, anchor, radius) {
+    const model = this.#services.getActiveModel()
+    return viewportSnap([model?.three.middleground, this.#services.getPreviewScene()], this.#services.getCamera(),
+      this.#services.domElement.getBoundingClientRect(), clientX, clientY, modes, anchor, this.#services.getClippingPlanes(), radius)
   }
 
   updateModelingCoordinateReadout (point) {
@@ -424,7 +652,8 @@ export default class SceneInteraction {
     if (event.button !== 0) return
     event.preventDefault()
     event.stopPropagation()
-    const intersections = this.intersectionsAtPointer(event.clientX, event.clientY)
+    if (this.#services.ui.state.menu?.kind === 'pick') this.hideContextMenu()
+    const intersections = this.selectionHits(event.clientX, event.clientY)
     const hit = intersections.map(intersection => this.#services.resolveRenderBatchHit?.(intersection) || intersection).find(intersection => this.isSelectable(intersection.object))
     if (hit == null) {
       if (this.#services.getCurrentGroupEditContext() != null) this.#services.exitGroupEditLevel()
@@ -436,33 +665,58 @@ export default class SceneInteraction {
   }
 
   selectAtPointer (clientX, clientY) {
-    const intersections = this.intersectionsAtPointer(clientX, clientY)
-    if (this.#objectPickHandler != null) {
-      const objectHit = intersections.map(intersection => this.#services.resolveRenderBatchHit?.(intersection) || intersection).find(intersection => this.isSelectable(intersection.object))
-      if (objectHit != null) {
-        const target = this.#services.getTransformTarget(objectHit.object)
-        const marker = this.createSceneObjectMarker(target)
-        this.setSelectedObject(target, clientX, clientY)
-        const handler = this.#objectPickHandler
+    const objectHandler = this.#objectPickHandler, curveHandler = this.#curvePickHandler
+    const editGroup = this.#services.getCurrentGroupEditContext()
+    const model = this.#services.getActiveModel()
+    const byTarget = new Map(), parts = new Map()
+    for (const intersection of this.selectionHits(clientX, clientY)) {
+      const hit = this.#services.resolveRenderBatchHit?.(intersection) || intersection
+      const part = hit.object
+      if (!parts.has(part)) {
+        const selectable = curveHandler ? this.isCurveSelectable(part) : this.isSelectable(part)
+        parts.set(part, selectable ? this.#services.getTransformTarget(part) : null)
+      }
+      const target = parts.get(part)
+      if (!target) continue
+      const sub = !objectHandler && (curveHandler || editGroup === part.parent) ? rangeAtIntersection(hit) : null
+      const key = sub ? part.uuid + ':' + sub.type + ':' + sub.index : target.uuid
+      if (!byTarget.has(key)) byTarget.set(key, { part, target, sub })
+    }
+    const candidates = Array.from(byTarget.values())
+    const select = candidate => {
+      if (!candidate) {
+        if (!objectHandler && !curveHandler) this.setSelectedObject(null, clientX, clientY)
+        return
+      }
+      const { part, target, sub } = candidate
+      const selected = sub ? createBrepSelection(part, sub) : target
+      if (!selected) return
+      this.setSelectedObject(selected, clientX, clientY)
+      if (objectHandler) {
         this.#objectPickHandler = null
-        handler(marker)
-      }
-      return
-    }
-    if (this.#curvePickHandler != null) {
-      const curveHit = intersections.find(intersection => this.isCurveSelectable(intersection.object))
-      if (curveHit != null) {
-        const selected = this.selectionTarget(curveHit, true)
-        const curveId = selected.userData.pandauiObjectId
-        this.setSelectedObject(selected, clientX, clientY)
-        const handler = this.#curvePickHandler
+        objectHandler(this.createSceneObjectMarker(selected))
+      } else if (curveHandler) {
         this.#curvePickHandler = null
-        handler(curveId, selected.userData.sourceObject, this.getCurvePolyline(selected))
+        curveHandler(selected.userData.pandauiObjectId, selected.userData.sourceObject, this.getCurvePolyline(selected))
       }
-      return
     }
-    const hit = intersections.find(intersection => this.isSelectable(intersection.object))
-    this.setSelectedObject(hit == null ? null : this.selectionTarget(hit), clientX, clientY)
+    if (candidates.length <= 1) { select(candidates[0]); return }
+    const labels = candidates.map(({ target, sub }, index) => {
+      const data = target.userData
+      const type = data.modelAnnotation?.kind || data.annotationProperties?.kind || data.geometryType || data.originalType || target.type
+      const name = target.name || data.originalName
+      const component = sub && (sub.type === 'brepFace' ? 'Face ' : 'Edge ') + (sub.index + 1)
+      return (index + 1) + '. ' + [name, type === name ? null : type, component, target.fullLayerPath].filter(Boolean).join(' · ')
+    })
+    this.#services.ui.showPickMenu(labels, clientX, clientY, index => {
+      const candidate = candidates[index]
+      if (!candidate || model !== this.#services.getActiveModel() || editGroup !== this.#services.getCurrentGroupEditContext() ||
+          objectHandler !== this.#objectPickHandler || curveHandler !== this.#curvePickHandler) return
+      const scenes = [model?.three?.middleground, model?.three?.foreground, this.#services.getPreviewScene(), this.#services.getClippingDisplayScene?.()]
+      let owner = candidate.part
+      while (owner && !scenes.includes(owner)) owner = owner.parent
+      if (owner && this.isSelectable(candidate.part)) select(candidate)
+    })
   }
 
   selectionTarget (hit, forceSubobject = false) {
@@ -470,6 +724,34 @@ export default class SceneInteraction {
     const subobject = rangeAtIntersection(hit)
     if (subobject && (forceSubobject || this.#services.getCurrentGroupEditContext() === hit.object.parent)) return createBrepSelection(hit.object, subobject)
     return this.#services.getTransformTarget(hit.object)
+  }
+
+  // CSS2D labels occupy screen pixels and have no triangles for the raycaster.
+  selectionHits (clientX, clientY) {
+    const geometry = this.intersectionsAtPointer(clientX, clientY)
+    const dots = this.textDotHits({ left: clientX, top: clientY })
+    if (!dots.length) return geometry
+    const firstModel = geometry.findIndex(hit => !hit.object.userData.clippingHelper)
+    geometry.splice(firstModel < 0 ? geometry.length : firstModel, 0, ...dots)
+    return geometry
+  }
+
+  textDotHits ({ left, top, width = 0, height = 0 }) {
+    const hits = []
+    const foreground = this.#services.getActiveModel()?.three?.foreground
+    if (!foreground) return hits
+    const planes = this.#services.getClippingPlanes()
+    foreground.traverseVisible(object => {
+      if (!object.userData.annotationDot || !object.element?.isConnected || !this.isSelectable(object)) return
+      const bounds = object.element.getBoundingClientRect()
+      if (!bounds.width || !bounds.height || bounds.right < left || bounds.bottom < top ||
+        bounds.left > left + width || bounds.top > top + height) return
+      const point = object.getWorldPosition(new THREE.Vector3())
+      if (planes.every(plane => plane.distanceToPoint(point) >= -1e-8)) {
+        hits.push({ object, point, distance: point.distanceTo(this.#services.getCamera().position) })
+      }
+    })
+    return hits.sort((a, b) => b.object.element.style.zIndex - a.object.element.style.zIndex || a.distance - b.distance)
   }
 
   intersectionsAtPointer (clientX, clientY, pixelRadius = 5) {
@@ -517,19 +799,24 @@ export default class SceneInteraction {
     // The render shadow catcher is presentation-only and must never become
     // the active object when clicking the rendered viewport.
     if (object.userData.renderShadowGround === true) return false
+    const meshEdgeDisplay = object.userData?.meshGeometryEdges === true || object.userData?.meshFaceEdges === true ||
+      object.userData?.featureEdges === true || object.userData?.meshEdgeTint === true
+    // Edge overlays are parameter-pick targets, while ordinary scene selection
+    // continues to select their owning mesh.
+    if (meshEdgeDisplay && !this.isPicking() && !this.#objectPickHandler && !this.#curvePickHandler) return false
     let current = object
     while (current != null) {
       if (current.userData?.pandauiGumball === true || current.isTransformControls === true) return false
       if (current.userData?.selectionHighlight === true) return false
       if (current.userData?.kukaPreview === true || current.userData?.kukaNonSelectable === true) return false
-      if (current.userData?.nodePreview === true || current.userData?.nonselectable === true) return false
+      if ((current.userData?.nodePreview === true && !this.parameterPicker) || current.userData?.nonselectable === true) return false
       if (!current.visible) return false
       current = current.parent
     }
     if (object.userData?.clippingHelper) return !this.isPicking() && !this.#objectPickHandler && !this.#curvePickHandler && !object.userData.selectionHighlight
     const editGroup = this.#services.getCurrentGroupEditContext()
     if (editGroup != null && !this.#services.isDescendantOf(object, editGroup)) return false
-    return !!(object.isMesh || object.isPoints || object.isLine)
+    return !!(object.isMesh || object.isPoints || object.isLine || object.userData.annotationDot)
   }
 
   isCurveSelectable (object) {
@@ -634,10 +921,12 @@ export default class SceneInteraction {
 parameterPicker = null
 isPicking () { return !!(this.parameterPicker || this.#objectSelection) }
 attachGumball (object, editable = !object?.userData?.readOnly) {
-  if (object?.userData?.controlPointHandle) this.#gumballController?.setMode('translate')
+  if (object?.userData?.controlPointHandle && !object.userData.componentHandle) this.#gumballController?.setMode('translate')
   this.#gumballController?.attach(object, editable)
 }
 detachGumball () { this.#gumballController?.detach() }
+get gumballMode () { return this.#gumballController?.mode }
+setGumballMode (mode) { this.#gumballController?.setMode(mode) }
 setCamera (camera) { this.#gumballController?.setCamera(camera) }
 setViewportSize (width, height) { this.#gumballController?.setViewportSize(width, height) }
 updateModeling (action) {
@@ -647,6 +936,7 @@ updateModeling (action) {
 }
 cancelPicking () { this.finishObjectSelection(true); this.parameterPicker?.finish(true) }
 dispose () {
+  this.cancelWindowSelection()
   this.cancelPicking()
   this.clearModelingPreview()
   this.#gumballController?.dispose()

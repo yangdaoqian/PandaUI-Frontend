@@ -2,6 +2,7 @@ import DxfParser from 'dxf-parser'
 import acadColors from 'dxf-parser/dist/AutoCadColorIndex'
 import { Matrix4, Vector3 } from 'three'
 import { meshQualityOptions } from './MeshQuality'
+import { createCadTextLayout, plainCadText } from './CadTextDisplay'
 
 const TAU = Math.PI * 2
 const structural = new Set(['SECTION', 'ENDSEC', 'TABLE', 'ENDTAB', 'BLOCK', 'ENDBLK', 'EOF'])
@@ -190,6 +191,33 @@ export function parseDxf (text, options = {}) {
     layer.visible = index >= 0 && !(number(entry, 70) & 1)
   }
   let sequence = 0
+  const layoutText = createCadTextLayout()
+
+  function textMesh (entity, parent, content) {
+    const multiline = entity.type === 'MTEXT'
+    const height = number(entity, 40)
+    if (!(height > 0)) throw new Error('Text height must be positive')
+    const attachment = number(entity, 71, 1) - 1
+    const align = number(entity, 72)
+    const valign = number(entity, entity.type === 'TEXT' ? 73 : 74)
+    const aligned = !multiline && (align || valign) && value(entity, 11) != null
+    const anchor = point(entity, aligned && align !== 3 && align !== 5 ? 11 : 10)
+    const horizontal = multiline ? attachment % 3 / 2 : align === 2 ? 1 : [1, 4].includes(align) ? 0.5 : 0
+    const vertical = multiline ? ['top', 'middle', 'bottom'][Math.floor(attachment / 3)] : align === 4 ? 'middle' : ['baseline', 'bottom', 'middle', 'top'][valign]
+    const { positions, indices } = layoutText(content, horizontal, vertical, multiline ? 5 / 3 * number(entity, 44, 1) : 1, multiline ? number(entity, 41) / height : 0)
+    const basis = ocs(entity)
+    let angle = number(entity, 50) * Math.PI / 180
+    if (multiline && value(entity, 11) != null) {
+      const direction = point(entity, 11).transformDirection(basis.clone().transpose())
+      angle = Math.atan2(direction.y, direction.x)
+    }
+    if (!multiline) anchor.applyMatrix4(basis)
+    const transform = parent.clone().multiply(new Matrix4().makeTranslation(anchor.x, anchor.y, anchor.z)).multiply(basis).multiply(new Matrix4().makeRotationZ(angle))
+    const width = height * (multiline ? 1 : number(entity, 41, 1))
+    const points = []
+    for (let i = 0; i < positions.length; i += 2) points.push(new Vector3(positions[i] * width, positions[i + 1] * height, 0))
+    return { points, indices, transform }
+  }
 
   function sampleArc (center, u, v, start, sweep, transform) {
     const origin = new Vector3().applyMatrix4(transform)
@@ -254,7 +282,7 @@ export function parseDxf (text, options = {}) {
     return points
   }
 
-  function visit (entity, parent, inheritedLayer, inheritedColor, inheritedVisible, stack) {
+  function visit (entity, parent, inheritedLayer, inheritedColor, inheritedVisible, stack, output) {
     const type = entity.type
     if (type === 'SEQEND') return
     try {
@@ -264,6 +292,22 @@ export function parseDxf (text, options = {}) {
       const color = value(entity, 420) != null ? rgb(number(entity, 420)) : colorIndex === 0 ? (inheritedColor || layer.color) : Math.abs(colorIndex) === 256 ? layer.color : rgb(acadColors[Math.abs(colorIndex)] ?? 0xffffff)
       const visible = inheritedVisible && layer.visible && number(entity, 60) !== 1 && colorIndex >= 0
       if (number(entity, 67) === 1 && !options.includePaperSpace) { skip(entity, 'paper-space entity omitted'); return }
+      if (type === 'DIMENSION') {
+        const name = String(value(entity, 2, ''))
+        const block = Object.prototype.hasOwnProperty.call(document.blocks || {}, name) && document.blocks[name]
+        if (!block?.entities?.length) { skip(entity, 'dimension has no stored display block'); return }
+        if (stack.includes(name) || stack.length >= 64) { skip(entity, 'cyclic or excessively nested dimension block'); return }
+        const matrix = parent.clone().multiply(ocs(entity))
+        const children = []
+        for (const child of block.entities) visit(child, matrix, layer.path, color, visible, [...stack, name], children)
+        if (!children.length) { skip(entity, 'dimension block contains no supported display geometry'); return }
+        output.push({
+          id: `dxf-${++sequence}`, name: `DIMENSION ${value(entity, 5, sequence)}`,
+          cadDimension: true, kind: 'lines', positions: new Float32Array(0),
+          layerPath: layer.path, color: [...color], visible, children
+        })
+        return
+      }
       if (type === 'INSERT') {
         const name = String(value(entity, 2, ''))
         const block = Object.prototype.hasOwnProperty.call(document.blocks || {}, name) ? document.blocks[name] : null
@@ -280,7 +324,7 @@ export function parseDxf (text, options = {}) {
         for (let row = 0; row < rows; row++) {
           for (let column = 0; column < columns; column++) {
             const matrix = basis.clone().multiply(new Matrix4().makeTranslation(column * number(entity, 44), row * number(entity, 45), 0)).multiply(scale)
-            for (const child of block.entities || []) visit(child, matrix, layer.path, color, visible, [...stack, name])
+            for (const child of block.entities || []) visit(child, matrix, layer.path, color, visible, [...stack, name], output)
           }
         }
         if (!block.entities?.length) warn(`INSERT: block ${name} contains no entities`)
@@ -289,7 +333,20 @@ export function parseDxf (text, options = {}) {
       let kind = 'lines', points = [], indices, transform = parent
       if (number(entity, 39) !== 0) warn(`${type}: extrusion thickness is displayed as a surface or centerline`)
       if (value(entity, 6) && !['BYLAYER', 'BYBLOCK', 'CONTINUOUS'].includes(String(value(entity, 6)).toUpperCase())) warn(`${type}: line pattern is displayed as continuous`)
-      if (type === 'LINE') points = [point(entity, 10), point(entity, 11)]
+      let annotation
+      if (['TEXT', 'MTEXT', 'ATTRIB', 'ATTDEF'].includes(type)) {
+        if (type === 'ATTRIB' || type === 'ATTDEF') {
+          const flags = number(entity, 70)
+          if ((flags & 1) || (type === 'ATTDEF' && !(flags & 2))) return
+        }
+        annotation = plainCadText(type === 'MTEXT' ? entity.tags.filter(t => t.code === 3 || t.code === 1).map(t => t.value).join('') : String(value(entity, 1, '')))
+        if (!annotation.trim()) return
+        const mesh = textMesh(entity, parent, annotation)
+        kind = 'mesh'
+        points = mesh.points
+        indices = mesh.indices
+        transform = mesh.transform
+      } else if (type === 'LINE') points = [point(entity, 10), point(entity, 11)]
       else if (type === 'POINT') { kind = 'points'; points = [point(entity)] } else if (type === 'CIRCLE' || type === 'ARC') {
         const radius = number(entity, 40)
         if (!(radius > 0)) throw new Error('Radius must be positive')
@@ -353,6 +410,10 @@ export function parseDxf (text, options = {}) {
       for (let i = 0; i < points.length; i++) points[i].clone().applyMatrix4(transform).toArray(positions, i * 3)
       if (!positions.every(Number.isFinite)) throw new Error('Coordinates exceed finite Float32 range')
       const displayObject = { id: `dxf-${++sequence}`, name: `${type} ${value(entity, 5, sequence)}`, layerPath: layer.path, color: [...color], visible, kind, positions }
+      if (annotation) {
+        displayObject.name += ' ' + annotation
+        displayObject.cadText = true
+      }
       if (indices) {
         // Bake reflection while preserving the source face's front side.
         if (transform.determinant() < 0) for (let i = 0; i < indices.length; i += 3) [indices[i + 1], indices[i + 2]] = [indices[i + 2], indices[i + 1]]
@@ -368,10 +429,14 @@ export function parseDxf (text, options = {}) {
         for (let i = 0; i < normals.length; i += 3) new Vector3().fromArray(normals, i).normalize().toArray(normals, i)
         displayObject.normals = new Float32Array(normals)
       }
-      records.push({ displayObject })
+      output.push(displayObject)
     } catch (error) { skip(entity, error.message) }
   }
-  for (const entity of document.entities || []) visit(entity, new Matrix4(), null, null, true, [])
+  for (const entity of document.entities || []) {
+    const objects = []
+    visit(entity, new Matrix4(), null, null, true, [], objects)
+    for (const displayObject of objects) records.push({ displayObject })
+  }
   return { records, metadata, [Symbol.iterator]: () => records[Symbol.iterator]() }
 }
 

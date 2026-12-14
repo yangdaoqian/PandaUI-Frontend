@@ -3,7 +3,7 @@ import { TransformControls } from 'three/examples/jsm/controls/TransformControls
 import { viewportControlSize } from './ViewportControlSize'
 
 export default class GumballController {
-  constructor ({ camera, domElement, parentElement, scene, orbitControls, getMarker, onChange, onDragState, onCommit }) {
+  constructor ({ camera, domElement, parentElement, scene, orbitControls, getMarker, onChange, onModeChange, onDragState, onCommit }) {
     this.camera = camera
     this.domElement = domElement
     this.parentElement = parentElement
@@ -11,6 +11,7 @@ export default class GumballController {
     this.orbitControls = orbitControls
     this.getMarker = getMarker
     this.onChange = onChange
+    this.onModeChange = onModeChange
     this.onDragState = onDragState
     this.onCommit = onCommit
     this.object = null
@@ -70,7 +71,7 @@ export default class GumballController {
       position: 'absolute',
       display: 'none',
       right: '12px',
-      bottom: '12px',
+      bottom: 'var(--pnurbs-toolbar-bottom, 12px)',
       zIndex: '76',
       width: '260px',
       padding: '9px',
@@ -202,7 +203,7 @@ export default class GumballController {
     this.controls.enabled = this.editable
     const controls = [...Object.values(this.modeButtons || {}), ...(this.valueInputs || []), this.snapToggle, this.snapValueInput]
     controls.filter(Boolean).forEach(control => { control.disabled = !this.editable })
-    if (this.object?.userData?.controlPointHandle) {
+    if (this.object?.userData?.controlPointHandle && !this.object.userData.componentHandle) {
       for (const mode of ['rotate', 'scale']) if (this.modeButtons?.[mode]) this.modeButtons[mode].disabled = true
     }
     if (this.panel) this.panel.style.opacity = this.editable ? '1' : '0.72'
@@ -265,9 +266,10 @@ export default class GumballController {
 
   setMode (mode) {
     if (!['translate', 'rotate', 'scale'].includes(mode)) return
-    if (this.object?.userData?.controlPointHandle && mode !== 'translate') return
+    if (this.object?.userData?.controlPointHandle && !this.object.userData.componentHandle && mode !== 'translate') return
     this.mode = mode
     this.controls.setMode(mode)
+    this.onModeChange?.()
     this.updateModeButtons()
     this.updatePanel()
     this.applySnapSettings()

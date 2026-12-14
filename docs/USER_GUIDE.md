@@ -19,10 +19,9 @@ Install dependencies before the first build. Local operation does not mean a new
 
 ## 2. Workspace and documents
 
-The workspace contains the 3D viewport, node editor and control nodes for files, documents and display settings. Use the context menu to add nodes and search by English name. Categories include Panels, Parameters, Data, Math, Geometry, Transform, Display and Render; empty categories may be omitted.
+The workspace contains the 3D viewport, node editor and control nodes for documents and display settings. Use the context menu to add nodes and search by English name. Categories include Panels, Parameters, Data, Math, Geometry, Transform, Display and Render; empty categories may be omitted.
 
-- **Files**: choose the processing mode and source model.
-- **Document Manager**: select, open, import, create, save and manage documents.
+- **Document**: choose the processing mode, open or import models, create, save and manage documents.
 - **Display**: configure display modes, edges, mesh quality and related options.
 - **Render**: create environment, lighting, material, camera, quality and effect descriptors, then connect them to Render Output.
 
@@ -30,7 +29,7 @@ Models imported in the frontend appear under Private documents; selecting a publ
 
 ## 3. Opening models
 
-1. In Files, set **File processing** to **Frontend · NodeC WASM**.
+1. In Document, set **File processing** to **Frontend · NodeC WASM**.
 2. Use **Open file** or drag a model into the viewport. Select related resources together when needed, such as `.gltf + .bin + images` or `.obj + .mtl + images`.
 3. Wait for scanning and decoding. Import routes that support progressive display show edges or partial objects before completing the meshes. Not every format can display geometry as soon as reading begins.
 4. Inspect layers, instances and visibility in the tree. An object missing from the viewport is not necessarily absent from the source file.
@@ -63,7 +62,7 @@ Connect compatible input and output types. Inputs may contain constants, lists o
 
 Use **Parameters → Geometry** to pick scene objects, then connect its output to the target node. Geometry objects and material descriptors are different data types and are not interchangeable.
 
-**Loading a WASM package does not mean all its nodes can calculate results.** The seven registration packages contain 630 nodes whose current scope is primarily discovery, registration and port definitions. Pending `SolveInstance()` implementations report that they are not implemented and clear their outputs. A node appearing on the canvas is not evidence that its algorithm is complete. Existing implemented frontend nodes are separate from these registration packages. See [WASM node-package status](WASM_NODE_PACKAGES.md).
+**Loading a WASM package does not mean all its nodes can calculate results.** The eight packages contain 733 nodes. **Geometry / Curves / WASM / Analysis / Length** executes the compiled C++ solver locally for supported curve inputs; 732 other entries currently provide registration and port definitions. Pending `SolveInstance()` implementations report that they are not implemented and clear their outputs. A node appearing on the canvas is not evidence that its algorithm is complete. Existing implemented frontend nodes are separate from these registration packages. See [WASM node-package status](WASM_NODE_PACKAGES.md).
 
 `.panda` and `.panda-render` are model archives and do not store the node graph. Save graphs separately using the editor's graph save/load controls.
 
@@ -120,7 +119,7 @@ BVH construction can take time and memory, and instance conversion may expand ge
 | Open folder | Opens a full-document archive directory. |
 | Import render data | Reads render data for display and material editing; it is not a full CAD geometry archive. |
 
-**Frontend's current Document Manager save buttons invoke the system directory picker, including on repeated saves.** Preview's directory-binding and save policy have not been ported. Do not assume this application automatically overwrites the previous folder because Preview does so.
+**Frontend's current Document save buttons invoke the system directory picker, including on repeated saves.** Preview's directory-binding and save policy have not been ported. Do not assume this application automatically overwrites the previous folder because Preview does so.
 
 After selecting a parent directory, the application creates a project subdirectory:
 

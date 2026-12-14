@@ -55,7 +55,13 @@
   }
   function wireMessage (message, index) {
     if (!Array.isArray(message.content)) return { role: message.role, content: message.content }
-    return { role: message.role, content: message.content.map(function (block) {
+    // A reasoning block is shown to the reader but must not travel back to the model.
+    // Every provider that returns one either ignores it on input or rejects the turn
+    // outright, and replaying it also wastes the context budget. Dropping it here is
+    // the single point every request passes through, so no caller has to remember.
+    var blocks = message.content.filter(function (block) { return block && block.type !== 'reasoning' })
+    if (!blocks.length) return { role: message.role, content: message.role === 'assistant' ? '' : [] }
+    return { role: message.role, content: blocks.map(function (block) {
       if (block.type !== 'tool_result') return block
       var content = typeof block.content === 'string' ? block.content : JSON.stringify(block.content)
       if (measure(content).bytes > 6000) {

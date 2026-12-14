@@ -88,12 +88,29 @@ The reviewed exact paths outside those trees are:
 - `scripts/test-cad-frontend-import.js`
 - `scripts/test-node-packages.cjs` (owned WASM registration ABI validation)
 - `scripts/test-node-packages-browser.cjs` (owned offline editor/Worker checks)
+- `scripts/test-native-node-solvers.cjs` (synthetic numerical tests for the seven native node packages)
+- `scripts/test-nodec-number-transport.cjs` (synthetic typed IEEE value and parameter-connection transport checks)
+- `scripts/test-make2d-scene-browser.cjs` (generated scene geometry, actual production iframe/Worker, live view/placement and saved-port tests; no private models or reference libraries)
+- `scripts/test-kuka-nodec.cjs` (synthetic KUKA solver/transport checks; no native sources or robot assets)
+- `scripts/test-robot-render-cache.cjs`, `docs/ROBOT_RENDER_CACHE.md` (browser render-cache contract and synthetic regressions; no robot assets)
 - `docs/WASM_NODE_PACKAGES.md` (public package contract; no native source)
 - `scripts/test-mesh-worker-pool.js` (owned scheduling/preview/cancellation tests)
 - `docs/BREP_MESHING.md` (public display meshing contract; no private model evidence)
 - `docs/STEP_IMPORT.md`
 - `docs/LOCAL_DOCUMENT_STORAGE.md`
 - `docs/FRONTEND_SYNC.md`
+- `docs/parameter-types.md` (public parameter/casting contract; no native source)
+- `scripts/test-param-cast.js` (owned synthetic parameter/cast regressions)
+- `scripts/test-rhino-geometry-converter.cjs` (owned synthetic node-geometry display regressions)
+- `scripts/test-offset-surface.cjs` (owned synthetic offset-surface regressions)
+- `scripts/test-node-menu-flat.js` (owned synthetic node context-menu regressions)
+- `scripts/test-param-input-port.js` (owned synthetic parameter port-drawing regressions)
+- `scripts/test-param-scene-pick.js` (owned synthetic scene pick/draw bridge regressions)
+- `scripts/test-param-pick-direct.js` (owned synthetic geometry-port pick routing regressions)
+- `docs/offset-surface-fix.md` (public bug/contract note; no native source)
+- `docs/solid-boolean-notes.md` (surface-to-brep bridge and the known sphere limitation)
+- `scripts/test-brep-input-bridge.cjs` (owned synthetic surface-input regressions)
+- `scripts/test-boolean-containment.cjs` (owned synthetic boolean containment regressions)
 - `AGENTS.md` (protected; requires `--allow-adapted`)
 
 Additional scripts or documents require a reviewed change to `EXTRA_FILES` in the

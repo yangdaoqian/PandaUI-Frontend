@@ -1,3 +1,4 @@
+import { brepWireVisible } from './display/BrepWireDisplay'
 import showImportMessage from './ui/ImportMessageDialog'
 import * as THREE from 'three'
 import KukaPreview from './plugins/KukaPreview'
@@ -5,6 +6,7 @@ import WorkspaceOperations from './operations/WorkspaceOperations'
 import ViewportOverlayState from './display/ViewportOverlayState'
 import DisplayPipeline from './DisplayPipeline'
 import PandaUIDoc from './PandaUIDoc'
+import { meshEdgeLayerVisible } from './display/MeshFeatureEdges'
 import BackendPandaUIDoc from './BackendPandaUIDoc'
 import { moveDocumentDisplay } from './DocumentObjectMoves'
 import DisplayMode from './DisplayMode'
@@ -19,16 +21,73 @@ import remeshLocalDocument from './import/remeshLocalDocument'
 import ImportMeshTargets from './import/ImportMeshTargets'
 import { DEFAULT_MESH_PRECISION, DEFAULT_MESH_WORKER_COUNT, meshQualityOptions, normalizeMeshPrecision } from './import/MeshQuality'
 import { saveLocalDocument, saveLocalRenderDocument, readLocalDocument, mountLocalDocument, importLocalRenderDocument } from './storage/LocalDocumentArchive'
+import releaseBakeTable from './import/releaseTable'
 import { applyLocalDocumentVisibility } from './GeometryDocumentViewState'
+import { setRhinoModuleProvider } from './RhinoGeometryConverter'
+import { exportSceneObjects, exportNative3dm, downloadSceneExport, exportType } from './SceneModelExport'
 
 let _cachedDoc = null
 let _modes = DisplayMode.defaultModes()
+
+function applyParameterPlacement (module, geometry, matrix) {
+  const placement = new module.Transform(1)
+  try {
+    for (let row = 0; row < 4; row++) for (let col = 0; col < 4; col++) placement['m' + row + col] = matrix[col * 4 + row]
+    if (!geometry.transform(placement)) throw new Error('Could not apply the geometry placement.')
+  } finally { placement.delete() }
+}
+
+function sceneGeometryFromParameter (module, value) {
+  const data = value.data
+  if (data?.data) return module.CommonObject.decode(value.trimmedFace || data)
+  const type = value.__geo?.split('.').pop()
+  if (type === 'point') return new module.Point(data)
+  if (type === 'line' || (type === 'curve' && data?.length === 6 && data.every(Number.isFinite))) {
+    return new module.LineCurve(data.slice(0, 3), data.slice(3, 6))
+  }
+  if (type === 'polyline') return new module.PolylineCurve(data)
+  if (type === 'curve' && data?.length >= 6 && data.length % 3 === 0 && data.every(Number.isFinite)) {
+    return new module.PolylineCurve(Array.from({ length: data.length / 3 }, (_, i) => Array.from(data.slice(i * 3, i * 3 + 3))))
+  }
+  if (type === 'box' && [6, 15].includes(data?.length)) {
+    const oriented = data.length === 15
+    const bounds = new module.BoundingBox(oriented ? [data[9], data[11], data[13]] : data.slice(0, 3),
+      oriented ? [data[10], data[12], data[14]] : data.slice(3, 6))
+    try {
+      const brep = module.Brep.createFromBoundingBox(bounds)
+      if (brep && oriented) {
+        const x = new THREE.Vector3().fromArray(data, 3), y = new THREE.Vector3().fromArray(data, 6)
+        const matrix = new THREE.Matrix4().makeBasis(x, y, x.clone().cross(y)).setPosition(new THREE.Vector3().fromArray(data))
+        try { applyParameterPlacement(module, brep, matrix.elements) } catch (error) { brep.delete(); throw error }
+      }
+      return brep
+    } finally { bounds.delete() }
+  }
+  if (!['circle', 'arc', 'rectangle'].includes(type)) return null
+  const origin = new THREE.Vector3().fromArray(data)
+  const x = new THREE.Vector3().fromArray(data, 3), y = new THREE.Vector3().fromArray(data, 6)
+  const at = (u, v) => origin.clone().addScaledVector(x, u).addScaledVector(y, v).toArray()
+  if (type === 'rectangle') {
+    const [u0, u1, v0, v1] = data.slice(9)
+    return new module.PolylineCurve([at(u0, v0), at(u1, v0), at(u1, v1), at(u0, v1), at(u0, v0)])
+  }
+  const circle = new module.Circle(data[9])
+  try {
+    circle.plane = { origin: origin.toArray(), xAxis: x.toArray(), yAxis: y.toArray(), zAxis: x.clone().cross(y).toArray() }
+    if (type === 'circle') return module.ArcCurve.createFromCircle(circle)
+    const arc = new module.Arc(circle, Math.PI * 2)
+    try {
+      arc.angleDomain = [data[10], data[11]]
+      return module.ArcCurve.createFromArc(arc)
+    } finally { arc.delete() }
+  } finally { circle.delete() }
+}
 
 function mergeLayerTrees (target, source) {
   source.forEach(sourceLayer => {
     let layer = target.find(item => item.fullPath === sourceLayer.fullPath)
     if (layer == null) {
-      layer = { label: sourceLayer.label, fullPath: sourceLayer.fullPath, visible: sourceLayer.visible !== false, children: [] }
+      layer = { label: sourceLayer.label, fullPath: sourceLayer.fullPath, visible: sourceLayer.visible !== false, initialVisible: sourceLayer.visible !== false, children: [] }
       target.push(layer)
     }
     mergeLayerTrees(layer.children, sourceLayer.children || [])
@@ -90,7 +149,7 @@ class PandaUIApp {
     this.#selectionChangedHandlers = new Set()
     this.#renderLoopRunning = false
     this._viewmodel = {
-      model1: { exists: false, name: '', displayMode: 'shading', edgesVisible: true, nonSharpEdgesVisible: true, meshEdgesVisible: false, meshFaceEdgesVisible: false },
+      model1: { exists: false, name: '', displayMode: 'shading', edgesVisible: true, nonSharpEdgesVisible: true, tangentSeamsVisible: true, surfaceIsocurvesVisible: true, meshEdgesVisible: true, meshNakedEdgesVisible: true, meshCreaseEdgesVisible: false, meshFaceEdgesVisible: false },
       renderSettings: createDefaultRenderSettings(),
       shadingSettings: createDefaultShadingSettings(),
       sharpEdgeThreshold: 0.9,
@@ -117,6 +176,9 @@ class PandaUIApp {
    * @param {function} endwait function to end wait UI
    */
   init (createNodeC, startwait, endwait) {
+    // Graph geometry previews decode NodeC geometry packets, so the converter
+    // needs the same binding instance the rest of the app uses.
+    setRhinoModuleProvider(() => this.getNodeC())
     if (this.#nodeC == null) {
       let nodeCPromise = createNodeC({ locateFile: file => '/nodec/' + file })
       this.#nodeCReady = nodeCPromise
@@ -389,6 +451,7 @@ class PandaUIApp {
           if (header) {
             const source = this.#nodeC.File3dm.fromByteArray(header)
             if (!source) throw new Error('Unable to read the file metadata.')
+            if (/\.3dm$/i.test(file.name)) doc.importedGeometryHeader = header
             doc.setSourceDocument(source)
           } else doc.setImportMetadata(metadata)
           if (metadata.stepInstances?.length) doc.setStepInstances(metadata.stepInstances)
@@ -437,7 +500,7 @@ class PandaUIApp {
           if (edgesFirst && performance.now() - refresh.last >= meshScheduling.edgeRefreshInterval()) refresh.flush()
           // STEP/SKP parts can be much smaller than the 30 MiB import redraw
           // threshold. Make the first part visible, then refresh at most 4 Hz.
-          if ((progressiveStep || record.displayObject?.skpDisplay) && performance.now() - refresh.last >= 250) {
+          if ((progressiveStep || record.displayObject?.skpDisplay || record.displayObject?.sourceMeshEdges) && performance.now() - refresh.last >= 250) {
             mergeLayerTrees(this._viewmodel.layers, doc.layers)
             refresh.flush()
           }
@@ -599,7 +662,7 @@ class PandaUIApp {
       doc.localFileLoaded = true; doc.localImportInProgress = true; doc.initialChunkTransferComplete = false
       this.#importDocument(doc)
       let treeAnnounced = false
-      await mountLocalDocument(doc, archive, { signal: controller.signal,
+      await mountLocalDocument(doc, archive, { module: this.#nodeC, signal: controller.signal,
         onProgress,
         changed: () => {
           mergeLayerTrees(this._viewmodel.layers, doc.layers)
@@ -610,7 +673,7 @@ class PandaUIApp {
       const settings = doc.localWorkspace || archive.metadata.workspace || {}
       if (settings.renderSettings) Object.assign(this._viewmodel.renderSettings, settings.renderSettings)
       if (settings.shadingSettings) Object.assign(this._viewmodel.shadingSettings, settings.shadingSettings)
-      if (settings.model) for (const key of ['displayMode', 'edgesVisible', 'nonSharpEdgesVisible', 'meshEdgesVisible', 'meshFaceEdgesVisible']) if (settings.model[key] != null) this._viewmodel.model1[key] = settings.model[key]
+      if (settings.model) for (const key of ['displayMode', 'edgesVisible', 'nonSharpEdgesVisible', 'tangentSeamsVisible', 'surfaceIsocurvesVisible', 'meshEdgesVisible', 'meshNakedEdgesVisible', 'meshCreaseEdgesVisible', 'meshFaceEdgesVisible']) if (settings.model[key] != null) this._viewmodel.model1[key] = settings.model[key]
       if (settings.camera) this.#displayPipeline?.setCameraSettings(settings.camera)
       else this.#displayPipeline?.zoomDocumentExtents(true)
       doc.localImportInProgress = false
@@ -624,7 +687,7 @@ class PandaUIApp {
     } finally { this.localFolderBusy = false; this.localFolderController = null; window.PandaUISceneWorkspace?.notify(true) }
   }
 
-  async saveLocalRenderDataFolder (id, { directory, saveAs = false, permissionChecked = false, onProgress } = {}) {
+  async saveLocalRenderDataFolder (id, { directory, saveAs = false, includeMeshEdges = false, permissionChecked = false, onProgress } = {}) {
     const doc = this.modelDocuments().find(candidate => candidate.documentId === id || candidate.workspaceDocumentId === id)
     if (!doc?.localFileLoaded) throw new Error('Select an opened frontend private document.')
     if (this.localFolderBusy) throw new Error('Another local document operation is in progress.')
@@ -638,7 +701,7 @@ class PandaUIApp {
         const name = Array.from(doc.name).filter(c => c.charCodeAt(0) >= 32).join('').replace(/\.[^.]+$/, '').replace(/[<>:"/\\|?*]/g, '_').slice(0, 80) || 'Document'
         directory = await parent.getDirectoryHandle(`${name}-${doc.documentId}.panda-render`, { create: true })
       }
-      const save = () => saveLocalRenderDocument(doc, directory, { signal: controller.signal, onProgress, workspace: { renderConfiguration: this.captureLocalRenderState(), camera: this.#displayPipeline?.getCameraSettings(), model: this._viewmodel.model1, renderSettings: this._viewmodel.renderSettings, shadingSettings: this._viewmodel.shadingSettings } })
+      const save = () => saveLocalRenderDocument(doc, directory, { signal: controller.signal, includeMeshEdges, onProgress, workspace: { renderConfiguration: this.captureLocalRenderState(), camera: this.#displayPipeline?.getCameraSettings(), model: this._viewmodel.model1, renderSettings: this._viewmodel.renderSettings, shadingSettings: this._viewmodel.shadingSettings } })
       return await (navigator.locks ? navigator.locks.request('panda-render-folder-' + doc.documentId, { mode: 'exclusive', signal: controller.signal }, save) : save())
     } catch (error) {
       throw error
@@ -677,13 +740,13 @@ class PandaUIApp {
     return this.openLocalDocumentFolder({ directory, onProgress })
   }
 
-  async saveLocalRenderDataByName (id, name, { onProgress } = {}) {
+  async saveLocalRenderDataByName (id, name, { includeMeshEdges = false, onProgress } = {}) {
     const doc = this.modelDocuments().find(candidate => candidate.documentId === id || candidate.workspaceDocumentId === id)
     if (!doc) throw new Error('Select an opened frontend private document.')
     const parent = await this.browserRenderDirectory(name, true)
     const projectName = Array.from(doc.name).filter(character => character.charCodeAt(0) >= 32).join('').replace(/\.[^.]+$/, '').replace(/[<>:"/\\|?*]/g, '_').slice(0, 80) || 'Document'
     const directory = await parent.getDirectoryHandle(`${projectName}-${doc.documentId}.panda-render`, { create: true })
-    return this.saveLocalRenderDataFolder(id, { directory, permissionChecked: true, onProgress })
+    return this.saveLocalRenderDataFolder(id, { directory, permissionChecked: true, includeMeshEdges, onProgress })
   }
 
   async openLocalRenderDataFolder ({ directory, onProgress } = {}) {
@@ -708,7 +771,7 @@ class PandaUIApp {
       const settings = doc.localWorkspace || archive.metadata.workspace || {}
       if (settings.renderSettings) Object.assign(this._viewmodel.renderSettings, settings.renderSettings)
       if (settings.shadingSettings) Object.assign(this._viewmodel.shadingSettings, settings.shadingSettings)
-      if (settings.model) for (const key of ['displayMode', 'edgesVisible', 'nonSharpEdgesVisible', 'meshEdgesVisible', 'meshFaceEdgesVisible']) if (settings.model[key] != null) this._viewmodel.model1[key] = settings.model[key]
+      if (settings.model) for (const key of ['displayMode', 'edgesVisible', 'nonSharpEdgesVisible', 'tangentSeamsVisible', 'surfaceIsocurvesVisible', 'meshEdgesVisible', 'meshNakedEdgesVisible', 'meshCreaseEdgesVisible', 'meshFaceEdgesVisible']) if (settings.model[key] != null) this._viewmodel.model1[key] = settings.model[key]
       if (settings.camera) this.#displayPipeline?.setCameraSettings(settings.camera); else this.#displayPipeline?.zoomDocumentExtents(true)
       this.updateVisibility(); await this.restoreLocalRenderState(settings, doc); return doc
     } catch (error) { if (doc) this.removeSceneDocuments([doc.documentId]); throw error } finally { this.localFolderBusy = false; this.localFolderController = null; window.PandaUISceneWorkspace?.notify(true) }
@@ -832,6 +895,7 @@ class PandaUIApp {
   }
 
   setKukaRobotPreview (nodeId, payload) { return this.#kukaPreview.set(nodeId, payload) }
+  cancelKukaRobotPreview (nodeId) { return this.#kukaPreview.cancel(nodeId) }
   clearKukaRobotPreview (nodeId) { return this.#kukaPreview.clear(nodeId) }
   clearAllKukaRobotPreviews () { this.#kukaPreview.clearAll() }
 
@@ -927,6 +991,13 @@ class PandaUIApp {
     this.#displayPipeline?.setDirtyFlag()
   }
 
+  refreshLayerTree () {
+    this._viewmodel.layers = []
+    this.modelDocuments().forEach(doc => mergeLayerTrees(this._viewmodel.layers, doc.layers))
+    this.updateVisibility()
+    window.dispatchEvent(new CustomEvent('pandaui-scene-content-changed'))
+  }
+
   moveDocumentObjects (move) {
     const source = this.modelDocuments().find(model => model.documentId === move.sourceDocumentId)
     if (!source) return
@@ -958,6 +1029,42 @@ class PandaUIApp {
     return this.#displayPipeline
   }
 
+  async exportSceneFile (format, { selected = false } = {}) {
+    const pipeline = this.getDisplayPipeline()
+    const type = exportType(format)
+    if (!type) throw new Error(`Unsupported export format: ${format}`)
+    if (type.sourceOnly) {
+      if (selected) throw new Error(`${type.label} cannot export a selected subset. Use a mesh or CAD exchange format for selected objects.`)
+      if (this.modelDocuments().length !== 1) throw new Error(`${type.label} export requires one opened source document.`)
+      const source = this.#document1?.sourceFile
+      const sourceExtension = String(source?.name || '').split('.').pop().toLowerCase()
+      const sourceExtensions = type.sourceExtensions || [type.extension]
+      if (!sourceExtensions.includes(sourceExtension) || typeof source?.arrayBuffer !== 'function') {
+        throw new Error(`${type.label} is available only when the original ${sourceExtensions.map(extension => extension.toUpperCase()).join(' or ')} source is open.`)
+      }
+      const blob = new Blob([await source.arrayBuffer()], { type: type.mime })
+      const sourceName = this.#document1?.name || source.name
+      const baseName = sourceName.replace(/\.[^.]+$/, '').replace(/[<>:"/\\|?*]/g, '_') || 'PandaUI-scene'
+      const name = `${baseName}.${sourceExtension}`
+      downloadSceneExport(blob, name)
+      return { name, bytes: blob.size, selected, format, sourceOnly: true }
+    }
+    const roots = pipeline.getSceneExportRoots(selected)
+    let blob
+    if (format === '3dm' && !selected && this.modelDocuments().length === 1 && /^\.3dm$/i.test('.' + String(this.#document1?.sourceFile?.name || '').split('.').pop())) {
+      blob = new Blob([this.#document1.rhinoDoc.toByteArray()], { type: type.mime })
+    } else {
+      blob = format === '3dm'
+        ? exportNative3dm(this.#nodeC, this.modelDocuments(), roots, selected)
+        : await exportSceneObjects(roots, format)
+    }
+    const sourceName = this.#document1?.name || 'PandaUI-scene'
+    const baseName = sourceName.replace(/\.[^.]+$/, '').replace(/[<>:"/\\|?*]/g, '_') || 'PandaUI-scene'
+    const suffix = selected ? '-selected' : ''
+    downloadSceneExport(blob, `${baseName}${suffix}.${type.extension}`)
+    return { name: `${baseName}${suffix}.${type.extension}`, bytes: blob.size, selected, format }
+  }
+
   startRenderLoop () {
     if (this.#disposed || this.#renderLoopRunning) return
     this.#renderLoopRunning = true
@@ -981,13 +1088,35 @@ class PandaUIApp {
   }
 
   setGraphGeometry (id, raw, displayInfo) {
+    this.#graphPoints.delete(id)
     if (this.#displayPipeline != null) {
-      this.#displayPipeline.setGraphGeometry(id, raw, displayInfo)
+      return this.#displayPipeline.setGraphGeometry(id, raw, displayInfo)
     }
   }
 
-  bakeGraphPreview (marker) {
-    return this.#displayPipeline?.bakeGraphPreview(marker) || 0
+  async bakeGraphPreview (marker, archives, values = archives?.map(data => ({ data }))) {
+    if (!values?.length) return this.#displayPipeline?.bakeGraphPreview(marker) || 0
+    const module = await this.getNodeRuntime()
+    const model = new module.File3dm()
+    const objects = model.objects(), attributes = new module.ObjectAttributes()
+    let file
+    try {
+      attributes.name = marker.portName || 'Geometry'
+      for (const item of values) {
+        const value = item.kind === 'geometryRef' ? await this.#displayPipeline.resolvePackageCurve(item, undefined, true) : item
+        const geometry = sceneGeometryFromParameter(module, value)
+        if (!geometry) throw new Error('Could not read the parameter geometry.')
+        try {
+          if (value.pickTransform) applyParameterPlacement(module, geometry, value.pickTransform)
+          const id = objects.add(geometry, attributes)
+          if (!id || /^0{8}-0{4}-0{4}-0{4}-0{12}$/.test(id)) throw new Error('Could not add the parameter geometry to the scene.')
+        } finally { geometry.delete() }
+      }
+      file = new File([model.toByteArray()], attributes.name + '.3dm')
+    } finally { attributes.delete(); releaseBakeTable(objects); model.delete() }
+    if (!await this.openLocalFile(file, 'import')) throw new Error('Could not import the geometry into the scene.')
+    this.clearGraphPreview(marker)
+    return values.length
   }
 
   removeGraphGeometry (id) {
@@ -1039,8 +1168,16 @@ class PandaUIApp {
     this.#displayPipeline?.setGraphNodeSelection(nodeIds)
   }
 
-  clearGraphPreview (marker, role) {
-    if (this.#displayPipeline != null) return this.#displayPipeline.clearGraphPreview(marker, role)
+  clearGraphPreview (marker, role, keep) {
+    if (marker) {
+      for (const [id, point] of this.#graphPoints) {
+        if (keep?.has(id)) continue
+        if (marker.nodeId != null && String(point.nodeId) !== String(marker.nodeId)) continue
+        if (Number.isFinite(Number(marker.portIndex)) && Number(point.portIndex) !== Number(marker.portIndex)) continue
+        if (!role || role === (point.previewRole || 'wire')) this.#graphPoints.delete(id)
+      }
+    }
+    if (this.#displayPipeline != null) return this.#displayPipeline.clearGraphPreview(marker, role, keep)
     return 0
   }
 
@@ -1078,6 +1215,10 @@ class PandaUIApp {
 
   getNodeC () {
     return this.#nodeC
+  }
+
+  getNodeRuntime () {
+    return this.#nodeC || this.#nodeCReady
   }
 
   // Compatibility for document converters using the rhino3dm binding names.
@@ -1172,31 +1313,52 @@ class PandaUIApp {
         doc.surfaceMeshesVisible = model1Mode === 'shading' || model1Mode === 'render'
         doc.setRenderMode(model1Mode === 'render', renderEnvironment, this._viewmodel.renderSettings)
         doc.setShadingEnvironment(shadingEnvironment, this._viewmodel.shadingSettings)
+        doc.tangentSeamsVisible = this._viewmodel.model1.tangentSeamsVisible
+        doc.surfaceIsocurvesVisible = this._viewmodel.model1.surfaceIsocurvesVisible
         doc.setEdgeVisibility(this._viewmodel.model1.edgesVisible)
         doc.setNonSharpEdgeVisibility(this._viewmodel.model1.nonSharpEdgesVisible)
         doc.setMeshEdgeVisibility(this._viewmodel.model1.meshEdgesVisible)
+        doc.setMeshNakedEdgeVisibility(this._viewmodel.model1.meshNakedEdgesVisible === true)
+        doc.setMeshCreaseEdgeVisibility(this._viewmodel.model1.meshCreaseEdgesVisible === true)
         doc.setMeshFaceEdgeVisibility(this._viewmodel.model1.meshFaceEdgesVisible)
       })
+      this.#displayPipeline?.updateGraphBrepWires(this._viewmodel.model1)
       this.#kukaPreview.updateDisplaySettings()
 
-      flattenLayers(this._viewmodel.layers).forEach(({ layer, visible }) => {
-        this.modelDocuments().forEach(doc => doc.setLayerVisibility(layer.fullPath, visible))
-        this.getSceneObjectsOnLayer(layer.fullPath).forEach((obj) => {
-          obj.visible = visible && obj.userData.pandauiHidden !== true
-          if (obj.visible && obj.userData['edgeLines']) {
-            obj.visible = this._viewmodel.model1.edgesVisible && (obj.userData.sharpEdge === true || this._viewmodel.model1.nonSharpEdgesVisible)
+      // The preview viewer can still toggle a merged layer across documents.
+      const overrides = new Map()
+      for (const { layer } of flattenLayers(this._viewmodel.layers)) {
+        if (layer.visible !== layer.initialVisible) overrides.set(layer.fullPath, layer.visible)
+        layer.initialVisible = layer.visible
+      }
+      for (const doc of documents) {
+        if (overrides.size) for (const { layer } of flattenLayers(doc.layers)) {
+          if (overrides.has(layer.fullPath)) layer.visible = overrides.get(layer.fullPath)
+        }
+        for (const { layer, visible } of flattenLayers(doc.layers)) {
+          doc.setLayerVisibility(layer.fullPath, visible)
+          for (const obj of doc.getSceneObjectsOnLayer(layer.fullPath) || []) {
+            obj.visible = visible && obj.userData.pandauiHidden !== true
+            if (obj.visible && obj.userData['edgeLines']) {
+              obj.visible = brepWireVisible(obj.userData, this._viewmodel.model1)
+            }
+            // Feature edges follow the mesh-edge setting; the triangle wireframe overlay
+            // follows the "wires" display mode. Both used to be the same object, so this
+            // rule ran for it and the next one overwrote it - the toggle appeared dead.
+            // Naked and crease edges are separate layers with separate switches, so the layer
+            // tag decides which setting applies.
+            if (obj.visible && obj.userData['meshGeometryEdges'] && !obj.userData['surfaceWires']) {
+              obj.visible = meshEdgeLayerVisible(this._viewmodel.model1, obj.userData.edgeLayer)
+            }
+            if (obj.visible && obj.type === 'Mesh' && !obj.userData.cadText) {
+              obj.visible = model1Mode === 'shading' || model1Mode === 'render'
+            }
+            if (obj.visible && obj.userData['surfaceWires'] && !obj.userData['edgeLines']) {
+              obj.visible = model1Mode === 'wires'
+            }
           }
-          if (obj.visible && obj.userData['meshGeometryEdges']) {
-            obj.visible = this._viewmodel.model1.meshEdgesVisible
-          }
-          if (obj.visible && obj.type === 'Mesh') {
-            obj.visible = model1Mode === 'shading' || model1Mode === 'render'
-          }
-          if (obj.visible && obj.userData['surfaceWires'] && !obj.userData['edgeLines']) {
-            obj.visible = model1Mode === 'wires'
-          }
-        })
-      })
+        }
+      }
 
       this.modelDocuments().forEach(doc => {
         if (!doc.localFileLoaded) return

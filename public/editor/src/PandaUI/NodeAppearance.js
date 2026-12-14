@@ -28,6 +28,8 @@
     portColorMode: 'type',
     portColor: '#476b8b',
     portRadius: 5,
+    showPortIcons: true,
+    portIconSize: 13,
     showStatusLine: true,
     showStatusBadge: false,
     showResizeHandle: true
@@ -43,7 +45,8 @@
     titleFontSize: [11, 20],
     linkWidth: [0.5, 5],
     linkOpacity: [0.1, 1],
-    portRadius: [3, 8]
+    portRadius: [3, 8],
+    portIconSize: [8, 18]
   }
   var choices = { fontFamily: ['Arial', 'Segoe UI', 'sans-serif', 'monospace'], linkColorMode: ['type', 'custom'], portColorMode: ['type', 'custom'], linkShape: ['curve', 'straight'] }
   function normalize (settings) {
@@ -74,7 +77,8 @@
       '--node-border-width': settings.borderWidth + 'px',
       '--node-radius': settings.cornerRadius + 'px',
       '--node-accent': settings.selectedBorderColor,
-      '--node-accent-fill': rgba(settings.selectedBorderColor, settings.controlOpacity)
+      '--node-accent-fill': rgba(settings.selectedBorderColor, settings.controlOpacity),
+      '--node-port-icon-size': settings.portIconSize + 'px'
     }
   }
   return { defaults: defaults, normalize: normalize, rgba: rgba, cssVariables: cssVariables }

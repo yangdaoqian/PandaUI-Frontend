@@ -44,6 +44,10 @@
     this.computeSize()
   }
   Slider.prototype.onExecute = function () {
+    if (this._queuedSliderValue !== undefined) {
+      this.setOutputData(0, this._queuedSliderValue)
+      return
+    }
     this.updateRange()
     this.setOutputData(0, this.properties.value)
   }
@@ -98,7 +102,7 @@
     this.points = Array.isArray(points) ? points : []
     this.setDirtyCanvas(true, true)
     if (global.parent !== global) {
-      global.parent.postMessage({ type: 'pandaui-draw-point-cloud', id: 'divide-curve-' + this.id, points: this.points, color: '#31ccec', size: 8, visible: true }, global.location.origin)
+      global.PandaUIPostNodePreview(this, { type: 'pandaui-draw-point-cloud', id: 'divide-curve-' + this.id, nodeId: this.id, portIndex: 0, points: this.points, color: '#31ccec', size: 8, visible: true })
     }
   }
   DivideCurve.prototype.dividePolyline = function () {
@@ -157,7 +161,7 @@
       : [Number(this.properties.x) || 0, Number(this.properties.y) || 0, Number(this.properties.z) || 0]
     this.setOutputData(0, point)
     if (global.parent !== global) {
-      global.parent.postMessage({
+      global.PandaUIPostNodePreview(this, {
         type: 'pandaui-draw-point',
         id: 'draw-point-' + this.id,
         x: point[0], y: point[1], z: point[2],
@@ -167,7 +171,7 @@
         nodeId: this.id,
         portIndex: 0,
         portName: 'point'
-      }, global.location.origin)
+      })
     }
   }
 

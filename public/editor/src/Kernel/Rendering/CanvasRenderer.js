@@ -24,15 +24,16 @@
     var titleHeight = 30
     var PandaUI = typeof window !== 'undefined' ? window.PandaUI : globalThis.PandaUI
     if (PandaUI && PandaUI.NODE_TITLE_HEIGHT) titleHeight = PandaUI.NODE_TITLE_HEIGHT
-    var width = node.flags && node.flags.collapsed ? (node._collapsed_width || node.size[0]) : node.size[0]
-    var bodyHeight = node.flags && node.flags.collapsed ? 0 : node.size[1]
+    var collapsed = node.flags && node.flags.collapsed
+    var width = collapsed ? (node._collapsed_width || node.size[0]) : node.size[0]
+    var bodyHeight = collapsed ? 0 : node.size[1]
     var totalHeight = bodyHeight + titleHeight
     var lowQuality = this.graphCanvas && this.graphCanvas.ds && this.graphCanvas.ds.scale < 0.5
 
     context.save()
     context.shadowColor = 'transparent'
     context.globalAlpha = 1
-    if (this.showStateOutline && (!lowQuality || attributes.solutionState === 'warning' || attributes.solutionState === 'error')) {
+    if (!collapsed && this.showStateOutline && (!lowQuality || attributes.solutionState === 'warning' || attributes.solutionState === 'error')) {
       context.globalAlpha = attributes.selected ? 0.95 : 0.58
       context.strokeStyle = style.color
       context.lineWidth = attributes.selected ? 2 : 1.25

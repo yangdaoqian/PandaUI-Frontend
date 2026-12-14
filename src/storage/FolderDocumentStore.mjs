@@ -34,7 +34,7 @@ export default class FolderDocumentStore {
         const blob = await readFile(this.directory, `commits/${pointer.hash}.json`)
         if (await digest(blob) !== pointer.hash) continue
         const commit = JSON.parse(await blob.text())
-        if (commit.format !== FORMAT || commit.version !== VERSION || commit.sequence !== pointer.sequence || typeof commit.documentId !== 'string' || !Array.isArray(commit.indexes)) continue
+        if (commit.format !== FORMAT || ![VERSION, 2].includes(commit.version) || commit.sequence !== pointer.sequence || typeof commit.documentId !== 'string' || !Array.isArray(commit.indexes)) continue
         results.push({ ...pointer, slot, commit })
       } catch (_) { /* An incomplete pointer never hides the other committed slot. */ }
     }
@@ -52,6 +52,7 @@ export default class FolderDocumentStore {
           for (const [id, record] of JSON.parse(await blob.text())) {
             if (!hashPattern.test(id) || !/^packs\/(geometry|display|metadata)-[a-f0-9]{64}\.bin$/.test(record.path) ||
                 !Number.isSafeInteger(record.offset) || record.offset < 0 || !Number.isSafeInteger(record.bytes) || record.bytes < 0 || records.has(id)) throw new Error('Invalid document record.')
+            if (record.encoding !== undefined && (record.encoding !== 'gzip' || candidate.commit.version !== 2)) throw new Error('Unsupported document record encoding.')
             records.set(id, record)
             packs.set(record.path, Math.max(packs.get(record.path) || 0, record.offset + record.bytes))
           }
@@ -80,8 +81,11 @@ export default class FolderDocumentStore {
           // Own only this record: retaining a display buffer must not pin a
           // whole pack through a small typed-array view.
           const bytes = packed ? packed.slice(record.offset, record.offset + record.bytes) : new Uint8Array(await file.slice(record.offset, record.offset + record.bytes).arrayBuffer())
-          if (await sha256(bytes) !== id) throw new Error('Document data checksum mismatch: ' + id)
-          return bytes
+          const decoded = record.encoding === 'gzip'
+            ? new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
+            : bytes
+          if (await sha256(decoded) !== id) throw new Error('Document data checksum mismatch: ' + id)
+          return decoded
         }
         const clearCache = () => { fileCache.clear(); packCache.clear(); cachedBytes = 0 }
         return { ...candidate, records, readBytes, clearCache, read: async id => new Blob([await readBytes(id)]), readJson: async id => JSON.parse(new TextDecoder().decode(await readBytes(id))) }
@@ -90,7 +94,7 @@ export default class FolderDocumentStore {
     throw new Error('No complete Panda document was found in this folder.')
   }
 
-  async begin (documentId, { signal } = {}) {
+  async begin (documentId, { signal, compress = false } = {}) {
     let previous
     try { previous = await this.open() } catch (_) {
       // Never turn a damaged/foreign folder into a new document silently.
@@ -109,7 +113,7 @@ export default class FolderDocumentStore {
       assertOpen()
       const blob = new Blob(pack.parts), hash = await digest(blob), path = `packs/${kind}-${hash}.bin`
       await writeFile(store.directory, path, blob)
-      for (const [id, offset, bytes] of pack.entries) records.set(id, { path, offset, bytes })
+      for (const entry of pack.entries) records.set(entry.id, { path, offset: entry.offset, bytes: entry.bytes, encoding: entry.encoding })
       pending.delete(kind)
     }
     const contains = id => records.has(id) || [...pending.values()].some(pack => pack.ids.has(id))
@@ -125,11 +129,16 @@ export default class FolderDocumentStore {
         if (!['geometry', 'display', 'metadata'].includes(kind) || !(blob instanceof Blob)) throw new Error('Invalid pack record.')
         const id = await digest(blob)
         if (contains(id)) return id
-        if (previous?.records.has(id)) { records.set(id, previous.records.get(id)); return id }
+        if (previous?.records.has(id) && (!compress || previous.commit.version === 2)) { records.set(id, previous.records.get(id)); return id }
+        let encoding
+        if (compress && blob.size >= 256 && typeof CompressionStream === 'function') {
+          const packed = await new Response(blob.stream().pipeThrough(new CompressionStream('gzip'))).blob()
+          if (packed.size < blob.size) { blob = packed; encoding = 'gzip' }
+        }
         if ((pending.get(kind)?.size || 0) + blob.size > store.packBytes) await flush(kind)
         let pack = pending.get(kind)
         if (!pack) { pack = { parts: [], entries: [], ids: new Set(), size: 0 }; pending.set(kind, pack) }
-        pack.entries.push([id, pack.size, blob.size]); pack.ids.add(id); pack.parts.push(blob); pack.size += blob.size
+        pack.entries.push({ id, offset: pack.size, bytes: blob.size, encoding }); pack.ids.add(id); pack.parts.push(blob); pack.size += blob.size
         if (pack.size >= store.packBytes) await flush(kind)
         return id
       },
@@ -145,13 +154,13 @@ export default class FolderDocumentStore {
           await writeFile(store.directory, `indexes/${hash}.json`, blob); indexes.push(hash)
         }
         assertOpen()
-        const commit = { format: FORMAT, version: VERSION, documentId, sequence, savedAt: new Date().toISOString(), indexes, metadata }
+        const commit = { format: FORMAT, version: compress ? 2 : VERSION, documentId, sequence, savedAt: new Date().toISOString(), indexes, metadata }
         const blob = json(commit), hash = await digest(blob)
         await writeFile(store.directory, `commits/${hash}.json`, blob)
         // Pointer publication is last. Never overwrite the previous good slot.
         await writeFile(store.directory, `current-${previous ? 1 - previous.slot : 0}.json`, json({ sequence, hash }))
         finished = true
-        await writeFile(store.directory, 'document.json', json({ format: FORMAT, version: VERSION, documentId, name: metadata.name })).catch(() => {})
+        await writeFile(store.directory, 'document.json', json({ format: FORMAT, version: commit.version, documentId, name: metadata.name })).catch(() => {})
         return { sequence, hash, records: records.size }
       },
       abort () { finished = true; pending.clear(); records.clear() }

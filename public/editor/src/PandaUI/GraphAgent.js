@@ -35,6 +35,15 @@
     return { event: event.type, reason: reason, nodeId: node ? node.id : null,
       description: String(reason + (fields.length ? ' [' + fields.join(', ') + ']' : '') + label).slice(0, 300) }
   }
+  function isAssistantPanelPatch (event, assistantNodeId) {
+    if (event.type !== 'operation-applied' || assistantNodeId == null) return false
+    var operation = event.detail.operation
+    if (operation.type !== 'patch_node' || String(operation.payload.nodeId) !== String(assistantNodeId)) return false
+    var patch = operation.payload.patch
+    return !patch.links &&
+      (patch.properties || []).every(function (item) { return ['conversation', 'status', 'lastError'].includes(item.name) }) &&
+      (patch.fields || []).every(function (item) { return item.name === 'pos' || item.name === 'size' })
+  }
   function text (value) { return typeof value === 'string' ? value.slice(0, 240) : value }
   function messageText (value) {
     return text(typeof value === 'string' ? value : value && typeof value.message === 'string' ? value.message : 'Runtime message')
@@ -228,6 +237,7 @@
       var turn = this.turn = { documentId: documentId, label: options.label || 'AI graph change', controller: controller, signal: controller.signal, subscriptions: [], conflicted: false, conflict: null }
       var changed = function (event) {
         if (this._editing || turn.conflicted) return
+        if (isAssistantPanelPatch(event, this.options.assistantNodeId)) return
         if (event.type === 'history-changed' && ['undo', 'redo', 'rollback', 'restore', 'configure'].indexOf(event.detail.reason) < 0) return
         if (this.graph._operationDepth > 0 && ['node-added', 'node-removed', 'connection-changed', 'object-invalidated'].indexOf(event.type) >= 0) return
         turn.conflict = conflictDetails(event, this.graph)

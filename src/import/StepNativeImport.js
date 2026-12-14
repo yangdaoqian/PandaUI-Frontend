@@ -12,6 +12,279 @@ const pathName = name => String(name).replace(/::/g, ':').replace(/\//g, '_')
 const srgbToLinear = value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
 const linearColor = color => color.map(srgbToLinear)
 
+const TESS_TYPES = new Set(['COORDINATES_LIST', 'COMPLEX_TRIANGULATED_FACE', 'TESSELLATED_SHELL', 'TESSELLATED_SOLID'])
+const tessellationText = new TextDecoder('latin1')
+
+// AP242 tessellated STEP is a mesh exchange format. It has no analytic surface
+// or trim data that can be reconstructed as an OpenNURBS Brep. Parse the small
+// tessellation schema directly so a very large file does not get expanded by
+// OCCT's BREP reader before it is rejected. The parser only retains coordinates,
+// face index strips/fans and shell membership. All other entities are skipped.
+export function parseTessellatedStep (bytes, options = {}, geometryRuntime = null) {
+  if (!(bytes instanceof Uint8Array)) bytes = new Uint8Array(bytes)
+  const coordinates = new Map(), faces = new Map(), roots = new Map()
+  let cursor = 0
+
+  const isSpace = value => value === 9 || value === 10 || value === 13 || value === 32
+  const skip = () => { while (cursor < bytes.length && isSpace(bytes[cursor])) cursor++ }
+  const readString = () => {
+    cursor++
+    while (cursor < bytes.length) {
+      if (bytes[cursor] !== 39) { cursor++; continue }
+      if (bytes[cursor + 1] === 39) { cursor += 2; continue }
+      cursor++
+      return ''
+    }
+    throw new StepUnsupported('Unterminated tessellated STEP string')
+  }
+  const readNumber = () => {
+    const start = cursor
+    while (cursor < bytes.length && /[+\-0-9.eEdD]/.test(String.fromCharCode(bytes[cursor]))) cursor++
+    const value = Number(tessellationText.decode(bytes.subarray(start, cursor)).replace(/D/gi, 'E'))
+    if (!Number.isFinite(value)) throw new StepUnsupported('Invalid tessellated STEP number')
+    return value
+  }
+  const readReference = () => {
+    cursor++
+    const start = cursor
+    while (cursor < bytes.length && bytes[cursor] >= 48 && bytes[cursor] <= 57) cursor++
+    if (start === cursor) throw new StepUnsupported('Invalid tessellated STEP reference')
+    return tessellationText.decode(bytes.subarray(start, cursor))
+  }
+  const readToken = () => {
+    const start = cursor
+    while (cursor < bytes.length && bytes[cursor] >= 33 && bytes[cursor] <= 126 && bytes[cursor] !== 40 && bytes[cursor] !== 41 && bytes[cursor] !== 44 && bytes[cursor] !== 59) cursor++
+    return tessellationText.decode(bytes.subarray(start, cursor)).toUpperCase()
+  }
+  const readArray = (readItem = readValue) => {
+    skip()
+    if (bytes[cursor] !== 40) throw new StepUnsupported('Expected tessellated STEP list')
+    cursor++
+    const values = []
+    while (true) {
+      skip()
+      if (bytes[cursor] === 41) { cursor++; return values }
+      values.push(readItem())
+      skip()
+      if (bytes[cursor] === 44) { cursor++; continue }
+      if (bytes[cursor] === 41) { cursor++; return values }
+      throw new StepUnsupported('Malformed tessellated STEP list')
+    }
+  }
+  const readValue = () => {
+    skip()
+    const value = bytes[cursor]
+    if (value === 39) return readString()
+    if (value === 35) return { ref: readReference() }
+    if (value === 40) return readArray()
+    if (value === 36 || value === 42) { cursor++; return null }
+    if (value === 46) {
+      const token = readToken()
+      return token
+    }
+    return readNumber()
+  }
+  const readIntegerArray = () => readArray(() => readNumber())
+  const readIntegerGroups = () => readArray(readIntegerArray)
+  const nextArgument = () => {
+    skip()
+    if (bytes[cursor] === 44) cursor++
+    skip()
+  }
+  const readCoordinates = () => {
+    readString(); nextArgument()
+    const count = readNumber()
+    if (!Number.isInteger(count) || count < 0 || count > 0x3fffffff) throw new StepUnsupported('Invalid tessellated coordinate count')
+    nextArgument()
+    if (bytes[cursor++] !== 40) throw new StepUnsupported('Expected tessellated coordinate list')
+    const values = new Float64Array(count * 3)
+    for (let i = 0; i < count; i++) {
+      skip(); if (bytes[cursor++] !== 40) throw new StepUnsupported('Expected tessellated coordinate tuple')
+      values[i * 3] = readNumber(); skip(); if (bytes[cursor++] !== 44) throw new StepUnsupported('Malformed tessellated coordinate tuple')
+      values[i * 3 + 1] = readNumber(); skip(); if (bytes[cursor++] !== 44) throw new StepUnsupported('Malformed tessellated coordinate tuple')
+      values[i * 3 + 2] = readNumber(); skip(); if (bytes[cursor++] !== 41) throw new StepUnsupported('Malformed tessellated coordinate tuple')
+      skip(); if (bytes[cursor] === 44) cursor++
+    }
+    skip(); if (bytes[cursor++] !== 41) throw new StepUnsupported('Malformed tessellated coordinate list')
+    return values
+  }
+  const readFace = () => {
+    readString(); nextArgument()
+    const coordinatesRef = readValue()
+    nextArgument(); const pnmax = readNumber()
+    nextArgument(); readValue() // normals are optional and are recomputed for the display mesh
+    nextArgument(); const surface = readValue()
+    nextArgument()
+    const pnindex = readIntegerArray()
+    nextArgument()
+    const triangleStrips = readIntegerGroups()
+    nextArgument()
+    const triangleFans = readIntegerGroups()
+    return { coordinates: coordinatesRef?.ref, pnmax, pnindex, triangleStrips, triangleFans, surface: surface?.ref }
+  }
+  const readMembership = () => {
+    readString(); nextArgument()
+    const members = readArray(() => readValue()?.ref).filter(Boolean)
+    nextArgument(); readValue()
+    return members
+  }
+  const skipEntity = () => {
+    let depth = 0; let string = false
+    while (cursor < bytes.length) {
+      const value = bytes[cursor++]
+      if (string) {
+        if (value === 39) {
+          if (bytes[cursor] === 39) cursor++
+          else string = false
+        }
+      } else if (value === 39) string = true
+      else if (value === 40) depth++
+      else if (value === 41) depth--
+      else if (value === 59 && depth === 0) return
+    }
+    throw new StepUnsupported('Unterminated tessellated STEP entity')
+  }
+  const parseEntity = (id, type) => {
+    if (bytes[cursor++] !== 40) throw new StepUnsupported(`Expected arguments for tessellated STEP #${id}`)
+    if (type === 'COORDINATES_LIST') coordinates.set(id, readCoordinates())
+    else if (type === 'COMPLEX_TRIANGULATED_FACE') faces.set(id, readFace())
+    else if (type === 'TESSELLATED_SOLID' || type === 'TESSELLATED_SHELL') roots.set(id, { type, members: readMembership() })
+    else skipEntity()
+    skip()
+    if (TESS_TYPES.has(type) && bytes[cursor++] !== 41) throw new StepUnsupported(`Malformed tessellated STEP #${id}`)
+    skip()
+    if (bytes[cursor] !== 59) throw new StepUnsupported(`Malformed tessellated STEP #${id}`)
+    cursor++
+  }
+
+  while (cursor < bytes.length) {
+    if (bytes[cursor] !== 35) { cursor++; continue }
+    const id = readReference()
+    skip(); if (bytes[cursor++] !== 61) throw new StepUnsupported(`Malformed tessellated STEP entity #${id}`)
+    skip()
+    const type = readToken()
+    skip()
+    if (TESS_TYPES.has(type)) parseEntity(id, type)
+    else skipEntity()
+  }
+  if (!faces.size || !coordinates.size) throw new StepUnsupported('Tessellated STEP has no readable coordinates or faces')
+
+  class GrowBuffer {
+    constructor (Type, size = 4096) { this.Type = Type; this.data = new Type(size); this.length = 0 }
+    push (value) {
+      if (this.length === this.data.length) {
+        const next = new this.Type(this.data.length * 2)
+        next.set(this.data); this.data = next
+      }
+      this.data[this.length++] = value
+      return this.length - 1
+    }
+    finish () { return this.data.slice(0, this.length) }
+  }
+  const meshFor = (rootId, root) => {
+    const faceIds = [], visited = new Set(), stack = [...root.members]
+    while (stack.length) {
+      const id = stack.pop()
+      if (visited.has(id)) continue
+      visited.add(id)
+      if (faces.has(id)) faceIds.push(id)
+      else if (roots.has(id)) stack.push(...roots.get(id).members)
+    }
+    const positions = new GrowBuffer(Float32Array), normals = new GrowBuffer(Float32Array), indices = new GrowBuffer(Uint32Array)
+    let faceCount = 0
+    for (const faceId of faceIds) {
+      const face = faces.get(faceId), points = coordinates.get(face.coordinates)
+      if (!points || !face.pnindex.length) continue
+      const local = new Map()
+      const point = slot => {
+        const cached = local.get(slot)
+        if (cached != null) return cached
+        const coordinateIndex = face.pnindex[slot - 1]
+        if (!Number.isInteger(coordinateIndex) || coordinateIndex < 1 || coordinateIndex * 3 > points.length) return -1
+        const source = (coordinateIndex - 1) * 3
+        const index = positions.length / 3
+        positions.push(points[source]); positions.push(points[source + 1]); positions.push(points[source + 2])
+        normals.push(0); normals.push(0); normals.push(0)
+        local.set(slot, index)
+        return index
+      }
+      const triangle = (a, b, c) => {
+        const ia = point(a), ib = point(b), ic = point(c)
+        if (ia < 0 || ib < 0 || ic < 0 || ia === ib || ib === ic || ia === ic) return
+        indices.push(ia); indices.push(ib); indices.push(ic)
+        const ax = positions.data[ib * 3] - positions.data[ia * 3]
+        const ay = positions.data[ib * 3 + 1] - positions.data[ia * 3 + 1]
+        const az = positions.data[ib * 3 + 2] - positions.data[ia * 3 + 2]
+        const bx = positions.data[ic * 3] - positions.data[ia * 3]
+        const by = positions.data[ic * 3 + 1] - positions.data[ia * 3 + 1]
+        const bz = positions.data[ic * 3 + 2] - positions.data[ia * 3 + 2]
+        const nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx
+        normals.data[ia * 3] += nx; normals.data[ia * 3 + 1] += ny; normals.data[ia * 3 + 2] += nz
+        normals.data[ib * 3] += nx; normals.data[ib * 3 + 1] += ny; normals.data[ib * 3 + 2] += nz
+        normals.data[ic * 3] += nx; normals.data[ic * 3 + 1] += ny; normals.data[ic * 3 + 2] += nz
+        faceCount++
+      }
+      for (const strip of face.triangleStrips) {
+        for (let i = 2; i < strip.length; i++) {
+          if ((i & 1) === 0) triangle(strip[i - 2], strip[i - 1], strip[i])
+          else triangle(strip[i - 1], strip[i - 2], strip[i])
+        }
+      }
+      for (const fan of face.triangleFans) {
+        for (let i = 2; i < fan.length; i++) triangle(fan[0], fan[i - 1], fan[i])
+      }
+    }
+    if (!faceCount) return null
+    for (let i = 0; i < normals.length; i += 3) {
+      const length = Math.hypot(normals.data[i], normals.data[i + 1], normals.data[i + 2]) || 1
+      normals.data[i] /= length; normals.data[i + 1] /= length; normals.data[i + 2] /= length
+    }
+    const buffers = { positions: positions.finish(), normals: normals.finish(), indices: indices.finish() }
+    let display = buffers
+    let meshArchive
+    const Mesh = geometryRuntime?.Mesh
+    if (Mesh && typeof Mesh.createFromBuffers === 'function' && typeof geometryRuntime.nodecMeshPreview === 'function') {
+      let mesh
+      try {
+        mesh = Mesh.createFromBuffers(buffers)
+        if (!mesh) throw new Error(`Unable to create OpenNURBS mesh for tessellated root #${rootId}`)
+        const preview = geometryRuntime.nodecMeshPreview(mesh)
+        meshArchive = mesh.encode()
+        display = { positions: preview.positions, normals: preview.normals || undefined, indices: preview.indices }
+      } catch {
+        // One malformed or oversized tessellated root must not discard the
+        // remaining roots in this bounded batch. Keep its source triangles so
+        // the viewer can still display it and let the document importer create
+        // the recoverable mesh archive on the normal display path.
+        display = buffers
+      } finally { mesh?.delete?.() }
+    }
+    return {
+      id: `tessellated-step:${rootId}`,
+      name: `Tessellated part ${rootId}`,
+      kind: 'mesh',
+      color: [0.7, 0.7, 0.7],
+      materials: [{ color: [0.7, 0.7, 0.7] }],
+      groups: [{ start: 0, count: display.indices.length, materialIndex: 0 }],
+      ...display,
+      ...(meshArchive ? { meshArchive } : {}),
+      stepConversion: meshArchive ? 'tessellated-openNurbs-mesh' : 'tessellated-mesh',
+      stepGeometry: 'Mesh',
+      stepEntityId: rootId
+    }
+  }
+  const nestedRoots = new Set()
+  for (const root of roots.values()) for (const member of root.members) if (roots.has(member)) nestedRoots.add(member)
+  const records = []
+  for (const [id, root] of roots) {
+    if (nestedRoots.has(id)) continue
+    const displayObject = meshFor(id, root)
+    if (displayObject) records.push({ displayObject })
+  }
+  if (!records.length) throw new StepUnsupported('Tessellated STEP has no triangulated faces')
+  return { records: records.values(), totalObjects: records.length, converter: 'tessellated', units: 'millimeter', warnings: ['This AP242 STEP contains tessellated geometry only. It was imported as display mesh because it has no analytic NURBS surface topology.'] }
+}
+
 function unitScale (entities, reference, kind, active = new Set()) {
   const e = resolveEntity(entities, reference)
   if (active.has(e.id)) fail('Cyclic unit definition')

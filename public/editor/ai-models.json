@@ -1,0 +1,56 @@
+{
+  "deepseek": {
+    "label": "DeepSeek",
+    "model": "deepseek-flash",
+    "models": [
+      "deepseek-flash",
+      "deepseek-v4-pro"
+    ]
+  },
+  "gpt": {
+    "label": "GPT",
+    "model": "gpt-6.2-sol",
+    "models": [
+      "gpt-6.2-sol",
+      "gpt-6.1-terra",
+      "gpt-6-sol",
+      "gpt-5.6-sol"
+    ]
+  },
+  "claude": {
+    "label": "Claude",
+    "model": "claude-opus-5",
+    "models": [
+      "claude-opus-5"
+    ]
+  },
+  "glm": {
+    "label": "GLM",
+    "model": "glm-5.3",
+    "models": [
+      "glm-5.3",
+      "glm-5.2",
+      "glm-5.1",
+      "glm-4.7"
+    ]
+  },
+  "kimi": {
+    "label": "Kimi",
+    "model": "k3.1-pro",
+    "models": [
+      "k3.1-pro",
+      "k3",
+      "k3-256k"
+    ]
+  },
+  "qwen": {
+    "label": "Qwen",
+    "model": "qwen4-max",
+    "models": [
+      "qwen4-max",
+      "qwen3.8-max",
+      "qwen3.7-plus",
+      "qwen3.6-flash"
+    ]
+  }
+}

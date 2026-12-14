@@ -1,5 +1,6 @@
 import * as THREE from 'three'
-import { compactRangeGeometry, releaseBrepSelection } from '../BrepDisplayRanges'
+import { releaseBrepSelection } from '../BrepDisplayRanges'
+import { createFeatureEdgeGeometry, EDGE_LAYER_NAKED, EDGE_LAYER_UNWELDED, EDGE_LAYER_CREASE, usesMeshFeatureEdges } from './MeshFeatureEdges'
 import { createPointMaterial } from '../PointDisplaySettings'
 import { isDisplayOnlySharedObject } from './SharedSelectionPolicy'
 import { sceneObjectLocked } from '../GeometryDocumentViewState'
@@ -7,7 +8,9 @@ import { sceneObjectLocked } from '../GeometryDocumentViewState'
 export default class SceneSelection {
   #services
   #selectedObject = null
+  #multiple = []
   #selectionHighlight = null
+  #selectedLabels = new Set()
 
   constructor (services) {
     this.#services = services
@@ -31,7 +34,7 @@ export default class SceneSelection {
     for (let ancestor = object; ancestor; ancestor = ancestor.parent) {
       if (ancestor.userData?.nodePreview || ancestor.userData?.nonselectable) { object = null; break }
     }
-    if (this.#selectedObject === object) {
+    if (!this.#multiple.length && this.#selectedObject === object) {
       if (object != null && Number.isFinite(clientX) && Number.isFinite(clientY)) this.showSelectionInfo(object, clientX, clientY)
       if (object != null) this.#services.notifySelectionChanged(this.#services.getSelectedMaterialSettings(), { reason: 'object-selection' })
       return
@@ -49,7 +52,7 @@ export default class SceneSelection {
     this.#services.materializeRenderObject?.(object)
     this.#services.captureSelection(object)
 
-    this.#selectionHighlight = this.createSelectionHighlight(object)
+    this.#selectionHighlight = this.createSelectionHighlight(object, true)
     if (this.#selectionHighlight != null) this.addSelectionHighlight()
     const transformTarget = this.#services.getTransformTarget(object)
     if (!this.#services.isPicking() && transformTarget != null) this.#services.attachGumball(transformTarget, !transformTarget.userData?.readOnly)
@@ -62,11 +65,13 @@ export default class SceneSelection {
     if (object == null) return
     const position = object.geometry?.getAttribute('position')
     const index = object.geometry?.getIndex()
+    const root = this.#services.getTransformTarget(object)
+    const type = String(object.userData?.originalType || object.userData?.geometryType || object.type || 'geometry').toLowerCase()
+    const pnurbs = /^(subd|pnurbs)$/i.test(root?.userData?.geometryType) || type === 'subd' || type === 'pnurbs'
     const rows = [
       ['Name', object.userData?.originalName || object.name || 'unnamed'],
-      ['Type', String(object.userData?.originalType || object.userData?.geometryType || object.type || 'geometry').toLowerCase()]
+      ['Type', pnurbs ? 'PNurbs' : type]
     ]
-    const root = this.#services.getTransformTarget(object)
     const shared = root?.userData?.sharedObject || root?.userData?.sharedDocument
     if (shared?.ownerUsername && shared.publicationState !== 'published') rows.push(['Owner', shared.ownerUsername])
     if (object.fullLayerPath) rows.push(['Layer', object.fullLayerPath])
@@ -78,7 +83,20 @@ export default class SceneSelection {
     this.#services.ui.showSelection(rows, clientX, clientY)
   }
 
-  createSelectionHighlight (object) {
+  setSelectedObjects (objects) {
+    if (objects.length < 2) return this.setSelectedObject(objects[0] || null)
+    this.restoreSelectedObject()
+    this.#multiple = objects.slice()
+    this.refreshSelectionHighlight()
+    this.#services.ui.state.status = objects.length + ' objects selected'
+    this.#services.notifySelectionChanged(null, { reason: 'object-selection', count: objects.length })
+  }
+
+  get objects () {
+    return this.#multiple.length ? this.#multiple.slice() : this.#selectedObject ? [this.#selectedObject] : []
+  }
+
+  createSelectionHighlight (object, highlightLabels = false) {
     let highlight = null
     const color = 0xffff00
     const root = this.#services.getTransformTarget(object)
@@ -98,57 +116,95 @@ export default class SceneSelection {
       return highlight
     }
     const edgeObjects = []
-    root.traverse(child => {
-      if (child.isLine && !child.userData?.selectionHighlight && !child.userData?.nonselectable && !child.userData?.meshGeometryEdges && !child.userData?.meshFaceEdges) edgeObjects.push(child)
+    const bakedWires = []
+    const annotationFills = []
+    const pointObjects = []
+    const dimension = root.userData.geometryType === 'Dimension'
+    const pnurbs = /^(pnurbs|subd)$/i.test(root.userData.geometryType)
+    root.traverseVisible(child => {
+      if (child.userData?.selectionHighlight || child.userData?.nonselectable || child.userData?.renderBatch) return
+      if (highlightLabels && child.userData.annotationDot && child.element) {
+        child.element.style.outline = '2px solid #ffff00'
+        this.#selectedLabels.add(child.element)
+      }
+      if (child.isPoints) pointObjects.push(child)
+      if (pnurbs && child.isLine && !child.userData.pnurbsTopologyEdges) return
+      if (child.isMesh && (child.userData.cadText || root.userData.modelAnnotation)) {
+        annotationFills.push(child)
+        return
+      }
+      if (child.isMesh && dimension) {
+        const geometry = createFeatureEdgeGeometry(child.geometry, EDGE_LAYER_NAKED)
+        if (geometry) edgeObjects.push({ source: child, geometry })
+        return
+      }
+      if (!child.isLine || child.userData.meshFaceEdges) return
+      const edgeLayer = child.userData.edgeLayer
+      if (dimension ? edgeLayer && edgeLayer !== 'annotation' : child.userData.surfaceWires) {
+        if (!dimension && child.userData.edgeLines) bakedWires.push({ source: child })
+        return
+      }
+      if (child.userData.meshGeometryEdges && !child.userData.edgeLayer && !child.userData.surfaceWires) return
+      edgeObjects.push({ source: child })
     })
-    if (highlight == null && edgeObjects.length > 0) {
+    const visibleEdges = edgeObjects.length ? edgeObjects : bakedWires
+    if (visibleEdges.length > 0 || pointObjects.length > 0 || annotationFills.length > 0) {
       highlight = new THREE.Group()
       highlight.userData.worldSpaceHighlight = true
-      edgeObjects.forEach(edge => {
+      const addPart = (part, source) => {
+        source.updateWorldMatrix(true, false)
+        part.matrixAutoUpdate = false
+        part.matrix.copy(source.matrixWorld)
+        part.matrixWorldNeedsUpdate = true
+        highlight.add(part)
+      }
+      annotationFills.forEach(source => addPart(new THREE.Mesh(source.geometry, new THREE.MeshBasicMaterial({
+        color, side: THREE.DoubleSide, toneMapped: false, depthTest: false, depthWrite: false
+      })), source))
+      visibleEdges.forEach(({ source: edge, geometry }) => {
         const material = new THREE.LineBasicMaterial({ color, toneMapped: false, transparent: false, opacity: 1, depthTest: false, depthWrite: false })
-        const line = edge.isLineSegments ? new THREE.LineSegments(edge.geometry, material) : new THREE.Line(edge.geometry, material)
-        edge.updateWorldMatrix(true, false)
-        line.matrixAutoUpdate = false
-        line.matrix.copy(edge.matrixWorld)
-        line.matrixWorld.copy(edge.matrixWorld)
-        line.matrixWorldNeedsUpdate = true
-        highlight.add(line)
+        const Line = geometry || edge.isLineSegments ? THREE.LineSegments : edge.isLineLoop ? THREE.LineLoop : THREE.Line
+        const line = new Line(geometry || edge.geometry, material)
+        if (geometry) line.userData.ownedSelectionGeometry = true
+        addPart(line, edge)
       })
-    } else if (object.isPoints) {
-      highlight = new THREE.Points(object.geometry, createPointMaterial({
+      pointObjects.forEach(points => addPart(new THREE.Points(points.geometry, createPointMaterial({
         color,
-        size: Math.max(Number(object.material?.size) || 1, 7),
+        size: Math.max(Number(points.material?.size) || 1, 7),
         sizeAttenuation: false,
         transparent: false,
         opacity: 1,
         depthTest: false,
         depthWrite: false,
         toneMapped: false
-      }))
+      })), points))
     } else if (object.isLine && !object.userData?.meshFaceEdges && !object.userData?.meshGeometryEdges) {
       const material = new THREE.LineBasicMaterial({ color, toneMapped: false, transparent: false, opacity: 1, depthTest: false, depthWrite: false })
       highlight = object.isLineSegments
         ? new THREE.LineSegments(object.geometry, material)
         : new THREE.Line(object.geometry, material)
     }
-    // Mesh-only members (including progressive import packets) have no
-    // analytic edge object. Use boundaries/creases, never a face tint or the
-    // complete triangle wireframe. Coplanar triangulation diagonals disappear.
+    // Mesh-only members (including progressive import packets) have no analytic edge
+    // object. Draw the SAME edges the mesh shows at rest: boundary plus creases above 30
+    // degrees, from the shared extractor.
+    //
+    // This used to call THREE.EdgesGeometry. That is a different rule - it quantises
+    // positions and pairs triangles by nearest vertex, so a mesh displayed one set of edges
+    // and, once selected, a visibly different set on top of it. Selecting an object must not
+    // change which edges it has, only their colour.
     if (highlight == null) {
       const outlines = new THREE.Group()
       outlines.userData.worldSpaceHighlight = true
       root.traverseVisible(child => {
         if (!child.isMesh || !child.geometry || child.userData?.selectionHighlight || child.userData?.nonselectable || child.userData?.renderBatch) return
-        const source = child.geometry
-        const total = source.index?.count ?? source.attributes.position?.count ?? 0
-        const start = source.drawRange.start
-        const count = Math.max(0, Math.min(source.drawRange.count, total - start))
-        if (!count) return
-        // EdgesGeometry ignores drawRange; a material packet may share the
-        // entire position/index buffers while drawing only one member range.
-        const subset = start || count < total ? compactRangeGeometry(source, { indexStart: start, indexCount: count }) : null
-        let geometry
-        try { geometry = new THREE.EdgesGeometry(subset || source, 30) } finally { subset?.dispose() }
+        if (child.userData.localDocumentId || child.userData.topologyMesh || !usesMeshFeatureEdges(child)) return
+        // The extractor honours drawRange itself, so no compaction copy is needed here.
+        // Both edge layers are highlighted, matching whatever the mesh is currently showing:
+        // naked edges and creases are separate display layers, and a selected object must not
+        // gain or lose either one.
+        const geometry = createFeatureEdgeGeometry(child.geometry, EDGE_LAYER_UNWELDED) ||
+          createFeatureEdgeGeometry(child.geometry, EDGE_LAYER_CREASE)
+        if (!geometry) return
         const outline = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({ color, depthTest: false, depthWrite: false, toneMapped: false }))
         child.updateWorldMatrix(true, false)
         outline.matrixAutoUpdate = false
@@ -160,7 +216,16 @@ export default class SceneSelection {
       })
       if (outlines.children.length) highlight = outlines
     }
-    if (highlight == null) return null
+    if (highlight == null) {
+      const bounds = new THREE.Box3().setFromObject(root)
+      if (bounds.isEmpty()) return null
+      highlight = new THREE.Box3Helper(bounds, color)
+      highlight.material.depthTest = false
+      highlight.material.depthWrite = false
+      highlight.material.toneMapped = false
+      highlight.userData.ownedSelectionGeometry = true
+      highlight.userData.worldSpaceHighlight = true
+    }
     if (highlight.userData.worldSpaceHighlight !== true) {
       object.updateWorldMatrix(true, false)
       highlight.matrixAutoUpdate = false
@@ -175,10 +240,13 @@ export default class SceneSelection {
   }
 
   restoreSelectedObject () {
+    this.clearLabelHighlight()
     this.#services.detachGumball()
     this.#services.clearMaterialSelection()
     const previous = this.#selectedObject
     this.#selectedObject = null
+    if (this.#multiple.length) this.#services.ui.state.status = ''
+    this.#multiple = []
     this.#services.ui.clearSelection()
     if (this.#selectionHighlight != null) {
       this.#selectionHighlight.parent?.remove(this.#selectionHighlight)
@@ -190,20 +258,37 @@ export default class SceneSelection {
   }
 
   refreshSelectionHighlight () {
+    this.clearLabelHighlight()
     if (this.#selectionHighlight != null) {
       this.#selectionHighlight.parent?.remove(this.#selectionHighlight)
       this.#selectionHighlight.traverse(object => { object.material?.dispose(); if (object.userData.ownedSelectionGeometry) object.geometry?.dispose() })
       this.#selectionHighlight = null
     }
-    if (this.#selectedObject == null) return
-    this.#selectionHighlight = this.createSelectionHighlight(this.#selectedObject)
-    if (this.#selectionHighlight != null) this.addSelectionHighlight()
+    if (this.#multiple.length) {
+      const group = new THREE.Group()
+      group.userData.selectionHighlight = true
+      for (const object of this.#multiple) {
+        const highlight = this.createSelectionHighlight(object, true)
+        if (highlight) group.add(highlight)
+      }
+      this.#selectionHighlight = group
+      this.addSelectionHighlight()
+    } else {
+      if (this.#selectedObject == null) return
+      this.#selectionHighlight = this.createSelectionHighlight(this.#selectedObject, true)
+      if (this.#selectionHighlight != null) this.addSelectionHighlight()
+    }
     this.#services.setDirtyFlag()
   }
 
   addSelectionHighlight () {
     const scene = this.#services.getSelectionScene?.(this.#selectedObject) || this.#services.getPreviewScene()
     scene.add(this.#selectionHighlight)
+  }
+
+  clearLabelHighlight () {
+    this.#selectedLabels.forEach(element => element.style.removeProperty('outline'))
+    this.#selectedLabels.clear()
   }
 
   updateSelectionHighlightForTransform (dragging) {

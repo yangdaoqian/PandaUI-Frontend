@@ -2,11 +2,11 @@ import showImportMessage from '../ui/ImportMessageDialog'
 import PandaUIApp from '../PandaUIApp'
 import ImportChunkStream from '../ImportChunkStream'
 import ModelFileDrop from '../ModelFileDrop'
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { recentFileName } from './useRecentFiles'
 import { MODEL_FILE_TYPES, FRONTEND_EXTENSIONS, BACKEND_EXTENSIONS, SIDECAR_ACCEPT, selectModelFiles } from '../import/ModelFileFormats'
 
-export default function useModelImport ({ fileDrawerVisible, recentFiles, rememberRecentEntry, rememberRecentFile, refreshRenderMaterials }) {
+export default function useModelImport ({ recentFiles, rememberRecentEntry, rememberRecentFile, refreshRenderMaterials }) {
   // Per-window choice. New workspaces always start with local file processing.
   const fileProcessing = ref('frontend')
   const frontendExtensions = FRONTEND_EXTENSIONS
@@ -194,7 +194,6 @@ export default function useModelImport ({ fileDrawerVisible, recentFiles, rememb
       stream.dispose()
       refreshRenderMaterials()
       rememberRecentEntry(job.recentFile || accepted.recentFile || recentEntry)
-      fileDrawerVisible.value = false
       const unsupported = Math.max(0, (job.manifest?.unsupported || 0) - (job.manifest?.pendingMeshCount || 0))
       const chunks = job.manifest?.chunks?.length || 0
       if (job.manifest?.sourceFormat === 'dwg' || job.manifest?.sourceFormat === 'dxf') {
@@ -339,7 +338,6 @@ export default function useModelImport ({ fileDrawerVisible, recentFiles, rememb
         }
         throw new Error('The file could not be read as a supported model.')
       }
-      fileDrawerVisible.value = false
       refreshRenderMaterials()
     } catch (error) {
       if (error.name === 'AbortError') return false
@@ -384,14 +382,14 @@ export default function useModelImport ({ fileDrawerVisible, recentFiles, rememb
     const lowerName = file.name.toLowerCase()
     const extension = lowerName.includes('.') ? lowerName.slice(lowerName.lastIndexOf('.')) : ''
     if (!openFileTypes.some(type => type.extensions.includes(extension))) {
-      showFileDropMessage(`Unsupported model file: ${file.name}. Choose a format from Files > Open.`)
+      showFileDropMessage(`Unsupported model file: ${file.name}. Choose a format from Document > Open file.`)
       return
     }
     const processor = window.PandaUIBackendMode === 'local' ? 'frontend' : fileProcessing.value
     const supported = processor === 'backend' ? backendExtensions : frontendExtensions
     if (!supported.includes(extension)) {
       const other = processor === 'backend' ? 'Frontend' : 'Backend'
-      showImportMessage(`${file.name} cannot be opened with ${processor === 'backend' ? 'Backend' : 'Frontend'} processing. Select ${other} in Files > File processing, then choose the file again.`)
+      showImportMessage(`${file.name} cannot be opened with ${processor === 'backend' ? 'Backend' : 'Frontend'} processing. Select ${other} in Document > File processing, then choose the file again.`)
       return
     }
     showFileDropMessage('')
@@ -441,7 +439,6 @@ export default function useModelImport ({ fileDrawerVisible, recentFiles, rememb
 
   async function createEmptyDocument () {
     await PandaUIApp.createEmptyDocument()
-    fileDrawerVisible.value = false
   }
 
   let backendExitCancellationSent = false
@@ -454,12 +451,6 @@ export default function useModelImport ({ fileDrawerVisible, recentFiles, rememb
   }
   const useLocalProcessing = () => { if (window.PandaUIBackendMode === 'local') fileProcessing.value = 'frontend' }
 
-  watch(fileDrawerVisible, visible => {
-    if (!visible) {
-      openFileMenuVisible.value = false
-      importFileMenuVisible.value = false
-    }
-  })
   onMounted(() => {
     modelFileDrop = new ModelFileDrop({
       frame: document.getElementById('editorFrame'),

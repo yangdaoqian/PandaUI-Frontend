@@ -1,4 +1,5 @@
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader'
+import { meshFromGeometry } from './import/ThreeMeshBridge'
 
 function asArrayBuffer (contents) {
   if (contents instanceof ArrayBuffer) return contents
@@ -23,14 +24,18 @@ const FileStl = {
       if (!positions || positions.count < 3 || positions.count % 3 !== 0 || !positions.array.every(Number.isFinite)) {
         throw new Error('STL contains no valid triangles.')
       }
-      geometry.computeVertexNormals()
+      // STLLoader already produces a normal attribute: every triangle's three vertices carry
+      // that facet's normal. Recomputing vertex normals would average across facets and
+      // round off exactly the hard edges an STL is made of, so it only runs when the loader
+      // gave us nothing. (The old code always recomputed, which was both slower and wrong.)
+      if (!geometry.getAttribute('normal')) geometry.computeVertexNormals()
       doc = new rhino3dm.File3dm()
       layer = new rhino3dm.Layer()
       layer.name = 'Default'
       attributes = new rhino3dm.ObjectAttributes()
       attributes.layerIndex = doc.layers().add(layer)
       attributes.name = name
-      mesh = rhino3dm.Mesh.createFromThreejsJSON(geometry.toJSON())
+      mesh = meshFromGeometry(rhino3dm, geometry)
       if (!mesh) throw new Error('STL mesh could not be converted.')
       doc.objects().addMesh(mesh, attributes)
       return doc

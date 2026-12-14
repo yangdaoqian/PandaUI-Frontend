@@ -5,6 +5,15 @@ corresponding existing PandaUI C++ node projects. They do not contain compiled
 SolveInstance implementations or a copy of OpenNURBS, the NodeC geometry kernel,
 the Windows node framework, or proprietary plugin binaries.
 
+Executable entries dispatch to their compiled C++ SolveInstance in the sibling
+NodeC.wasm runtime.
+The NodeWASM bridge links all node solvers against one NodeC and one prebuilt
+NodeBase library. All packages in an editor use the same computation Worker
+and runtime instance; their registration memories contain metadata only.
+Deploy the registration binaries, manifests, protocol, execution worker and
+NodeC.js/NodeC.wasm together. Removed or unsupported entries
+remain explicitly unavailable; registration alone does not enable computation.
+
 Names and descriptions preserve the existing component definitions. Loading a
 package does not imply that its algorithms have been implemented or validated.
 See docs/WASM_NODE_PACKAGES.md and the distribution's LICENSE_SCOPE.md and

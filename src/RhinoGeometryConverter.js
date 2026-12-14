@@ -1,15 +1,26 @@
 import * as THREE from 'three'
+import { CSS2DObject } from 'three/examples/jsm/renderers/CSS2DRenderer'
 import { createPointMaterial } from './PointDisplaySettings'
+import { textDotElement } from './import/CadTextDisplay'
 import { renderPreviewSurfaceDepth } from './PreviewSurfaceRendering'
+import GlslLineList from './GlslLineList'
+import { curvatureCombLines } from './modeling/PNurbsEditDisplay'
+import { archivePreviewParts, sampleCurve } from './display/ArchivePreviewParts.js'
+import { curveSnapArc } from './display/ObjectSnaps.js'
+import { brepWireParts } from './display/BrepWireDisplay.js'
+import { requestArchivePreview, throwIfPreviewAborted } from './display/ArchivePreviewClient.js'
+
+/* global Rhino3d */
 
 // RhinoGeometryConverter.js
-// 将后端 Rhino 几何体数据转换为 Three.js 可显示的对象。
-// 支持: Mesh, Brep, SubD, Curve, Point, Vector, Plane, Line, Box, Circle, Arc, Rectangle, Transform, Matrix, Surface
+// 鐏忓棗鎮楃粩?Rhino 閸戠姳缍嶆担鎾存殶閹诡喛娴嗛幑顫礋 Three.js 閸欘垱妯夌粈铏规畱鐎电钖勯妴?// 閺€顖涘瘮: Mesh, Brep, SubD, Curve, Point, Vector, Plane, Line, Box, Circle, Arc, Rectangle, Transform, Matrix, Surface
 
 const GEOMETRY_TYPES = {
   MESH: 'panda.mesh',
   BREP: 'panda.brep',
-  SUBD: 'panda.subd',
+  PNURBS: 'panda.pnurbs',
+  // Legacy packet spelling. normalizeGeometryType() upgrades it on read.
+  SUBD: 'panda.pnurbs',
   CURVE: 'panda.curve',
   POLYLINE: 'panda.polyline',
   SURFACE: 'panda.surface',
@@ -28,7 +39,35 @@ const GEOMETRY_TYPES = {
 }
 
 export function normalizeGeometryType (type) {
-  return typeof type === 'string' ? type.replace(/^rhino\./, 'panda.') : type
+  if (typeof type !== 'string') return type
+  const normalized = type.replace(/^rhino\./, 'panda.')
+  return normalized === 'panda.subd' ? GEOMETRY_TYPES.PNURBS : normalized
+}
+
+// NodeC is the only rhino3dm binding this build ships. There is no global
+// Rhino3d object with a fromBase64() method, so archive packets must be decoded
+// through an explicitly supplied module.
+let rhinoModuleProvider = null
+
+export function setRhinoModuleProvider (provider) {
+  rhinoModuleProvider = typeof provider === 'function' ? provider : null
+}
+
+function rhinoModule () {
+  if (rhinoModuleProvider != null) {
+    try {
+      const module = rhinoModuleProvider()
+      if (module != null && typeof module.CommonObject === 'function') return module
+    } catch (_) { /* the runtime is not ready yet */ }
+  }
+  if (typeof Rhino3d !== 'undefined' && Rhino3d && typeof Rhino3d.fromBase64 === 'function') return Rhino3d
+  return null
+}
+
+function deleteQuietly (object) {
+  if (object != null && typeof object.delete === 'function') {
+    try { object.delete() } catch (_) { /* already released */ }
+  }
 }
 
 function isObject (value) {
@@ -109,6 +148,25 @@ export default class RhinoGeometryConverter {
     return value.data
   }
 
+  static needsArchiveWorker (payload, displayInfo = {}) {
+    const type = normalizeGeometryType(payload?.__geo)
+    if (!archiveTypes.has(type) || !isArchivePacket(archiveData(payload, type))) return false
+    if (canBuildPreview(payload.preview, displayInfo.previewRole)) return false
+    return !(Array.isArray(payload.renderParts) && payload.renderParts.some(part =>
+      canBuildPreview(part?.preview, displayInfo.previewRole || (part?.role === 'edge' ? 'wire' : 'mesh'))))
+  }
+
+  static async buildAsync (payload, displayInfo = {}, signal) {
+    throwIfPreviewAborted(signal)
+    if (!this.needsArchiveWorker(payload, displayInfo)) return this.build(payload, displayInfo)
+    const parts = await requestArchivePreview(archiveData(payload, normalizeGeometryType(payload.__geo)), signal)
+    throwIfPreviewAborted(signal)
+    const group = createGroup(payload, displayInfo)
+    renderArchiveParts(group, parts, displayInfo.color ?? 0xcccccc)
+    applyPickTransform(group, payload)
+    return group.children.length ? group : null
+  }
+
   static build (payload, displayInfo = {}) {
     if (payload == null) return null
     const geoType = normalizeGeometryType(payload.__geo)
@@ -118,27 +176,28 @@ export default class RhinoGeometryConverter {
     const color = displayInfo.color != null ? displayInfo.color : 0xcccccc
     const edgesColor = displayInfo.edgesColor != null ? displayInfo.edgesColor : 0x888888
 
-    const group = new THREE.Group()
-    group.name = displayInfo.nodeId ? `node_${displayInfo.nodeId}_p${displayInfo.portIndex}` : 'geometry'
-    group.userData.pandauiObjectId = group.name
-    group.userData.isGraphGeometry = true
-
+    const group = createGroup(payload, displayInfo)
     const builtParts = buildRenderParts(group, payload.renderParts, color, edgesColor, displayInfo.previewRole)
     const partsContainMesh = Array.isArray(payload.renderParts) && payload.renderParts.some(part => part?.preview?.type === 'mesh')
     const builtPreview = (!builtParts || (payload.preview?.type === 'mesh' && !partsContainMesh)) &&
       buildPreview(group, payload.preview, color, builtParts ? null : edgesColor, displayInfo.previewRole)
-    if (builtParts || builtPreview) return group
+    if (builtParts || builtPreview) {
+      if ((geoType === GEOMETRY_TYPES.CIRCLE || geoType === GEOMETRY_TYPES.ARC) && Array.isArray(data) && data.length >= 10) {
+        group.children.forEach(child => { if (child.isLine) child.userData.curveSnaps = { arc: data } })
+      }
+      return group
+    }
     if (data == null) return null
 
     switch (geoType) {
       case GEOMETRY_TYPES.MESH:
       case GEOMETRY_TYPES.BREP:
-      case GEOMETRY_TYPES.SUBD:
+      case GEOMETRY_TYPES.PNURBS:
         buildMeshLike(group, data, color, edgesColor, geoType)
         break
       case GEOMETRY_TYPES.CURVE:
       case GEOMETRY_TYPES.LINE:
-        buildCurveLike(group, data, color, geoType)
+        buildCurveLike(group, data, color, geoType, edgesColor)
         break
       case GEOMETRY_TYPES.POLYLINE:
         if (!Array.isArray(data) || data.length < 2 || data.length > 4096 || !data.every(point => Array.isArray(point) && point.length === 3 && point.every(Number.isFinite))) return null
@@ -157,33 +216,33 @@ export default class RhinoGeometryConverter {
         buildBox(group, data, color)
         break
       case GEOMETRY_TYPES.CIRCLE:
-        buildCircle(group, data, color)
+        buildCircle(group, data, color, edgesColor)
         break
       case GEOMETRY_TYPES.ARC:
-        buildArc(group, data, color)
+        buildArc(group, data, color, edgesColor)
         break
       case GEOMETRY_TYPES.RECTANGLE:
-        buildRectangle(group, data, color)
+        buildRectangle(group, data, color, edgesColor)
         break
       case GEOMETRY_TYPES.TRANSFORM:
       case GEOMETRY_TYPES.MATRIX:
         buildAxes(group, data, color)
         break
       case GEOMETRY_TYPES.SURFACE:
-        buildSurface(group, data, color)
+        buildSurface(group, payload.trimmedFace || data, color, edgesColor)
         break
       case GEOMETRY_TYPES.MESHFACE:
         buildMeshFace(group, data, color, edgesColor)
         break
       case GEOMETRY_TYPES.OTHER:
-        try { buildMeshLike(group, data, color, edgesColor, geoType) }
-        catch (e) { console.warn('Generic geometry display failed:', e) }
+        try { buildMeshLike(group, data, color, edgesColor, geoType) } catch (e) { console.warn('Generic geometry display failed:', e) }
         break
       default:
         console.warn('Unknown geometry type:', geoType)
         return null
     }
 
+    applyPickTransform(group, payload)
     return group
   }
 
@@ -192,7 +251,37 @@ export default class RhinoGeometryConverter {
   }
 }
 
-// ========== 构建函数 ==========
+// Packet types whose synchronous builders can fall through to native decode.
+const archiveTypes = new Set([
+  GEOMETRY_TYPES.BREP, GEOMETRY_TYPES.SURFACE, GEOMETRY_TYPES.PNURBS, GEOMETRY_TYPES.MESH,
+  GEOMETRY_TYPES.OTHER, GEOMETRY_TYPES.CURVE, GEOMETRY_TYPES.LINE, GEOMETRY_TYPES.CIRCLE,
+  GEOMETRY_TYPES.ARC, GEOMETRY_TYPES.RECTANGLE, GEOMETRY_TYPES.MESHFACE
+])
+
+function archiveData (payload, type) {
+  return type === GEOMETRY_TYPES.SURFACE ? payload.trimmedFace || payload.data : payload.data
+}
+
+function createGroup (payload, displayInfo) {
+  const group = new THREE.Group()
+  group.name = displayInfo.nodeId ? `node_${displayInfo.nodeId}_p${displayInfo.portIndex}` : 'geometry'
+  group.userData.pandauiObjectId = group.name
+  group.userData.isGraphGeometry = true
+  if (displayInfo.annotationPreview || payload.modelAnnotation) group.userData.annotationPreview = true
+  return group
+}
+
+function applyPickTransform (group, payload) {
+  // Archived scene picks are in object space.
+  if (Array.isArray(payload.pickTransform) && payload.pickTransform.length === 16 &&
+      payload.pickTransform.every(Number.isFinite)) {
+    group.matrixAutoUpdate = false
+    group.matrix.fromArray(payload.pickTransform)
+    group.matrix.decompose(group.position, group.quaternion, group.scale)
+  }
+}
+
+// ========== 閺嬪嫬缂撻崙鑺ユ殶 ==========
 
 function buildRenderParts (group, parts, color, edgesColor, previewRole) {
   if (!Array.isArray(parts) || parts.length === 0) return false
@@ -218,12 +307,147 @@ export function createPreviewMesh (geometry, color) {
   return mesh
 }
 
+// NodeC geometry packets carry { data, archive3dm, opennurbs, version }. The
+// binding decodes that whole record, not a bare base64 string.
+function isArchivePacket (data) {
+  return isObject(data) && typeof data.data === 'string' && data.data.length > 0
+}
+
+function decodeArchiveGeometry (module, data) {
+  if (module == null || !isArchivePacket(data)) return null
+  if (typeof module.CommonObject.decode === 'function') return module.CommonObject.decode(data)
+  if (typeof Rhino3d !== 'undefined' && Rhino3d && typeof Rhino3d.fromBase64 === 'function') return Rhino3d.fromBase64(data.data)
+  return null
+}
+
+function addSampledWires (group, preview, color, pnurbs = false) {
+  if (preview?.brepRuns) {
+    for (const { kind, positions, edgeEnds } of brepWireParts(preview)) {
+      addSampledWires(group, { positions, origin: preview.origin, kind, edgeEnds }, color)
+    }
+    return true
+  }
+  const positions = preview && preview.positions
+  const comb = curvatureCombLines(preview?.curvatureComb)
+  if (comb) group.add(comb)
+  if (positions == null || positions.length < 6) return false
+  const buffer = new THREE.BufferGeometry()
+  buffer.setAttribute('position', new THREE.BufferAttribute(positionArray(positions, previewOffset(preview)), 3))
+  const wires = new THREE.LineSegments(buffer, GlslLineList.getBiasLinesMaterial(new THREE.Color(color)))
+  wires.userData.surfaceWires = true
+  if (preview.edgeEnds) wires.userData.snapEdgeEnds = preview.edgeEnds
+  if (preview.kind) Object.assign(wires.userData, { edgeLines: true, brepWireKind: preview.kind })
+  if (pnurbs && preview.edgeRanges) {
+    wires.userData.pnurbsTopologyEdges = true
+    wires.userData.pnurbsEdgeRanges = Array.from(preview.edgeRanges)
+  }
+  group.add(wires)
+  return true
+}
+
+function renderArchiveParts (group, parts, color) {
+  let built = false
+  for (const part of parts) {
+    if (part.type === 'surfaceWires') {
+      addSampledWires(group, part.wires, color, part.pnurbs)
+    } else if (part.type === 'curvatureComb') {
+      const comb = curvatureCombLines(part.comb)
+      if (comb) group.add(comb)
+    } else if (buildPreview(group, part, color, null)) {
+      built = true
+    }
+  }
+  return built
+}
+
+export function sampleArchivedPreviewCurve (archive, snapInfo) {
+  const module = rhinoModule()
+  if (!module?.nodecCurvePreview) return null
+  let curve
+  try {
+    curve = decodeArchiveGeometry(module, archive)
+    if (!(curve instanceof module.Curve)) return null
+    if (snapInfo && curve.degree > 1) snapInfo.arc = curveSnapArc(curve)
+    return sampleCurve(module, curve)
+  } catch (_) {
+    return null
+  } finally { deleteQuietly(curve) }
+}
+
+function buildArchiveGeometry (group, data, color) {
+  const module = rhinoModule()
+  if (module == null) return false
+  let geometry = null
+  try {
+    geometry = decodeArchiveGeometry(module, data)
+    return renderArchiveParts(group, archivePreviewParts(module, geometry), color)
+  } catch (error) {
+    console.warn('[RhinoConverter] native geometry conversion failed:', error)
+    return false
+  } finally {
+    deleteQuietly(geometry)
+  }
+}
+
+// Mesher results can be stored relative to a local origin to keep precision.
+// Importing applies that origin as the mesh position; previews must do the same
+// or they render at the world origin while their wires stay in place.
+function previewOffset (preview) {
+  const origin = preview && preview.origin
+  if (!Array.isArray(origin) && !ArrayBuffer.isView(origin)) return null
+  if (origin.length < 3) return null
+  const values = [Number(origin[0]), Number(origin[1]), Number(origin[2])]
+  if (!values.every(Number.isFinite)) return null
+  if (values[0] === 0 && values[1] === 0 && values[2] === 0) return null
+  return values
+}
+
+function positionArray (positions, offset) {
+  const values = new Float32Array(positions)
+  if (offset == null) return values
+  for (let i = 0; i + 2 < values.length; i += 3) {
+    values[i] += offset[0]
+    values[i + 1] += offset[1]
+    values[i + 2] += offset[2]
+  }
+  return values
+}
+
+function canBuildPreview (preview, previewRole) {
+  const positions = preview?.positions
+  if (!Array.isArray(positions) && !ArrayBuffer.isView(positions)) return false
+  if (preview.type === 'mesh') return positions.length >= 9
+  if (previewRole === 'mesh' || positions.length < 3) return false
+  if (preview.type === 'textDots') return Array.isArray(preview.texts) && preview.texts.length === positions.length / 3
+  return preview.type === 'polyline' || preview.type === 'lineSegments' || preview.type === 'points'
+}
+
 function buildPreview (group, preview, color, edgesColor, previewRole) {
-  if (preview == null || typeof preview !== 'object') return false
-  const positions = Array.isArray(preview.positions) || ArrayBuffer.isView(preview.positions) ? preview.positions : []
-  if (preview.type === 'mesh' && positions.length >= 9) {
+  if (!canBuildPreview(preview, previewRole)) return false
+  const positions = preview.positions
+  const offset = previewOffset(preview)
+  if (preview.type === 'textDots') {
+    for (let i = 0; i < preview.texts.length; i++) {
+      const element = preview.dotHeight ? textDotElement({ text: preview.texts[i], color: '#' + new THREE.Color(color).getHexString(), fontFamily: 'Arial', fontSize: preview.dotHeight + 'px' }) : document.createElement('div')
+      element.className = 'pandaui-component-preview-dot'
+      element.textContent = String(preview.texts[i])
+      if (!preview.dotHeight) Object.assign(element.style, { color: '#fff', background: '#' + new THREE.Color(color).getHexString(), borderRadius: '5px', padding: '2px 5px', fontFamily: 'sans-serif', fontSize: '12px', pointerEvents: 'none' })
+      const dot = new CSS2DObject(element)
+      dot.userData.componentPreviewDot = true
+      dot.userData.componentPreviewBaseColor = element.style.background
+      dot.onBeforeRender = () => {
+        let visible = true
+        for (let parent = dot.parent; parent; parent = parent.parent) if (!parent.visible || parent.userData.previewVisibility?.wireVisible === false) visible = false
+        dot.visible = visible
+      }
+      dot.position.set(positions[i * 3] + (offset?.[0] || 0), positions[i * 3 + 1] + (offset?.[1] || 0), positions[i * 3 + 2] + (offset?.[2] || 0))
+      group.add(dot)
+    }
+    return true
+  }
+  if (preview.type === 'mesh') {
     const geometry = new THREE.BufferGeometry()
-    geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(positions), 3))
+    geometry.setAttribute('position', new THREE.BufferAttribute(positionArray(positions, offset), 3))
     if ((Array.isArray(preview.indices) || ArrayBuffer.isView(preview.indices)) && preview.indices.length > 0) {
       geometry.setIndex(new THREE.BufferAttribute(new Uint32Array(preview.indices), 1))
     }
@@ -234,36 +458,33 @@ function buildPreview (group, preview, color, edgesColor, previewRole) {
       group.add(new THREE.LineSegments(new THREE.EdgesGeometry(geometry), new THREE.LineBasicMaterial({ color, toneMapped: false })))
       return true
     }
-    const mesh = createPreviewMesh(geometry, color)
+    const mesh = group.userData.annotationPreview
+      ? new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, toneMapped: false }))
+      : createPreviewMesh(geometry, color)
+    if (group.userData.annotationPreview) mesh.userData.cadText = true
+    if (preview.faceRanges) mesh.userData.faceRanges = preview.faceRanges.map(r => ({ faceIndex: r.faceIndex, indexStart: r.firstIndex ?? r.indexStart, indexCount: r.indexCount }))
     group.add(mesh)
     if (previewRole == null && edgesColor != null) group.add(new THREE.LineSegments(new THREE.EdgesGeometry(geometry), new THREE.LineBasicMaterial({ color: edgesColor })))
     return true
   }
-  if ((preview.type === 'polyline' || preview.type === 'lineSegments' || preview.type === 'points') && positions.length >= 3) {
-    if (previewRole === 'mesh') return false
-    const geometry = new THREE.BufferGeometry()
-    geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(positions), 3))
-    if (preview.type === 'points') group.add(new THREE.Points(geometry, createPointMaterial({ color })))
-    else if (preview.type === 'lineSegments') group.add(new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({ color, toneMapped: false })))
-    else group.add(new THREE.Line(geometry, new THREE.LineBasicMaterial({ color })))
-    return true
+  const geometry = new THREE.BufferGeometry()
+  geometry.setAttribute('position', new THREE.BufferAttribute(positionArray(positions, offset), 3))
+  if (preview.type === 'points') group.add(new THREE.Points(geometry, createPointMaterial({ color })))
+  else if (preview.type === 'lineSegments') {
+    const lines = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({ color, toneMapped: false }))
+    if (preview.curveSnaps) lines.userData.curveSnaps = preview.curveSnaps
+    group.add(lines)
   }
-  return false
+  else {
+    const line = new THREE.Line(geometry, new THREE.LineBasicMaterial({ color }))
+    if (preview.curveSnaps) line.userData.curveSnaps = preview.curveSnaps
+    group.add(line)
+  }
+  return true
 }
 
 function buildMeshLike (group, base64, color, edgesColor, geoType) {
-  if (typeof Rhino3d !== 'undefined' && Rhino3d.fromBase64) {
-    try {
-      const rhinoMesh = Rhino3d.fromBase64(base64)
-      if (rhinoMesh && rhinoMesh.toThreeJs) {
-        const threeMesh = rhinoMesh.toThreeJs()
-        group.add(threeMesh)
-        return
-      }
-    } catch (e) {
-      console.warn('[RhinoConverter] Rhino3d mesh conversion failed, using placeholder')
-    }
-  }
+  if (buildArchiveGeometry(group, base64, color)) return
 
   // Placeholder
   const placeholder = createPlaceholderMesh(geoType, color)
@@ -279,21 +500,22 @@ function buildMeshLike (group, base64, color, edgesColor, geoType) {
   }
 }
 
-function buildCurveLike (group, base64, color, geoType) {
-  if (typeof Rhino3d !== 'undefined' && Rhino3d.fromBase64) {
-    try {
-      const rhinoCurve = Rhino3d.fromBase64(base64)
-      if (rhinoCurve) {
-        const points = rhinoCurve.toThreeJs ? rhinoCurve.toThreeJs() : sampleCurve(rhinoCurve)
-        if (points && points.length > 1) {
-          group.add(new THREE.Line(
-            new THREE.BufferGeometry().setFromPoints(points),
-            new THREE.LineBasicMaterial({ color })
-          ))
-          return
-        }
-      }
-    } catch (e) { /* ignore */ }
+function buildCurveLike (group, base64, color, geoType, edgesColor) {
+  if (buildArchiveGeometry(group, base64, color)) return
+
+  // A flat numeric array is a already-resolved polyline: panda.line carries six
+  // numbers and panda.curve may carry any number of xyz triples.
+  if ((Array.isArray(base64) || ArrayBuffer.isView(base64)) && base64.length >= 6 && base64.length % 3 === 0) {
+    const numbers = Array.from(base64, Number)
+    if (numbers.every(Number.isFinite)) {
+      const points = []
+      for (let i = 0; i + 2 < numbers.length; i += 3) points.push(new THREE.Vector3(numbers[i], numbers[i + 1], numbers[i + 2]))
+      group.add(new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints(points),
+        new THREE.LineBasicMaterial({ color, toneMapped: false })
+      ))
+      return
+    }
   }
 
   if (geoType === GEOMETRY_TYPES.LINE) {
@@ -371,19 +593,8 @@ function buildBox (group, data, color) {
   group.add(mesh)
 }
 
-function buildCircle (group, data, color) {
-  if (typeof data === 'string' && typeof Rhino3d !== 'undefined' && Rhino3d.fromBase64) {
-    try {
-      const rhinoCircle = Rhino3d.fromBase64(data)
-      if (rhinoCircle) {
-        const pts = rhinoCircle.toThreeJs ? rhinoCircle.toThreeJs() : sampleCircle(rhinoCircle)
-        if (pts && pts.length > 1) {
-          group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color })))
-          return
-        }
-      }
-    } catch (e) { /* ignore */ }
-  }
+function buildCircle (group, data, color, edgesColor) {
+  if (buildArchiveGeometry(group, data, color)) return
   if ((Array.isArray(data) || ArrayBuffer.isView(data)) && data.length >= 10) {
     const origin = new THREE.Vector3(Number(data[0]), Number(data[1]), Number(data[2]))
     const xAxis = new THREE.Vector3(Number(data[3]), Number(data[4]), Number(data[5]))
@@ -395,7 +606,9 @@ function buildCircle (group, data, color) {
         const angle = (i / 96) * Math.PI * 2
         pts.push(origin.clone().addScaledVector(xAxis, Math.cos(angle) * radius).addScaledVector(yAxis, Math.sin(angle) * radius))
       }
-      group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color })))
+      const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color }))
+      line.userData.curveSnaps = { arc: data }
+      group.add(line)
       return
     }
   }
@@ -407,19 +620,8 @@ function buildCircle (group, data, color) {
   group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color })))
 }
 
-function buildArc (group, data, color) {
-  if (typeof data === 'string' && typeof Rhino3d !== 'undefined' && Rhino3d.fromBase64) {
-    try {
-      const rhinoArc = Rhino3d.fromBase64(data)
-      if (rhinoArc) {
-        const pts = rhinoArc.toThreeJs ? rhinoArc.toThreeJs() : sampleCurve(rhinoArc)
-        if (pts && pts.length > 1) {
-          group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color })))
-          return
-        }
-      }
-    } catch (e) { /* ignore */ }
-  }
+function buildArc (group, data, color, edgesColor) {
+  if (buildArchiveGeometry(group, data, color)) return
   if ((Array.isArray(data) || ArrayBuffer.isView(data)) && data.length >= 12) {
     const origin = new THREE.Vector3(Number(data[0]), Number(data[1]), Number(data[2]))
     const xAxis = new THREE.Vector3(Number(data[3]), Number(data[4]), Number(data[5]))
@@ -435,7 +637,9 @@ function buildArc (group, data, color) {
         const angle = startAngle + (i / segmentCount) * span
         pts.push(origin.clone().addScaledVector(xAxis, Math.cos(angle) * radius).addScaledVector(yAxis, Math.sin(angle) * radius))
       }
-      group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color })))
+      const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color }))
+      line.userData.curveSnaps = { arc: data }
+      group.add(line)
       return
     }
   }
@@ -447,24 +651,13 @@ function buildArc (group, data, color) {
   group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color })))
 }
 
-function buildRectangle (group, data, color) {
-  if (typeof data === 'string' && typeof Rhino3d !== 'undefined' && Rhino3d.fromBase64) {
-    try {
-      const rhinoRect = Rhino3d.fromBase64(data)
-      if (rhinoRect && rhinoRect.toThreeJs) {
-        const pts = rhinoRect.toThreeJs()
-        if (pts && pts.length > 1) {
-          group.add(new THREE.Line(
-            new THREE.BufferGeometry().setFromPoints([...pts, pts[0]]),
-            new THREE.LineBasicMaterial({ color })
-          ))
-          return
-        }
-      }
-    } catch (e) { /* ignore */ }
-  }
-  const s = 1
-  const pts = [new THREE.Vector3(-s, -s, 0), new THREE.Vector3(s, -s, 0), new THREE.Vector3(s, s, 0), new THREE.Vector3(-s, s, 0), new THREE.Vector3(-s, -s, 0)]
+function buildRectangle (group, data, color, edgesColor) {
+  if (buildArchiveGeometry(group, data, color)) return
+  if (!Array.isArray(data) || data.length !== 13 || !data.every(Number.isFinite)) return
+  const origin = new THREE.Vector3(...data.slice(0, 3))
+  const x = new THREE.Vector3(...data.slice(3, 6)), y = new THREE.Vector3(...data.slice(6, 9))
+  const [u0, u1, v0, v1] = data.slice(9)
+  const pts = [[u0, v0], [u1, v0], [u1, v1], [u0, v1], [u0, v0]].map(([u, v]) => origin.clone().addScaledVector(x, u).addScaledVector(y, v))
   group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color })))
 }
 
@@ -473,34 +666,19 @@ function buildAxes (group, data, color) {
   group.add(new THREE.AxesHelper(length))
 }
 
-function buildSurface (group, data, color) {
-
-  if (typeof data === 'string' && typeof Rhino3d !== 'undefined' && Rhino3d.fromBase64) {
-    try {
-      const rhinoSurface = Rhino3d.fromBase64(data)
-      if (rhinoSurface && rhinoSurface.toThreeJs) {
-        group.add(rhinoSurface.toThreeJs())
-        return
-      }
-    } catch (e) { /* ignore */ }
-  }
+function buildSurface (group, data, color, edgesColor) {
+  if (buildArchiveGeometry(group, data, color)) return
   const geo = new THREE.PlaneBufferGeometry(4, 4)
   const mat = new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, transparent: true, opacity: 0.5 })
-  group.add(new THREE.Mesh(geo, mat))
+  const placeholder = new THREE.Mesh(geo, mat)
+  // A placeholder is replaced by tryAsyncGeometryConversion once NodeC is ready.
+  placeholder.userData.isPlaceholder = true
+  group.add(placeholder)
 }
 
 function buildMeshFace (group, base64, color, edgesColor) {
-  // MeshFace is a single face of a mesh — display as a small mesh with edges
-  if (typeof Rhino3d !== 'undefined' && Rhino3d.fromBase64) {
-    try {
-      const rhinoMf = Rhino3d.fromBase64(base64)
-      if (rhinoMf && rhinoMf.toThreeJs) {
-        const threeObj = rhinoMf.toThreeJs()
-        group.add(threeObj)
-        return
-      }
-    } catch (e) { /* ignore */ }
-  }
+  // MeshFace is a single face of a mesh 閳?display as a small mesh with edges
+  if (buildArchiveGeometry(group, base64, color)) return
   // Placeholder: a small triangle
   const geo = new THREE.BufferGeometry()
   geo.setAttribute('position', new THREE.Float32BufferAttribute([
@@ -524,36 +702,4 @@ function createPlaceholderMesh (geoType, color) {
   const mesh = new THREE.Mesh(geo, mat)
   mesh.userData.isPlaceholder = true
   return mesh
-}
-
-function sampleCurve (rhinoCurve) {
-  if (!rhinoCurve) return null
-  const points = []
-  try {
-    const domain = rhinoCurve.Domain || { min: 0, max: 1 }
-    const steps = 64
-    for (let i = 0; i <= steps; i++) {
-      const t = domain.min + (i / steps) * (domain.max - domain.min)
-      const pt = rhinoCurve.PointAt ? rhinoCurve.PointAt(t) : null
-      if (pt) points.push(new THREE.Vector3(pt.x || pt.X || 0, pt.y || pt.Y || 0, pt.z || pt.Z || 0))
-    }
-  } catch (e) { /* ignore */ }
-  return points.length > 0 ? points : null
-}
-
-function sampleCircle (rhinoCircle) {
-  if (!rhinoCircle || !rhinoCircle.Center) return null
-  const c = rhinoCircle.Center
-  const r = rhinoCircle.Radius || 1
-  const points = []
-  const steps = 96
-  for (let i = 0; i <= steps; i++) {
-    const t = (i / steps) * Math.PI * 2
-    points.push(new THREE.Vector3(
-      (c.x || c.X || 0) + Math.cos(t) * r,
-      (c.y || c.Y || 0) + Math.sin(t) * r,
-      (c.z || c.Z || 0)
-    ))
-  }
-  return points
 }

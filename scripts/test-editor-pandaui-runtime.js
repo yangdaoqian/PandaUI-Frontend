@@ -79,7 +79,7 @@ function SourceNode () { this.addOutput('value', 'number') }
 SourceNode.prototype.onExecute = function () { this.setOutputData(0, 5) }
 
 function WideLabelNode () {
-  this.addInput('KUKA|prc Commands', 'number')
+  this.addInput('RoboArm Commands', 'number')
   this.addOutput('Robot Geometry Transforms', 'number')
 }
 PandaUI.registerNode('test/wide-label', WideLabelNode)
@@ -89,7 +89,7 @@ PandaUI.registerNode('test/wide-label', WideLabelNode)
   const resizeCanvas = Object.create(PandaUI.GraphCanvas.prototype)
   resizeCanvas.resizeNodeTo(wideLabelNode, 180, 80)
   assert.strictEqual(wideLabelNode.size[0], wideLabelMinimum, 'manual resizing must preserve the port-label minimum width')
-  wideLabelNode.configure({ size: [180, 80], inputs: [{ name: 'KUKA|prc Commands', type: 'number' }], outputs: [{ name: 'Robot Geometry Transforms', type: 'number' }] })
+  wideLabelNode.configure({ size: [180, 80], inputs: [{ name: 'RoboArm Commands', type: 'number' }], outputs: [{ name: 'Robot Geometry Transforms', type: 'number' }] })
 assert(wideLabelNode.size[0] >= 300, 'restored nodes must not shrink below their port-label width')
 
 function TargetNode () {
@@ -119,6 +119,103 @@ PandaUI.registerNode('tests/backend', AsyncBackendNode)
 PandaUI.registerNode('tests/preserved-backend-state', PreservedBackendStateNode)
 
 async function run () {
+  // Coalesce drag events while preserving an active asynchronous solution.
+  const dragGraph = new PandaUI.GraphDocument()
+  dragGraph.setStepMode(false)
+  const dragSlider = dragGraph.add(PandaUI.createNode('widget/slider'))
+  const dragTarget = dragGraph.add(PandaUI.createNode('tests/target'))
+  dragSlider.connect(0, dragTarget, 0)
+  await dragGraph.solveAll()
+  let entered, release
+  let gate = new Promise(resolve => { release = resolve })
+  let started = new Promise(resolve => { entered = resolve })
+  const completed = []
+  dragTarget.onExecute = async function () {
+    const value = this.getInputData(0)
+    const context = this.getActiveExecutionContext()
+    entered()
+    await gate
+    if (!context.signal.aborted) completed.push(value)
+    this.setOutputData(0, value * 2)
+  }
+  dragGraph.setStepMode(true)
+  function enqueue (value) { dragSlider.setValue(value); dragGraph.enqueueSliderValue(dragSlider, dragSlider.properties.value) }
+  enqueue(1)
+  await started
+  enqueue(2); enqueue(3); enqueue(0)
+  assert.strictEqual(dragGraph._sliderSteps.length, 1, 'Pending drag work is bounded to one value per node')
+  dragGraph.commitHistory('widget-edit', dragSlider)
+  assert.strictEqual(dragSlider.properties.value, 0, 'UI stays at the latest pointer position')
+  assert.strictEqual(dragSlider.getOutputData(0), 1, 'Running solution retains its own source value')
+  release()
+  await dragGraph.flushDirty()
+  assert.deepStrictEqual(completed, [1, 0], 'An active solution finishes, then only the latest captured value runs')
+  assert.strictEqual(dragTarget.getOutputData(0), 0)
+  assert.strictEqual(dragGraph._sliderSteps.length, 0)
+  assert.strictEqual(dragSlider._queuedSliderValue, undefined)
+  completed.length = 0
+  gate = new Promise(resolve => { release = resolve })
+  started = new Promise(resolve => { entered = resolve })
+  enqueue(4)
+  await started
+  enqueue(5); enqueue(6)
+  dragGraph.stop()
+  release()
+  await dragGraph.flushDirty()
+  assert.deepStrictEqual(completed, [], 'Stop cancels the active step and discards pending events')
+  assert.strictEqual(dragGraph._sliderSteps.length, 0)
+  dragGraph.start()
+  await dragGraph.flushDirty()
+  assert.deepStrictEqual(completed, [6], 'Resume uses the latest UI value, not a cancelled event')
+  assert.strictEqual(dragTarget.getOutputData(0), 12)
+  completed.length = 0
+  const dragCanvas = Object.create(PandaUI.GraphCanvas.prototype)
+  dragCanvas.graph = dragGraph
+  const dragHit = { node: dragSlider, widget: dragSlider.valueWidget }
+  ;[7.1, 7.2, 8, 7].forEach(value => dragCanvas.setWidgetValue(dragHit, value, 'widget-slider'))
+  dragGraph.commitHistory('widget', dragSlider)
+  await dragGraph.flushDirty()
+  assert.deepStrictEqual(completed, [7], 'Canvas fallback merges rounded changes into the latest value')
+  dragGraph.stop()
+
+  const batchGraph = new PandaUI.GraphDocument()
+  batchGraph.setStepMode(false)
+  const batchA = batchGraph.add(PandaUI.createNode('widget/slider'))
+  const batchB = batchGraph.add(PandaUI.createNode('widget/slider'))
+  const batchTarget = batchGraph.add(PandaUI.createNode('tests/target'))
+  batchTarget.addInput('other', 'number')
+  batchA.connect(0, batchTarget, 0); batchB.connect(0, batchTarget, 1)
+  await batchGraph.solveAll()
+  const batches = []
+  batchTarget.onExecute = function () { batches.push([this.getInputData(0), this.getInputData(1), Date.now()]) }
+  batchGraph.setStepMode(true)
+  const batchStart = Date.now()
+  for (let i = 1; i <= 20; i++) {
+    batchA.setValue(i); batchGraph.enqueueSliderValue(batchA, batchA.properties.value)
+    batchB.setValue(i * 2); batchGraph.invalidateNode(batchB, { propagate: true, reason: 'node-drag' })
+  }
+  assert.strictEqual(batches.length, 0, 'Pointer events do not solve synchronously')
+  await batchGraph.flushDirty()
+  assert.deepStrictEqual(batches.map(row => row.slice(0, 2)), [[20, 40]], 'Several dirty inputs run their shared downstream only once')
+  assert(batches[0][2] - batchStart >= 25, 'First batch accumulates approximately 30 ms of input')
+  // Keep emitting events for multiple windows: throttle must not wait for release.
+  for (let i = 21; i <= 36; i++) {
+    batchA.setValue(i); batchGraph.enqueueSliderValue(batchA, batchA.properties.value)
+    await new Promise(resolve => setTimeout(resolve, 6))
+  }
+  await batchGraph.flushDirty()
+  assert(batches.length >= 3 && batches.length <= 7, 'Continuous input produces bounded periodic solutions')
+  assert.strictEqual(batches[batches.length - 1][0], 36, 'Trailing final input always reaches output')
+  for (let i = 1; i < batches.length; i++) assert(batches[i][2] - batches[i - 1][2] >= 25, 'Batches are spaced by the interaction interval')
+  const countBeforeStop = batches.length
+  batchA.setValue(37); batchGraph.enqueueSliderValue(batchA, 37)
+  batchGraph.stop()
+  await new Promise(resolve => setTimeout(resolve, 40))
+  assert.strictEqual(batches.length, countBeforeStop, 'Stop cancels the pending timer before any calculation')
+  batchGraph.start(); await batchGraph.flushDirty()
+  assert.strictEqual(batches[batches.length - 1][0], 37)
+  batchGraph.stop()
+
   const graph = new PandaUI.GraphDocument()
   graph.setStepMode(false)
   const source = graph.add(PandaUI.createNode('tests/source'))
@@ -134,7 +231,7 @@ async function run () {
   assert.strictEqual(preservedBackend.getOutputData(0), 11)
   assert.strictEqual(preservedBackend._executionState, 'success')
 
-  const kukaNode = PandaUI.createNode('robot/kuka2700')
+  const kukaNode = graph.add(PandaUI.createNode('robot/kuka2700'))
   assert.deepStrictEqual(Array.from(kukaNode.inputs, input => input.name), ['Transforms', 'Colors', 'Robot Name', 'Tool'])
   const kukaMessages = []
   const originalParent = context.parent
@@ -148,7 +245,7 @@ async function run () {
   assert.deepStrictEqual(Array.from(kukaMessages[0].colors[0]), [1, 57 / 255, 0])
   assert.strictEqual(kukaMessages[0].colors[1], null)
   assert.strictEqual(kukaMessages[0].colors[2], null)
-  assert.strictEqual(kukaMessages[0].colors[3], null)
+  assert.deepStrictEqual(Array.from(kukaMessages[0].colors[3]), [252 / 255, 57 / 255, 0])
   const toolMarker = { __pandauiSceneObject: true, source: 'model', id: 'picked-tool' }
   context.parent = { postMessage: message => kukaMessages.push(message) }
   const toolTransforms = Array.from({ length: 11 }, (_, index) => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, index * 10, 0, 0, 1])
@@ -156,6 +253,15 @@ async function run () {
   kukaNode.properties.toolObjects = [toolMarker]
   kukaNode.onExecute()
   assert.equal(kukaMessages.at(-1).transforms.length, 11)
+  const unset = { __geo: 'panda.transform', data: Array(16).fill(-1.23432101234321e308) }
+  const moved = { __geo: 'panda.transform', data: [1, 0, 0, 42, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1] }
+  kukaNode.inputs[0].data = { path0: ['{0}', [unset, moved]] }
+  kukaNode.onExecute()
+  assert.equal(kukaMessages.at(-1).transforms[0][0], unset.data[0], 'Unset slot retained for renderer validation')
+  assert.equal(kukaMessages.at(-1).transforms[1][12], 42, 'Invalid slot must not shift subsequent transforms')
+  assert.match(kukaMessages.at(-1).transformSummary, /Invalid\/Unset.*PIX_A0.*calibration/)
+  kukaNode.inputs[0].data = toolTransforms
+  kukaNode.onExecute()
   assert.equal(kukaMessages.at(-1).transforms[10][12], 100)
   assert.equal(kukaMessages.at(-1).tools[0].id, 'picked-tool')
   kukaNode.inputs[0].data = new Float32Array(toolTransforms.flat())
@@ -235,13 +341,13 @@ async function run () {
 
   const serialized = graph.serialize()
   assert.strictEqual(serialized.format, 'PandaUI.NodeDocument')
-  assert.strictEqual(serialized.nodes.length, 4)
+  assert.strictEqual(serialized.nodes.length, 5)
   assert.strictEqual(serialized.links.length, 1)
 
   const restored = new PandaUI.GraphDocument()
   restored.setStepMode(false)
   restored.configure(serialized)
-  assert.strictEqual(restored._nodes.length, 4)
+  assert.strictEqual(restored._nodes.length, 5)
   assert.strictEqual(restored.links.size, 1)
   assert(restored.canUndo() === false)
 
@@ -249,9 +355,9 @@ async function run () {
   assert(extra)
   assert(restored.canUndo())
   assert(restored.undo())
-  assert.strictEqual(restored._nodes.length, 4)
-  assert(restored.redo())
   assert.strictEqual(restored._nodes.length, 5)
+  assert(restored.redo())
+  assert.strictEqual(restored._nodes.length, 6)
 
   const groupGraph = new PandaUI.GraphDocument()
   groupGraph.setStepMode(false)
@@ -294,10 +400,10 @@ async function run () {
   assert.deepStrictEqual(menuPath('Transform/a'), menuPath('transform/b'))
   assert.deepStrictEqual(menuPath('pandaui/tree_packer'), ['Data', 'Trees'])
   assert.deepStrictEqual(menuPath('NodeC/Edit/Set_Curve_Control_Points'), ['Geometry', 'Control Points'])
-  assert.deepStrictEqual(menuPath('WASM/NodeCurveC/FilletEdge/some-guid'), ['Geometry', 'Curves', 'WASM', 'Fillet Edge'])
-  assert.deepStrictEqual(menuPath('WASM/NodeMathC/Analysis/some-guid'), ['Math', 'WASM', 'Analysis'])
+  assert.deepStrictEqual(menuPath('WASM/NodeCurveC/FilletEdge/some-guid'), ['Geometry', 'Curve', 'Fillet Edge'])
+  assert.deepStrictEqual(menuPath('WASM/NodeMathC/Analysis/some-guid'), ['Math', 'Analysis'])
   assert.deepStrictEqual(menuPath('CustomPlugin/UV_tools/a'), ['Extensions', 'Custom Plugin', 'UV Tools'])
-  assert.deepStrictEqual(menuPath('WASM/constructor/a'), ['Extensions', 'WASM', 'Constructor'])
+  assert.deepStrictEqual(menuPath('WASM/constructor/a'), ['Extensions', 'Constructor'])
   assert.deepStrictEqual(Object.keys(PandaUI.nodeTypes), originalTypes, 'Menu normalization must not rename graph types')
 
   const clipboardGraph = new PandaUI.GraphDocument()

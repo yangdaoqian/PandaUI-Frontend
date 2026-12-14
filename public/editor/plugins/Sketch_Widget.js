@@ -18,7 +18,7 @@
   function SketchWidget () {
     this.addOutput('Curves', 'curve')
     this.properties = { tool: 'freehand', strokes: [], redo: [], plane: 'XY', extent: 100, offset: 0, snap: false, grid: 5, closed: false, color: '#ff69b4' }
-    this.size = [330, 364]
+    this.size = [330, 414]
     this._draft = null
     this._frame = null
     this._displayCount = 0
@@ -28,12 +28,14 @@
   SketchWidget.desc = 'Draw planar curves locally and preview them in the viewport.'
   SketchWidget.prototype.getMinimumSize = function () { return [280, 290] }
   SketchWidget.prototype.computeSize = function () { this.ensurePortLabelWidth(); this.onResize(); return this.size }
+  SketchWidget.prototype.toolbarTop = function () { return 34 + Math.max(this.inputs.length, this.outputs.length) * 22 }
   SketchWidget.prototype.pad = function () {
-    var side = Math.max(120, Math.min(this.size[0] - 24, this.size[1] - 104))
-    return { left: (this.size[0] - side) / 2, top: 78, side: side }
+    var top = this.toolbarTop() + 66
+    var side = Math.max(120, Math.min(this.size[0] - 24, this.size[1] - top - 26))
+    return { left: (this.size[0] - side) / 2, top: top, side: side }
   }
   SketchWidget.prototype.toolbarAt = function (position) {
-    if (position[1] < 4 || position[1] > 31) return -1
+    if (position[1] < this.toolbarTop() || position[1] > this.toolbarTop() + 27) return -1
     var index = Math.floor((position[0] - 10) / 31)
     return index >= 0 && index < tools.length ? index : -1
   }
@@ -102,16 +104,22 @@
       return { __geo: 'panda.polyline', data: this.strokePoints(stroke).map(this.worldPoint.bind(this)) }
     }, this)
     var tree = { path: curves.map(function () { return '{0}' }), datas: curves }
-    var previews = curves.map(function (curve) { return { type: 'polyline', positions: curve.data.flat() } })
-    var buffer = typeof global.PandaUIBuildPortDisplayBuffer === 'function'
-      ? global.PandaUIBuildPortDisplayBuffer(tree, previews, [], this, 0) : null
+    var node = this, buffer
     return { _isDualData: true, raw: curves[0] || null, display: {
       type: 'panda.polyline', nodeId: this.id, portIndex: 0, portName: 'Curves',
-      color: parseInt(this.properties.color.slice(1), 16), opacity: 1, treeData: tree, buffer: buffer
+      color: parseInt(this.properties.color.slice(1), 16), opacity: 1, treeData: tree,
+      get buffer () {
+        if (buffer === undefined) {
+          var previews = curves.map(function (curve) { return { type: 'polyline', positions: curve.data.flat() } })
+          buffer = typeof global.PandaUIBuildPortDisplayBuffer === 'function'
+            ? global.PandaUIBuildPortDisplayBuffer(tree, previews, [], node, 0) : null
+        }
+        return buffer
+      }
     } }
   }
   SketchWidget.prototype.clearPreview = function () {
-    send({ type: 'pandaui-clear-param-preview', marker: { nodeId: String(this.id) } })
+    global.PandaUIPostNodePreview(this, { type: 'pandaui-clear-param-preview', marker: { nodeId: String(this.id), portIndex: 0 } })
     this._displayCount = 0
   }
   SketchWidget.prototype.preview = function (includeDraft) {
@@ -230,10 +238,10 @@
     context.textAlign = 'center'; context.textBaseline = 'middle'
     tools.forEach(function (tool, index) {
       var left = 10 + index * 31
-      if (tool[0] === this.properties.tool) { context.fillStyle = '#175b65'; context.fillRect(left, 4, 28, 27) }
+      if (tool[0] === this.properties.tool) { context.fillStyle = '#175b65'; context.fillRect(left, this.toolbarTop(), 28, 27) }
       context.fillStyle = tool[0] === this.properties.tool ? '#fff' : '#cbd1d5'
       if (tool[0] === 'undo' && !this.properties.strokes.length || tool[0] === 'redo' && !this.properties.redo.length) context.fillStyle = '#656a70'
-      context.font = '20px "Sketch Material Icons"'; context.fillText(tool[1], left + 14, 18)
+      context.font = '20px "Sketch Material Icons"'; context.fillText(tool[1], left + 14, this.toolbarTop() + 14)
     }, this)
     var pad = this.pad()
     context.fillStyle = '#24282b'; context.fillRect(pad.left, pad.top, pad.side, pad.side)
@@ -266,9 +274,9 @@
     }, this)
     context.restore()
     context.font = '11px Arial'; context.fillStyle = '#d3dde0'; context.textAlign = 'left'
-    context.fillText(this.properties.plane + '  ' + this.properties.extent + ' units', pad.left, pad.top - 12)
+    context.fillText(this.properties.plane + '  ' + this.properties.extent + ' units', pad.left, pad.top - 16, pad.side)
     context.fillStyle = this._notice ? '#ffbf66' : '#d3dde0'
-    context.fillText(this._notice || this.properties.strokes.length + ' curves', pad.left, pad.top + pad.side + 16)
+    context.fillText(this._notice || this.properties.strokes.length + ' curves', pad.left, pad.top + pad.side + 16, pad.side)
     context.restore()
   }
   PandaUI.registerNode('Input/Sketch Widget', SketchWidget)

@@ -32,12 +32,23 @@ export default function useNodePlugins ({ runEditorCommand, editorFrameLoaded })
   }
 
   async function fetchCatalog (local) {
-    const response = await fetch(local ? '/editor/local-node-catalog.json' : '/api/node/catalog', { cache: 'no-store', signal: requests.signal })
+    // Installed backend nodes come only from the live server. The historical
+    // bundled catalog is not proof that a library is installed. Browser nodes
+    // are registered independently by their JS/WASM packages.
+    if (local) return []
+    const response = await fetch('/api/node/catalog', { cache: 'no-store', signal: requests.signal })
     const data = await response.json()
     if (!response.ok) throw new Error(data.error || 'Unable to load node catalog.')
     const catalog = Array.isArray(data.catalog) ? data.catalog : Array.isArray(data) ? data : null
     if (!catalog) throw new Error('Invalid node catalog.')
-    return catalog
+    // RoboArm is supplied by the compiled KukaNodeC WASM package. Remove
+    // legacy managed entries from both the backend response and the offline
+    // fallback so the frontend has one execution owner for these nodes.
+    return catalog.filter(entry => {
+      const library = String(entry?.libraryName || entry?.library || '').toLowerCase()
+      const assembly = String(entry?.assemblyId || '').toLowerCase()
+      return library !== 'roboarm' && library !== 'kuka|prc' && assembly !== 'kukaprcgh' && assembly !== 'kukaprcore'
+    })
   }
 
   function loadNodePluginStates () {

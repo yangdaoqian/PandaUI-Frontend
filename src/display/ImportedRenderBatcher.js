@@ -125,7 +125,10 @@ export default class ImportedRenderBatcher {
     if (!geometry?.attributes?.position || !material?.isMaterial || material.isShaderMaterial || material.transparent || material.opacity < 0.999) return false
     if (object.userData.localDocumentId !== this.#document.documentId || !within(object, this.#document.three.middleground)) return false
     if (object.userData.renderBatch || !visible(object)) return false
-    if (['nodePreview', 'nonselectable', 'selectionHighlight', 'meshFaceEdges', 'brepSelection', 'kukaPreview'].some(key => flagged(object, key))) return false
+    // Topology overlays are display annotations, not renderable surface: batching would
+    // absorb the line buffer and take the edges out of the document's control. meshFaceEdges
+    // was already excluded; meshGeometryEdges (the feature-edge overlay) has to be too.
+    if (['nodePreview', 'nonselectable', 'selectionHighlight', 'meshFaceEdges', 'meshGeometryEdges', 'brepSelection', 'kukaPreview', 'annotationDisplay'].some(key => flagged(object, key))) return false
     if ([...this.#editing].some(root => within(object, root))) return false
     // Hiding a mesh for the render pass also hides its children. Leave meshes
     // with visible triangle-edge overlays independent.
@@ -155,10 +158,10 @@ export default class ImportedRenderBatcher {
       if (matrix.determinant() <= 0) continue
       const type = object.isMesh ? 'mesh' : 'line-segments'
       const edgeLines = flagged(object, 'edgeLines'), sharpEdge = flagged(object, 'sharpEdge')
-      const key = JSON.stringify([parent.uuid, type, !!object.geometry.index, layoutKey(object.geometry), signature(object.material), signature(object.userData.displayMaterials?.render), signature(object.userData.displayMaterials?.shading), object.fullLayerPath, edgeLines, sharpEdge, object.renderOrder, object.layers.mask, object.castShadow, object.receiveShadow])
+      const key = JSON.stringify([parent.uuid, type, !!object.geometry.index, layoutKey(object.geometry), signature(object.material), signature(object.userData.displayMaterials?.render), signature(object.userData.displayMaterials?.shading), object.fullLayerPath, edgeLines, sharpEdge, object.userData.brepWireKind, object.renderOrder, object.layers.mask, object.castShadow, object.receiveShadow])
       let group = groups.get(key)
       if (!group) {
-        group = { key, parent, type, edgeLines, sharpEdge, material: object.material, items: [], bytes: 0 }
+        group = { key, parent, type, edgeLines, sharpEdge, brepWireKind: object.userData.brepWireKind, material: object.material, items: [], bytes: 0 }
         groups.set(key, group)
       }
       const bytes = geometryBytes(object.geometry)
@@ -235,6 +238,7 @@ export default class ImportedRenderBatcher {
       object.castShadow = source.castShadow; object.receiveShadow = source.receiveShadow
       // Never put Object3D references in serializable document metadata.
       object.userData = { renderBatch: true, renderBatchType: group.type, renderBatchSources: items.length, renderBatchBytes: items.reduce((sum, item) => sum + item.bytes, 0) }
+      if (group.brepWireKind) object.userData.brepWireKind = group.brepWireKind
       if (group.edgeLines) Object.assign(object.userData, { edgeLines: true, sharpEdge: group.sharpEdge })
       object.fullLayerPath = source.fullLayerPath
       object.userData.displayMaterials = source.userData.displayMaterials
@@ -287,7 +291,7 @@ export default class ImportedRenderBatcher {
       this.#bySource.forEach((state, source) => {
         expected.multiplyMatrices(state.batch.object.parent.matrixWorld, state.matrix)
         const moved = expected.elements.some((value, index) => Math.abs(value - source.matrixWorld.elements[index]) > 1e-9)
-        if (moved || !visible(source) || !within(source, this.#document.three.middleground) || source.geometry !== state.geometry || source.material !== state.material || source.parent !== state.parent || source.geometry.attributes.position?.version !== state.positionVersion || source.geometry.index?.version !== state.indexVersion) dirty.add(state.batch)
+        if (moved || source.children.some(child => child.visible) || !visible(source) || !within(source, this.#document.three.middleground) || source.geometry !== state.geometry || source.material !== state.material || source.parent !== state.parent || source.geometry.attributes.position?.version !== state.positionVersion || source.geometry.index?.version !== state.indexVersion) dirty.add(state.batch)
       })
       dirty.forEach(batch => this.#dissolve(batch))
       this.flush()

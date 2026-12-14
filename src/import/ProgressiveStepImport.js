@@ -1,6 +1,6 @@
 import StepPart21Reader from './StepPart21'
 import { parseCad } from './CadFileImport'
-import { parseNativeStep } from './StepNativeImport'
+import { parseNativeStep, parseTessellatedStep } from './StepNativeImport'
 import collectTransferables from './collectTransferables'
 import { parseOpenNurbsStep, readStepInstances, StepOpenNurbsContext, StepSharedMetadata } from './StepOpenNurbsImport'
 
@@ -151,9 +151,30 @@ export default class ProgressiveStepImport {
         notify({ ...this.progress(), phase: this.nativeContext ? 'Converting STEP to OpenNURBS' : 'Meshing STEP part', stepCurrentPart: jobNumber, stepPartBytes: source.byteLength })
         const convertStarted = performance.now()
         let parsed
-        if (this.nativeContext) {
-          parsed = parseOpenNurbsStep(source, { ...this.options, visible: job.visible, sparseHeaders: true }, this.nativeContext, this.sharedMetadata, job.rootIds)
-          this.nativeParts++
+        const tessellatedSource = /TESSELLATED|COMPLEX_TRIANGULATED_FACE/i.test(this.reader.fallbackReason || '')
+        if (tessellatedSource) {
+          // OCCT's STEP reader expands AP242 tessellated data as if it were a
+          // BREP and can exhaust the worker heap on large CATIA exports. The
+          // source already contains triangles, so preserve them directly.
+          parsed = parseTessellatedStep(source, this.options, this.nativeContext?.module)
+          this.nativeFailures.push({ part: jobNumber, message: this.reader.fallbackReason || 'Tessellated STEP representation' })
+          this.instanceWarnings.push('This STEP contains AP242 tessellated geometry; it was imported as display mesh because no analytic BREP topology is present.')
+          this.fallbackParts++
+        } else if (this.nativeContext) {
+          try {
+            parsed = parseOpenNurbsStep(source, { ...this.options, visible: job.visible, sparseHeaders: true }, this.nativeContext, this.sharedMetadata, job.rootIds)
+            this.nativeParts++
+          } catch (nativeError) {
+            // AP242 files may contain a tessellated representation instead of
+            // analytic BREP topology. It cannot be reconstructed as NURBS by
+            // the native bridge. Preserve the source triangles and construct
+            // an OpenNURBS mesh instead of invoking an external STEP reader.
+            if (!/TESSELLATED_|COMPLEX_TRIANGULATED_FACE/i.test(nativeError?.message || '')) throw nativeError
+            this.nativeFailures.push({ part: jobNumber, message: nativeError.message || String(nativeError) })
+            this.instanceWarnings.push('This STEP contains AP242 tessellated geometry; it was imported as display mesh because no analytic BREP topology is present.')
+            parsed = parseTessellatedStep(source, this.options, this.nativeContext?.module)
+            this.fallbackParts++
+          }
         } else {
           try {
           // Native conversion is attempted per dependency-complete job. A
@@ -163,7 +184,8 @@ export default class ProgressiveStepImport {
             if (parsed) this.nativeParts++
           } catch (nativeError) {
             this.nativeFailures.push({ part: jobNumber, message: nativeError.message || String(nativeError) })
-            parsed = parseCad(await this.loadRuntime(), 'step', source, this.options)
+            if (/TESSELLATED_|COMPLEX_TRIANGULATED_FACE/i.test(nativeError?.message || '')) parsed = parseTessellatedStep(source, this.options, this.nativeContext?.module)
+            else parsed = parseCad(await this.loadRuntime(), 'step', source, this.options)
             this.fallbackParts++
           }
         }

@@ -41,6 +41,16 @@ export default class WorkspaceOperations {
     register('scene.material_definition', payload => this.applyState(payload, state => this.#services.getPipeline().restoreRenderMaterialDefinition(state)))
     register('scene.transform', payload => this.applyState(payload, state => this.#services.getPipeline().applyObjectTransformState(state)))
     register('scene.control_points', payload => this.applyControlPoints(payload), true)
+    register('scene.pnurbs_copy', payload => this.applyPNurbsCopy(payload), true)
+    register('scene.pnurbs_sources', async payload => {
+      const controller = new AbortController()
+      this.#requests.add(controller)
+      try {
+        await this.#services.getPipeline().setWeldSourcesPresent(payload, controller.signal)
+        return { changed: true, inverse: operation('scene.pnurbs_sources', { ...payload, present: !payload.present }) }
+      } finally { this.#requests.delete(controller) }
+    }, true)
+    register('scene.control_polygon', payload => this.applyControlPolygon(payload), true)
     register('modeling.command', payload => this.applyModeling(payload), true)
     this.#subscriptions.push(graph.events.on('history-changed', event => {
       if (event.detail?.reason === 'restore') this.pruneClosedDocuments()
@@ -110,8 +120,8 @@ export default class WorkspaceOperations {
     return this.apply(operation('modeling.command', { request: forward, inverseRequest: inverse, display }), { label: forward.command === 'modeling.create_line' ? 'Create line' : 'Transform geometry' })
   }
 
-  executeControlPoints (before, after) {
-    return this.apply(operation('scene.control_points', { type: 'scene.control_points', before: copy(before), after: copy(after) }), { label: 'Edit control point' })
+  executeControlPoints (before, after, label = 'Edit control point') {
+    return this.apply(operation('scene.control_points', { type: 'scene.control_points', before: copy(before), after: copy(after) }), { label })
   }
 
   async applyControlPoints (payload) {
@@ -122,6 +132,24 @@ export default class WorkspaceOperations {
     try {
       await this.#services.getPipeline().applyControlPointState(payload.after, { signal: controller.signal })
       return { changed: true, inverse: operation('scene.control_points', { type: 'scene.control_points', before: payload.after, after: payload.before }) }
+    } finally { this.#requests.delete(controller) }
+  }
+
+  async applyPNurbsCopy (payload) {
+    const controller = new AbortController()
+    this.#requests.add(controller)
+    try {
+      await this.#services.getPipeline().applyPNurbsCopy(payload, controller.signal)
+      return { changed: true, inverse: operation('scene.pnurbs_copy', { ...payload, present: !payload.present }) }
+    } finally { this.#requests.delete(controller) }
+  }
+
+  async applyControlPolygon (payload) {
+    const controller = new AbortController()
+    this.#requests.add(controller)
+    try {
+      await this.#services.getPipeline().applyControlPolygon(payload, controller.signal)
+      return { changed: true, inverse: operation('scene.control_polygon', { ...payload, present: !payload.present }) }
     } finally { this.#requests.delete(controller) }
   }
 

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "abiVersion": 1,
+  "abiVersion": 2,
   "id": "nodepointc",
   "name": "NodePointC",
-  "version": "0.1.0",
-  "stage": "registration-only",
+  "version": "0.3.0",
+  "stage": "hybrid",
   "module": "NodePointC.wasm",
   "nodes": [
     {
@@ -13,7 +13,7 @@
       "nickname": "Cloud",
       "description": "Draw a collection of points as a fuzzy cloud",
       "category": "Point",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Points",
@@ -37,7 +37,13 @@
           "access": "item"
         }
       ],
-      "outputs": []
+      "outputs": [],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "059b72b0-9bb3-4542-a805-2dcd27493164"
+      }
     },
     {
       "id": "082976f0-c741-4df8-a1d4-89891bf8619f",
@@ -45,7 +51,8 @@
       "nickname": "Divide",
       "description": "Generate a grid of {uv} points on a surface.",
       "category": "Division",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodePointC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Surface",
@@ -99,8 +106,16 @@
       "nickname": "Num2Pt",
       "description": "Convert a list of numbers to a list of points",
       "category": "Point",
-      "status": "pending",
-      "inputs": [],
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Numbers",
+          "nickname": "N",
+          "description": "Numbers to merge into points",
+          "type": "number",
+          "access": "list"
+        }
+      ],
       "outputs": [
         {
           "name": "Points",
@@ -109,15 +124,21 @@
           "type": "point",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "0ae07da9-951b-4b9b-98ca-d312c252374d"
+      }
     },
     {
       "id": "0e94542a-2e46-4793-9f98-2200b06b28f4",
       "name": "Curve Frames",
       "nickname": "Frames",
-      "description": "Generate a number of equally spaced curve frames.",
+      "description": "Generate a number of equally spaced curvature frames along a curve.",
       "category": "Division",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -138,7 +159,7 @@
         {
           "name": "Frames",
           "nickname": "F",
-          "description": "Curve frames",
+          "description": "Curvature frames",
           "type": "plane",
           "access": "list"
         },
@@ -149,7 +170,13 @@
           "type": "number",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "0e94542a-2e46-4793-9f98-2200b06b28f4"
+      }
     },
     {
       "id": "11e95a7b-1e2c-4b66-bd95-fcad51f8662a",
@@ -157,7 +184,7 @@
       "nickname": "VDisEx",
       "description": "Preview vectors in the viewport",
       "category": "Vector",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Point",
@@ -188,7 +215,13 @@
           "access": "item"
         }
       ],
-      "outputs": []
+      "outputs": [],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "11e95a7b-1e2c-4b66-bd95-fcad51f8662a"
+      }
     },
     {
       "id": "125dc122-8544-4617-945e-bb9a0c101c50",
@@ -196,7 +229,7 @@
       "nickname": "HexGrid",
       "description": "2D grid with hexagonal cells",
       "category": "Grid",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Plane",
@@ -242,7 +275,13 @@
           "type": "point",
           "access": "tree"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "125dc122-8544-4617-945e-bb9a0c101c50"
+      }
     },
     {
       "id": "152a264e-fc74-40e5-88cc-d1a681cd09c3",
@@ -250,7 +289,8 @@
       "nickname": "Angle",
       "description": "Compute the angle between two vectors.",
       "category": "Vector",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodePointC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Vector A",
@@ -290,7 +330,7 @@
       "nickname": "XY",
       "description": "World XY plane.",
       "category": "Plane",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Origin",
@@ -308,7 +348,13 @@
           "type": "plane",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "17b7152b-d30d-4d50-b9ef-c9fe25576fc2"
+      }
     },
     {
       "id": "1a25aae0-0b56-497a-85b2-cc5bf7e4b96b",
@@ -316,7 +362,7 @@
       "nickname": "RecGrid",
       "description": "2D grid with rectangular cells",
       "category": "Grid",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Plane",
@@ -369,7 +415,13 @@
           "type": "point",
           "access": "tree"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "1a25aae0-0b56-497a-85b2-cc5bf7e4b96b"
+      }
     },
     {
       "id": "1e531c08-9c80-46d6-8850-1b50d1dae69f",
@@ -377,7 +429,7 @@
       "nickname": "DivDist",
       "description": "Divide a curve with a preset distance between points",
       "category": "Division",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -416,7 +468,13 @@
           "type": "number",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "1e531c08-9c80-46d6-8850-1b50d1dae69f"
+      }
     },
     {
       "id": "2318aee8-01fe-4ea8-9524-6966023fc622",
@@ -424,7 +482,7 @@
       "nickname": "Align",
       "description": "Align planes by minimizing their serial rotation.",
       "category": "Plane",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Planes",
@@ -449,7 +507,13 @@
           "type": "plane",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "2318aee8-01fe-4ea8-9524-6966023fc622"
+      }
     },
     {
       "id": "23603075-be64-4d86-9294-c3c125a12104",
@@ -457,7 +521,7 @@
       "nickname": "Pt",
       "description": "Create a point from cylindrical {angle,radius,elevation} coordinates.",
       "category": "Point",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Base plane",
@@ -496,7 +560,13 @@
           "type": "point",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "23603075-be64-4d86-9294-c3c125a12104"
+      }
     },
     {
       "id": "290cf9c4-0711-4704-851e-4c99e3343ac5",
@@ -504,7 +574,7 @@
       "nickname": "PPX",
       "description": "Solve the intersection event of two planes.",
       "category": "Plane",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Plane A",
@@ -529,7 +599,13 @@
           "type": "line",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "290cf9c4-0711-4704-851e-4c99e3343ac5"
+      }
     },
     {
       "id": "2a3f7078-2e25-4dd4-96f7-0efb491bd61c",
@@ -537,7 +613,7 @@
       "nickname": "VDis",
       "description": "Preview vectors in the viewport",
       "category": "Vector",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Anchor",
@@ -554,7 +630,13 @@
           "access": "item"
         }
       ],
-      "outputs": []
+      "outputs": [],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "2a3f7078-2e25-4dd4-96f7-0efb491bd61c"
+      }
     },
     {
       "id": "2a5cfb31-028a-4b34-b4e1-9b20ae15312e",
@@ -562,7 +644,7 @@
       "nickname": "XProd",
       "description": "Compute vector cross product.",
       "category": "Vector",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Vector A",
@@ -601,7 +683,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "2a5cfb31-028a-4b34-b4e1-9b20ae15312e"
+      }
     },
     {
       "id": "310e1065-d03a-4858-bcd1-809d39c042af",
@@ -609,7 +697,7 @@
       "nickname": "VDiv",
       "description": "Perform vector-scalar division.",
       "category": "Vector",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Vector",
@@ -641,7 +729,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "310e1065-d03a-4858-bcd1-809d39c042af"
+      }
     },
     {
       "id": "332378f4-acb2-43fe-8593-ed22bfeb2721",
@@ -649,7 +743,7 @@
       "nickname": "SFrames",
       "description": "Generate a grid of {uv} frames on a surface",
       "category": "Division",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Surface",
@@ -688,7 +782,13 @@
           "type": "point",
           "access": "tree"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "332378f4-acb2-43fe-8593-ed22bfeb2721"
+      }
     },
     {
       "id": "33bfc73c-19b2-480b-81e6-f3523a012ea6",
@@ -696,7 +796,7 @@
       "nickname": "PlFit",
       "description": "Fit a plane through a set of points.",
       "category": "Plane",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Points",
@@ -721,7 +821,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "33bfc73c-19b2-480b-81e6-f3523a012ea6"
+      }
     },
     {
       "id": "3581f42a-9592-4549-bd6b-1c0fc39d067b",
@@ -729,7 +835,7 @@
       "nickname": "Pt",
       "description": "Construct a point from {xyz} coordinates.",
       "category": "Point",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "X coordinate",
@@ -761,7 +867,13 @@
           "type": "point",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "3581f42a-9592-4549-bd6b-1c0fc39d067b"
+      }
     },
     {
       "id": "3a0c7bda-3d22-4588-8bab-03f57a52a6ea",
@@ -769,7 +881,7 @@
       "nickname": "Pl Offset",
       "description": "Offset a plane.",
       "category": "Plane",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Base Plane",
@@ -794,7 +906,13 @@
           "type": "plane",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "3a0c7bda-3d22-4588-8bab-03f57a52a6ea"
+      }
     },
     {
       "id": "3cd2949b-4ea8-4ffb-a70c-5c380f9f46ea",
@@ -802,7 +920,7 @@
       "nickname": "DePlane",
       "description": "Deconstruct a plane into its component parts.",
       "category": "Plane",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Plane",
@@ -841,7 +959,13 @@
           "type": "vector",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "3cd2949b-4ea8-4ffb-a70c-5c380f9f46ea"
+      }
     },
     {
       "id": "40efea60-1902-4c28-8020-27abbb7a1449",
@@ -849,7 +973,8 @@
       "nickname": "SqGrid",
       "description": "2D grid with square cells",
       "category": "Grid",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodePointC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Plane",
@@ -903,7 +1028,7 @@
       "nickname": "DProd",
       "description": "Compute vector dot product.",
       "category": "Vector",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Vector A",
@@ -935,7 +1060,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "43b9ea8f-f772-40f2-9880-011a9c3cbbb0"
+      }
     },
     {
       "id": "446014c4-c11c-45a7-8839-c45dc60950d6",
@@ -943,7 +1074,7 @@
       "nickname": "CPs",
       "description": "Find closest points in a point collection.",
       "category": "Point",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Point",
@@ -989,7 +1120,13 @@
           "type": "number",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "446014c4-c11c-45a7-8839-c45dc60950d6"
+      }
     },
     {
       "id": "4e86ba36-05e2-4cc0-a0f5-3ad57c91f04e",
@@ -997,7 +1134,7 @@
       "nickname": "Sort Pt",
       "description": "Sort points by Euclidean coordinates (first x, then y, then z)",
       "category": "Point",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Points",
@@ -1022,7 +1159,13 @@
           "type": "integer",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "4e86ba36-05e2-4cc0-a0f5-3ad57c91f04e"
+      }
     },
     {
       "id": "5106bafc-d5d4-4983-83e7-7be3ed07f502",
@@ -1030,7 +1173,7 @@
       "nickname": "SDivide",
       "description": "Generate a grid of {uv} points on a surface.",
       "category": "Division",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Surface",
@@ -1076,7 +1219,13 @@
           "type": "point",
           "access": "tree"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "5106bafc-d5d4-4983-83e7-7be3ed07f502"
+      }
     },
     {
       "id": "56b92eab-d121-43f7-94d3-6cd8f0ddead8",
@@ -1084,7 +1233,7 @@
       "nickname": "Vec",
       "description": "Create a vector from {xyz} components.",
       "category": "Vector",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "X component",
@@ -1123,7 +1272,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "56b92eab-d121-43f7-94d3-6cd8f0ddead8"
+      }
     },
     {
       "id": "571ca323-6e55-425a-bf9e-ee103c7ba4b9",
@@ -1131,7 +1286,7 @@
       "nickname": "CP",
       "description": "Find closest point in a point collection.",
       "category": "Point",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Point",
@@ -1170,7 +1325,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "571ca323-6e55-425a-bf9e-ee103c7ba4b9"
+      }
     },
     {
       "id": "59143f40-32f3-47c1-b9ae-1a09eb9c926b",
@@ -1178,7 +1339,8 @@
       "nickname": "Frames",
       "description": "Generate a grid of {uv} frames on a surface",
       "category": "Division",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodePointC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Surface",
@@ -1225,7 +1387,7 @@
       "nickname": "AlongCrv",
       "description": "Sort points along a curve",
       "category": "Point",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Points",
@@ -1257,7 +1419,13 @@
           "type": "integer",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "59aaebf8-6654-46b7-8386-89223c773978"
+      }
     },
     {
       "id": "59e1f848-38d4-4cbf-ad7f-40ffc52acdf5",
@@ -1265,8 +1433,15 @@
       "nickname": "Solar",
       "description": "Gets the solar incidence vector for a certain time and place",
       "category": "Solar",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
+        {
+          "name": "Location",
+          "nickname": "L",
+          "description": "Location on Earth",
+          "type": "lonlatcoordinate",
+          "access": "item"
+        },
         {
           "name": "Time",
           "nickname": "T",
@@ -1311,7 +1486,13 @@
           "type": "colour",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "59e1f848-38d4-4cbf-ad7f-40ffc52acdf5"
+      }
     },
     {
       "id": "5f127fa4-ca61-418e-bb2d-e3739d900f1f",
@@ -1319,7 +1500,7 @@
       "nickname": "PlCoord",
       "description": "Get the coordinates of a point in a plane axis system.",
       "category": "Point",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Point",
@@ -1358,7 +1539,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "5f127fa4-ca61-418e-bb2d-e3739d900f1f"
+      }
     },
     {
       "id": "61647ba2-31eb-4921-9632-df81e3286f7d",
@@ -1366,7 +1553,7 @@
       "nickname": "Polar",
       "description": "Convert a 3D point to plane polar coordinates.",
       "category": "Point",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Point",
@@ -1405,7 +1592,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "61647ba2-31eb-4921-9632-df81e3286f7d"
+      }
     },
     {
       "id": "63f79e72-36c0-4489-a0c2-9ded0b9ca41f",
@@ -1413,7 +1606,8 @@
       "nickname": "MassAdd",
       "description": "Perform mass addition on a collection of vectors.",
       "category": "Vector",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodePointC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Vectors",
@@ -1453,7 +1647,7 @@
       "nickname": "VMul",
       "description": "Perform vector-scalar multiplication.",
       "category": "Vector",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Vector",
@@ -1485,7 +1679,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "63fff845-7c61-4dfb-ba12-44d481b4bf0f"
+      }
     },
     {
       "id": "66eedc35-187d-4dab-b49b-408491b1255f",
@@ -1493,7 +1693,7 @@
       "nickname": "RadGrid",
       "description": "2D radial grid",
       "category": "Grid",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Plane",
@@ -1539,7 +1739,13 @@
           "type": "point",
           "access": "tree"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "66eedc35-187d-4dab-b49b-408491b1255f"
+      }
     },
     {
       "id": "670fcdba-da07-4eb4-b1c1-bfa0729d767d",
@@ -1547,7 +1753,8 @@
       "nickname": "DePoint",
       "description": "Deconstruct a point into its component parts.",
       "category": "Point",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodePointC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Point",
@@ -1594,7 +1801,7 @@
       "nickname": "VLen",
       "description": "Compute the length (amplitude) of a vector.",
       "category": "Vector",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Vector",
@@ -1612,7 +1819,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "675e31bf-1775-48d7-bb8d-76b77786dd53"
+      }
     },
     {
       "id": "69f3e5ee-4770-44b3-8851-ae10ae555398",
@@ -1620,7 +1833,7 @@
       "nickname": "PFrame",
       "description": "Solve the perpendicular (zero-twisting) frame at a specified curve parameter.",
       "category": "Division",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -1645,7 +1858,13 @@
           "type": "plane",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "69f3e5ee-4770-44b3-8851-ae10ae555398"
+      }
     },
     {
       "id": "6b1bd8b2-47a4-4aa6-a471-3fd91c62a486",
@@ -1653,7 +1872,7 @@
       "nickname": "Dots",
       "description": "Draw a collection of coloured dots",
       "category": "Point",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Point",
@@ -1677,7 +1896,13 @@
           "access": "item"
         }
       ],
-      "outputs": []
+      "outputs": [],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "6b1bd8b2-47a4-4aa6-a471-3fd91c62a486"
+      }
     },
     {
       "id": "6b2a5853-07aa-4329-ba84-0a5d46b51dbd",
@@ -1685,7 +1910,7 @@
       "nickname": "Frame",
       "description": "Get the curvature frame of a curve at a specified parameter.",
       "category": "Division",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -1710,7 +1935,13 @@
           "type": "plane",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "6b2a5853-07aa-4329-ba84-0a5d46b51dbd"
+      }
     },
     {
       "id": "6da4b70c-ce98-4d52-a2bb-2fadccf39da0",
@@ -1718,7 +1949,8 @@
       "nickname": "Frm",
       "description": "OBSOLETE_COMPONENT replaced by a New Perpendicular frame routine",
       "category": "Division",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodePointC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Curve",
@@ -1758,7 +1990,7 @@
       "nickname": "DivideDev",
       "description": "Divide a curve into segments with equal deviation",
       "category": "Division",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -1804,7 +2036,13 @@
           "type": "number",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "6e9c0577-ae4a-4b21-8880-0ec3daf3eb4d"
+      }
     },
     {
       "id": "6eaffbb2-3392-441a-8556-2dc126aa8910",
@@ -1812,7 +2050,7 @@
       "nickname": "CullPt",
       "description": "Cull points that are coincident within tolerance",
       "category": "Point",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Points",
@@ -1851,7 +2089,13 @@
           "type": "integer",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "6eaffbb2-3392-441a-8556-2dc126aa8910"
+      }
     },
     {
       "id": "6ec39468-dae7-4ffa-a766-f2ab22a2c62e",
@@ -1859,7 +2103,7 @@
       "nickname": "Amp",
       "description": "Set the amplitude (length) of a vector.",
       "category": "Vector",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Vector",
@@ -1884,7 +2128,13 @@
           "type": "vector",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "6ec39468-dae7-4ffa-a766-f2ab22a2c62e"
+      }
     },
     {
       "id": "717a1e25-a075-4530-bc80-d43ecc2500d9",
@@ -1892,7 +2142,7 @@
       "nickname": "SqGrid",
       "description": "2D grid with square cells",
       "category": "Grid",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Plane",
@@ -1938,7 +2188,13 @@
           "type": "point",
           "access": "tree"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "717a1e25-a075-4530-bc80-d43ecc2500d9"
+      }
     },
     {
       "id": "75eec078-a905-47a1-b0d2-0934182b1e3d",
@@ -1946,7 +2202,7 @@
       "nickname": "Pl Origin",
       "description": "Change the origin point of a plane",
       "category": "Plane",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Base",
@@ -1971,7 +2227,13 @@
           "type": "plane",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "75eec078-a905-47a1-b0d2-0934182b1e3d"
+      }
     },
     {
       "id": "773183d0-8c00-4fe4-a38c-f8d2408b7415",
@@ -1979,7 +2241,8 @@
       "nickname": "RadGrid",
       "description": "2D radial grid",
       "category": "Grid",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodePointC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Plane",
@@ -2033,7 +2296,7 @@
       "nickname": "X",
       "description": "Unit vector parallel to the world {x} axis.",
       "category": "Vector",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Factor",
@@ -2051,7 +2314,13 @@
           "type": "vector",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "79f9fbb3-8f1d-4d9a-88a9-f7961b1012cd"
+      }
     },
     {
       "id": "80e3614a-25ae-43e7-bb0a-760e68ade864",
@@ -2059,7 +2328,7 @@
       "nickname": "PlReg",
       "description": "Create a bounded region from intersecting planes.",
       "category": "Plane",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Plane",
@@ -2084,7 +2353,13 @@
           "type": "curve",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "80e3614a-25ae-43e7-bb0a-760e68ade864"
+      }
     },
     {
       "id": "81f6afc9-22d9-49f0-8579-1fd7e0df6fa6",
@@ -2092,7 +2367,7 @@
       "nickname": "PGroups",
       "description": "Create groups from nearby points",
       "category": "Point",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Points",
@@ -2124,7 +2399,13 @@
           "type": "integer",
           "access": "tree"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "81f6afc9-22d9-49f0-8579-1fd7e0df6fa6"
+      }
     },
     {
       "id": "86a9944b-dea5-4126-9433-9e95ff07927a",
@@ -2132,7 +2413,7 @@
       "nickname": "TriGrid",
       "description": "2D grid with triangular cells",
       "category": "Grid",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Plane",
@@ -2178,7 +2459,13 @@
           "type": "point",
           "access": "tree"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "86a9944b-dea5-4126-9433-9e95ff07927a"
+      }
     },
     {
       "id": "8a5aae11-8775-4ee5-b4fc-db3a1bd89c2f",
@@ -2186,7 +2473,8 @@
       "nickname": "Pt",
       "description": "Construct a point from individual coordinates.",
       "category": "Point",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodePointC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "X coordinate",
@@ -2233,7 +2521,7 @@
       "nickname": "XZ",
       "description": "World XZ plane.",
       "category": "Plane",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Origin",
@@ -2251,7 +2539,13 @@
           "type": "plane",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "8cc3a196-f6a0-49ea-9ed9-0cb343a3ae64"
+      }
     },
     {
       "id": "8ce6a747-6d36-4bd4-8af0-9a1081df417d",
@@ -2259,7 +2553,8 @@
       "nickname": "HexGrid",
       "description": "Generate a hexagonal grid of points.",
       "category": "Point",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodePointC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Base plane",
@@ -2313,7 +2608,7 @@
       "nickname": "HFrames",
       "description": "Generate a number of equally spaced, horizontally aligned curve frames.",
       "category": "Division",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -2345,7 +2640,13 @@
           "type": "number",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "8d058945-ce47-4e7c-82af-3269295d7890"
+      }
     },
     {
       "id": "902289da-28dc-454b-98d4-b8f8aa234516",
@@ -2353,7 +2654,7 @@
       "nickname": "Pull",
       "description": "Pull a point to a variety of geometry.",
       "category": "Point",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Point",
@@ -2385,7 +2686,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "902289da-28dc-454b-98d4-b8f8aa234516"
+      }
     },
     {
       "id": "9103c240-a6a9-4223-9b42-dbd19bf38e2b",
@@ -2393,7 +2700,7 @@
       "nickname": "Z",
       "description": "Unit vector parallel to the world {z} axis.",
       "category": "Vector",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Factor",
@@ -2411,7 +2718,13 @@
           "type": "vector",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "9103c240-a6a9-4223-9b42-dbd19bf38e2b"
+      }
     },
     {
       "id": "934ede4a-924a-4973-bb05-0dc4b36fae75",
@@ -2419,7 +2732,7 @@
       "nickname": "Vec2Pt",
       "description": "Create a vector between two points.",
       "category": "Vector",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Point A",
@@ -2458,7 +2771,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "934ede4a-924a-4973-bb05-0dc4b36fae75"
+      }
     },
     {
       "id": "93b1066f-060e-440d-a638-aae8cbe7acb7",
@@ -2466,7 +2785,7 @@
       "nickname": "Div",
       "description": "[OBSOLETE; Replaced by new Divide Component]",
       "category": "Division",
-      "status": "pending",
+      "status": "unavailable",
       "inputs": [
         {
           "name": "Curve",
@@ -2505,7 +2824,8 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "unavailableReason": "Removed from the current NodePointC registry; retained for saved-graph compatibility."
     },
     {
       "id": "93b8e93d-f932-402c-b435-84be04d87666",
@@ -2513,7 +2833,7 @@
       "nickname": "Dist",
       "description": "Compute Euclidean distance between two point coordinates.",
       "category": "Point",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Point A",
@@ -2538,15 +2858,21 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "93b8e93d-f932-402c-b435-84be04d87666"
+      }
     },
     {
       "id": "983c7600-980c-44da-bc53-c804067f667f",
       "name": "Perp Frames",
       "nickname": "PFrames",
-      "description": "Generate a number of equally spaced, perpendicular frames along a curve.",
+      "description": "Generate a number of equally spaced perpendicular frames along a curve.",
       "category": "Division",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -2561,31 +2887,30 @@
           "description": "Number of segments",
           "type": "integer",
           "access": "item"
-        },
-        {
-          "name": "Align",
-          "nickname": "A",
-          "description": "Align the frames",
-          "type": "boolean",
-          "access": "item"
         }
       ],
       "outputs": [
         {
           "name": "Frames",
           "nickname": "F",
-          "description": "Curve frames",
+          "description": "Perpendicular frames",
           "type": "plane",
           "access": "list"
         },
         {
           "name": "Parameters",
           "nickname": "t",
-          "description": "Parameter values at frame points",
+          "description": "Parameter values at division points",
           "type": "number",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "983c7600-980c-44da-bc53-c804067f667f"
+      }
     },
     {
       "id": "99f1e47c-978d-468f-bb3d-a3df44552a8e",
@@ -2593,7 +2918,8 @@
       "nickname": "RecGrid",
       "description": "Generate a rectangular grid.",
       "category": "Point",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodePointC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Base plane",
@@ -2654,7 +2980,7 @@
       "nickname": "pDecon",
       "description": "Deconstruct a point into its component parts.",
       "category": "Point",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Point",
@@ -2686,7 +3012,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "9abae6b7-fa1d-448c-9209-4a8155345841"
+      }
     },
     {
       "id": "9adffd61-f5d1-4e9e-9572-e8d9145730dc",
@@ -2694,7 +3026,7 @@
       "nickname": "BCentric",
       "description": "Create a point from barycentric {u,v,w} coordinates",
       "category": "Point",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Point A",
@@ -2747,7 +3079,13 @@
           "type": "point",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "9adffd61-f5d1-4e9e-9572-e8d9145730dc"
+      }
     },
     {
       "id": "9ce34996-d8c6-40d3-b442-1a7c8c093614",
@@ -2755,7 +3093,7 @@
       "nickname": "PAdjust",
       "description": "Adjust a plane to match a new normal direction",
       "category": "Plane",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Plane",
@@ -2780,7 +3118,13 @@
           "type": "plane",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "9ce34996-d8c6-40d3-b442-1a7c8c093614"
+      }
     },
     {
       "id": "a435f5c8-28a2-43e8-a52a-0b6e73c2e300",
@@ -2788,7 +3132,7 @@
       "nickname": "Pt",
       "description": "Create a point from polar {phi,theta,offset} coordinates.",
       "category": "Point",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Base plane",
@@ -2827,7 +3171,13 @@
           "type": "point",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "a435f5c8-28a2-43e8-a52a-0b6e73c2e300"
+      }
     },
     {
       "id": "a50fcd4a-cf42-4c3f-8616-022761e6cc93",
@@ -2835,7 +3185,7 @@
       "nickname": "DeVec",
       "description": "Deconstruct a vector into its component parts.",
       "category": "Vector",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Vector",
@@ -2867,7 +3217,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "a50fcd4a-cf42-4c3f-8616-022761e6cc93"
+      }
     },
     {
       "id": "aa333235-5922-424c-9002-1e0b866a854b",
@@ -2875,7 +3231,7 @@
       "nickname": "Pt",
       "description": "Create a point from plane {u,v,w} coordinates.",
       "category": "Point",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Base plane",
@@ -2914,7 +3270,13 @@
           "type": "point",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "aa333235-5922-424c-9002-1e0b866a854b"
+      }
     },
     {
       "id": "b075c065-efda-4c9f-9cc9-288362b1b4b9",
@@ -2922,7 +3284,7 @@
       "nickname": "CP",
       "description": "Find the closest point on a plane.",
       "category": "Plane",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Point",
@@ -2961,7 +3323,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "b075c065-efda-4c9f-9cc9-288362b1b4b9"
+      }
     },
     {
       "id": "b464fccb-50e7-41bd-9789-8438db9bea9f",
@@ -2969,7 +3337,7 @@
       "nickname": "Angle",
       "description": "Compute the angle between two vectors.",
       "category": "Vector",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Vector A",
@@ -3008,7 +3376,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "b464fccb-50e7-41bd-9789-8438db9bea9f"
+      }
     },
     {
       "id": "b6d7ba20-cf74-4191-a756-2216a36e30a7",
@@ -3016,7 +3390,7 @@
       "nickname": "VRot",
       "description": "Rotate a vector around an axis.",
       "category": "Vector",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Vector",
@@ -3036,6 +3410,13 @@
           "name": "Angle",
           "nickname": "A",
           "description": "Rotation angle (in radians)",
+          "type": "number",
+          "access": "item"
+        },
+        {
+          "name": "Angle",
+          "nickname": "A",
+          "description": "Rotation angle (in radians)",
           "type": "generic",
           "access": "item"
         }
@@ -3048,7 +3429,13 @@
           "type": "vector",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "b6d7ba20-cf74-4191-a756-2216a36e30a7"
+      }
     },
     {
       "id": "b7f1178f-4222-47fd-9766-5d06e869362b",
@@ -3056,7 +3443,8 @@
       "nickname": "MassAdd",
       "description": "Perform mass addition on a collection of vectors.",
       "category": "Vector",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodePointC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Vectors",
@@ -3089,7 +3477,7 @@
       "nickname": "Pl",
       "description": "Construct a plane from an origin point and {x}, {y} axes.",
       "category": "Plane",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Origin",
@@ -3121,7 +3509,13 @@
           "type": "plane",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "bc3e379e-7206-4e7b-b63a-ff61f4b38a3e"
+      }
     },
     {
       "id": "c048ad76-ffcd-43b1-a007-4dd1b2373326",
@@ -3129,7 +3523,7 @@
       "nickname": "HFrame",
       "description": "Get a horizontally aligned frame along a curve at a specified parameter.",
       "category": "Division",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -3154,7 +3548,13 @@
           "type": "plane",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "c048ad76-ffcd-43b1-a007-4dd1b2373326"
+      }
     },
     {
       "id": "c73e1ed0-82a2-40b0-b4df-8f10e445d60b",
@@ -3162,7 +3562,7 @@
       "nickname": "PFlip",
       "description": "Flip or swap the axes of a plane",
       "category": "Plane",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Plane",
@@ -3201,7 +3601,13 @@
           "type": "plane",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "c73e1ed0-82a2-40b0-b4df-8f10e445d60b"
+      }
     },
     {
       "id": "c8cb6a5c-2ffd-4095-ba2a-5c35015e09e4",
@@ -3209,7 +3615,7 @@
       "nickname": "PopGeo",
       "description": "Populate generic geometry with points",
       "category": "Point",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Geometry",
@@ -3248,7 +3654,13 @@
           "type": "point",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "c8cb6a5c-2ffd-4095-ba2a-5c35015e09e4"
+      }
     },
     {
       "id": "c98a6015-7a2f-423c-bc66-bdc505249b45",
@@ -3256,7 +3668,7 @@
       "nickname": "Pl 3Pt",
       "description": "Create a plane through three points.",
       "category": "Plane",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Point A",
@@ -3288,7 +3700,13 @@
           "type": "plane",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "c98a6015-7a2f-423c-bc66-bdc505249b45"
+      }
     },
     {
       "id": "ccc3f2ff-c9f6-45f8-aa30-8a924a9bda36",
@@ -3296,7 +3714,7 @@
       "nickname": "LnPt",
       "description": "Create a plane from a line and a point.",
       "category": "Plane",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Line",
@@ -3321,7 +3739,13 @@
           "type": "plane",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "ccc3f2ff-c9f6-45f8-aa30-8a924a9bda36"
+      }
     },
     {
       "id": "cf3a0865-4882-46bd-91a1-d512acf95be4",
@@ -3329,7 +3753,8 @@
       "nickname": "Pull",
       "description": "Pull a point to a variety of geometry.",
       "category": "Point",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodePointC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Point",
@@ -3376,7 +3801,7 @@
       "nickname": "Pl",
       "description": "Create a plane perpendicular to a vector.",
       "category": "Plane",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Origin",
@@ -3401,7 +3826,13 @@
           "type": "plane",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "cfb6b17f-ca82-4f5d-b604-d4f69f569de3"
+      }
     },
     {
       "id": "d24169cc-9922-4923-92bc-b9222efc413f",
@@ -3409,7 +3840,7 @@
       "nickname": "Pt2Num",
       "description": "Convert a list of points to a list of numbers",
       "category": "Point",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Points",
@@ -3427,7 +3858,13 @@
           "type": "number",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d24169cc-9922-4923-92bc-b9222efc413f"
+      }
     },
     {
       "id": "d2da1306-259a-4994-85a4-672d8a4c7805",
@@ -3435,7 +3872,7 @@
       "nickname": "Unit",
       "description": "Unitize vector.",
       "category": "Vector",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Vector",
@@ -3453,7 +3890,13 @@
           "type": "vector",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d2da1306-259a-4994-85a4-672d8a4c7805"
+      }
     },
     {
       "id": "d3d195ea-2d59-4ffa-90b1-8b7ff3369f69",
@@ -3461,7 +3904,7 @@
       "nickname": "Y",
       "description": "Unit vector parallel to the world {y} axis.",
       "category": "Vector",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Factor",
@@ -3479,7 +3922,13 @@
           "type": "vector",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d3d195ea-2d59-4ffa-90b1-8b7ff3369f69"
+      }
     },
     {
       "id": "d5788074-d75d-4021-b1a3-0bf992928584",
@@ -3487,7 +3936,7 @@
       "nickname": "Rev",
       "description": "Reverse a vector (multiply by -1).",
       "category": "Vector",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Vector",
@@ -3505,7 +3954,13 @@
           "type": "vector",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d5788074-d75d-4021-b1a3-0bf992928584"
+      }
     },
     {
       "id": "d788ad7f-6d68-4106-8b2f-9e55e6e107c0",
@@ -3513,7 +3968,7 @@
       "nickname": "LnLn",
       "description": "Create a plane from two line segments.",
       "category": "Plane",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Line A",
@@ -3538,7 +3993,13 @@
           "type": "plane",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d788ad7f-6d68-4106-8b2f-9e55e6e107c0"
+      }
     },
     {
       "id": "e202025b-dc8e-4c51-ae19-4415b172886f",
@@ -3546,7 +4007,7 @@
       "nickname": "Pop3D",
       "description": "Populate a 3-Dimensional region with points",
       "category": "Point",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Region",
@@ -3585,7 +4046,13 @@
           "type": "point",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "e202025b-dc8e-4c51-ae19-4415b172886f"
+      }
     },
     {
       "id": "e2d958e8-9f08-44f7-bf47-a684882d0b2a",
@@ -3593,7 +4060,7 @@
       "nickname": "Pop2D",
       "description": "Populate a 2-Dimensional region with points",
       "category": "Point",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Region",
@@ -3632,7 +4099,13 @@
           "type": "point",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "e2d958e8-9f08-44f7-bf47-a684882d0b2a"
+      }
     },
     {
       "id": "e76040ec-3b91-41e1-8e00-c74c23b89391",
@@ -3640,7 +4113,7 @@
       "nickname": "Align",
       "description": "Perform minimal rotation to align a plane with a guide vector",
       "category": "Plane",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Plane",
@@ -3672,7 +4145,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "e76040ec-3b91-41e1-8e00-c74c23b89391"
+      }
     },
     {
       "id": "f08233f1-9772-4514-8965-bde4948503df",
@@ -3680,7 +4159,8 @@
       "nickname": "FFCloud",
       "description": "Distribution of points on any object",
       "category": "Point",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodePointC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Guide",
@@ -3713,7 +4193,7 @@
       "nickname": "3PX",
       "description": "Solve the intersection events of three planes.",
       "category": "Plane",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Plane A",
@@ -3766,7 +4246,13 @@
           "type": "line",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "f1ea5a4b-1a4f-4cf4-ad94-1ecfb9302b6e"
+      }
     },
     {
       "id": "f6f14b09-6497-4564-8403-09e4eb5a6b82",
@@ -3774,7 +4260,7 @@
       "nickname": "PRot",
       "description": "Perform plane rotation around plane z-axis",
       "category": "Plane",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Plane",
@@ -3799,7 +4285,13 @@
           "type": "plane",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "f6f14b09-6497-4564-8403-09e4eb5a6b82"
+      }
     },
     {
       "id": "fad344bc-09b1-4855-a2e6-437ef5715fe3",
@@ -3807,7 +4299,7 @@
       "nickname": "YZ",
       "description": "World YZ plane.",
       "category": "Plane",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Origin",
@@ -3825,7 +4317,13 @@
           "type": "plane",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "fad344bc-09b1-4855-a2e6-437ef5715fe3"
+      }
     },
     {
       "id": "fb012ef9-4734-4049-84a0-b92b85bb09da",
@@ -3833,7 +4331,7 @@
       "nickname": "VAdd",
       "description": "Perform vector-vector addition.",
       "category": "Vector",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Vector A",
@@ -3872,7 +4370,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "fb012ef9-4734-4049-84a0-b92b85bb09da"
+      }
     },
     {
       "id": "fd68754e-6c60-44b2-9927-0a58146e0250",
@@ -3880,7 +4384,8 @@
       "nickname": "SphCloud",
       "description": "Distribution of points on a sphere",
       "category": "Point",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodePointC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Center",
@@ -3927,7 +4432,7 @@
       "nickname": "DivLength",
       "description": "Divide a curve into segments with a preset length",
       "category": "Division",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -3966,7 +4471,13 @@
           "type": "number",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "fdc466a9-d3b8-4056-852a-09dba0f74aca"
+      }
     },
     {
       "id": "fdedcd0a-ad40-4307-959d-d2891e2f533e",
@@ -3974,7 +4485,8 @@
       "nickname": "RecGrid",
       "description": "2D grid with rectangular cells",
       "category": "Grid",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodePointC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Plane",

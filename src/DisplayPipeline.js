@@ -8,29 +8,32 @@ import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js'
 import { expandVisibleSceneBounds } from './SceneBounds'
 import PandaUIApp from './PandaUIApp'
 import DisplayMode from './DisplayMode'
+import { createDraftingBackdrop, setDraftingGridContrast } from './display/DraftingBackdrop'
 import SceneUtilities from './SceneUtilities'
 import AdaptiveViewport from './AdaptiveViewport'
 import EdgeDisplayRenderer from './EdgeDisplayRenderer'
 import ClippingPlaneDisplay from './ClippingPlaneDisplay'
 import { ensureShadingHeadlight } from './DisplayLighting'
-import { applyRenderMaterialSettings, applyShadingMaterialSettings, createDefaultRenderSettings, createDefaultShadingSettings, normalizeRenderSettings, normalizeShadingSettings } from './DisplayMaterialSettings'
-import GraphPreviewRegistry from './display/GraphPreviewRegistry'
+import { applyRenderMaterialSettings, applyShadingMaterialSettings, backgroundColor, createDefaultRenderSettings, createDefaultShadingSettings, normalizeRenderSettings, normalizeShadingSettings } from './DisplayMaterialSettings'
+import GraphPreviewRegistry, { sortPreviewTransparency } from './display/GraphPreviewRegistry'
 import SceneMaterialEditor from './display/SceneMaterialEditor'
 import SceneSelection from './display/SceneSelection'
 import GroupEditContext from './display/GroupEditContext'
 import SceneVisibility from './display/SceneVisibility'
 import SceneInteraction from './display/SceneInteraction'
 import ControlPointController from './modeling/ControlPointController'
-import SubDDisplayController from './modeling/SubDDisplayController'
+import PNurbsDisplayController from './modeling/PNurbsDisplayController'
 import ImportedMaterialEditor from './render/ImportedMaterialEditor'
 import ObjectUVEditor from './render/ObjectUVEditor'
 import { resolveSceneReference } from './render/SceneObjectReference'
 import { renderBindingTargetIds, resolveRenderBindingTargets } from './render/RenderBindingTargets'
 import ControlPointGeometrySource from './modeling/ControlPointGeometrySource'
 import NodeCClient from './compute/NodeCClient.mjs'
+import { buildDrawnCurve } from './display/DrawnCurve'
 import RenderEngine from './render/RenderEngine'
 import displayMemorySnapshot from './display/DisplayMemorySnapshot'
 import { inspectGpuPreference } from './display/GpuPreference'
+import { captureMake2DView, collectMake2DObjects, captureMake2DDisplayGeometry, make2DDisplayStamp, make2DDocumentObjects } from './editor/Make2DSceneAdapter'
 
 export default class DisplayPipeline {
   #previews
@@ -40,7 +43,8 @@ export default class DisplayPipeline {
   #visibility
   #interaction
   #controlPoints
-  #subdDisplay
+  #pnurbsToolbarBusy = false
+  #pnurbsDisplay
   #importedMaterials
   #objectUV
   #ui = null
@@ -57,16 +61,22 @@ export default class DisplayPipeline {
   #edgeDisplay = new EdgeDisplayRenderer()
   #clippingDisplay = new ClippingPlaneDisplay()
   #viewportHelperScene = new THREE.Scene()
+  #selectionScene = new THREE.Scene()
   #activeClippingPlanes = []
   #contextLost = false
   #environmentTargets = new Map()
   #disposed = false
   #viewportStatusTime = 0
   #backgroundScene = new THREE.Scene()
+  #draftingBackdrop = null
   #backgroundTexture = null
   #backgroundSignature = ''
+  #panelBackdrop = ''
 
   #sceneRevision = 0
+  #make2DViews = new Map()
+  #make2DSourceIds = new WeakMap()
+  #make2DSourceSequence = 0
   #sceneBoundsRevision = -1
   #sceneBounds = null
 
@@ -89,6 +99,7 @@ export default class DisplayPipeline {
     const initialWidth = Math.max(1, Math.round(parentElement.clientWidth))
     const initialHeight = Math.max(1, Math.round(parentElement.clientHeight))
     this.#renderer = new THREE.WebGLRenderer({ antialias: true, logarithmicDepthBuffer: true, powerPreference: 'high-performance' })
+    this.#renderer.setTransparentSort(sortPreviewTransparency)
     this.#adaptiveViewport = new AdaptiveViewport(this.#renderer)
     this.#renderer.shadowMap.enabled = true
     this.#renderer.shadowMap.type = THREE.PCFSoftShadowMap
@@ -107,8 +118,16 @@ export default class DisplayPipeline {
       'hide-menu': () => this.hideContextMenu(),
       'zoom-selected': () => this.zoomSelected(false),
       'hide-selected': () => this.hideSelectedObject(),
+      'selection-filter': action => this.#visibility.applyFilter(action),
+      'isolate-selected': () => this.#visibility.isolateSelection(),
+      'end-isolation': () => this.#visibility.isolateDocumentTreeItem(null),
+      'lock-selected': () => this.#visibility.lockSelection(),
+      'unlock-objects': action => this.#visibility.unlockObjects(action.id),
+      'unhide-object': action => this.showHiddenObject(this.#visibility.getHiddenObjects().find(object => object.uuid === action.id)),
+      'add-node-menu': action => window.dispatchEvent(new CustomEvent('pandaui-switch-editor-mode', { detail: { active: true, addNodeMenu: { clientX: action.x, clientY: action.y } } })),
       'control-points-on': () => this.#controlPoints.start(this.getSelectedObjectRoot()),
       'control-points-off': () => this.#controlPoints.stop(),
+      'pnurbs-edit': action => this.runPNurbsToolbarAction(action.name),
       'show-object': action => this.showHiddenObject(this.resolveSceneObjects(action.marker)[0]),
       'show-all': () => this.showAllHiddenObjects(),
       modeling: action => this.#interaction.updateModeling(action)
@@ -135,10 +154,12 @@ export default class DisplayPipeline {
     this.#controls.addEventListener('change', () => {
       this.#adaptiveViewport.noteInteraction()
       this.setDirtyFlag(false)
+      window.dispatchEvent(new CustomEvent('pandaui-scene-view-changed'))
     })
     this.#cursorWheelZoom = new CursorWheelZoom(this.#controls, () => {
       this.#adaptiveViewport.noteInteraction()
       this.setDirtyFlag(false)
+      window.dispatchEvent(new CustomEvent('pandaui-scene-view-changed'))
     })
     this.#frameSize = [initialWidth, initialHeight]
 
@@ -160,6 +181,9 @@ export default class DisplayPipeline {
     } catch (e) { /* ignore on read-only environments */ }
 
     this.#renderer.domElement.addEventListener('pointerdown', this.onPointerDown)
+    this.#renderer.domElement.addEventListener('pointerdown', this.onWindowSelectDown, true)
+    this.#renderer.domElement.addEventListener('lostpointercapture', this.onWindowSelectLost)
+    window.addEventListener('blur', this.onWindowSelectLost)
     this.#renderer.domElement.addEventListener('pointermove', this.onPointerMove)
     this.#renderer.domElement.addEventListener('pointerup', this.onPointerUp)
     this.#renderer.domElement.addEventListener('pointercancel', this.onPointerCancel)
@@ -189,6 +213,11 @@ export default class DisplayPipeline {
     // scene the same neutral viewport lighting used by imported geometry.
 
     this.#previews = new GraphPreviewRegistry({
+      trackPendingPreview: (id, cancel, meshing) => {
+        const graph = document.getElementById('editorFrame')?.contentWindow?.graph
+        const node = graph?.getNodeById(id)
+        return node && graph.scheduler.trackPreviewTask(node, cancel, meshing)
+      },
       getOperations: () => PandaUIApp.getOperations(),
       setDirtyFlag: (...args) => this.setDirtyFlag(...args),
       getActiveModel: (...args) => PandaUIApp.getActiveModel(...args),
@@ -198,6 +227,7 @@ export default class DisplayPipeline {
       setSelectedObject: (...args) => this.setSelectedObject(...args),
       zoomExtentsWithoutRhino: (...args) => this.zoomExtentsWithoutRhino(...args),
       getSelectedObject: () => this.#selection.object,
+      applyPreviewMaterials: object => this.applyPreviewMaterials(object),
       applyDisplaySettings: (...args) => this.applyDisplaySettings(...args),
       getShadingSettings: () => this.#shadingSettings,
       getRenderSettings: () => this.#renderSettings,
@@ -224,11 +254,10 @@ export default class DisplayPipeline {
     })
     this.#selection = new SceneSelection({
       getActiveModel: (...args) => PandaUIApp.getActiveModel(...args),
-      notifySelectionChanged: (...args) => PandaUIApp.notifySelectionChanged(...args),
+      notifySelectionChanged: (...args) => { this.refreshPNurbsToolbar(); PandaUIApp.notifySelectionChanged(...args) },
       setDirtyFlag: (...args) => this.setDirtyFlag(...args),
       captureSelection: object => this.#materials.captureSelection(object),
-      getPreviewScene: () => this.#previews.scene,
-      getSelectionScene: object => this.#clippingDisplay.getTransformTarget(object) || this.#previews.scene,
+      getSelectionScene: object => this.#clippingDisplay.getTransformTarget(object) || this.#selectionScene,
       isPicking: () => this.#interaction.isPicking(),
       attachGumball: object => this.#interaction.attachGumball(object),
       getTransformTarget: (...args) => this.getTransformTarget(...args),
@@ -255,15 +284,19 @@ export default class DisplayPipeline {
       getModelDocuments: () => PandaUIApp.modelDocuments(),
       getOperations: () => PandaUIApp.getOperations(),
       source: new ControlPointGeometrySource({ getModule: () => PandaUIApp.getNodeC() }),
+      deleteSceneObject: root => this.deleteSceneObject(root),
+      clearModelingPreview: () => this.#interaction.clearModelingPreview(),
       client: new NodeCClient(),
       attachGumball: object => this.#interaction.attachGumball(object),
       detachGumball: () => this.#interaction?.detachGumball(),
       selectObject: object => this.setSelectedObject(object),
-      status: text => { this.#ui.state.status = text },
+      selectConverted: objects => this.#selection.setSelectedObjects(objects),
+      notifyDocumentTree: () => window.PandaUISceneWorkspace?.notify(true),
+      status: text => { this.#ui.state.status = text; this.refreshPNurbsToolbar() },
       setDirtyFlag: (...args) => this.setDirtyFlag(...args),
       refreshSelectionHighlight: () => this.refreshSelectionHighlight()
     })
-    this.#subdDisplay = new SubDDisplayController(this.#controlPoints)
+    this.#pnurbsDisplay = new PNurbsDisplayController(this.#controlPoints)
     this.#importedMaterials = new ImportedMaterialEditor({
       renderer: this.#renderer,
       documents: () => this.renderDocuments(),
@@ -278,6 +311,9 @@ export default class DisplayPipeline {
       invalidate: () => { this.refreshSelectionHighlight(); this.setDirtyFlag() }
     })
     this.#visibility = new SceneVisibility({
+      getSelectedObjects: () => this.#selection.objects,
+      setSelectedObjects: objects => this.setSelectedObjects(objects),
+      getCurrentGroupEditContext: () => this.getCurrentGroupEditContext(),
       refreshModelVisibility: () => PandaUIApp.updateVisibility(),
       controlPoints: this.#controlPoints,
       documentTreeObjects: (...args) => this.documentTreeObjects(...args),
@@ -294,6 +330,8 @@ export default class DisplayPipeline {
       resolveSceneObjects: (...args) => this.resolveSceneObjects(...args)
     })
     this.#interaction = new SceneInteraction({
+      onGumballMode: () => this.refreshPNurbsToolbar(),
+      setWindowSelection: objects => this.setSelectedObjects(objects),
       controlPoints: this.#controlPoints,
       getCamera: () => this.#camera,
       domElement: this.#renderer.domElement,
@@ -301,6 +339,9 @@ export default class DisplayPipeline {
       helperScene: this.#viewportHelperScene,
       controls: this.#controls,
       setDirtyFlag: (...args) => this.setDirtyFlag(...args),
+      buildDrawnCurve: (...args) => this.buildDrawnCurve(...args),
+      resolvePickedGeometry: (value, signal) => this.resolvePickedGeometry(value, signal),
+      resolvePackageCurve: (value, signal) => this.resolvePackageCurve(value, signal),
       getSelectedObject: () => this.#selection.object,
       updateSelectionHighlightForTransform: (...args) => this.updateSelectionHighlightForTransform(...args),
       getViewportSize: () => this.#frameSize,
@@ -319,7 +360,7 @@ export default class DisplayPipeline {
       getClippingPlanes: () => this.#activeClippingPlanes,
       syncClippingPlaneTransform: object => {
         const changed = this.#clippingDisplay.syncObjectTransform(object)
-        if (changed) this.setDirtyFlag()
+        if (changed) this.setDirtyFlag(false)
         return changed
       },
       captureClippingPlaneState: id => this.#clippingDisplay.captureTransformState(id),
@@ -328,9 +369,7 @@ export default class DisplayPipeline {
       refreshSelectionHighlight: (...args) => this.refreshSelectionHighlight(...args),
       getOperations: (...args) => PandaUIApp.getOperations(...args),
       createSceneObjectMarker: (...args) => this.createSceneObjectMarker(...args),
-      deleteSceneObject: root => window.PandaUISceneWorkspace
-        ? window.PandaUISceneWorkspace.deleteObject(root)
-        : this.removeSharedSource(root),
+      deleteSceneObject: root => this.deleteSceneObject(root),
       setGraphGeometry: (...args) => this.setGraphGeometry(...args),
       removeGraphGeometry: (...args) => this.removeGraphGeometry(...args),
       setSelectedObject: (...args) => this.setSelectedObject(...args)
@@ -343,7 +382,7 @@ export default class DisplayPipeline {
     this.#disposed = true
     this.#nodeRenderer?.dispose()
     this.#controlPoints.dispose()
-    this.#subdDisplay.dispose()
+    this.#pnurbsDisplay.dispose()
     this.#importedMaterials.dispose()
     this.#objectUV.dispose()
     this.finishObjectSelection(true)
@@ -360,6 +399,9 @@ export default class DisplayPipeline {
       this.#resizeObserver = null
     }
     this.#renderer.domElement.removeEventListener('pointerdown', this.onPointerDown)
+    this.#renderer.domElement.removeEventListener('pointerdown', this.onWindowSelectDown, true)
+    this.#renderer.domElement.removeEventListener('lostpointercapture', this.onWindowSelectLost)
+    window.removeEventListener('blur', this.onWindowSelectLost)
     this.#renderer.domElement.removeEventListener('pointermove', this.onPointerMove)
     this.#renderer.domElement.removeEventListener('pointerup', this.onPointerUp)
     this.#renderer.domElement.removeEventListener('pointercancel', this.onPointerCancel)
@@ -434,14 +476,14 @@ export default class DisplayPipeline {
     const result = this.#clippingDisplay.set(id, descriptor)
     this.#clippingDisplay.setPreviewVisible(id, this.#previews.isNodeVisible(id))
     this.refreshClippingPlaneSelection(id)
-    this.setDirtyFlag()
+    this.setDirtyFlag(false)
     return result
   }
 
   removeClippingPlane (id) {
     if (String(this.#selection.object?.userData?.clippingPlaneId) === String(id)) this.setSelectedObject(null)
     const removed = this.#clippingDisplay.remove(id)
-    if (removed) this.setDirtyFlag()
+    if (removed) this.setDirtyFlag(false)
     return removed
   }
 
@@ -449,7 +491,7 @@ export default class DisplayPipeline {
     const changed = this.#clippingDisplay.applyTransformState(state)
     if (changed) {
       this.refreshClippingPlaneSelection(state.clippingPlaneId)
-      this.setDirtyFlag()
+      this.setDirtyFlag(false)
     }
     return changed
   }
@@ -588,7 +630,12 @@ export default class DisplayPipeline {
     const headlight = this.#camera?.getObjectByName('Shading headlight')
     if (headlight != null) headlight.intensity = this.#graphRenderEnabled ? 0 : this.#shadingSettings.keyLight
     this.#previews.scene.environment = this.#graphRenderEnabled ? this.#renderEnvironment : this.#shadingEnvironment
-    this.#previews.scene.traverse(object => {
+    this.applyPreviewMaterials(this.#previews.scene)
+    this.setDirtyFlag()
+  }
+
+  applyPreviewMaterials (root) {
+    root.traverse(object => {
       const materials = object.userData.displayMaterials
       if (materials == null) return
       const shadingMaterials = Array.isArray(materials.shading) ? materials.shading : [materials.shading]
@@ -597,7 +644,6 @@ export default class DisplayPipeline {
       renderMaterials.filter(Boolean).forEach(material => applyRenderMaterialSettings(material, this.#renderSettings, this.#renderEnvironment, this.#graphRenderEnabled))
       object.material = this.#graphRenderEnabled ? materials.render : materials.shading
     })
-    this.setDirtyFlag()
   }
 
   async loadRenderEnvironment (file) {
@@ -723,7 +769,9 @@ export default class DisplayPipeline {
       sceneContext,
       requestFrame: () => { if (!this.#disposed) this.#dirtyFlag = true },
       onStatus: message => {
-        if (!this.#disposed) document.getElementById('editorFrame')?.contentWindow?.postMessage(message, window.location.origin)
+        if (this.#disposed) return
+        document.getElementById('editorFrame')?.contentWindow?.postMessage(message, window.location.origin)
+        window.dispatchEvent(new CustomEvent('pandaui-render-status', { detail: message }))
       },
       setEnabled: () => PandaUIApp.updateVisibility(),
       getDocuments: () => PandaUIApp.modelDocuments(),
@@ -738,6 +786,9 @@ export default class DisplayPipeline {
   clearRenderNodes () { return this.#nodeRenderer?.clear() }
 
   removeSharedSource (root) { return this.#previews.removeSharedSource(root) }
+  deleteSceneObject (root) {
+    return window.PandaUISceneWorkspace ? window.PandaUISceneWorkspace.deleteObject(root) : this.removeSharedSource(root)
+  }
 
   sharedSceneSources () { return this.#previews.sharedSceneSources() }
 
@@ -794,6 +845,14 @@ export default class DisplayPipeline {
 
   setGraphGeometry = (...args) => this.#previews.setGraphGeometry(...args)
 
+  // Build a NURBS curve from points drawn with the Curve parameter.
+  //
+  // The interpolation runs in the compiled node runtime through the shipped Interpolate component,
+  // so it is asynchronous and returns null when the runtime cannot produce a curve — the caller then
+  // keeps the polyline it drew instead of losing the shape.
+  buildDrawnCurve = (points, options) =>
+    buildDrawnCurve(points, payload => PandaUIApp.computeLocal('node.package', payload), options)
+
   bakeGraphPreview = (...args) => this.#previews.bakePreview(...args)
 
   applyGraphPreviewMetadata = (...args) => this.#previews.applyGraphPreviewMetadata(...args)
@@ -807,6 +866,7 @@ export default class DisplayPipeline {
 
   applyGraphNodeHighlight = (...args) => this.#previews.applyGraphNodeHighlight(...args)
 
+  updateGraphBrepWires = settings => this.#previews.updateGraphBrepWires(settings)
   setGraphPreviewVisibility = (...args) => this.#previews.setGraphPreviewVisibility(...args)
 
   clearGraphPreview = (...args) => this.#previews.clearGraphPreview(...args)
@@ -854,6 +914,33 @@ export default class DisplayPipeline {
   canStartNodeGraphGesture = (...args) => this.#interaction.canStartNodeGraphGesture(...args)
 
   onPointerDown = (...args) => this.#interaction.onPointerDown(...args)
+
+  onWindowSelectDown = event => this.#interaction?.startWindowSelection(event)
+  onWindowSelectLost = event => this.#interaction?.cancelWindowSelection(event.pointerId)
+  getSelectedObjects = () => this.#selection.objects
+  getSceneExportRoots (selected = false) {
+    const roots = []
+    const seen = new Set()
+    const add = object => {
+      if (!object || seen.has(object)) return
+      seen.add(object)
+      roots.push(object)
+    }
+    if (selected) {
+      this.getSelectedObjects().forEach(object => add(this.getTransformTarget(object) || object))
+      return roots
+    }
+    PandaUIApp.modelDocuments().forEach(document => {
+      document?.three?.middleground?.children?.forEach(add)
+      document?.three?.foreground?.children?.forEach(add)
+    })
+    this.#previews?.scene?.children?.forEach(add)
+    return roots
+  }
+  setSelectedObjects = objects => {
+    this.#controlPoints.selectionChanged(objects.length === 1 ? objects[0] : null)
+    this.#selection.setSelectedObjects(objects)
+  }
 
   onPointerMove = (...args) => this.#interaction.onPointerMove(...args)
 
@@ -947,6 +1034,151 @@ export default class DisplayPipeline {
 
   resolveSceneObjects = (...args) => this.#previews.resolveSceneObjects(...args)
 
+  make2DSceneStamp () {
+    const rows = [this.getSelectedObjectRoot()?.uuid || null]
+    const nativeDocuments = new Set(PandaUIApp.modelDocuments())
+    for (const { doc, object } of make2DDocumentObjects(this.renderDocuments())) {
+      const add = () => {
+        let visible = true
+        for (let parent = object; parent; parent = parent.parent) {
+          if (parent.userData?.nodePreview) return
+          if (parent !== object && parent.userData?.pandauiObjectId && (parent.userData.importedModelObject || parent.userData.sourceGeometryId)) return
+          if (!parent.visible) visible = false
+        }
+        object.updateWorldMatrix(true, false)
+        const data = object.userData
+        const archive = doc.geometryEdits?.get(data.pandauiObjectId) || doc.importedGeometrySources?.get(data.sourceGeometryId)
+        if (archive && !this.#make2DSourceIds.has(archive)) this.#make2DSourceIds.set(archive, ++this.#make2DSourceSequence)
+        rows.push([doc.documentId, data.pandauiObjectId, data.sourceGeometryId, visible, this.#make2DSourceIds.get(archive), object.matrixWorld.toArray(), !data.sourceGeometryId || data.displayOnly || doc.renderOnly || !nativeDocuments.has(doc) ? make2DDisplayStamp(object) : null])
+      }
+      add()
+    }
+    return JSON.stringify(rows)
+  }
+
+  async make2DSceneContext ({ geometrySource = 'inputs', captureName } = {}, signal) {
+    const current = captureMake2DView(this.#camera)
+    if (captureName?.trim()) this.#make2DViews.set(captureName.trim(), current)
+    const context = { available: true, views: [{ name: 'Current', view: current }], namedViews: [...this.#make2DViews].map(([name, view]) => ({ name, view })) }
+    if (geometrySource === 'inputs') return { context }
+    const objects = collectMake2DObjects(this.renderDocuments(), this.getSelectedObjectRoot(), geometrySource)
+    const geometry = []
+    for (const object of objects) geometry.push(await this.resolveMake2DGeometry(object, signal))
+    return { context, geometry }
+  }
+
+  async resolveMake2DGeometry (value, signal) {
+    if (value?.kind === 'structRef') value = value.data
+    if (value?.__geo || !value || (!value.sceneObject && value.kind !== 'sceneReference' && value.kind !== 'geometryRef')) return value
+    if (value.subobject) throw new Error('Make2D requires a whole scene object.')
+    const documents = this.renderDocuments()
+    const resolved = value.sceneObject ? resolveSceneReference(documents, value.sceneObject) : null
+    const object = resolved?.root || this.resolveSceneObjects(value)[0]
+    if (!object) throw new Error('The referenced scene object is no longer loaded.')
+    const doc = resolved?.doc || documents.find(doc => doc.three?.middleground?.getObjectByProperty('uuid', object.uuid))
+    if (!object.userData?.sourceGeometryId || object.userData.displayOnly || doc?.renderOnly || !PandaUIApp.modelDocuments().includes(doc)) {
+      if (signal?.aborted) throw new DOMException('Node cancelled.', 'AbortError')
+      let placement = object
+      for (let parent = object; parent && !parent.isScene; parent = parent.parent) {
+        if (parent.userData?.importedModelObject) { placement = parent; break }
+      }
+      return captureMake2DDisplayGeometry(placement)
+    }
+    return this.resolvePackageCurve(value, signal, true)
+  }
+
+  async resolvePickedGeometry (value, signal) {
+    const source = value.packet || await this.resolvePackageCurve(value, signal, true)
+    const module = PandaUIApp.getNodeC()
+    const owned = []
+    const own = handle => { if (handle) owned.push(handle); return handle }
+    try {
+      let shape = own(module.CommonObject.decode(source.data))
+      const type = value.pickType
+      if (type === 'geometry') return source
+      if (type === 'pnurbs') {
+        const PNurbs = module.PNurbs || module.SubD
+        const taggedSurface = shape instanceof module.NurbsSurface && shape.getUserString('PandaUI.PNurbs.Cage')
+        const weldedMesh = shape instanceof module.Mesh && shape.getUserString('PandaUI.PNurbs.Cage') === 'corner-weld-v1'
+        if ((PNurbs && shape instanceof PNurbs) || taggedSurface || weldedMesh) return { ...source, __geo: 'panda.pnurbs' }
+        throw new Error('The selected object does not contain an editable PNurbs source.')
+      }
+      if (module.Extrusion && shape instanceof module.Extrusion) shape = own(shape.toBrep(true))
+      if (type === 'brep' && shape instanceof module.Surface) shape = own(module.Brep.createFromSurface(shape))
+      if (type === 'surface' && shape instanceof module.Brep) {
+        const faces = own(shape.faces())
+        const i = value.faceIndex ?? (faces.count === 1 ? 0 : -1)
+        if (i < 0 || i >= faces.count) throw new Error('The display mesh has no source face index at this location.')
+        const face = own(faces.get(i))
+        const surface = own(face.duplicateSurface()), trimmed = own(face.duplicateFace(false))
+        if (surface && trimmed) return { __geo: 'panda.surface', data: surface.encode(), trimmedFace: trimmed.encode(), pickTransform: source.pickTransform }
+      }
+      let pickedEdgeIndex = Number.isInteger(value.edgeIndex) ? value.edgeIndex : null
+      if (pickedEdgeIndex == null && value.subobject?.type === 'brepEdge' && Number.isInteger(value.subobject.index)) pickedEdgeIndex = value.subobject.index
+      if (Number.isInteger(pickedEdgeIndex) && shape instanceof module.Brep && ['line', 'circle', 'curve'].includes(type)) {
+        const edges = own(shape.edges())
+        if (pickedEdgeIndex < 0 || pickedEdgeIndex >= edges.count) return null
+        shape = own(edges.get(pickedEdgeIndex))
+      }
+      if ((type === 'mesh' && shape instanceof module.Mesh) || (type === 'surface' && shape instanceof module.Surface) ||
+          (type === 'brep' && shape instanceof module.Brep) || (type === 'curve' && shape instanceof module.Curve)) {
+        return { __geo: 'panda.' + type, data: shape.encode(), pickTransform: source.pickTransform }
+      }
+      if (shape instanceof module.Curve && ['line', 'circle', 'rectangle'].includes(type)) {
+        const transform = own(new module.Transform(1))
+        for (let row = 0; row < 4; row++) for (let col = 0; col < 4; col++) transform['m' + row + col] = source.pickTransform[col * 4 + row]
+        if (!shape.transform(transform)) return null
+        if (type === 'line' && shape.isLinear(1e-8)) return { __geo: 'panda.line', data: shape.pointAtStart.concat(shape.pointAtEnd) }
+        if (type === 'rectangle') {
+          const polyline = own(shape.tryGetPolyline())
+          if (polyline?.count !== 5) return null
+          const [a, b, c, d, end] = Array.from({ length: 5 }, (_, i) => new THREE.Vector3(...polyline.get(i)))
+          const x = b.clone().sub(a), y = d.clone().sub(a)
+          const width = x.length(), height = y.length()
+          const tolerance = Math.max(1, width, height) * 1e-8
+          if (Math.min(width, height) <= tolerance || a.distanceTo(end) > tolerance ||
+              b.clone().add(y).distanceTo(c) > tolerance || Math.abs(x.normalize().dot(y.normalize())) > 1e-8) return null
+          return { __geo: 'panda.rectangle', data: a.toArray().concat(x.toArray(), y.toArray(), 0, width, 0, height) }
+        }
+        if (type === 'circle') {
+          const circle = own(shape.tryGetCircle(1e-8))
+          if (circle) return { __geo: 'panda.circle', data: circle.center.concat(circle.plane.xAxis, circle.plane.yAxis, circle.radius) }
+        }
+      }
+      return null
+    } finally { owned.reverse().forEach(handle => handle.delete()) }
+  }
+
+  async resolvePackageCurve (value, signal, allowMesh = false) {
+    if (value?.kind === 'structRef') value = value.data
+    if (value?.__geo || !value || (!value.sceneObject && value.kind !== 'sceneReference' && value.kind !== 'geometryRef')) return value
+    if (value.subobject) throw new Error('Compiled nodes require a whole geometry object, not a subobject reference.')
+    let object
+    if (value.sceneObject) {
+      for (const model of PandaUIApp.modelDocuments()) {
+        if (model.documentId !== value.sceneObject.documentId) continue
+        model.three?.middleground?.traverse(part => {
+          if (part.userData?.pandauiObjectId !== value.sceneObject.objectId) return
+          if (part.userData.importedModelObject || !object && allowMesh && part.userData.sourceGeometryId) object = part
+        })
+      }
+    } else object = this.resolveSceneObjects(value)[0]
+    let root = allowMesh && object?.userData?.sourceGeometryId ? object : this.#controlPoints.target(object)
+    // Small mesh imports may use display parts directly rather than a placement
+    // wrapper. Resolve their retained source archive, never their render buffer.
+    if (!root && allowMesh) {
+      for (let part = object; part && !part.isScene; part = part.parent) {
+        if (part.userData?.sourceGeometryId && part.userData?.pandauiObjectId) { root = part; break }
+      }
+    }
+    const doc = root && this.#controlPoints.documentFor(root)
+    if (!doc) throw new Error('The original local geometry is unavailable. Open its geometry document first.')
+    const state = await this.#controlPoints.services.source.read(doc, root, { signal, allowDisplayPart: allowMesh })
+    if (signal?.aborted) throw new DOMException('Node cancelled.', 'AbortError')
+    root.updateWorldMatrix(true, false)
+    return { __geo: allowMesh ? 'panda.geometry' : 'panda.curve', data: state.geometry, pickTransform: root.matrixWorld.toArray() }
+  }
+
   transformSceneObject = (...args) => this.#previews.transformSceneObject(...args)
 
   transformGraphDisplayBuffers = (...args) => this.#previews.transformGraphDisplayBuffers(...args)
@@ -970,15 +1202,157 @@ export default class DisplayPipeline {
     return this.#selection.setSelectedObject(...args)
   }
   applyControlPointState = (...args) => this.#controlPoints.applyState(...args)
-  setSubDDisplay = (mode, all = false) => this.#subdDisplay.apply(mode, this.getSelectedObjectRoot(), all)
+  setPNurbsDisplay = (mode, all = false) => this.#pnurbsDisplay.apply(mode, this.getSelectedObjectRoot(), all)
   showControlPoints = () => this.#controlPoints.start(this.getSelectedObjectRoot())
+  refreshPNurbsToolbar () {
+    const root = this.getSelectedObjectRoot()
+    const controls = this.#controlPoints
+    if (!root && controls) {
+      const selected = this.getSelectedObjects()
+      if (selected.length > 1 && selected.every(object => {
+        const target = controls.target(object)
+        return /^(pnurbs|subd)$/i.test(target?.userData?.geometryType) && controls.canStart(target)
+      })) {
+        this.#ui.state.pnurbsEdit = { tools: ['Knife', 'Exit'], active: [], disabled: [], busy: this.#pnurbsToolbarBusy }
+        return
+      }
+    }
+    if (!controls || !/^(pnurbs|subd)$/i.test(root?.userData?.geometryType) || !controls.canStart(root)) {
+      this.#ui.state.pnurbsEdit = null
+      return
+    }
+    const session = controls.session?.root === root ? controls.session : null
+    const mode = { points: 'Vertex', edges: 'Edge', faces: 'Face' }[session?.mode] || 'Object'
+    const disabled = []
+    if (mode !== 'Edge' || !session.edgeIds.size) disabled.push('Loop','Ring')
+    const edgeCreases = mode === 'Edge' && session.data.container === 'pnurbs'
+    if (edgeCreases && !session.edgeIds.size) disabled.push('Crease', 'Uncrease')
+    const vertexCreases = mode === 'Vertex' && !!session.data.creaseGrid
+    if (vertexCreases) {
+      const selection = controls.creaseGripSelection
+      if (!selection?.canAdd) disabled.push('Crease')
+      if (!selection?.canRemove) disabled.push('Uncrease')
+    }
+    const transformable = !session || (session.handleIndices ? session.handleIndices.length > 0 : mode === 'Vertex' && session.selected >= 0)
+    if (!transformable) disabled.push('Move','Rotate','Scale')
+    else if (mode === 'Vertex' && !(session.handleIndices?.length > 1)) disabled.push('Rotate','Scale')
+    const transform = { translate: 'Move', rotate: 'Rotate', scale: 'Scale' }[this.#interaction?.gumballMode]
+    this.#ui.state.pnurbsEdit = { busy: this.#pnurbsToolbarBusy, disabled, showCreases: edgeCreases || vertexCreases,
+      active: [mode,root.userData.subdDisplayMode === 'mesh' ? 'Box' : 'Smooth',transformable && transform] }
+  }
+
+  async runPNurbsToolbarAction (name) {
+    const state = this.#ui.state.pnurbsEdit
+    if (!state || state.busy || state.disabled.includes(name) || (state.tools && !state.tools.includes(name))) return
+    if (this.#controlPoints.busy) { this.#ui.state.status = 'Wait for the current edit to finish.'; return }
+    const root = this.getSelectedObjectRoot()
+    this.#pnurbsToolbarBusy = true
+    this.refreshPNurbsToolbar()
+    try {
+      const mode = { Vertex: 'points', Edge: 'edges', Face: 'faces' }[name]
+      if (mode) {
+        await this.#controlPoints.setEditMode(root, mode)
+      }
+      else if (name === 'Object' || name === 'Exit') {
+        this.hideControlPoints()
+        if (name === 'Exit') this.setSelectedObject(null)
+      } else if (name === 'Knife' || name === 'Append') {
+        try {
+          if (name === 'Append') await this.#controlPoints.appendFace(root)
+          else await this.#controlPoints.knife(this.getSelectedObjects())
+        } finally {
+          if (root?.parent && this.getSelectedObjectRoot() === root && !this.#controlPoints.active) {
+            this.#interaction.attachGumball(root)
+          }
+        }
+      } else if (name === 'Loop' || name === 'Ring') await this.expandPNurbsEdges(name === 'Ring')
+      else if (name === 'Crease' || name === 'Uncrease') {
+        const crease = name === 'Crease'
+        if (this.#controlPoints.session?.mode === 'points') {
+          await this.#controlPoints.editVertexCrease(crease)
+          this.#ui.state.status = crease ? 'Vertex creased.' : 'Vertex crease removed.'
+          return
+        }
+        const count = await this.setPNurbsEdgeCreases(crease)
+        this.#ui.state.status = count ? count + (crease ? ' edge(s) creased.' : ' edge crease(s) removed.') : 'Selected edges already have this crease state.'
+      }
+      else if (name === 'Smooth' || name === 'Box') await this.setPNurbsDisplay(name === 'Smooth' ? 'smooth' : 'mesh')
+      else this.#interaction.setGumballMode({ Move: 'translate', Rotate: 'rotate', Scale: 'scale' }[name])
+    } catch (error) { this.#ui.state.status = error.message }
+    finally { this.#pnurbsToolbarBusy = false; this.refreshPNurbsToolbar(); this.#renderer.domElement.focus() }
+  }
+  showWeightGrips = () => this.#controlPoints.start(this.getSelectedObjectRoot(), 'weights')
+  pickInsertVertices = () => this.#controlPoints.start(this.getSelectedObjectRoot(), 'insert')
+  connectInsertVertices = () => this.#controlPoints.insertPointSimple()
+  pickWeldVertices = () => this.#controlPoints.startGripSelection(this.getSelectedObjects(), 'weld')
+  weldSelectedVertices = options => this.#controlPoints.weldSelectedVertices(options)
+  pickMergeEdges = () => this.#controlPoints.startMerge(this.getSelectedObjects())
+  setFirstMergeChain = () => this.#controlPoints.setFirstMergeChain()
+  mergeSelectedEdges = options => this.#controlPoints.mergeEdges(options)
+  setWeldSourcesPresent = (payload, signal) => this.#controlPoints.setWeldSourcesPresent(payload, signal)
+  pickFlattenGrips = () => this.#controlPoints.startGripSelection(this.getSelectedObjects(),'flatten')
+  pickPullGrips = () => this.#controlPoints.startGripSelection(this.getSelectedObjects(),'pull')
+  pickPullTargets = () => this.#controlPoints.startPullTargets()
+  pullSelectedGrips = surfacePoints => this.#controlPoints.pullSelected(surfacePoints)
+  flattenSelectedGrips = plane => this.#controlPoints.flattenSelected(plane)
+  setSelectedGripWeight = weight => this.#controlPoints.setSelectedWeight(weight)
+  flipSelectedPNurbs = () => this.#controlPoints.editPNurbsObjects(this.getSelectedObjects(), 'geometry.flipPNurbs', 'Flip PNurbs')
+  removeSelectedPNurbsSymmetry = () => this.#controlPoints.editPNurbsObjects(this.getSelectedObjects(), 'geometry.removePNurbsSymmetry', 'Remove PNurbs symmetry')
+  pnurbsObjectSet = async ({ action, name, center }) => {
+    const result = await this.#controlPoints.objectSelectionSet(action, name, this.getSelectedObjects())
+    if (result.objects) {
+      if (result.focus) this.#selection.setSelectedObjects([...new Set([...result.objects, ...result.componentRoots])])
+      else {
+        this.#controlPoints.stop(false)
+        this.setSelectedObjects(result.objects)
+      }
+      if (center) {
+        const bounds = result.bounds || new THREE.Box3()
+        for (const root of result.objects) if (!result.componentRoots?.includes(root)) expandVisibleSceneBounds(root, bounds)
+        if (!bounds.isEmpty()) this.zoomExtentsWithoutRhino(false, bounds)
+      }
+    }
+    return result.status
+  }
+  thickenSelectedPNurbs = (distance, treatment) => this.#controlPoints.thickenObject(this.getSelectedObjects(), distance, treatment)
+  convertSelectedPNurbs = copy => this.#controlPoints.convertObjects(this.getSelectedObjects(), copy)
+  meshSelectedPNurbs = options => this.#controlPoints.meshObjects(this.getSelectedObjects(), options)
+  applyPNurbsCopy = (...args) => this.#controlPoints.applyCopy(...args)
+  extractSelectedControlPolygon = () => this.#controlPoints.extractPolygon(this.getSelectedObjects())
+  extrudeSelectedCurves = plane => this.#controlPoints.extrudeLines(this.getSelectedObjects(), plane)
+  pnurbsFromSelectedLines = maxSides => this.#controlPoints.fromCurveNetwork(this.getSelectedObjects(), 'fromLines', maxSides)
+  skinSelectedCurves = maxSides => this.#controlPoints.fromCurveNetwork(this.getSelectedObjects(), 'skin', maxSides)
+  loftSelectedCurves = () => this.#controlPoints.fromCurveNetwork(this.getSelectedObjects(), 'loft')
+  pipeSelectedCurves = radius => this.#controlPoints.fromCurveNetwork(this.getSelectedObjects(), 'pipe', undefined, radius)
+  applyControlPolygon = (...args) => this.#controlPoints.applyPolygon(...args)
+  showPNurbsEdges = () => this.#controlPoints.start(this.getSelectedObjectRoot(), 'edges')
+  showPNurbsFaces = () => this.#controlPoints.start(this.getSelectedObjectRoot(), 'faces')
+  duplicatePNurbsFaces = () => this.#controlPoints.duplicateSelectedFaces()
+  unweldPNurbsEdges = () => this.#controlPoints.unweldSelectedEdges()
+  subdividePNurbsFaces = (exact = false) => this.#controlPoints.subdivideSelectedFaces(exact)
+  deletePNurbsFaces = () => this.#controlPoints.deleteSelectedComponents('faces')
+  deletePNurbsEdges = () => this.#controlPoints.deleteSelectedComponents('edges')
+  extrudeSelectedPNurbs = (...args) => this.#controlPoints.extrudeSelected(...args)
+  bridgeSelectedPNurbs = (...args) => this.#controlPoints.bridgeSelected(...args)
+  bevelPNurbsEdges = (distance, segments) => this.#controlPoints.bevelSelectedEdges(distance, segments)
+  setPNurbsEdgeCreases = crease => this.#controlPoints.editEdges(crease ? 'crease' : 'uncrease')
+  slidePNurbsEdges = options => this.#controlPoints.editEdges('slide', options)
+  insertPNurbsPointsExact = position => this.#controlPoints.editEdges('insert-point-exact', { position })
+  insertPNurbsEdgesExact = (position, faces) => this.insertPNurbsEdges(position, faces, true)
+  insertPNurbsEdges = (position, faces, exact) => faces
+    ? this.#controlPoints.editSelectedFaces('geometry.insertPNurbsEdge', { position, faces, exact }, 'Insert PNurbs control edges')
+    : this.#controlPoints.editEdges('insert-edge', { position, exact })
+  discoverPNurbsAxialSymmetry = () => this.#controlPoints.editEdges('discover-axial')
+  fillPNurbsHole = () => this.#controlPoints.editEdges('fill-hole')
+  editPNurbsLayout = (action, command) => this.#controlPoints.editSurfaceLayout(action, command)
+  expandPNurbsEdges = ring => this.#controlPoints.editEdges(ring ? 'ring' : 'loop')
   hideControlPoints = () => this.#controlPoints.stop()
 
   showSelectionInfo = (...args) => this.#selection.showSelectionInfo(...args)
 
   createSelectionHighlight = (...args) => this.#selection.createSelectionHighlight(...args)
 
-  restoreSelectedObject = (...args) => this.#selection.restoreSelectedObject(...args)
+  restoreSelectedObject = (...args) => { this.#selection.restoreSelectedObject(...args); this.refreshPNurbsToolbar() }
 
   refreshSelectionHighlight = (...args) => this.#selection.refreshSelectionHighlight(...args)
 
@@ -1075,8 +1449,6 @@ export default class DisplayPipeline {
       this.#renderer.autoClear = false
       this.#renderer.sortObjects = false
       const prepared = performance.now()
-      // background draw will still clear the depth/color buffer
-      // since the background scene defines a background fill color
       this.drawBackground(showGrid, displayMode)
       this.updateGraphKukaDisplay()
       const backgroundDrawn = performance.now()
@@ -1084,6 +1456,7 @@ export default class DisplayPipeline {
       if (this.#nodeRenderer?.render({ camera: this.#camera, width: this.#renderer.domElement.width, height: this.#renderer.domElement.height, clippingPlanes: this.#activeClippingPlanes })) {
         this.drawViewportHelpers(viewportWidth, viewportHeight, [document?.three?.middleground, this.#previews.scene])
         this.#labelRenderer.render(document.three.foreground, this.#camera)
+        this.#labelRenderer.render(this.#previews.scene, this.#camera)
         this.recordFrameTimings({ prepareMs: prepared - started, backgroundMs: backgroundDrawn - prepared, modelMs: performance.now() - backgroundDrawn, previewMs: 0, labelsMs: 0 })
         return
       }
@@ -1097,6 +1470,7 @@ export default class DisplayPipeline {
       this.drawViewportHelpers(viewportWidth, viewportHeight, [document?.three?.middleground, this.#previews.scene])
       const previewDrawn = performance.now()
       this.#labelRenderer.render(document.three.foreground, this.#camera)
+      this.#labelRenderer.render(this.#previews.scene, this.#camera)
       this.recordFrameTimings({ prepareMs: prepared - started, backgroundMs: backgroundDrawn - prepared, modelMs: modelDrawn - backgroundDrawn, previewMs: previewDrawn - modelDrawn, labelsMs: performance.now() - previewDrawn })
     } finally { this.#edgeDisplay.endFrame(); this.#adaptiveViewport.endFrame() }
   }
@@ -1106,7 +1480,11 @@ export default class DisplayPipeline {
     this.#renderer.clearDepth()
     this.#clippingDisplay.update(this.#camera, width, height, scenes, this.#sceneRevision)
     if (this.#clippingDisplay.entries.size) this.#renderer.render(this.#clippingDisplay.scene, this.#camera)
-    if (this.renderNodesActive && this.#selection.highlight?.visible) this.#renderer.render(this.#selection.highlight, this.#camera)
+    if (this.#selectionScene.children.length) {
+      this.#renderer.clippingPlanes = this.#activeClippingPlanes
+      this.#edgeDisplay.render(this.#renderer, this.#selectionScene, this.#camera, width, height)
+      this.#renderer.clippingPlanes = []
+    }
     this.#renderer.render(this.#viewportHelperScene, this.#camera)
   }
 
@@ -1137,6 +1515,7 @@ export default class DisplayPipeline {
       const backgroundDrawn = performance.now()
       if (this.#nodeRenderer?.render({ camera: this.#camera, width: this.#renderer.domElement.width, height: this.#renderer.domElement.height, clippingPlanes: this.#activeClippingPlanes })) {
         this.drawViewportHelpers(viewportWidth, viewportHeight, [this.#previews.scene])
+        this.#labelRenderer.render(this.#previews.scene, this.#camera)
         this.recordFrameTimings({ prepareMs: prepared - started, backgroundMs: backgroundDrawn - prepared, modelMs: performance.now() - backgroundDrawn, previewMs: 0, labelsMs: 0 })
         return
       }
@@ -1145,18 +1524,60 @@ export default class DisplayPipeline {
       this.#renderer.clippingPlanes = this.#activeClippingPlanes
       this.#edgeDisplay.render(this.#renderer, this.#previews.scene, this.#camera, viewportWidth, viewportHeight)
       this.drawViewportHelpers(viewportWidth, viewportHeight, [this.#previews.scene])
-      this.recordFrameTimings({ prepareMs: prepared - started, backgroundMs: backgroundDrawn - prepared, modelMs: 0, previewMs: performance.now() - backgroundDrawn, labelsMs: 0 })
+      const previewDrawn = performance.now()
+      this.#labelRenderer.render(this.#previews.scene, this.#camera)
+      this.recordFrameTimings({ prepareMs: prepared - started, backgroundMs: backgroundDrawn - prepared, modelMs: 0, previewMs: previewDrawn - backgroundDrawn, labelsMs: performance.now() - previewDrawn })
     } finally { this.#edgeDisplay.endFrame(); this.#adaptiveViewport.endFrame() }
+  }
+
+  updatePanelContrast (first, second = first) {
+    const signature = first + '/' + second
+    if (this.#panelBackdrop === signature) return
+    this.#panelBackdrop = signature
+    const color = new THREE.Color(first).lerp(new THREE.Color(second), 0.5).convertSRGBToLinear()
+    const luminance = color.r * 0.2126 + color.g * 0.7152 + color.b * 0.0722
+    // Choose the higher WCAG contrast ratio of black and white.
+    const tone = (luminance + 0.05) ** 2 >= 0.0525 ? 'dark' : 'light'
+    if (document.documentElement.dataset.panelInk === tone) return
+    document.documentElement.dataset.panelInk = tone
+    document.getElementById('editorFrame')?.contentWindow?.graphcanvas?.setDirty()
   }
 
   drawBackground (showGrid, displayMode) {
     // Draw background color and grid based on passed in display mode
-    if (displayMode.backgroundStyle === DisplayMode.backgroundModes[0]) {
-      const signature = `solid:${displayMode.backgroundColor}`
+    const { model1, shadingSettings } = PandaUIApp.viewModel()
+    const mode = this.renderNodesActive ? 'render' : model1.displayMode
+    const override = backgroundColor(mode === 'wires' ? shadingSettings.wireBackgroundColor : mode === 'shading' ? shadingSettings.shadeBackgroundColor : null)
+    const drafting = !override && displayMode.backgroundStyle === 'Drafting sheet'
+    if (this.renderNodesActive) {
+      const background = this.#nodeRenderer.resources.background
+      const color = background?.isColor ? background.clone().convertLinearToSRGB().getStyle() : '#252a32'
+      this.updatePanelContrast(color)
+    } else if (!override && displayMode.backgroundStyle === DisplayMode.backgroundModes[1]) {
+      this.updatePanelContrast(displayMode.backgroundGradientTop, displayMode.backgroundGradientBottom)
+    } else {
+      this.updatePanelContrast(override || (drafting ? '#f8f5ef' : displayMode.backgroundColor))
+    }
+    if (this.#draftingBackdrop) this.#draftingBackdrop.visible = drafting
+    if (drafting) {
+      if (this.#backgroundSignature !== displayMode.backgroundStyle) {
+        this.#backgroundTexture?.dispose()
+        this.#backgroundTexture = null
+        this.#backgroundScene.background = new THREE.Color(0xf8f5ef)
+        if (!this.#draftingBackdrop) {
+          this.#draftingBackdrop = createDraftingBackdrop()
+          this.#backgroundScene.add(this.#draftingBackdrop)
+        }
+        this.#backgroundSignature = displayMode.backgroundStyle
+      }
+      this.#draftingBackdrop.material.uniforms.viewport.value.set(...this.#frameSize)
+    } else if (override || displayMode.backgroundStyle === DisplayMode.backgroundModes[0]) {
+      const color = override || displayMode.backgroundColor
+      const signature = `solid:${color}`
       if (signature !== this.#backgroundSignature) {
         this.#backgroundTexture?.dispose()
         this.#backgroundTexture = null
-        this.#backgroundScene.background = new THREE.Color(displayMode.backgroundColor)
+        this.#backgroundScene.background = new THREE.Color(color)
         this.#backgroundSignature = signature
       }
     } else if (displayMode.backgroundStyle === DisplayMode.backgroundModes[1]) {
@@ -1182,8 +1603,15 @@ export default class DisplayPipeline {
       this.#backgroundScene.grid = SceneUtilities.createGrid()
       this.#backgroundScene.add(this.#backgroundScene.grid)
     }
+    if (this.#backgroundScene.grid.userData.drafting !== drafting) {
+      setDraftingGridContrast(this.#backgroundScene.grid, drafting)
+      this.#backgroundScene.grid.userData.drafting = drafting
+    }
     this.#backgroundScene.grid.visible = showGrid
 
+    // Three clears automatically for a solid color, but not for a textured
+    // background with autoClear disabled. The grid needs fresh depth each frame.
+    if (this.#backgroundTexture) this.#renderer.clearDepth()
     this.#renderer.render(this.#backgroundScene, this.#camera)
   }
 
@@ -1332,6 +1760,7 @@ export default class DisplayPipeline {
     PandaUIApp.viewModel().perspectiveCamera = perspective
     this.setPanMode(!perspective)
     this.setDirtyFlag(false)
+    window.dispatchEvent(new CustomEvent('pandaui-scene-view-changed'))
   }
 
   resetToTopView () {

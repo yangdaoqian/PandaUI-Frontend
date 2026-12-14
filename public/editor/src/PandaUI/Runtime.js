@@ -104,6 +104,7 @@
     if (next === 'success') next = 'success'
     if (next === 'aborted') next = 'ready'
     if (next === 'running') {
+      this._meshTiming = null
       clearExecutionTimer(this)
       this._executionStartedAt = Date.now()
       this._executionElapsedMs = 0
@@ -203,31 +204,48 @@
   BaseNode.prototype.getInputData = function (index) {
     var input = this.inputs[index]
     if (!input) return undefined
-    if (input.link == null || !this.graph) return input.data
+    var Cast = global.PandaUIKernel && global.PandaUIKernel.ParamCast
+    if (input.link == null || !this.graph) {
+      // Persistent data is the Grasshopper-style fallback for a disconnected input.
+      var stored = input.persistentData !== undefined ? input.persistentData : input.data
+      return typeof input.applyDataOptions === 'function' ? input.applyDataOptions(stored) : stored
+    }
+    // Connections may cross parameter types. Each source value is converted to
+    // the declared input type before merging, so mixed-type sources stay exact.
     var values = this.getInputLinks(index).map(function (id) {
       var link = this.graph.links.get(String(id))
       var source = link && this.graph.getNodeById(link.origin_id)
-      return source && source.outputs[link.origin_slot] ? source.outputs[link.origin_slot]._data : undefined
+      var output = source && source.outputs[link.origin_slot]
+      if (!output) return undefined
+      var value = output._data
+      return Cast && value !== undefined ? Cast.coerce(value, output.type, input.type) : value
     }, this)
-    if (values.length === 1) return values[0]
-    var DataTree = global.PandaUIKernel && global.PandaUIKernel.DataTree
-    var hasTree = DataTree && values.some(function (value) { return DataTree.isTreeData(DataTree.unwrap(value)) || (value && value.kind === 'paramRef') })
-    if (!hasTree) return values.reduce(function (items, value) { return value === undefined ? items : items.concat(Array.isArray(value) ? value : [value]) }, [])
-    var result = new DataTree()
-    values.forEach(function (value) {
-      if (value === undefined) return
-      value = DataTree.unwrap(value)
-      if (value && value.kind === 'paramRef' && value.dataTreeSummary) value = value.dataTreeSummary
-      if (DataTree.isTreeData(value)) {
-        var tree = DataTree.from(value)
-        tree.paths().forEach(function (path) { result.ensurePath(path) })
-        var legacy = tree.toLegacy()
-        legacy.datas.forEach(function (item, itemIndex) { result.add(legacy.path[itemIndex], item, legacy.previews[itemIndex]) })
+    var value
+    if (values.length === 1) value = values[0]
+    else {
+      var DataTree = global.PandaUIKernel && global.PandaUIKernel.DataTree
+      var hasTree = DataTree && values.some(function (entry) { return DataTree.isTreeData(DataTree.unwrap(entry)) || (entry && entry.kind === 'paramRef') })
+      if (!hasTree) {
+        value = values.reduce(function (items, entry) { return entry === undefined ? items : items.concat(Array.isArray(entry) ? entry : [entry]) }, [])
       } else {
-        ;(Array.isArray(value) ? value : [value]).forEach(function (item) { result.add('{0}', item) })
+        var result = new DataTree()
+        values.forEach(function (entry) {
+          if (entry === undefined) return
+          entry = DataTree.unwrap(entry)
+          if (entry && entry.kind === 'paramRef' && entry.dataTreeSummary) entry = entry.dataTreeSummary
+          if (DataTree.isTreeData(entry)) {
+            var tree = DataTree.from(entry)
+            tree.paths().forEach(function (path) { result.ensurePath(path) })
+            var legacy = tree.toLegacy()
+            legacy.datas.forEach(function (item, itemIndex) { result.add(legacy.path[itemIndex], item, legacy.previews[itemIndex]) })
+          } else {
+            ;(Array.isArray(entry) ? entry : [entry]).forEach(function (item) { result.add('{0}', item) })
+          }
+        })
+        value = result.toLegacy()
       }
-    })
-    return result.toLegacy()
+    }
+    return typeof input.applyDataOptions === 'function' ? input.applyDataOptions(value) : value
   }
   BaseNode.prototype.getInputDataByName = function (name) { return this.getInputData(this.findInputSlot(name)) }
   BaseNode.prototype.getInputOrProperty = function (name) {
@@ -238,10 +256,11 @@
   BaseNode.prototype.setOutputData = function (index, value) {
     var output = this.outputs[index]
     if (!output) return
+    var refresh = this._outputRefreshTransaction
+    if (refresh && (!this.graph || refresh.token !== this.graph._solutionToken)) return
     output._dataRevision = (output._dataRevision || 0) + 1
     output._data = value
     output.rawValue = value
-    var refresh = this._outputRefreshTransaction
     if (refresh) {
       refresh.updated.add(index)
       return
@@ -329,16 +348,21 @@
   BaseNode.prototype.abortExecution = function () {
     var active = this._activeExecutionContext || this._executionAbort || this._executionState === 'running'
     if (!active) return false
+    if (this.graph && this.graph._isSolving) {
+      this.graph.abortSolution()
+      return true
+    }
     this._executionCancellationRequested = true
     if (typeof this.setExecutionState === 'function') this.setExecutionState('aborting')
     if (this._activeExecutionContext && this._activeExecutionContext.abortController) this._activeExecutionContext.abortController.abort()
     if (this._executionAbort && this._executionAbort !== (this._activeExecutionContext && this._activeExecutionContext.abortController)) this._executionAbort.abort()
     if (typeof this.onExecutionCancelled === 'function') this.onExecutionCancelled()
-    if (this.graph && this.graph._isSolving) {
-      this.graph._solutionToken++
-      this.graph._solutionRequested = false
-    }
     return true
+  }
+  function cloneSerializable (value) {
+    var Cast = global.PandaUIKernel && global.PandaUIKernel.ParamCast
+    if (Cast && typeof Cast.cloneValue === 'function') return Cast.cloneValue(value)
+    try { return JSON.parse(JSON.stringify(value)) } catch (_) { return undefined }
   }
   BaseNode.prototype.serialize = function () {
     var data = {
@@ -348,7 +372,20 @@
       pos: this.pos.slice(),
       size: this.size.slice(),
       properties: JSON.parse(JSON.stringify(this.properties || {})),
-      inputs: this.inputs.map(function (input) { return { name: input.name, type: input.type, label: input.label, previewAttributes: Object.assign({}, input.previewAttributes) } }),
+      inputs: this.inputs.map(function (input) {
+        var saved = { name: input.name, type: input.type, label: input.label, previewAttributes: Object.assign({}, input.previewAttributes) }
+        // Keep the opt-in so a restored node re-creates the same default data.
+        if (input.defaultData === true) saved.defaultData = true
+        // Synthesized type defaults are not user data: they are re-created from
+        // the port type on load, so they stay out of the saved graph.
+        if (input.persistentData !== undefined && input.autoDefault !== true) {
+          var persistent = cloneSerializable(input.persistentData)
+          if (persistent !== undefined) saved.persistentData = persistent
+        }
+        if (input.dataAccess) saved.dataAccess = input.dataAccess
+        if (input.treeOp) saved.treeOp = input.treeOp
+        return saved
+      }),
       outputs: this.outputs.map(function (output) { return { name: output.name, type: output.type, label: output.label, previewAttributes: Object.assign({}, output.previewAttributes) } }),
       widgets: this.widgets.map(function (widget) { return { name: widget.name, value: widget.value, property: widget.property } }),
       flags: Object.assign({}, this.flags)
@@ -369,6 +406,21 @@
         if (!this.inputs[index]) this.addInput(saved.name, saved.type, saved)
         else Object.assign(this.inputs[index], saved, { owner: this, direction: 'input', index: index, link: null, links: [] })
         this.inputs[index].previewAttributes = Object.assign({ visible: false, meshVisible: true, wireVisible: true }, saved.previewAttributes)
+        if (saved && Object.prototype.hasOwnProperty.call(saved, 'persistentData')) {
+          this.inputs[index].persistentData = cloneSerializable(saved.persistentData)
+          this.inputs[index].autoDefault = false
+        } else {
+          // No stored value: an opted-in port re-creates its type default, as a
+          // freshly placed node does.
+          this.inputs[index].persistentData = undefined
+          this.inputs[index].autoDefault = false
+          if (saved && saved.defaultData === true) {
+            this.inputs[index].defaultData = true
+            this.inputs[index].setDefaultData()
+          }
+        }
+        this.inputs[index].dataAccess = saved && saved.dataAccess || ''
+        this.inputs[index].treeOp = saved && saved.treeOp || ''
       }, this)
     }
     if (Array.isArray(data.outputs)) {
@@ -453,6 +505,8 @@
     },
     isValidConnection: function (left, right) {
       if (left == null || right == null || left === 0 || right === 0 || left === '' || right === '') return true
+      var Cast = global.PandaUIKernel && global.PandaUIKernel.ParamCast
+      if (Cast) return Cast.compatible(left, right)
       var leftTypes = String(left).split(',')
       var rightTypes = String(right).split(',')
       return leftTypes.some(function (type) { return rightTypes.indexOf(type) >= 0 })

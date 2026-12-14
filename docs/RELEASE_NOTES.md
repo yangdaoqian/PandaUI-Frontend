@@ -1,5 +1,20 @@
 # Frontend update notes
 
+## 2026-12-14 — Document panel and public feature guide
+
+- Merged model open, import, new-document and recent-file controls into the **Document** panel and removed the standalone Files panel node.
+- Added legacy graph loading compatibility for `Panels/Files`, `Panels/File` and `Panels/Document Manager` by mapping them to `Panels/Document`.
+- Added `docs/FEATURE_GUIDE.md` with workflows for file import, geometry nodes, robots, materials and UVs, real-time rendering, path tracing, AI assistance, selection, storage and performance.
+- Added replaceable screenshot and video locations beneath every major feature section. The media files are intentionally left for later recordings.
+- Updated README and user-guide terminology to use Document consistently.
+
+### Validation
+
+- `npm test` passed.
+- `npm run build` passed.
+- `npm run check:release` passed.
+- ESLint and JavaScript syntax checks passed for the changed implementation files.
+
 ## 2026-11-19 — Browser import, rendering, materials and documentation update
 
 This update publishes the accumulated standalone frontend changes since the initial export. It does not publish the backend, geometry C++ sources, private models, analysis evidence, or the separate PandaUI Preview application.
@@ -34,10 +49,25 @@ This update publishes the accumulated standalone frontend changes since the init
 
 ### Explicit boundaries
 
-Preview's standalone Materials/menu interface and case-directory/save-permission handling are not transplanted into this repository. Frontend Document Manager still invokes the system directory picker for saves. The current dev configuration defaults to port 9000 with a localhost:9001 API proxy; the guide uses an explicit port 9002 to avoid collisions. Historical `.env.example` port/backend settings are not currently wired into this configuration.
+Preview's standalone Materials/menu interface and case-directory/save-permission handling are not transplanted into this repository. Frontend Document still invokes the system directory picker for saves. The current dev configuration defaults to port 9000 with a localhost:9001 API proxy; the guide uses an explicit port 9002 to avoid collisions. Historical `.env.example` port/backend settings are not currently wired into this configuration.
 
 The WASM package node count is not a claim of implemented solvers. CAD format coverage and real-time multi-layer optics remain partial. Third-party licenses and the previously documented provenance-review status remain in their respective notice/review files.
 
 ## 2026-11-19 — English user guide
 
 Translated the complete feature and usage guide into English and renamed it to `docs/USER_GUIDE.md`. Updated README navigation and the release-note reference. Scope, workflows and documented limitations are preserved. Validated local documentation links, absence of Chinese text in the guide/README, and the standalone release check. Documentation-only change; application binaries and behavior are unchanged.
+
+## 2026-11-19 — KukaNodeC WASM registration
+
+Added 103 KukaNodeC definitions under Robotics / KUKA / WASM. NodeMeshC remains the mesh-node entry point with 18 definitions; NodeMeshDC is a base algorithm library, not a separate node package. Eight packages now register 733 nodes. These modules still report SolveInstance pending; robot assets, motion planning, controller communication and native geometry solver code are not included. The source generator is retained only in the development project. See WASM_NODE_PACKAGES.md for changed files and validation.
+
+### Local update: NodeCurveC Length execution (2026-11-19)
+
+- Length now runs its compiled C++ SolveInstance in a local NodeC worker. Connect
+  a supported curve at Geometry / Curves / WASM / Analysis / Length.
+- Preserves tree paths and item order; supports local whole-curve archives and
+  placement transforms. Invalid inputs, cancellation and stale results are handled.
+- 1 of 733 WASM-package nodes executes; 732 remain explicitly pending.
+- Package tests and actual Edge/Worker numerical tests pass in both projects.
+  Source/standalone builds and the 474-file standalone release check pass.
+- Native code was not copied to this export. This update is local, not published.

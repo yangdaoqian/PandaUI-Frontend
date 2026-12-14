@@ -52,7 +52,7 @@
     var port = (input ? node.inputs : node.outputs)[index]
     if (!input) return summarizeValue(port._data)
     var links = port.links && port.links.length ? port.links : port.link == null ? [] : [port.link]
-    if (!links.length) return summarizeValue(port.data)
+    if (!links.length) return summarizeValue(port.persistentData !== undefined ? port.persistentData : port.data)
     var result = links.length > 1 ? [links.length + ' sources'] : []
     links.slice(0, 3).forEach(function (id) {
       var link = node.graph && node.graph.links.get(String(id))
@@ -60,6 +60,20 @@
       result = result.concat(summarizeValue(source && source.outputs[link.origin_slot] && source.outputs[link.origin_slot]._data))
     })
     return result.slice(0, 8)
+  }
+  function conversionInfo (node, index) {
+    var scope = typeof window !== 'undefined' ? window : globalThis
+    var Cast = scope.PandaUIKernel && scope.PandaUIKernel.ParamCast
+    if (!Cast || !node || !node.inputs || !node.inputs[index] || !node.graph) return null
+    var ids = node.getInputLinks ? node.getInputLinks(index) : []
+    if (!ids.length) return null
+    var link = node.graph.links.get(String(ids[0]))
+    var source = link && node.graph.getNodeById(link.origin_id)
+    var output = source && source.outputs[link.origin_slot]
+    if (!output) return null
+    var port = node.inputs[index]
+    if (!Cast.canCast(output.type, port.type)) return 'Unsupported'
+    return Cast.describe(output.type, port.type) || null
   }
   function nodeMessages (node) {
     var result = []
@@ -108,11 +122,26 @@
       var links = port.links && port.links.length ? port.links.length : port.link == null ? 0 : 1
       info.rows.push({ label: 'Connections', value: String(links) })
       info.samples = portData(node, isInput, target.index)
+      if (isInput && port.persistentData !== undefined && port.autoDefault !== true) info.rows.push({ label: 'Stored', value: summarizeValue(port.persistentData).slice(0, 2).join(' · ') })
+      if (isInput) {
+        var conversion = conversionInfo(node, target.index)
+        if (conversion) info.rows.push({ label: 'Conversion', value: text(conversion, 120) })
+      }
       var defaultValue = port.defaultValue === undefined ? metadata.defaultValue : port.defaultValue
-      if (isInput && !links && port.data === undefined && defaultValue != null) info.rows.push({ label: 'Default', value: summarizeValue(defaultValue).join(' · ') })
+      // The catalog's declared default is the component's own contract, so it
+      // wins over the generic value synthesized from the port type.
+      if (isInput && !links && port.data === undefined) {
+        if (defaultValue != null) info.rows.push({ label: 'Default', value: summarizeValue(defaultValue).join(' · ') })
+        else if (port.autoDefault === true && port.persistentData !== undefined) info.rows.push({ label: 'Default', value: summarizeValue(port.persistentData).slice(0, 2).join(' · ') })
+      }
       if (node.graph && node.graph._dirty && node.graph._dirty.has(String(node.id))) info.rows.push({ label: 'Data', value: 'Awaiting recompute' })
     } else {
       info.rows.push({ label: 'Ports', value: node.inputs.length + ' inputs · ' + node.outputs.length + ' outputs' })
+      if (node.parameterType) {
+        var castModule = (typeof window !== 'undefined' ? window : globalThis).PandaUIKernel
+        castModule = castModule && castModule.ParamCast
+        if (castModule) info.samples = castModule.format(node.properties.value, node.parameterType, { detail: true, limit: 5 }).split('\n')
+      }
       var implementation = definition.metadata && definition.metadata.frontendImplementation
       if (implementation) {
         info.rows.push({ label: 'Execution', value: text(implementation.label) })

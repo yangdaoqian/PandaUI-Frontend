@@ -22,7 +22,7 @@ export function indexImportedBreps (scene) {
   return targets
 }
 
-export function replaceImportedBrep (doc, roots, parts, resources, budget) {
+export function replaceImportedBrep (doc, roots, parts, resources, budget, appearanceSource) {
   roots = roots.filter(root => {
     for (let ancestor = root; ancestor; ancestor = ancestor.parent) if (ancestor === doc.three.middleground) return true
     return false
@@ -39,7 +39,8 @@ export function replaceImportedBrep (doc, roots, parts, resources, budget) {
   parts.forEach(part => part.traverse(child => { if (child.isLine && !child.userData.meshFaceEdges) replacesWires = true }))
   for (const root of roots) {
     const oldMeshes = [], oldLines = []
-    root.traverse(part => { if (part.isMesh) oldMeshes.push(part); if (part.isLine && !part.userData.meshFaceEdges) oldLines.push(part) })
+    const appearanceRoot = appearanceSource || root
+    appearanceRoot.traverse(part => { if (part.isMesh) oldMeshes.push(part); if (part.isLine && !part.userData.meshFaceEdges) oldLines.push(part) })
     // Surface regeneration must retain each placement's analytic wires and
     // local origin, including visibility and material overrides.
     const retainedWires = replacesWires ? [] : root.children.filter(child => {

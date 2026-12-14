@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "abiVersion": 1,
+  "abiVersion": 2,
   "id": "nodesurfacec",
   "name": "NodeSurfaceC",
-  "version": "0.1.0",
-  "stage": "registration-only",
+  "version": "0.3.0",
+  "stage": "hybrid",
   "module": "NodeSurfaceC.wasm",
   "nodes": [
     {
@@ -13,7 +13,7 @@
       "nickname": "Edges",
       "description": "Extract the edge curves of a brep.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Brep",
@@ -45,7 +45,13 @@
           "type": "curve",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "0148a65d-6f42-414a-9db7-9a9b2eb78437"
+      }
     },
     {
       "id": "01e3991d-18bd-474f-9fbd-076a8700159f",
@@ -53,7 +59,7 @@
       "nickname": "MInc",
       "description": "Test a point for Mesh inclusion",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -74,7 +80,8 @@
           "nickname": "S",
           "description": "If true, then the inclusion is strict",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "false"
         }
       ],
       "outputs": [
@@ -85,7 +92,13 @@
           "type": "boolean",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "01e3991d-18bd-474f-9fbd-076a8700159f"
+      }
     },
     {
       "id": "0373008a-80ee-45be-887d-ab5a244afc29",
@@ -93,28 +106,31 @@
       "nickname": "Cyl",
       "description": "Create a cylindrical surface.",
       "category": "Primitive",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Base",
           "nickname": "B",
           "description": "Base plane",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
         },
         {
           "name": "Radius",
           "nickname": "R",
           "description": "Cylinder radius",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Number(0.5)"
         },
         {
           "name": "Length",
           "nickname": "L",
           "description": "Cylinder height",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Number(1.0)"
         }
       ],
       "outputs": [
@@ -125,7 +141,13 @@
           "type": "surface",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "0373008a-80ee-45be-887d-ab5a244afc29"
+      }
     },
     {
       "id": "03e331ed-c4d1-4a23-afa2-f57b87d2043c",
@@ -133,28 +155,31 @@
       "nickname": "Cone",
       "description": "Create a conical surface",
       "category": "Primitive",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Base",
           "nickname": "B",
           "description": "Base plane",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
         },
         {
           "name": "Radius",
           "nickname": "R",
           "description": "Radius at cone base",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Number(0.5)"
         },
         {
           "name": "Length",
           "nickname": "L",
           "description": "Cone height",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Number(1.0)"
         }
       ],
       "outputs": [
@@ -170,9 +195,16 @@
           "nickname": "T",
           "description": "Tip of cone",
           "type": "point",
-          "access": "item"
+          "access": "item",
+          "hiddenPreview": true
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "03e331ed-c4d1-4a23-afa2-f57b87d2043c"
+      }
     },
     {
       "id": "03f22640-ff80-484e-bb53-a4025c5faa07",
@@ -180,7 +212,7 @@
       "nickname": "SplitMul",
       "description": "Split one brep with a bunch of others.",
       "category": "Solid",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Brep",
@@ -194,7 +226,8 @@
           "nickname": "C",
           "description": "Cutting shapes",
           "type": "brep",
-          "access": "list"
+          "access": "list",
+          "optional": true
         }
       ],
       "outputs": [
@@ -205,7 +238,13 @@
           "type": "brep",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "03f22640-ff80-484e-bb53-a4025c5faa07"
+      }
     },
     {
       "id": "07a3b2a0-c4d0-4638-9044-39ac4681e782",
@@ -213,7 +252,7 @@
       "nickname": "MDepth",
       "description": "Validate the depth of a mesh.",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -227,14 +266,16 @@
           "nickname": "Min",
           "description": "Minimum valid mesh depth.",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1.0"
         },
         {
           "name": "Maximum",
           "nickname": "Max",
           "description": "Maximum valid mesh depth.",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "10.0"
         }
       ],
       "outputs": [
@@ -252,7 +293,13 @@
           "type": "boolean",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "07a3b2a0-c4d0-4638-9044-39ac4681e782"
+      }
     },
     {
       "id": "0a391eac-5048-443c-9c1b-f592299b6dd6",
@@ -260,35 +307,39 @@
       "nickname": "MSphere",
       "description": "Create a mesh sphere.",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Base",
           "nickname": "B",
           "description": "Base plane",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
         },
         {
           "name": "Radius",
           "nickname": "R",
           "description": "Radius of mesh sphere",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Number(10.0)"
         },
         {
           "name": "U Count",
           "nickname": "U",
           "description": "Number of faces around sphere",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Integer(10)"
         },
         {
           "name": "V Count",
           "nickname": "V",
           "description": "Number of faces from pole to pole",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Integer(20)"
         }
       ],
       "outputs": [
@@ -299,7 +350,13 @@
           "type": "mesh",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "0a391eac-5048-443c-9c1b-f592299b6dd6"
+      }
     },
     {
       "id": "0b4ac802-fc4a-4201-9c66-0078b837c1eb",
@@ -307,7 +364,7 @@
       "nickname": "FaceB",
       "description": "Convert all mesh faces to polylines",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -325,7 +382,13 @@
           "type": "curve",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "0b4ac802-fc4a-4201-9c66-0078b837c1eb"
+      }
     },
     {
       "id": "0bb3d234-9097-45db-9998-621639c87d3b",
@@ -333,13 +396,13 @@
       "nickname": "BBox",
       "description": "Solve oriented geometry bounding boxes.",
       "category": "Primitive",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Content",
           "nickname": "C",
           "description": "Geometry to contain",
-          "type": "generic",
+          "type": "geometry",
           "access": "list"
         },
         {
@@ -347,7 +410,9 @@
           "nickname": "P",
           "description": "BoundingBox orientation plane",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)",
+          "hiddenPreview": true
         }
       ],
       "outputs": [
@@ -355,17 +420,24 @@
           "name": "Box",
           "nickname": "B",
           "description": "Aligned bounding box in world coordinates",
-          "type": "generic",
+          "type": "box",
           "access": "list"
         },
         {
           "name": "Box",
           "nickname": "B",
           "description": "Bounding box in orientation plane coordinates",
-          "type": "generic",
-          "access": "list"
+          "type": "box",
+          "access": "list",
+          "hiddenPreview": true
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "0bb3d234-9097-45db-9998-621639c87d3b"
+      }
     },
     {
       "id": "0efd7f0c-f63d-446d-970e-9fb0e636ea41",
@@ -373,7 +445,7 @@
       "nickname": "SInf",
       "description": "Compute the inflection curves for a surface",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Surface",
@@ -398,7 +470,13 @@
           "type": "line",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "0efd7f0c-f63d-446d-970e-9fb0e636ea41"
+      }
     },
     {
       "id": "0feeeaca-8f1f-4d7c-a24a-8e7dd68604a2",
@@ -406,7 +484,7 @@
       "nickname": "RSlits",
       "description": "Add slits to a collection of intersecting planar regions",
       "category": "Solid",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Regions",
@@ -427,7 +505,8 @@
           "nickname": "G",
           "description": "Additional gap size at slit meeting points",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Number(0.0)"
         }
       ],
       "outputs": [
@@ -445,7 +524,13 @@
           "type": "integer",
           "access": "tree"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "0feeeaca-8f1f-4d7c-a24a-8e7dd68604a2"
+      }
     },
     {
       "id": "10434a15-da85-4281-bb64-a2b3a995b9c6",
@@ -453,7 +538,7 @@
       "nickname": "SUnion",
       "description": "Perform a solid union on a set of Breps.",
       "category": "Solid",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Breps",
@@ -471,7 +556,13 @@
           "type": "brep",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "10434a15-da85-4281-bb64-a2b3a995b9c6"
+      }
     },
     {
       "id": "1222394f-0d33-4f31-9101-7281bde89fe5",
@@ -479,7 +570,7 @@
       "nickname": "RUnion",
       "description": "Union of a set of planar closed curves (regions)",
       "category": "Solid",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curves",
@@ -493,7 +584,8 @@
           "nickname": "P",
           "description": "Optional plane for boolean solution",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "optional": true
         }
       ],
       "outputs": [
@@ -504,7 +596,13 @@
           "type": "curve",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "1222394f-0d33-4f31-9101-7281bde89fe5"
+      }
     },
     {
       "id": "13b40e9c-3aed-4669-b2e8-60bd02091421",
@@ -512,13 +610,13 @@
       "nickname": "Box",
       "description": "Evaluate a box in normalised {UVW} space.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Box",
           "nickname": "B",
           "description": "Base box",
-          "type": "generic",
+          "type": "box",
           "access": "item"
         },
         {
@@ -526,21 +624,24 @@
           "nickname": "U",
           "description": "{u} parameter (values between 0.0 and 1.0 are inside the box)",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Number(0.5)"
         },
         {
           "name": "V parameter",
           "nickname": "V",
           "description": "{v} parameter (values between 0.0 and 1.0 are inside the box)",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Number(0.5)"
         },
         {
           "name": "W parameter",
           "nickname": "W",
           "description": "{w} parameter (values between 0.0 and 1.0 are inside the box)",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Number(0.5)"
         }
       ],
       "outputs": [
@@ -565,7 +666,13 @@
           "type": "boolean",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "13b40e9c-3aed-4669-b2e8-60bd02091421"
+      }
     },
     {
       "id": "15128198-399d-4d6c-9586-1f65db3ce7bf",
@@ -573,7 +680,7 @@
       "nickname": "SrfPt",
       "description": "Get the control-points of a Nurbs Surface",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Surface",
@@ -603,7 +710,8 @@
           "nickname": "G",
           "description": "Greville uv points",
           "type": "point",
-          "access": "list"
+          "access": "list",
+          "hiddenPreview": true
         },
         {
           "name": "U Count",
@@ -619,7 +727,13 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "15128198-399d-4d6c-9586-1f65db3ce7bf"
+      }
     },
     {
       "id": "1583bd7e-4ab7-4439-b922-d6f8cd63c399",
@@ -627,7 +741,7 @@
       "nickname": "Occ",
       "description": "Solve occlusion for a collection of view rays and obstructions.",
       "category": "Shading",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Samples",
@@ -666,7 +780,13 @@
           "type": "boolean",
           "access": "tree"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "1583bd7e-4ab7-4439-b922-d6f8cd63c399"
+      }
     },
     {
       "id": "19632848-4b95-4e5e-9e86-b79b47987a46",
@@ -674,7 +794,7 @@
       "nickname": "MCX",
       "description": "Mesh Curve intersection",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -706,7 +826,13 @@
           "type": "integer",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "19632848-4b95-4e5e-9e86-b79b47987a46"
+      }
     },
     {
       "id": "1addcc85-b04e-46e6-bd4a-6f6c93bf7efd",
@@ -714,7 +840,7 @@
       "nickname": "Join",
       "description": "Join a number of Breps together",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Breps",
@@ -739,7 +865,13 @@
           "type": "boolean",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "1addcc85-b04e-46e6-bd4a-6f6c93bf7efd"
+      }
     },
     {
       "id": "1b0ee096-cc76-4847-8941-04a9e256de76",
@@ -747,9 +879,23 @@
       "nickname": "Smooth",
       "description": "Represents 'Smooth & slower' mesh settings.",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [],
-      "outputs": []
+      "outputs": [
+        {
+          "name": "Settings",
+          "nickname": "S",
+          "description": "Smooth mesh settings",
+          "type": "meshingparameters",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "1b0ee096-cc76-4847-8941-04a9e256de76"
+      }
     },
     {
       "id": "1cb59c86-7f6b-4e52-9a0c-6441850e9520",
@@ -757,38 +903,102 @@
       "nickname": "Quad",
       "description": "Create a mesh quad.",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Corner A",
           "nickname": "A",
           "description": "Index of first face corner",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "0"
         },
         {
           "name": "Corner B",
           "nickname": "B",
           "description": "Index of second face corner",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1"
         },
         {
           "name": "Corner C",
           "nickname": "C",
           "description": "Index of third face corner",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "2"
         },
         {
           "name": "Corner D",
           "nickname": "D",
           "description": "Index of fourth face corner",
           "type": "integer",
+          "access": "item",
+          "defaultExpression": "3"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Face",
+          "nickname": "F",
+          "description": "Quadrangular mesh face",
+          "type": "meshface",
           "access": "item"
         }
       ],
-      "outputs": []
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "1cb59c86-7f6b-4e52-9a0c-6441850e9520"
+      }
+    },
+    {
+      "id": "20ef81e8-df15-4a0c-acf1-993a7607cafb",
+      "name": "Brep | Curve",
+      "nickname": "BCX",
+      "description": "Solve intersection events for a Brep and a curve.",
+      "category": "Solid",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Brep",
+          "nickname": "B",
+          "description": "Base Brep",
+          "type": "brep",
+          "access": "item"
+        },
+        {
+          "name": "Curve",
+          "nickname": "C",
+          "description": "Intersection curve",
+          "type": "curve",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Curves",
+          "nickname": "C",
+          "description": "Intersection overlap curves",
+          "type": "curve",
+          "access": "list"
+        },
+        {
+          "name": "Points",
+          "nickname": "P",
+          "description": "Intersection points",
+          "type": "point",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "20ef81e8-df15-4a0c-acf1-993a7607cafb"
+      }
     },
     {
       "id": "2168853c-acd8-4a63-9c9b-ecde9e239eae",
@@ -796,13 +1006,13 @@
       "nickname": "ColMM",
       "description": "Test for many|many collision between objects",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Colliders",
           "nickname": "C",
           "description": "Objects for collision",
-          "type": "generic",
+          "type": "geometry",
           "access": "list"
         }
       ],
@@ -821,7 +1031,13 @@
           "type": "integer",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "2168853c-acd8-4a63-9c9b-ecde9e239eae"
+      }
     },
     {
       "id": "21b6a605-9568-4bf8-acc1-631565d609d7",
@@ -829,7 +1045,7 @@
       "nickname": "MMX",
       "description": "Mesh Mesh intersection",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh A",
@@ -854,7 +1070,52 @@
           "type": "curve",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "21b6a605-9568-4bf8-acc1-631565d609d7"
+      }
+    },
+    {
+      "id": "224f7648-5956-4b26-80d9-8d771f3dfd5d",
+      "name": "Volume",
+      "nickname": "Volume",
+      "description": "Solve volume properties for closed breps and meshes.",
+      "category": "Analysis",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Geometry",
+          "nickname": "G",
+          "description": "Closed brep or mesh for volume computation",
+          "type": "geometry",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Volume",
+          "nickname": "V",
+          "description": "Volume of geometry",
+          "type": "number",
+          "access": "item"
+        },
+        {
+          "name": "Centroid",
+          "nickname": "C",
+          "description": "Volume centroid of geometry",
+          "type": "point",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "224f7648-5956-4b26-80d9-8d771f3dfd5d"
+      }
     },
     {
       "id": "22e61c07-c02f-4c53-b567-c821a164fd92",
@@ -862,7 +1123,8 @@
       "nickname": "Cone",
       "description": "This component is obsolete and has been replaced by another Cone component.",
       "category": "Primitive",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeSurfaceC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Base",
@@ -902,7 +1164,7 @@
       "nickname": "DeleteV",
       "description": "Delete vertices from a mesh",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -923,7 +1185,8 @@
           "nickname": "S",
           "description": "Shrink quads, if true, quads will become triangles if possible",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "true"
         }
       ],
       "outputs": [
@@ -934,7 +1197,13 @@
           "type": "mesh",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "23d715f7-4bc6-4e69-b76d-7c04ca2ebf5f"
+      }
     },
     {
       "id": "246cda78-5e88-4087-ba09-ae082bbc4af8",
@@ -942,13 +1211,13 @@
       "nickname": "Contour",
       "description": "Create a set of Brep or Mesh contours",
       "category": "Solid",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Shape",
           "nickname": "S",
           "description": "Brep or Mesh to contour",
-          "type": "generic",
+          "type": "geometry",
           "access": "item"
         },
         {
@@ -956,21 +1225,24 @@
           "nickname": "P",
           "description": "Base plane for contours",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
         },
         {
           "name": "Offsets",
           "nickname": "O",
           "description": "Contour offsets from base plane (if omitted, you must specify distances instead)",
           "type": "number",
-          "access": "list"
+          "access": "list",
+          "optional": true
         },
         {
           "name": "Distances",
           "nickname": "D",
           "description": "Distances between contours (if omitted, you must specify offset instead)",
           "type": "number",
-          "access": "list"
+          "access": "list",
+          "optional": true
         }
       ],
       "outputs": [
@@ -981,7 +1253,13 @@
           "type": "curve",
           "access": "tree"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "246cda78-5e88-4087-ba09-ae082bbc4af8"
+      }
     },
     {
       "id": "255ca3e9-2c1e-443a-a404-e76b5c63f4cb",
@@ -989,9 +1267,23 @@
       "nickname": "Jagged",
       "description": "Represents 'Jagged & faster' mesh settings.",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [],
-      "outputs": []
+      "outputs": [
+        {
+          "name": "Settings",
+          "nickname": "S",
+          "description": "Coarse mesh settings",
+          "type": "meshingparameters",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "255ca3e9-2c1e-443a-a404-e76b5c63f4cb"
+      }
     },
     {
       "id": "2696bd14-3fb5-4750-827f-86df6c31d664",
@@ -999,35 +1291,40 @@
       "nickname": "MBox",
       "description": "Create a mesh box.",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Base",
           "nickname": "B",
           "description": "Base box",
-          "type": "generic",
-          "access": "item"
+          "type": "box",
+          "access": "item",
+          "defaultExpression": "Node_Box(NE_MakeBox(ON_Plane::World_xy,ON_Interval(-10,10),ON_Interval(-10,10),ON_Interval(-10,10)))",
+          "hiddenPreview": true
         },
         {
           "name": "X Count",
           "nickname": "X",
           "description": "Face count in {x} direction",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Integer(10)"
         },
         {
           "name": "Y Count",
           "nickname": "Y",
           "description": "Face count in {y} direction",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Integer(10)"
         },
         {
           "name": "Z Count",
           "nickname": "Z",
           "description": "Face count in {z} direction",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Integer(10)"
         }
       ],
       "outputs": [
@@ -1038,7 +1335,13 @@
           "type": "mesh",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "2696bd14-3fb5-4750-827f-86df6c31d664"
+      }
     },
     {
       "id": "28061aae-04fb-4cb5-ac45-16f3b66bc0a4",
@@ -1046,35 +1349,39 @@
       "nickname": "Box",
       "description": "Create a box centered on a plane.",
       "category": "Primitive",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Base",
           "nickname": "B",
           "description": "Base plane",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
         },
         {
           "name": "X",
           "nickname": "X",
           "description": "Size of box in {x} direction.",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Number(1.0)"
         },
         {
           "name": "Y",
           "nickname": "Y",
           "description": "Size of box in {y} direction.",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Number(1.0)"
         },
         {
           "name": "Z",
           "nickname": "Z",
           "description": "Size of box in {z} direction.",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Number(1.0)"
         }
       ],
       "outputs": [
@@ -1082,10 +1389,16 @@
           "name": "Box",
           "nickname": "B",
           "description": "Resulting box",
-          "type": "generic",
+          "type": "box",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "28061aae-04fb-4cb5-ac45-16f3b66bc0a4"
+      }
     },
     {
       "id": "2a43ef96-8f87-4892-8b94-237a47e8d3cf",
@@ -1093,7 +1406,7 @@
       "nickname": "Box",
       "description": "Create a box defined by two points.",
       "category": "Primitive",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Point A",
@@ -1114,7 +1427,8 @@
           "nickname": "P",
           "description": "Base plane",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
         }
       ],
       "outputs": [
@@ -1122,10 +1436,16 @@
           "name": "Box",
           "nickname": "B",
           "description": "Resulting box",
-          "type": "generic",
+          "type": "box",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "2a43ef96-8f87-4892-8b94-237a47e8d3cf"
+      }
     },
     {
       "id": "2b9bf01d-5fe5-464c-b0b3-b469eb5f2efb",
@@ -1133,7 +1453,7 @@
       "nickname": "MEdges",
       "description": "Get all the edges of a mesh",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -1165,7 +1485,13 @@
           "type": "line",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "2b9bf01d-5fe5-464c-b0b3-b469eb5f2efb"
+      }
     },
     {
       "id": "2ba64356-be21-4c12-bbd4-ced54f04c8ef",
@@ -1173,7 +1499,7 @@
       "nickname": "ShapeIn",
       "description": "Tests whether a shape is inside a brep",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Brep",
@@ -1186,7 +1512,7 @@
           "name": "Shape",
           "nickname": "S",
           "description": "Shape for inside/outside testing",
-          "type": "generic",
+          "type": "geometry",
           "access": "item"
         }
       ],
@@ -1198,7 +1524,13 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "2ba64356-be21-4c12-bbd4-ced54f04c8ef"
+      }
     },
     {
       "id": "2d3b6ef3-5c26-4e2f-bcb3-8ffb9fb0f7c3",
@@ -1206,13 +1538,13 @@
       "nickname": "Slits",
       "description": "Add slits to a collection of intersecting boxes",
       "category": "Solid",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Boxes",
           "nickname": "B",
           "description": "Boxes to intersect",
-          "type": "generic",
+          "type": "box",
           "access": "list"
         },
         {
@@ -1220,7 +1552,8 @@
           "nickname": "G",
           "description": "Additional gap width",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Number(0.0)"
         }
       ],
       "outputs": [
@@ -1238,7 +1571,52 @@
           "type": "integer",
           "access": "tree"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "2d3b6ef3-5c26-4e2f-bcb3-8ffb9fb0f7c3"
+      }
+    },
+    {
+      "id": "2e205f24-9279-47b2-b414-d06dcd0b21a7",
+      "name": "Area",
+      "nickname": "Area",
+      "description": "Solve area properties for breps, meshes and planar closed curves.",
+      "category": "Analysis",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Geometry",
+          "nickname": "G",
+          "description": "Brep, mesh or planar closed curve for area computation",
+          "type": "geometry",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Area",
+          "nickname": "A",
+          "description": "Area of geometry",
+          "type": "number",
+          "access": "item"
+        },
+        {
+          "name": "Centroid",
+          "nickname": "C",
+          "description": "Area centroid of geometry",
+          "type": "point",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "2e205f24-9279-47b2-b414-d06dcd0b21a7"
+      }
     },
     {
       "id": "330eb9c9-0098-4375-9078-e00a419d49fb",
@@ -1246,7 +1624,7 @@
       "nickname": "MSplit",
       "description": "Split a mesh with an infinite plane.",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -1260,7 +1638,8 @@
           "nickname": "P",
           "description": "Splitting plane",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
         }
       ],
       "outputs": [
@@ -1278,7 +1657,13 @@
           "type": "mesh",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "330eb9c9-0098-4375-9078-e00a419d49fb"
+      }
     },
     {
       "id": "353b206e-bde5-4f02-a913-b3b8a977d4b9",
@@ -1286,7 +1671,7 @@
       "nickname": "EvalSrf",
       "description": "Evaluate local surface properties at a {uv} coordinate.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Surface",
@@ -1300,7 +1685,8 @@
           "nickname": "uv",
           "description": "{uv} coordinate to evaluate",
           "type": "point",
-          "access": "item"
+          "access": "item",
+          "hiddenPreview": true
         }
       ],
       "outputs": [
@@ -1339,7 +1725,13 @@
           "type": "plane",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "353b206e-bde5-4f02-a913-b3b8a977d4b9"
+      }
     },
     {
       "id": "36132830-e2ef-4476-8ea1-6a43922344f0",
@@ -1347,7 +1739,7 @@
       "nickname": "EdgeSrf",
       "description": "Create a surface from two, three or four edge curves.",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve A",
@@ -1368,14 +1760,16 @@
           "nickname": "C",
           "description": "Optional Third curve",
           "type": "curve",
-          "access": "item"
+          "access": "item",
+          "optional": true
         },
         {
           "name": "Curve D",
           "nickname": "D",
           "description": "Optional Fourth curve",
           "type": "curve",
-          "access": "item"
+          "access": "item",
+          "optional": true
         }
       ],
       "outputs": [
@@ -1386,7 +1780,13 @@
           "type": "brep",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "36132830-e2ef-4476-8ea1-6a43922344f0"
+      }
     },
     {
       "id": "361790d6-9d66-4808-8c5a-8de9c218c227",
@@ -1394,21 +1794,23 @@
       "nickname": "QSph",
       "description": "Create a spherical brep made from quad nurbs patches.",
       "category": "Primitive",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Base",
           "nickname": "B",
           "description": "Base plane",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
         },
         {
           "name": "Radius",
           "nickname": "R",
           "description": "Sphere radius",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Number(1.0)"
         }
       ],
       "outputs": [
@@ -1419,7 +1821,13 @@
           "type": "brep",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "361790d6-9d66-4808-8c5a-8de9c218c227"
+      }
     },
     {
       "id": "38a5638b-6d01-4417-bf11-976d925f8a71",
@@ -1427,13 +1835,13 @@
       "nickname": "ExtrCrv",
       "description": "Extrude curves and surfaces along a curve.",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Base",
           "nickname": "B",
           "description": "Profile curve or surface",
-          "type": "generic",
+          "type": "geometry",
           "access": "item"
         },
         {
@@ -1452,7 +1860,13 @@
           "type": "brep",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "38a5638b-6d01-4417-bf11-976d925f8a71"
+      }
     },
     {
       "id": "3b112fb6-3eba-42d2-ba75-0f903c18faab",
@@ -1460,13 +1874,13 @@
       "nickname": "Contour",
       "description": "Create a set of Brep or Mesh contours",
       "category": "Solid",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Shape",
           "nickname": "S",
           "description": "Brep or Mesh to contour",
-          "type": "generic",
+          "type": "geometry",
           "access": "item"
         },
         {
@@ -1474,14 +1888,16 @@
           "nickname": "P",
           "description": "Contour start point",
           "type": "point",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Point(ON_3dPoint::Origin)"
         },
         {
           "name": "Direction",
           "nickname": "N",
           "description": "Contour normal direction",
           "type": "vector",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Vector(ON_3dVector::ZAxis)"
         },
         {
           "name": "Distance",
@@ -1499,7 +1915,52 @@
           "type": "curve",
           "access": "tree"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "3b112fb6-3eba-42d2-ba75-0f903c18faab"
+      }
+    },
+    {
+      "id": "3b1ae469-0e9b-461d-8c30-fa5a7de8b7a9",
+      "name": "Mesh | Plane",
+      "nickname": "Sec",
+      "description": "Solve intersection events for a Mesh and a Plane (otherwise known as section).",
+      "category": "Solid",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Mesh",
+          "nickname": "M",
+          "description": "Base Mesh",
+          "type": "mesh",
+          "access": "item"
+        },
+        {
+          "name": "Plane",
+          "nickname": "P",
+          "description": "Section plane",
+          "type": "plane",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Curves",
+          "nickname": "C",
+          "description": "Section polylines",
+          "type": "curve",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "3b1ae469-0e9b-461d-8c30-fa5a7de8b7a9"
+      }
     },
     {
       "id": "3e7e4827-6edd-4e10-93ac-cc234414d2b9",
@@ -1507,7 +1968,7 @@
       "nickname": "Contour",
       "description": "Create a set of Curve contours",
       "category": "Solid",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -1521,21 +1982,24 @@
           "nickname": "P",
           "description": "Base plane for contours",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
         },
         {
           "name": "Offsets",
           "nickname": "O",
           "description": "Contour offsets from base plane (if omitted, you must specify distances instead)",
           "type": "number",
-          "access": "list"
+          "access": "list",
+          "optional": true
         },
         {
           "name": "Distances",
           "nickname": "D",
           "description": "Distances between contours (if omitted, you must specify offset instead)",
           "type": "number",
-          "access": "list"
+          "access": "list",
+          "optional": true
         }
       ],
       "outputs": [
@@ -1553,7 +2017,13 @@
           "type": "number",
           "access": "tree"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "3e7e4827-6edd-4e10-93ac-cc234414d2b9"
+      }
     },
     {
       "id": "3fba11d5-b30a-4146-8d80-d591e7a0a287",
@@ -1561,7 +2031,7 @@
       "nickname": "Tri",
       "description": "Triangulate all quads in a mesh",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -1586,7 +2056,13 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "3fba11d5-b30a-4146-8d80-d591e7a0a287"
+      }
     },
     {
       "id": "404f75ac-5594-4c48-ad8a-7d0f472bbf8a",
@@ -1594,7 +2070,7 @@
       "nickname": "Curvature",
       "description": "Evaluate the principal curvature of a surface at a {uv} coordinate.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Surface",
@@ -1608,7 +2084,8 @@
           "nickname": "uv",
           "description": "{uv} coordinate to evaluate",
           "type": "point",
-          "access": "item"
+          "access": "item",
+          "hiddenPreview": true
         }
       ],
       "outputs": [
@@ -1617,7 +2094,8 @@
           "nickname": "F",
           "description": "Surface frame at (uv) coordinate",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "hiddenPreview": true
         },
         {
           "name": "Maximum",
@@ -1647,7 +2125,13 @@
           "type": "vector",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "404f75ac-5594-4c48-ad8a-7d0f472bbf8a"
+      }
     },
     {
       "id": "4139f3a3-cf93-4fc0-b5e0-18a3acd0b003",
@@ -1655,7 +2139,7 @@
       "nickname": "Curvature",
       "description": "Evaluate the surface curvature at a {uv} coordinate.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Surface",
@@ -1669,7 +2153,8 @@
           "nickname": "uv",
           "description": "{uv} coordinate to evaluate",
           "type": "point",
-          "access": "item"
+          "access": "item",
+          "hiddenPreview": true
         }
       ],
       "outputs": [
@@ -1678,7 +2163,8 @@
           "nickname": "F",
           "description": "Surface frame at {uv} coordinate",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "hiddenPreview": true
         },
         {
           "name": "Gaussian",
@@ -1694,7 +2180,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "4139f3a3-cf93-4fc0-b5e0-18a3acd0b003"
+      }
     },
     {
       "id": "439a55a5-2f9e-4f66-9de2-32f24fec2ef5",
@@ -1702,28 +2194,31 @@
       "nickname": "PlaneSrf",
       "description": "Create a plane surface",
       "category": "Primitive",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Plane",
           "nickname": "P",
           "description": "Surface base plane",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
         },
         {
           "name": "X Size",
           "nickname": "X",
           "description": "Dimensions in X direction",
-          "type": "generic",
-          "access": "item"
+          "type": "interval",
+          "access": "item",
+          "defaultExpression": "Node_Interval(ON_Interval(-10.0, 10.0))"
         },
         {
           "name": "Y Size",
           "nickname": "Y",
           "description": "Dimensions in Y direction",
-          "type": "generic",
-          "access": "item"
+          "type": "interval",
+          "access": "item",
+          "defaultExpression": "Node_Interval(ON_Interval(-10.0, 10.0))"
         }
       ],
       "outputs": [
@@ -1734,7 +2229,13 @@
           "type": "surface",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "439a55a5-2f9e-4f66-9de2-32f24fec2ef5"
+      }
     },
     {
       "id": "45f19d16-1c9f-4b0f-a9a6-45a77f3d206c",
@@ -1742,45 +2243,64 @@
       "nickname": "Loft Opt",
       "description": "Create loft options from atomic inputs",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Closed",
           "nickname": "Cls",
           "description": "Closed loft",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Boolean(false)"
         },
         {
           "name": "Adjust",
           "nickname": "Adj",
           "description": "Adjust seams",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Boolean(false)"
         },
         {
           "name": "Rebuild",
           "nickname": "Rbd",
           "description": "Rebuild count (zero = no rebuild)",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Integer(0)"
         },
         {
           "name": "Refit",
           "nickname": "Rft",
           "description": "Refit tolerance (zero = no refit)",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Number(0.0)"
         },
         {
           "name": "Type",
           "nickname": "T",
           "description": "Loft type (0=Normal, 1=Loose, 2=Tight, 3=Straight, 5=Uniform)",
           "type": "integer",
+          "access": "item",
+          "defaultExpression": "Node_Integer(0)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Options",
+          "nickname": "O",
+          "description": "Loft options",
+          "type": "loftoptions",
           "access": "item"
         }
       ],
-      "outputs": []
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "45f19d16-1c9f-4b0f-a9a6-45a77f3d206c"
+      }
     },
     {
       "id": "477c2e7b-c5e5-421e-b8b2-ba60cdf5398b",
@@ -1788,7 +2308,7 @@
       "nickname": "RInt",
       "description": "Intersection between two sets of planar closed curves (regions)",
       "category": "Solid",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curves A",
@@ -1809,7 +2329,8 @@
           "nickname": "P",
           "description": "Optional plane for boolean solution",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "optional": true
         }
       ],
       "outputs": [
@@ -1820,7 +2341,13 @@
           "type": "curve",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "477c2e7b-c5e5-421e-b8b2-ba60cdf5398b"
+      }
     },
     {
       "id": "47814a17-ca9e-4305-9400-3a9c8d71c19d",
@@ -1828,7 +2355,7 @@
       "nickname": "Unweld",
       "description": "Unweld (split) creases in a mesh",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -1841,8 +2368,9 @@
           "name": "Angle",
           "nickname": "A",
           "description": "Unweld angle",
-          "type": "generic",
-          "access": "item"
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_PI / 2.0"
         }
       ],
       "outputs": [
@@ -1853,7 +2381,13 @@
           "type": "mesh",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "47814a17-ca9e-4305-9400-3a9c8d71c19d"
+      }
     },
     {
       "id": "47fbc929-e88a-4a13-882e-dad84763256d",
@@ -1861,7 +2395,7 @@
       "nickname": "FlipM",
       "description": "Flip the normal vectors of a mesh",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -1875,21 +2409,24 @@
           "nickname": "Vn",
           "description": "Flip all vertex normals",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "true"
         },
         {
           "name": "Face Normals",
           "nickname": "Fn",
           "description": "Flip all face normals",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "true"
         },
         {
           "name": "Face Orientation",
           "nickname": "Fo",
           "description": "Reverse all face orientations",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "true"
         }
       ],
       "outputs": [
@@ -1900,7 +2437,13 @@
           "type": "mesh",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "47fbc929-e88a-4a13-882e-dad84763256d"
+      }
     },
     {
       "id": "48a9fa10-8d3c-4767-aca6-81232271f6e0",
@@ -1908,7 +2451,7 @@
       "nickname": "MBlur",
       "description": "Blur the colours on a mesh",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -1922,7 +2465,8 @@
           "nickname": "I",
           "description": "Number of consecutive blurring iterations",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1"
         }
       ],
       "outputs": [
@@ -1933,7 +2477,13 @@
           "type": "mesh",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "48a9fa10-8d3c-4767-aca6-81232271f6e0"
+      }
     },
     {
       "id": "4a0180e5-d8f9-46e7-bd34-ced804601462",
@@ -1941,80 +2491,104 @@
       "nickname": "Custom Mesh Settings",
       "description": "Represents custom mesh settings.",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Stitch Seams",
           "nickname": "Stitch",
           "description": "Edges of adjacent faces are matched up if True.",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "true"
         },
         {
           "name": "Simple Planes",
           "nickname": "Planes",
           "description": "Planar faces are meshed with a minimum amount of triangles.",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "false"
         },
         {
           "name": "Refine",
           "nickname": "Refine",
           "description": "Refine the initial grid if it exceeds tolerance accuracy.",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "true"
         },
         {
           "name": "Min Count",
           "nickname": "Min",
           "description": "Minimum number of quads in the initial grid per face.",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "16"
         },
         {
           "name": "Max Count",
           "nickname": "Max",
           "description": "Maximum number of quads in the initial grid per face.",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "400"
         },
         {
           "name": "Aspect Ratio",
           "nickname": "Aspect",
           "description": "Maximum aspect ratio of quads in the initial grid.",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "20.0"
         },
         {
           "name": "Max Distance",
           "nickname": "Max Dist",
           "description": "Maximum allowed distance between center of edges and underlying surface.",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "0.0"
         },
         {
           "name": "Max Angle",
           "nickname": "Max Angle",
           "description": "Maximum allowed angle (in degrees) between the normals of two adjacent quads.",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "20.0"
         },
         {
           "name": "Min Edge",
           "nickname": "Min Edge",
           "description": "Minimum allowed edge length.",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "0.0"
         },
         {
           "name": "Max Edge",
           "nickname": "Max Edge",
           "description": "Maximum allowed edge length.",
           "type": "number",
+          "access": "item",
+          "defaultExpression": "0.0"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Settings",
+          "nickname": "S",
+          "description": "Smooth mesh settings",
+          "type": "meshingparameters",
           "access": "item"
         }
       ],
-      "outputs": []
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "4a0180e5-d8f9-46e7-bd34-ced804601462"
+      }
     },
     {
       "id": "4a9e9a8e-0943-4438-b360-129c30f2bb0f",
@@ -2022,7 +2596,7 @@
       "nickname": "Srf CP",
       "description": "Find the closest point on a surface.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Point",
@@ -2052,7 +2626,8 @@
           "nickname": "uvP",
           "description": "{uv} coordinates of closest point",
           "type": "point",
-          "access": "item"
+          "access": "item",
+          "hiddenPreview": true
         },
         {
           "name": "Distance",
@@ -2061,7 +2636,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "4a9e9a8e-0943-4438-b360-129c30f2bb0f"
+      }
     },
     {
       "id": "4b04a1e1-cddf-405d-a7db-335aaa940541",
@@ -2069,7 +2650,7 @@
       "nickname": "SrfGrid",
       "description": "Create a nurbs surface from a grid of points.",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Points",
@@ -2090,7 +2671,8 @@
           "nickname": "I",
           "description": "Interpolate samples",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Boolean(false)"
         }
       ],
       "outputs": [
@@ -2101,7 +2683,87 @@
           "type": "surface",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "4b04a1e1-cddf-405d-a7db-335aaa940541"
+      }
+    },
+    {
+      "id": "4b5f79e1-c2b3-4b9c-b97d-470145a3ca74",
+      "name": "Volume Moments",
+      "nickname": "VMoments",
+      "description": "Solve volume properties for closed breps and meshes.",
+      "category": "Analysis",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Geometry",
+          "nickname": "G",
+          "description": "Closed brep or mesh for volume computation",
+          "type": "geometry",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Volume",
+          "nickname": "V",
+          "description": "Volume of geometry",
+          "type": "number",
+          "access": "item"
+        },
+        {
+          "name": "Centroid",
+          "nickname": "C",
+          "description": "Volume centroid of geometry",
+          "type": "point",
+          "access": "item"
+        },
+        {
+          "name": "Inertia",
+          "nickname": "I",
+          "description": "Moments of inertia around the centroid",
+          "type": "vector",
+          "access": "item"
+        },
+        {
+          "name": "Inertia (error)",
+          "nickname": "I±",
+          "description": "Errors on Moments of inertia",
+          "type": "vector",
+          "access": "item"
+        },
+        {
+          "name": "Secondary",
+          "nickname": "S",
+          "description": "Secondary moments of inertia around the centroid",
+          "type": "vector",
+          "access": "item"
+        },
+        {
+          "name": "Secondary (error)",
+          "nickname": "S±",
+          "description": "Errors on Secondary moments",
+          "type": "vector",
+          "access": "item"
+        },
+        {
+          "name": "Gyration",
+          "nickname": "G",
+          "description": "Radii of gyration",
+          "type": "vector",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "4b5f79e1-c2b3-4b9c-b97d-470145a3ca74"
+      }
     },
     {
       "id": "4bc9dbbf-fec8-4348-a3af-e33e7edc8e7b",
@@ -2109,7 +2771,7 @@
       "nickname": "MJoin",
       "description": "Join a set of meshes into a single mesh",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Meshes",
@@ -2127,7 +2789,66 @@
           "type": "mesh",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "4bc9dbbf-fec8-4348-a3af-e33e7edc8e7b"
+      }
+    },
+    {
+      "id": "4beead95-8aa2-4613-8bb9-24758a0f5c4c",
+      "name": "Brep Closest Point",
+      "nickname": "Brep CP",
+      "description": "Find the closest point on a brep",
+      "category": "Analysis",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Point",
+          "nickname": "P",
+          "description": "Sample point",
+          "type": "point",
+          "access": "item"
+        },
+        {
+          "name": "Brep",
+          "nickname": "B",
+          "description": "Base Brep",
+          "type": "brep",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Point",
+          "nickname": "P",
+          "description": "Closest point",
+          "type": "point",
+          "access": "item"
+        },
+        {
+          "name": "Normal",
+          "nickname": "N",
+          "description": "Normal direction at closest point",
+          "type": "vector",
+          "access": "item"
+        },
+        {
+          "name": "Distance",
+          "nickname": "D",
+          "description": "Distance between sample point and Brep",
+          "type": "number",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "4beead95-8aa2-4613-8bb9-24758a0f5c4c"
+      }
     },
     {
       "id": "4c02a168-9aba-4f42-8951-2719f24d391f",
@@ -2135,7 +2856,7 @@
       "nickname": "MeshRay",
       "description": "Intersect a mesh with a semi-infinite ray",
       "category": "Solid",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -2174,7 +2895,13 @@
           "type": "boolean",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "4c02a168-9aba-4f42-8951-2719f24d391f"
+      }
     },
     {
       "id": "4dce5963-dc1a-4710-8991-9437ea23888d",
@@ -2182,7 +2909,7 @@
       "nickname": "Disjoint",
       "description": "Split a mesh into disjoint pieces.",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -2200,7 +2927,13 @@
           "type": "mesh",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "4dce5963-dc1a-4710-8991-9437ea23888d"
+      }
     },
     {
       "id": "4f3147f4-9fcd-4a7e-be0e-b1841caa5f97",
@@ -2208,7 +2941,7 @@
       "nickname": "MDif",
       "description": "Perform a solid difference on two sets of meshes",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Meshes A",
@@ -2233,7 +2966,60 @@
           "type": "mesh",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "4f3147f4-9fcd-4a7e-be0e-b1841caa5f97"
+      }
+    },
+    {
+      "id": "4fe828e8-fa95-4cc5-9a8c-c33856ecc783",
+      "name": "Brep | Plane",
+      "nickname": "Sec",
+      "description": "Solve intersection events for a Brep and a plane (otherwise known as section).",
+      "category": "Solid",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Brep",
+          "nickname": "B",
+          "description": "Base Brep",
+          "type": "brep",
+          "access": "item"
+        },
+        {
+          "name": "Plane",
+          "nickname": "P",
+          "description": "Section plane",
+          "type": "plane",
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Curves",
+          "nickname": "C",
+          "description": "Section curves",
+          "type": "curve",
+          "access": "list"
+        },
+        {
+          "name": "Points",
+          "nickname": "P",
+          "description": "Section points",
+          "type": "point",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "4fe828e8-fa95-4cc5-9a8c-c33856ecc783"
+      }
     },
     {
       "id": "5723c845-cafc-442d-a667-8c76532845e6",
@@ -2241,7 +3027,7 @@
       "nickname": "SInt",
       "description": "Perform a solid intersection on two Brep sets.",
       "category": "Solid",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Breps A",
@@ -2266,7 +3052,13 @@
           "type": "brep",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "5723c845-cafc-442d-a667-8c76532845e6"
+      }
     },
     {
       "id": "57b2184c-8931-4e70-9220-612ec5b3809a",
@@ -2274,42 +3066,47 @@
       "nickname": "Patch",
       "description": "Create a patch surface",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curves",
           "nickname": "C",
           "description": "Curves to patch",
           "type": "curve",
-          "access": "list"
+          "access": "list",
+          "optional": true
         },
         {
           "name": "Points",
           "nickname": "P",
           "description": "Points to patch",
           "type": "point",
-          "access": "list"
+          "access": "list",
+          "optional": true
         },
         {
           "name": "Spans",
           "nickname": "S",
           "description": "Number of spans",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Integer(20)"
         },
         {
           "name": "Flexibility",
           "nickname": "F",
           "description": "Patch flexibility (low number; less flexibility)",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Number(1.0)"
         },
         {
           "name": "Trim",
           "nickname": "T",
           "description": "Attempt to trim the result",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Boolean(true)"
         }
       ],
       "outputs": [
@@ -2320,7 +3117,13 @@
           "type": "surface",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "57b2184c-8931-4e70-9220-612ec5b3809a"
+      }
     },
     {
       "id": "57edd208-760a-4f0f-87e6-ca1bbd74133b",
@@ -2328,7 +3131,7 @@
       "nickname": "CullF",
       "description": "Cull faces from a mesh",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -2353,7 +3156,13 @@
           "type": "mesh",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "57edd208-760a-4f0f-87e6-ca1bbd74133b"
+      }
     },
     {
       "id": "58cf422f-19f7-42f7-9619-fc198c51c657",
@@ -2361,7 +3170,7 @@
       "nickname": "Mesh UV",
       "description": "Create a Surface UV mesh",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Surface",
@@ -2375,28 +3184,32 @@
           "nickname": "U",
           "description": "Number of quads in U direction",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "5"
         },
         {
           "name": "V Count",
           "nickname": "V",
           "description": "Number of quads in V direction",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "5"
         },
         {
           "name": "Overhang",
           "nickname": "H",
           "description": "Allow faces to overhang trims",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "true"
         },
         {
           "name": "Equalize",
           "nickname": "Q",
           "description": "Equalize span length",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "false"
         }
       ],
       "outputs": [
@@ -2407,7 +3220,13 @@
           "type": "mesh",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "58cf422f-19f7-42f7-9619-fc198c51c657"
+      }
     },
     {
       "id": "5a4ddedd-5af9-49e5-bace-12910a8b9366",
@@ -2415,31 +3234,48 @@
       "nickname": "Triangle",
       "description": "Create a mesh triangle.",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Corner A",
           "nickname": "A",
           "description": "Index of first face corner",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "0"
         },
         {
           "name": "Corner B",
           "nickname": "B",
           "description": "Index of second face corner",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "1"
         },
         {
           "name": "Corner C",
           "nickname": "C",
           "description": "Index of third face corner",
           "type": "integer",
+          "access": "item",
+          "defaultExpression": "2"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Face",
+          "nickname": "F",
+          "description": "Triangular mesh face",
+          "type": "meshface",
           "access": "item"
         }
       ],
-      "outputs": []
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "5a4ddedd-5af9-49e5-bace-12910a8b9366"
+      }
     },
     {
       "id": "5d192b90-1ae3-4439-bbde-b05976fc4ac3",
@@ -2447,7 +3283,7 @@
       "nickname": "Trim",
       "description": "Copy UV trim data from one surface to another.",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Source",
@@ -2472,7 +3308,13 @@
           "type": "surface",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "5d192b90-1ae3-4439-bbde-b05976fc4ac3"
+      }
     },
     {
       "id": "5e33c760-adcd-4235-b1dd-05cf72eb7a38",
@@ -2480,7 +3322,7 @@
       "nickname": "SumSrf",
       "description": "Create a sum surface from two edge curves.",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve A",
@@ -2505,7 +3347,13 @@
           "type": "brep",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "5e33c760-adcd-4235-b1dd-05cf72eb7a38"
+      }
     },
     {
       "id": "60e7defa-8b21-4ee1-99aa-a9223d6134ff",
@@ -2513,7 +3361,7 @@
       "nickname": "Mesh",
       "description": "Create a mesh that approximates Brep geometry",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Brep",
@@ -2521,6 +3369,14 @@
           "description": "Brep geometry",
           "type": "brep",
           "access": "item"
+        },
+        {
+          "name": "Settings",
+          "nickname": "S",
+          "description": "Settings to be used by meshing algorithm",
+          "type": "meshingparameters",
+          "access": "item",
+          "defaultExpression": "std::vector<ON_MeshParameters>{ON_MeshParameters::FastRenderMesh}"
         }
       ],
       "outputs": [
@@ -2531,7 +3387,13 @@
           "type": "mesh",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "60e7defa-8b21-4ee1-99aa-a9223d6134ff"
+      }
     },
     {
       "id": "68546dd0-aa82-471c-87e9-81cb16ac50ed",
@@ -2539,7 +3401,7 @@
       "nickname": "SCX",
       "description": "Solve intersection events for a surface and a curve.",
       "category": "Solid",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Surface",
@@ -2576,7 +3438,8 @@
           "nickname": "uv",
           "description": "Surface {uv} coordinates at intersection events",
           "type": "point",
-          "access": "list"
+          "access": "list",
+          "hiddenPreview": true
         },
         {
           "name": "Normals",
@@ -2599,7 +3462,13 @@
           "type": "vector",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "68546dd0-aa82-471c-87e9-81cb16ac50ed"
+      }
     },
     {
       "id": "6a9ccaab-1b03-484e-bbda-be9c81584a66",
@@ -2607,7 +3476,7 @@
       "nickname": "SubSrf",
       "description": "Extract an isoparametric subset of a surface.",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Surface",
@@ -2620,7 +3489,7 @@
           "name": "Domain",
           "nickname": "D",
           "description": "Domain of subset",
-          "type": "generic",
+          "type": "interval2d",
           "access": "item"
         }
       ],
@@ -2632,7 +3501,13 @@
           "type": "surface",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "6a9ccaab-1b03-484e-bbda-be9c81584a66"
+      }
     },
     {
       "id": "6aa8da2e-6f25-4585-8b37-aa44609beb46",
@@ -2640,7 +3515,8 @@
       "nickname": "BBox",
       "description": "Solve world oriented geometry bounding boxes.",
       "category": "Primitive",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeSurfaceC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Content",
@@ -2673,7 +3549,7 @@
       "nickname": "RuleSrf",
       "description": "Create a surface between two curves.",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve A",
@@ -2698,7 +3574,13 @@
           "type": "surface",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "6e5de495-ba76-42d0-9985-a5c265e9aeca"
+      }
     },
     {
       "id": "71506fa8-9bf0-432d-b897-b2e0c5ac316c",
@@ -2706,7 +3588,7 @@
       "nickname": "NetSurf",
       "description": "Create a surface from curve networks",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curves U",
@@ -2727,7 +3609,8 @@
           "nickname": "C",
           "description": "Surface continuity (0=loose, 1=position, 2=tangency, 3=curvature)",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Integer(2)"
         }
       ],
       "outputs": [
@@ -2738,7 +3621,13 @@
           "type": "surface",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "71506fa8-9bf0-432d-b897-b2e0c5ac316c"
+      }
     },
     {
       "id": "75164624-395a-4d24-b60b-6bf91cab0194",
@@ -2746,7 +3635,7 @@
       "nickname": "Swp2",
       "description": "Create a sweep surface with two rail curves.",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Rail 1",
@@ -2774,7 +3663,8 @@
           "nickname": "H",
           "description": "Create a sweep with same-height properties.",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Boolean(false)"
         }
       ],
       "outputs": [
@@ -2785,7 +3675,13 @@
           "type": "brep",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "75164624-395a-4d24-b60b-6bf91cab0194"
+      }
     },
     {
       "id": "76f85ee4-5a88-4511-8ba7-30df07e50533",
@@ -2793,28 +3689,31 @@
       "nickname": "MSphereEx",
       "description": "Create a mesh sphere from square patches.",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Base",
           "nickname": "B",
           "description": "Base plane",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
         },
         {
           "name": "Radius",
           "nickname": "R",
           "description": "Radius of mesh sphere",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Number(10.0)"
         },
         {
           "name": "Count",
           "nickname": "C",
           "description": "Number of faces along each patch edge",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Integer(5)"
         }
       ],
       "outputs": [
@@ -2825,7 +3724,13 @@
           "type": "mesh",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "76f85ee4-5a88-4511-8ba7-30df07e50533"
+      }
     },
     {
       "id": "79aa7f47-397c-4d3f-9761-aaf421bb7f5f",
@@ -2833,35 +3738,39 @@
       "nickname": "Box",
       "description": "Create a box defined by a base plane and size domains.",
       "category": "Primitive",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Base",
           "nickname": "B",
           "description": "Base plane",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
         },
         {
           "name": "X",
           "nickname": "X",
           "description": "Domain of the box in the {x} direction.",
-          "type": "generic",
-          "access": "item"
+          "type": "interval",
+          "access": "item",
+          "defaultExpression": "Node_Interval(ON_Interval(-2.0, 2.0))"
         },
         {
           "name": "Y",
           "nickname": "Y",
           "description": "Domain of the box in the {y} direction.",
-          "type": "generic",
-          "access": "item"
+          "type": "interval",
+          "access": "item",
+          "defaultExpression": "Node_Interval(ON_Interval(-0.5, 0.5))"
         },
         {
           "name": "Z",
           "nickname": "Z",
           "description": "Domain of the box in the {z} direction.",
-          "type": "generic",
-          "access": "item"
+          "type": "interval",
+          "access": "item",
+          "defaultExpression": "Node_Interval(ON_Interval(0.0, 0.25))"
         }
       ],
       "outputs": [
@@ -2869,10 +3778,16 @@
           "name": "Box",
           "nickname": "B",
           "description": "Resulting box",
-          "type": "generic",
+          "type": "box",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "79aa7f47-397c-4d3f-9761-aaf421bb7f5f"
+      }
     },
     {
       "id": "7db14002-c09c-4d7b-9f80-e4e2b00dfa1d",
@@ -2880,7 +3795,7 @@
       "nickname": "SrfSplit",
       "description": "Split a surface with a bunch of curves.",
       "category": "Solid",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Surface",
@@ -2894,7 +3809,8 @@
           "nickname": "C",
           "description": "Splitting curves",
           "type": "curve",
-          "access": "list"
+          "access": "list",
+          "optional": true
         }
       ],
       "outputs": [
@@ -2905,7 +3821,67 @@
           "type": "surface",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "7db14002-c09c-4d7b-9f80-e4e2b00dfa1d"
+      }
+    },
+    {
+      "id": "859daa86-3ab7-49cb-9eda-f2811c984070",
+      "name": "Point In Breps",
+      "nickname": "BrepsInc",
+      "description": "Test whether a point is inside a collection of closed breps",
+      "category": "Analysis",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Brep",
+          "nickname": "B",
+          "description": "Breps for inclusion test",
+          "type": "brep",
+          "access": "list"
+        },
+        {
+          "name": "Point",
+          "nickname": "P",
+          "description": "Point for inclusion test",
+          "type": "point",
+          "access": "item"
+        },
+        {
+          "name": "Strict",
+          "nickname": "S",
+          "description": "If true, then the inclusion is strict",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Inside",
+          "nickname": "I",
+          "description": "True if point is on the inside at least one of the Breps.",
+          "type": "boolean",
+          "access": "item"
+        },
+        {
+          "name": "Index",
+          "nickname": "i",
+          "description": "Index of first brep that contains the point, or -1",
+          "type": "integer",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "859daa86-3ab7-49cb-9eda-f2811c984070"
+      }
     },
     {
       "id": "866ee39d-9ebf-4e1d-b209-324c56825605",
@@ -2913,14 +3889,15 @@
       "nickname": "Topology",
       "description": "Get and display the topology of a brep.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Brep",
           "nickname": "B",
           "description": "Base Brep",
           "type": "brep",
-          "access": "item"
+          "access": "item",
+          "hiddenPreview": true
         }
       ],
       "outputs": [
@@ -2945,7 +3922,13 @@
           "type": "integer",
           "access": "tree"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "866ee39d-9ebf-4e1d-b209-324c56825605"
+      }
     },
     {
       "id": "87df35c8-6e1d-4e2a-821a-7c1066714409",
@@ -2953,7 +3936,8 @@
       "nickname": "BBox",
       "description": "Solve oriented geometry bounding boxes.",
       "category": "Primitive",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeSurfaceC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Content",
@@ -3000,7 +3984,7 @@
       "nickname": "MUnion",
       "description": "Perform a solid union on a set of meshes",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Meshes",
@@ -3018,7 +4002,13 @@
           "type": "mesh",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "88060a82-0bf7-46bb-9af8-bdc860cf7e1d"
+      }
     },
     {
       "id": "888f9c3c-f1e1-4344-94b0-5ee6a45aee11",
@@ -3026,7 +4016,7 @@
       "nickname": "VPipe",
       "description": "Create a pipe surface with variable radii around a rail curve.",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -3054,7 +4044,8 @@
           "nickname": "E",
           "description": "Specifies the type of caps (0=None, 1=Flat, 2=Round)",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Integer(0)"
         }
       ],
       "outputs": [
@@ -3065,7 +4056,13 @@
           "type": "brep",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "888f9c3c-f1e1-4344-94b0-5ee6a45aee11"
+      }
     },
     {
       "id": "88cff285-7f5e-41b3-96d5-9588ff9a52b1",
@@ -3073,7 +4070,7 @@
       "nickname": "Contour",
       "description": "Create a set of Curve contours",
       "category": "Solid",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -3087,14 +4084,16 @@
           "nickname": "P",
           "description": "Contour start point",
           "type": "point",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Point(ON_3dPoint::Origin)"
         },
         {
           "name": "Direction",
           "nickname": "N",
           "description": "Contour normal direction",
           "type": "vector",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Vector(ON_3dVector::ZAxis)"
         },
         {
           "name": "Distance",
@@ -3119,7 +4118,13 @@
           "type": "number",
           "access": "tree"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "88cff285-7f5e-41b3-96d5-9588ff9a52b1"
+      }
     },
     {
       "id": "8adbf481-7589-4a40-b490-006531ea001d",
@@ -3127,28 +4132,31 @@
       "nickname": "MPlane",
       "description": "Create a mesh plane.",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Boundary",
           "nickname": "B",
           "description": "Rectangle describing boundary of plane",
-          "type": "generic",
-          "access": "item"
+          "type": "rectangle",
+          "access": "item",
+          "defaultExpression": "Node_Rectangle(Rectangle3d(ON_Plane::World_xy,ON_Interval(-10,10),ON_Interval(-10,10)))"
         },
         {
           "name": "Width count",
           "nickname": "W",
           "description": "Number of faces along {x} direction",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "10"
         },
         {
           "name": "Height count",
           "nickname": "H",
           "description": "Number of faces along {y} direction",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "10"
         }
       ],
       "outputs": [
@@ -3166,7 +4174,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "8adbf481-7589-4a40-b490-006531ea001d"
+      }
     },
     {
       "id": "8d372bdc-9800-45e9-8a26-6e33c5253e21",
@@ -3174,7 +4188,7 @@
       "nickname": "DeBrep",
       "description": "Deconstruct a brep into its constituent parts.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Brep",
@@ -3206,7 +4220,13 @@
           "type": "point",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "8d372bdc-9800-45e9-8a26-6e33c5253e21"
+      }
     },
     {
       "id": "8efd5eb9-a896-486e-9f98-d8d1a07a49f3",
@@ -3214,13 +4234,13 @@
       "nickname": "Extrude",
       "description": "Extrude curves and surfaces along a straight path.",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Profile",
           "nickname": "P",
           "description": "Profile curve or surface",
-          "type": "generic",
+          "type": "geometry",
           "access": "item"
         },
         {
@@ -3228,7 +4248,8 @@
           "nickname": "Po",
           "description": "Plane indicating orientation of profile shape",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
         },
         {
           "name": "Axis",
@@ -3242,7 +4263,8 @@
           "nickname": "Ao",
           "description": "Optional orientational plane for the axis",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "optional": true
         }
       ],
       "outputs": [
@@ -3253,7 +4275,59 @@
           "type": "brep",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "8efd5eb9-a896-486e-9f98-d8d1a07a49f3"
+      }
+    },
+    {
+      "id": "904e4b56-484a-4814-b35f-aa4baf362117",
+      "name": "Brep | Brep",
+      "nickname": "BBX",
+      "description": "Solve intersection events for two Breps.",
+      "category": "Solid",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Brep A",
+          "nickname": "A",
+          "description": "First Brep",
+          "type": "brep",
+          "access": "item"
+        },
+        {
+          "name": "Brep B",
+          "nickname": "B",
+          "description": "Second Brep",
+          "type": "brep",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Curves",
+          "nickname": "C",
+          "description": "Intersection curves",
+          "type": "curve",
+          "access": "list"
+        },
+        {
+          "name": "Points",
+          "nickname": "P",
+          "description": "Intersection points",
+          "type": "point",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "904e4b56-484a-4814-b35f-aa4baf362117"
+      }
     },
     {
       "id": "9266a2bb-918f-4675-9c91-f67d0dd33eac",
@@ -3261,7 +4335,7 @@
       "nickname": "Quad",
       "description": "Quadrangulate as many triangles as possible in a mesh",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -3275,14 +4349,16 @@
           "nickname": "A",
           "description": "Angle threshold. Triangles that exceed this kink-angle will not be merged.",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_PI/90.0"
         },
         {
           "name": "Ratio",
           "nickname": "R",
           "description": "Ratio threshold. Quads that have a ratio (shortest diagonal/longest diagonal) that exceed the threshold, will not be considered.",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "0.875"
         }
       ],
       "outputs": [
@@ -3300,7 +4376,13 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "9266a2bb-918f-4675-9c91-f67d0dd33eac"
+      }
     },
     {
       "id": "95aef4f6-66fc-477e-b8f8-32395a837831",
@@ -3308,7 +4390,7 @@
       "nickname": "MInt",
       "description": "Perform a solid intersection on a set of meshes",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Meshes A",
@@ -3333,7 +4415,13 @@
           "type": "mesh",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "95aef4f6-66fc-477e-b8f8-32395a837831"
+      }
     },
     {
       "id": "962034e9-cc27-4394-afc4-5c16e3447cf9",
@@ -3341,13 +4429,13 @@
       "nickname": "Extr",
       "description": "Extrude curves and surfaces along a vector.",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Base",
           "nickname": "B",
           "description": "Profile curve or surface",
-          "type": "generic",
+          "type": "geometry",
           "access": "item"
         },
         {
@@ -3366,7 +4454,13 @@
           "type": "brep",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "962034e9-cc27-4394-afc4-5c16e3447cf9"
+      }
     },
     {
       "id": "9aef6eb4-98c3-4b0e-b875-1a7cb1bb1038",
@@ -3374,7 +4468,8 @@
       "nickname": "Box",
       "description": "Create a box defined by two points.",
       "category": "Primitive",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeSurfaceC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Point A",
@@ -3407,7 +4502,8 @@
       "nickname": "BBox",
       "description": "Solve world oriented geometry bounding boxes.",
       "category": "Primitive",
-      "status": "pending",
+      "status": "unavailable",
+      "unavailableReason": "Removed from the current NodeSurfaceC registry; retained for saved-graph compatibility.",
       "inputs": [
         {
           "name": "Content",
@@ -3433,7 +4529,7 @@
       "nickname": "CullV",
       "description": "Cull vertices from a mesh",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -3454,7 +4550,8 @@
           "nickname": "S",
           "description": "Shrink quads, if true, quads will become triangles if possible",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "true"
         }
       ],
       "outputs": [
@@ -3465,7 +4562,13 @@
           "type": "mesh",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "9d50bf9b-46bc-403a-9ec9-1052f51dd6b6"
+      }
     },
     {
       "id": "9f6d85c9-1143-4538-bca7-69dcb11a74ef",
@@ -3473,7 +4576,7 @@
       "nickname": "Weld",
       "description": "Weld (merge) creases in a mesh",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -3486,8 +4589,9 @@
           "name": "Angle",
           "nickname": "A",
           "description": "Weld angle",
-          "type": "generic",
-          "access": "item"
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_PI"
         }
       ],
       "outputs": [
@@ -3498,7 +4602,13 @@
           "type": "mesh",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "9f6d85c9-1143-4538-bca7-69dcb11a74ef"
+      }
     },
     {
       "id": "a10e8cdf-7c7a-4aac-aa70-ddb7010ab231",
@@ -3506,13 +4616,13 @@
       "nickname": "Box Corners",
       "description": "Extract all 8 corners of a box.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Box",
           "nickname": "B",
           "description": "Base box",
-          "type": "generic",
+          "type": "box",
           "access": "item"
         }
       ],
@@ -3573,7 +4683,13 @@
           "type": "point",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "a10e8cdf-7c7a-4aac-aa70-ddb7010ab231"
+      }
     },
     {
       "id": "a1da39b7-6387-4522-bf2b-2eaee6b14072",
@@ -3581,7 +4697,7 @@
       "nickname": "Retrim",
       "description": "Retrim a surface based on 3D trim data from another surface.",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Source",
@@ -3606,7 +4722,13 @@
           "type": "surface",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "a1da39b7-6387-4522-bf2b-2eaee6b14072"
+      }
     },
     {
       "id": "a559fee2-4b76-4370-8042-c7440cd75049",
@@ -3614,7 +4736,7 @@
       "nickname": "MeshCP",
       "description": "Finds the closest point on a mesh",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Point",
@@ -3645,8 +4767,21 @@
           "description": "Face index of closest point",
           "type": "integer",
           "access": "item"
+        },
+        {
+          "name": "Parameter",
+          "nickname": "P",
+          "description": "Mesh parameter for closest point",
+          "type": "meshpoint",
+          "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "a559fee2-4b76-4370-8042-c7440cd75049"
+      }
     },
     {
       "id": "a78e3fbc-d199-4bd9-8df0-fc4c2743eb31",
@@ -3654,7 +4789,7 @@
       "nickname": "Exposure",
       "description": "Solve mesh exposure for a collection of energy rays and obstructions.",
       "category": "Shading",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Shape",
@@ -3668,7 +4803,8 @@
           "nickname": "O",
           "description": "Optional additional obstructing geometry",
           "type": "mesh",
-          "access": "list"
+          "access": "list",
+          "optional": true
         },
         {
           "name": "Rays",
@@ -3682,14 +4818,16 @@
           "nickname": "E",
           "description": "Optional Energy values for each ray",
           "type": "number",
-          "access": "list"
+          "access": "list",
+          "optional": true
         },
         {
           "name": "Lambert",
           "nickname": "L",
           "description": "If true, Lambertian shading will be applied,",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "false"
         }
       ],
       "outputs": [
@@ -3704,10 +4842,16 @@
           "name": "Range",
           "nickname": "R",
           "description": "Exposure Range for the entire mesh.",
-          "type": "generic",
+          "type": "interval",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "a78e3fbc-d199-4bd9-8df0-fc4c2743eb31"
+      }
     },
     {
       "id": "a7a41d0a-2188-4f7a-82cc-1a2c4e4ec850",
@@ -3715,7 +4859,7 @@
       "nickname": "Loft",
       "description": "Create a lofted surface through a set of section curves.",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curves",
@@ -3723,6 +4867,14 @@
           "description": "Section curves",
           "type": "curve",
           "access": "list"
+        },
+        {
+          "name": "Options",
+          "nickname": "O",
+          "description": "Loft options",
+          "type": "loftoptions",
+          "access": "item",
+          "defaultExpression": "Node_LoftOptionsGoo()"
         }
       ],
       "outputs": [
@@ -3733,7 +4885,13 @@
           "type": "brep",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "a7a41d0a-2188-4f7a-82cc-1a2c4e4ec850"
+      }
     },
     {
       "id": "a834e823-ae01-44d8-9066-c138eeb6f391",
@@ -3741,7 +4899,7 @@
       "nickname": "SLX",
       "description": "Solve intersection events for a surface and a line.",
       "category": "Solid",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Surface",
@@ -3778,7 +4936,8 @@
           "nickname": "uv",
           "description": "Surface {uv} coordinates at intersection events",
           "type": "point",
-          "access": "list"
+          "access": "list",
+          "hiddenPreview": true
         },
         {
           "name": "Normal",
@@ -3787,7 +4946,13 @@
           "type": "vector",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "a834e823-ae01-44d8-9066-c138eeb6f391"
+      }
     },
     {
       "id": "aab142b1-b870-46de-8e86-654c9a554d90",
@@ -3795,13 +4960,13 @@
       "nickname": "DeFace",
       "description": "Deconstruct a mesh face into its four corner indices.",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Face",
           "nickname": "F",
           "description": "Mesh face",
-          "type": "generic",
+          "type": "meshface",
           "access": "item"
         }
       ],
@@ -3834,7 +4999,13 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "aab142b1-b870-46de-8e86-654c9a554d90"
+      }
     },
     {
       "id": "ac750e41-2450-4f98-9658-98fef97b01b2",
@@ -3842,7 +5013,7 @@
       "nickname": "Wires",
       "description": "Extract the wireframe curves of a brep.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Brep",
@@ -3856,7 +5027,8 @@
           "nickname": "D",
           "description": "Wireframe isocurve density",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Integer(-1)"
         }
       ],
       "outputs": [
@@ -3867,7 +5039,69 @@
           "type": "curve",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "ac750e41-2450-4f98-9658-98fef97b01b2"
+      }
+    },
+    {
+      "id": "ac8b53ac-d338-40e9-8ee5-29bf3c2a2c43",
+      "name": "Offset Brep",
+      "nickname": "OffBrep",
+      "description": "Offset oriented Brep faces. Preserve sharp planar corners and optionally close open boundaries.",
+      "category": "Surface",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Brep",
+          "nickname": "B",
+          "description": "Source Brep",
+          "type": "brep",
+          "access": "item"
+        },
+        {
+          "name": "Distance",
+          "nickname": "D",
+          "description": "Signed offset along the oriented face normals",
+          "type": "number",
+          "access": "item",
+          "defaultExpression": "Node_Number(0.0)"
+        },
+        {
+          "name": "Solid",
+          "nickname": "S",
+          "description": "Connect the offset to the original along open edges",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(false)"
+        },
+        {
+          "name": "Extend",
+          "nickname": "E",
+          "description": "Extend faces at sharp corners (true) or use rounded transitions (false)",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "Node_Boolean(true)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Brep",
+          "nickname": "B",
+          "description": "Connected offset Breps",
+          "type": "brep",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "ac8b53ac-d338-40e9-8ee5-29bf3c2a2c43"
+      }
     },
     {
       "id": "af9cdb9d-9617-4827-bb3c-9efd88c76a70",
@@ -3875,13 +5109,13 @@
       "nickname": "BoxProp",
       "description": "Get some properties of a box",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Box",
           "nickname": "B",
           "description": "Box to analyze",
-          "type": "generic",
+          "type": "box",
           "access": "item"
         }
       ],
@@ -3921,7 +5155,13 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "af9cdb9d-9617-4827-bb3c-9efd88c76a70"
+      }
     },
     {
       "id": "afbf2fe0-4965-48d2-8470-9e991540093b",
@@ -3929,7 +5169,7 @@
       "nickname": "MSplit",
       "description": "Mesh Mesh split",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -3954,7 +5194,13 @@
           "type": "mesh",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "afbf2fe0-4965-48d2-8470-9e991540093b"
+      }
     },
     {
       "id": "b083c06d-9a71-4f40-b354-1d80bba1e858",
@@ -3962,7 +5208,7 @@
       "nickname": "Sph4Pt",
       "description": "Create a spherical surface from 4 points.",
       "category": "Primitive",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Point 1",
@@ -4015,7 +5261,13 @@
           "type": "surface",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "b083c06d-9a71-4f40-b354-1d80bba1e858"
+      }
     },
     {
       "id": "b25c5762-f90e-4839-9fc5-74b74ab42b1e",
@@ -4023,7 +5275,7 @@
       "nickname": "Offset",
       "description": "Offset a surface by a fixed amount.",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Surface",
@@ -4037,14 +5289,16 @@
           "nickname": "D",
           "description": "Offset distance",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Number(0.0)"
         },
         {
           "name": "Retrim",
           "nickname": "T",
           "description": "Retrim offset",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Boolean(true)"
         }
       ],
       "outputs": [
@@ -4055,7 +5309,13 @@
           "type": "surface",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "b25c5762-f90e-4839-9fc5-74b74ab42b1e"
+      }
     },
     {
       "id": "b2dc090f-b022-4264-8889-87e22979336e",
@@ -4063,13 +5323,20 @@
       "nickname": "MEval",
       "description": "Evaluate a mesh at a given parameter",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
           "nickname": "M",
           "description": "Mesh to evaluate",
           "type": "mesh",
+          "access": "item"
+        },
+        {
+          "name": "Parameter",
+          "nickname": "P",
+          "description": "Mesh parameter for evaluation",
+          "type": "meshpoint",
           "access": "item"
         }
       ],
@@ -4095,7 +5362,13 @@
           "type": "colour",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "b2dc090f-b022-4264-8889-87e22979336e"
+      }
     },
     {
       "id": "b57bf805-046a-4360-ad76-51aeddfe9720",
@@ -4103,7 +5376,7 @@
       "nickname": "BVol",
       "description": "Create a closed polysurface from boundary surfaces",
       "category": "Solid",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Boundaries",
@@ -4121,7 +5394,13 @@
           "type": "brep",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "b57bf805-046a-4360-ad76-51aeddfe9720"
+      }
     },
     {
       "id": "b648d933-ddea-4e75-834c-8f6f3793e311",
@@ -4129,7 +5408,7 @@
       "nickname": "Cap",
       "description": "Cap all planar holes in a Brep.",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Brep",
@@ -4147,7 +5426,13 @@
           "type": "brep",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "b648d933-ddea-4e75-834c-8f6f3793e311"
+      }
     },
     {
       "id": "b799b7c0-76df-4bdb-b3cc-401b1d021aa5",
@@ -4155,7 +5440,7 @@
       "nickname": "Osc",
       "description": "Calculate the principal osculating circles of a surface at a {uv} coordinate.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Surface",
@@ -4169,7 +5454,8 @@
           "nickname": "uv",
           "description": "{uv} coordinate to evaluate",
           "type": "point",
-          "access": "item"
+          "access": "item",
+          "hiddenPreview": true
         }
       ],
       "outputs": [
@@ -4194,7 +5480,13 @@
           "type": "curve",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "b799b7c0-76df-4bdb-b3cc-401b1d021aa5"
+      }
     },
     {
       "id": "ba2d8f57-0738-42b4-b5a5-fe4d853517eb",
@@ -4202,7 +5494,7 @@
       "nickname": "DeMesh",
       "description": "Deconstruct a mesh into its component parts.",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -4221,6 +5513,13 @@
           "access": "list"
         },
         {
+          "name": "Faces",
+          "nickname": "F",
+          "description": "Mesh faces",
+          "type": "meshface",
+          "access": "list"
+        },
+        {
           "name": "Colours",
           "nickname": "C",
           "description": "Mesh vertex colours",
@@ -4234,7 +5533,13 @@
           "type": "vector",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "ba2d8f57-0738-42b4-b5a5-fe4d853517eb"
+      }
     },
     {
       "id": "bb6666e7-d0f4-41ec-a257-df2371619f13",
@@ -4242,7 +5547,7 @@
       "nickname": "Swp1",
       "description": "Create a sweep surface with one rail curve.",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Rail",
@@ -4263,7 +5568,8 @@
           "nickname": "M",
           "description": "Kink miter type (0=None, 1=Trim, 2=Rotate)",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Integer(1)"
         }
       ],
       "outputs": [
@@ -4274,7 +5580,13 @@
           "type": "brep",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "bb6666e7-d0f4-41ec-a257-df2371619f13"
+      }
     },
     {
       "id": "bb6c6501-0500-4678-859b-b838348981d1",
@@ -4282,20 +5594,20 @@
       "nickname": "ColOM",
       "description": "Test for one|many collision between objects",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Collider",
           "nickname": "C",
           "description": "Object for collision",
-          "type": "generic",
+          "type": "geometry",
           "access": "item"
         },
         {
           "name": "Obstacles",
           "nickname": "O",
           "description": "Obstacles for collision",
-          "type": "generic",
+          "type": "geometry",
           "access": "list"
         }
       ],
@@ -4314,7 +5626,13 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "bb6c6501-0500-4678-859b-b838348981d1"
+      }
     },
     {
       "id": "be6636b2-2f1a-4d42-897b-fdef429b6f17",
@@ -4322,13 +5640,13 @@
       "nickname": "Extr",
       "description": "Extrude curves and surfaces to a point.",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Base",
           "nickname": "B",
           "description": "Profile curve or surface",
-          "type": "generic",
+          "type": "geometry",
           "access": "item"
         },
         {
@@ -4347,7 +5665,13 @@
           "type": "brep",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "be6636b2-2f1a-4d42-897b-fdef429b6f17"
+      }
     },
     {
       "id": "c277f778-6fdf-4890-8f78-347efb23c406",
@@ -4355,7 +5679,7 @@
       "nickname": "Pipe",
       "description": "Create a pipe surface around a rail curve.",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -4369,14 +5693,16 @@
           "nickname": "R",
           "description": "Pipe radius",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Number(1.0)"
         },
         {
           "name": "Caps",
           "nickname": "E",
           "description": "Specifies the type of caps (0=None, 1=Flat, 2=Round)",
           "type": "integer",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Integer(0)"
         }
       ],
       "outputs": [
@@ -4387,7 +5713,13 @@
           "type": "brep",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "c277f778-6fdf-4890-8f78-347efb23c406"
+      }
     },
     {
       "id": "c3d1f2b8-8596-4e8d-8861-c28ba8ffb4f4",
@@ -4395,7 +5727,7 @@
       "nickname": "Flip",
       "description": "Flip the normals of a surface based on local or remote geometry",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Surface",
@@ -4409,7 +5741,8 @@
           "nickname": "G",
           "description": "Optional guide surface to match",
           "type": "surface",
-          "access": "item"
+          "access": "item",
+          "optional": true
         }
       ],
       "outputs": [
@@ -4427,7 +5760,13 @@
           "type": "boolean",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "c3d1f2b8-8596-4e8d-8861-c28ba8ffb4f4"
+      }
     },
     {
       "id": "c3dce3e8-c9cc-413c-a93f-732434282fdd",
@@ -4435,7 +5774,7 @@
       "nickname": "MShadow",
       "description": "Compute the shadow outline for a mesh object",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -4449,14 +5788,16 @@
           "nickname": "L",
           "description": "Direction of light rays",
           "type": "vector",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Vector(-ON_3dVector::ZAxis)"
         },
         {
           "name": "Plane",
           "nickname": "P",
           "description": "Plane that receives the shadows",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
         }
       ],
       "outputs": [
@@ -4467,7 +5808,13 @@
           "type": "curve",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "c3dce3e8-c9cc-413c-a93f-732434282fdd"
+      }
     },
     {
       "id": "c3f9cea5-6fd4-4db5-959b-08cd08ed9fe1",
@@ -4475,7 +5822,7 @@
       "nickname": "SMesh",
       "description": "Create a mesh that represents a Brep as simply as possible",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Brep",
@@ -4493,7 +5840,13 @@
           "type": "mesh",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "c3f9cea5-6fd4-4db5-959b-08cd08ed9fe1"
+      }
     },
     {
       "id": "c77a8b3b-c569-4d81-9b59-1c27299a1c45",
@@ -4501,7 +5854,7 @@
       "nickname": "Srf4Pt",
       "description": "Create a surface connecting three or four corner points.",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Corner A",
@@ -4529,7 +5882,8 @@
           "nickname": "D",
           "description": "Optional fourth corner",
           "type": "point",
-          "access": "item"
+          "access": "item",
+          "optional": true
         }
       ],
       "outputs": [
@@ -4540,7 +5894,87 @@
           "type": "surface",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "c77a8b3b-c569-4d81-9b59-1c27299a1c45"
+      }
+    },
+    {
+      "id": "c98c1666-5f29-4bb8-aafd-bb5a708e8a95",
+      "name": "Area Moments",
+      "nickname": "AMoments",
+      "description": "Solve area moments for breps, meshes and planar closed curves.",
+      "category": "Analysis",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Geometry",
+          "nickname": "G",
+          "description": "Brep, mesh or planar closed curve for area computation",
+          "type": "geometry",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Area",
+          "nickname": "A",
+          "description": "Area of geometry",
+          "type": "number",
+          "access": "item"
+        },
+        {
+          "name": "Centroid",
+          "nickname": "C",
+          "description": "Area centroid of geometry",
+          "type": "point",
+          "access": "item"
+        },
+        {
+          "name": "Inertia",
+          "nickname": "I",
+          "description": "Moments of inertia around the centroid",
+          "type": "vector",
+          "access": "item"
+        },
+        {
+          "name": "Inertia (error)",
+          "nickname": "I±",
+          "description": "Errors on Moments of inertia",
+          "type": "vector",
+          "access": "item"
+        },
+        {
+          "name": "Secondary",
+          "nickname": "S",
+          "description": "Secondary moments of inertia around the centroid",
+          "type": "vector",
+          "access": "item"
+        },
+        {
+          "name": "Secondary (error)",
+          "nickname": "S±",
+          "description": "Errors on Secondary moments",
+          "type": "vector",
+          "access": "item"
+        },
+        {
+          "name": "Gyration",
+          "nickname": "G",
+          "description": "Radii of gyration",
+          "type": "vector",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "c98c1666-5f29-4bb8-aafd-bb5a708e8a95"
+      }
     },
     {
       "id": "ca6a48f4-b681-4989-b0c1-301a2929a84c",
@@ -4548,7 +5982,7 @@
       "nickname": "UniM",
       "description": "Unify the normals of a mesh",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -4573,7 +6007,13 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "ca6a48f4-b681-4989-b0c1-301a2929a84c"
+      }
     },
     {
       "id": "cb4ca22c-3419-4962-a078-ad4ff7f1f929",
@@ -4581,7 +6021,7 @@
       "nickname": "FaceN",
       "description": "Extract the normals and center points of all faces in a mesh",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -4606,7 +6046,13 @@
           "type": "vector",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "cb4ca22c-3419-4962-a078-ad4ff7f1f929"
+      }
     },
     {
       "id": "cb56b26c-2595-4d03-bdb2-eb2e6aeba82d",
@@ -4614,7 +6060,7 @@
       "nickname": "FPatch",
       "description": "Create a fragmented patch from a polyline boundary",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Boundary",
@@ -4632,7 +6078,13 @@
           "type": "brep",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "cb56b26c-2595-4d03-bdb2-eb2e6aeba82d"
+      }
     },
     {
       "id": "cdee962f-4202-456b-a1b4-f3ed9aa0dc29",
@@ -4640,7 +6092,7 @@
       "nickname": "RevSrf",
       "description": "Create a surface of revolution.",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -4660,8 +6112,9 @@
           "name": "Domain",
           "nickname": "D",
           "description": "Angle domain (in radians)",
-          "type": "generic",
-          "access": "item"
+          "type": "interval",
+          "access": "item",
+          "defaultExpression": "Node_Interval(ON_Interval(0.0,ON_PI*2.0))"
         }
       ],
       "outputs": [
@@ -4672,7 +6125,13 @@
           "type": "brep",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "cdee962f-4202-456b-a1b4-f3ed9aa0dc29"
+      }
     },
     {
       "id": "d0a56c9e-2483-45e7-ab98-a450b97f1bc0",
@@ -4680,21 +6139,22 @@
       "nickname": "BoxRec",
       "description": "Create a box defined by a rectangle and a height.",
       "category": "Primitive",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Rectangle",
           "nickname": "R",
           "description": "Base rectangle",
-          "type": "generic",
+          "type": "rectangle",
           "access": "item"
         },
         {
           "name": "Height",
           "nickname": "H",
           "description": "Box height",
-          "type": "generic",
-          "access": "item"
+          "type": "interval",
+          "access": "item",
+          "defaultExpression": "Node_Interval(ON_Interval(0.0, 10.0))"
         }
       ],
       "outputs": [
@@ -4702,10 +6162,16 @@
           "name": "Box",
           "nickname": "B",
           "description": "Resulting box",
-          "type": "generic",
+          "type": "box",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d0a56c9e-2483-45e7-ab98-a450b97f1bc0"
+      }
     },
     {
       "id": "d0f1311b-8287-4484-b2ea-1475c6770926",
@@ -4713,7 +6179,7 @@
       "nickname": "DeleteF",
       "description": "Delete faces from a mesh",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -4738,7 +6204,13 @@
           "type": "mesh",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d0f1311b-8287-4484-b2ea-1475c6770926"
+      }
     },
     {
       "id": "d2cedf38-1149-4adc-8dbf-b06571cb5106",
@@ -4746,7 +6218,7 @@
       "nickname": "MCol",
       "description": "Assign a repeating colour pattern to a mesh object.",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -4760,7 +6232,8 @@
           "nickname": "C",
           "description": "Colour pattern",
           "type": "colour",
-          "access": "list"
+          "access": "list",
+          "defaultExpression": "std::vector<Node_Color>{Node_Color::FromArgb(127,255,0),Node_Color::FromArgb(0,100,0),Node_Color::FromArgb(34,139,34),Node_Color::FromArgb(124,252,0),Node_Color::FromArgb(154,205,50),Node_Color::FromArgb(173,255,47),Node_Color::FromArgb(50,205,50),Node_Color::FromArgb(152,251,152)}"
         }
       ],
       "outputs": [
@@ -4771,7 +6244,13 @@
           "type": "mesh",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d2cedf38-1149-4adc-8dbf-b06571cb5106"
+      }
     },
     {
       "id": "d4bc9653-c770-4bee-a31d-d120cbb75b39",
@@ -4779,7 +6258,7 @@
       "nickname": "Planar",
       "description": "Test whether a surface is planar",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Surface",
@@ -4793,7 +6272,8 @@
           "nickname": "I",
           "description": "Limit planarity test to the interior of trimmed surfaces",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Boolean(true)"
         }
       ],
       "outputs": [
@@ -4811,7 +6291,45 @@
           "type": "plane",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d4bc9653-c770-4bee-a31d-d120cbb75b39"
+      }
+    },
+    {
+      "id": "d51e9b65-aa4e-4fd6-976c-cef35d421d05",
+      "name": "Boundary Surfaces",
+      "nickname": "Boundary",
+      "description": "Create planar surfaces from a collection of boundary edge curves.",
+      "category": "Surface",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Edges",
+          "nickname": "E",
+          "description": "Boundary curves",
+          "type": "curve",
+          "access": "list"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Surfaces",
+          "nickname": "S",
+          "description": "Resulting boundary surfaces",
+          "type": "surface",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d51e9b65-aa4e-4fd6-976c-cef35d421d05"
+      }
     },
     {
       "id": "d6b43673-55dd-4e2f-95c4-6c69a14513a6",
@@ -4819,7 +6337,7 @@
       "nickname": "FMerge",
       "description": "Merge all adjacent co-planar faces in a brep",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Brep",
@@ -4851,7 +6369,13 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d6b43673-55dd-4e2f-95c4-6c69a14513a6"
+      }
     },
     {
       "id": "d8698126-0e91-4ae7-ba05-2490258573ea",
@@ -4859,7 +6383,7 @@
       "nickname": "PxS",
       "description": "Make a rectangular surface that is larger than a given shape.",
       "category": "Primitive",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Plane",
@@ -4872,7 +6396,7 @@
           "name": "Shape",
           "nickname": "S",
           "description": "Shape to exceed",
-          "type": "generic",
+          "type": "geometry",
           "access": "item"
         },
         {
@@ -4880,7 +6404,8 @@
           "nickname": "I",
           "description": "Boundary inflation amount",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Number(1.0)"
         }
       ],
       "outputs": [
@@ -4891,7 +6416,13 @@
           "type": "surface",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d8698126-0e91-4ae7-ba05-2490258573ea"
+      }
     },
     {
       "id": "d8cf1555-a0d5-43cb-8a10-46f8c014db3a",
@@ -4899,7 +6430,7 @@
       "nickname": "FaceC",
       "description": "Solve the circumscribed circles for all mesh faces",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -4914,7 +6445,7 @@
           "name": "Centers",
           "nickname": "C",
           "description": "Circum-circles for all mesh triangles (quads are skipped)",
-          "type": "generic",
+          "type": "circle",
           "access": "list"
         },
         {
@@ -4924,7 +6455,13 @@
           "type": "number",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d8cf1555-a0d5-43cb-8a10-46f8c014db3a"
+      }
     },
     {
       "id": "d8d68c35-f869-486d-adf3-69ee3cc2d501",
@@ -4932,7 +6469,7 @@
       "nickname": "RailRev",
       "description": "Create a surface of revolution using a sweep rail.",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -4960,7 +6497,8 @@
           "nickname": "S",
           "description": "Scale height of profile curve",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Boolean(false)"
         }
       ],
       "outputs": [
@@ -4971,7 +6509,13 @@
           "type": "brep",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "d8d68c35-f869-486d-adf3-69ee3cc2d501"
+      }
     },
     {
       "id": "dabc854d-f50e-408a-b001-d043c7de151d",
@@ -4979,21 +6523,23 @@
       "nickname": "Sph",
       "description": "Create a spherical surface.",
       "category": "Primitive",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Base",
           "nickname": "B",
           "description": "Base plane",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Plane(ON_Plane::World_xy)"
         },
         {
           "name": "Radius",
           "nickname": "R",
           "description": "Sphere radius",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Number(1.0)"
         }
       ],
       "outputs": [
@@ -5004,7 +6550,13 @@
           "type": "surface",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "dabc854d-f50e-408a-b001-d043c7de151d"
+      }
     },
     {
       "id": "db661dd7-63a4-44c6-91f2-6faab2471383",
@@ -5012,7 +6564,7 @@
       "nickname": "AlignVert",
       "description": "Align nearby vertices in a mesh",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -5026,7 +6578,8 @@
           "nickname": "T",
           "description": "Alignment tolerance",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "0.01"
         }
       ],
       "outputs": [
@@ -5044,7 +6597,13 @@
           "type": "integer",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "db661dd7-63a4-44c6-91f2-6faab2471383"
+      }
     },
     {
       "id": "db7d83b1-2898-4ef9-9be5-4e94b4e2048d",
@@ -5052,13 +6611,13 @@
       "nickname": "DeBox",
       "description": "Deconstruct a box into its constituent parts.",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Box",
           "nickname": "B",
           "description": "Base box",
-          "type": "generic",
+          "type": "box",
           "access": "item"
         }
       ],
@@ -5074,24 +6633,77 @@
           "name": "X",
           "nickname": "X",
           "description": "{x} dimension of box",
-          "type": "generic",
+          "type": "interval",
           "access": "item"
         },
         {
           "name": "Y",
           "nickname": "Y",
           "description": "{y} dimension of box",
-          "type": "generic",
+          "type": "interval",
           "access": "item"
         },
         {
           "name": "Z",
           "nickname": "Z",
           "description": "{z} dimension of box",
-          "type": "generic",
+          "type": "interval",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "db7d83b1-2898-4ef9-9be5-4e94b4e2048d"
+      }
+    },
+    {
+      "id": "e03561f8-0e66-41d3-afde-62049f152443",
+      "name": "Point In Brep",
+      "nickname": "BrepInc",
+      "description": "Test whether a point is inside a closed brep",
+      "category": "Analysis",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Brep",
+          "nickname": "B",
+          "description": "Brep for inclusion test",
+          "type": "brep",
+          "access": "item"
+        },
+        {
+          "name": "Point",
+          "nickname": "P",
+          "description": "Point for inclusion test",
+          "type": "point",
+          "access": "item"
+        },
+        {
+          "name": "Strict",
+          "nickname": "S",
+          "description": "If true, then the inclusion is strict",
+          "type": "boolean",
+          "access": "item",
+          "defaultExpression": "false"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Inside",
+          "nickname": "I",
+          "description": "True if point is on the inside of the Brep.",
+          "type": "boolean",
+          "access": "item"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "e03561f8-0e66-41d3-afde-62049f152443"
+      }
     },
     {
       "id": "e2c0f9db-a862-4bd9-810c-ef2610e7a56f",
@@ -5099,28 +6711,31 @@
       "nickname": "ConMesh",
       "description": "Construct a mesh from vertices, faces and optional colours.",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Vertices",
           "nickname": "V",
           "description": "Vertices of mesh object",
           "type": "point",
-          "access": "list"
+          "access": "list",
+          "defaultExpression": "std::vector<ON_3dPoint>{ON_3dPoint(0,0,0),ON_3dPoint(10,0,0),ON_3dPoint(10,10,0),ON_3dPoint(0,10,0)}"
         },
         {
           "name": "Faces",
           "nickname": "F",
           "description": "Faces of mesh object",
-          "type": "generic",
-          "access": "list"
+          "type": "meshface",
+          "access": "list",
+          "defaultExpression": "std::vector<ON_MeshFace>{NE_MakeMeshFace(0,1,2,3)}"
         },
         {
           "name": "Colours",
           "nickname": "C",
           "description": "Optional vertex colours",
           "type": "colour",
-          "access": "list"
+          "access": "list",
+          "optional": true
         }
       ],
       "outputs": [
@@ -5131,7 +6746,13 @@
           "type": "mesh",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "e2c0f9db-a862-4bd9-810c-ef2610e7a56f"
+      }
     },
     {
       "id": "e7e43403-f913-4d83-8aff-5b1c7a7f9fbc",
@@ -5139,7 +6760,7 @@
       "nickname": "Offset (L)",
       "description": "Offset a surface by moving the control points.",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Surface",
@@ -5153,14 +6774,16 @@
           "nickname": "D",
           "description": "Offset distance",
           "type": "number",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Number(0.0)"
         },
         {
           "name": "Retrim",
           "nickname": "T",
           "description": "Retrim offset",
           "type": "boolean",
-          "access": "item"
+          "access": "item",
+          "defaultExpression": "Node_Boolean(true)"
         }
       ],
       "outputs": [
@@ -5171,7 +6794,59 @@
           "type": "surface",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "e7e43403-f913-4d83-8aff-5b1c7a7f9fbc"
+      }
+    },
+    {
+      "id": "ed0742f9-6647-4d95-9dfd-9ad17080ae9c",
+      "name": "Brep | Line",
+      "nickname": "BLX",
+      "description": "Solve intersection events for a Brep and a line.",
+      "category": "Solid",
+      "status": "implemented",
+      "inputs": [
+        {
+          "name": "Brep",
+          "nickname": "B",
+          "description": "Base Brep",
+          "type": "brep",
+          "access": "item"
+        },
+        {
+          "name": "Line",
+          "nickname": "L",
+          "description": "Intersection line",
+          "type": "line",
+          "access": "item"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Curves",
+          "nickname": "C",
+          "description": "Intersection overlap curves",
+          "type": "curve",
+          "access": "list"
+        },
+        {
+          "name": "Points",
+          "nickname": "P",
+          "description": "Intersection points",
+          "type": "point",
+          "access": "list"
+        }
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "ed0742f9-6647-4d95-9dfd-9ad17080ae9c"
+      }
     },
     {
       "id": "edcf10e1-02a0-48a4-ae2d-70c50d903dc8",
@@ -5179,7 +6854,7 @@
       "nickname": "MSpray",
       "description": "Assign colours to a mesh based on spray points.",
       "category": "Mesh",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Mesh",
@@ -5211,7 +6886,13 @@
           "type": "mesh",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "edcf10e1-02a0-48a4-ae2d-70c50d903dc8"
+      }
     },
     {
       "id": "ef6b26f4-f820-48d6-b0c5-85898ef8888b",
@@ -5219,7 +6900,7 @@
       "nickname": "Split",
       "description": "Split one brep with another.",
       "category": "Solid",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Brep",
@@ -5233,7 +6914,8 @@
           "nickname": "C",
           "description": "Cutting shape",
           "type": "brep",
-          "access": "item"
+          "access": "item",
+          "optional": true
         }
       ],
       "outputs": [
@@ -5244,7 +6926,13 @@
           "type": "brep",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "ef6b26f4-f820-48d6-b0c5-85898ef8888b"
+      }
     },
     {
       "id": "f0b70e8e-7337-4ce4-a7bb-317fc971f918",
@@ -5252,7 +6940,7 @@
       "nickname": "Trim",
       "description": "Cut holes into a shape with a set of solid cutters.",
       "category": "Solid",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Shape",
@@ -5277,7 +6965,13 @@
           "type": "brep",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "f0b70e8e-7337-4ce4-a7bb-317fc971f918"
+      }
     },
     {
       "id": "f241e42e-8983-4ed3-b869-621c07630b00",
@@ -5285,7 +6979,7 @@
       "nickname": "Dim",
       "description": "Get the approximate dimensions of a surface",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Surface",
@@ -5310,7 +7004,13 @@
           "type": "number",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "f241e42e-8983-4ed3-b869-621c07630b00"
+      }
     },
     {
       "id": "f6409a9c-3d2a-4b14-9f2c-e3c3f2cb72f8",
@@ -5318,7 +7018,7 @@
       "nickname": "CapEx",
       "description": "Cap as many holes as possible in a Brep.",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Brep",
@@ -5350,7 +7050,13 @@
           "type": "boolean",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "f6409a9c-3d2a-4b14-9f2c-e3c3f2cb72f8"
+      }
     },
     {
       "id": "f72c480b-7ee6-42ef-9821-c371e9203b44",
@@ -5358,7 +7064,7 @@
       "nickname": "RDiff",
       "description": "Difference between two sets of planar closed curves (regions)",
       "category": "Solid",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curves A",
@@ -5379,7 +7085,8 @@
           "nickname": "P",
           "description": "Optional plane for boolean solution",
           "type": "plane",
-          "access": "item"
+          "access": "item",
+          "optional": true
         }
       ],
       "outputs": [
@@ -5390,7 +7097,13 @@
           "type": "curve",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "f72c480b-7ee6-42ef-9821-c371e9203b44"
+      }
     },
     {
       "id": "f881810b-96de-4668-a95a-f9a6d683e65c",
@@ -5398,7 +7111,7 @@
       "nickname": "TrimInc",
       "description": "Test whether a {uv} coordinate is inside the trimmed portion of a surface",
       "category": "Analysis",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Surface",
@@ -5412,7 +7125,8 @@
           "nickname": "P",
           "description": "UV point to test for trim inclusion",
           "type": "point",
-          "access": "item"
+          "access": "item",
+          "hiddenPreview": true
         }
       ],
       "outputs": [
@@ -5423,7 +7137,13 @@
           "type": "boolean",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "f881810b-96de-4668-a95a-f9a6d683e65c"
+      }
     },
     {
       "id": "fa92858a-a180-4545-ad4d-0dc644b3a2a8",
@@ -5431,7 +7151,7 @@
       "nickname": "Untrim",
       "description": "Remove all trim curves from a surface.",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Surface",
@@ -5449,7 +7169,13 @@
           "type": "surface",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "fa92858a-a180-4545-ad4d-0dc644b3a2a8"
+      }
     },
     {
       "id": "fab11c30-2d9c-4d15-ab3c-2289f1ae5c21",
@@ -5457,7 +7183,7 @@
       "nickname": "SDiff",
       "description": "Perform a solid difference on two Brep sets.",
       "category": "Solid",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Breps A",
@@ -5482,7 +7208,13 @@
           "type": "brep",
           "access": "list"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "fab11c30-2d9c-4d15-ab3c-2289f1ae5c21"
+      }
     },
     {
       "id": "fc5b7d12-7247-4de0-81bc-9b2c2f8f72f6",
@@ -5490,7 +7222,7 @@
       "nickname": "Map Srf",
       "description": "Map a curve onto a surface via control points.",
       "category": "Surface",
-      "status": "pending",
+      "status": "implemented",
       "inputs": [
         {
           "name": "Curve",
@@ -5522,7 +7254,13 @@
           "type": "curve",
           "access": "item"
         }
-      ]
+      ],
+      "execution": {
+        "version": 1,
+        "runtime": "nodec",
+        "operation": "native.solve",
+        "nodeId": "fc5b7d12-7247-4de0-81bc-9b2c2f8f72f6"
+      }
     }
   ]
 }

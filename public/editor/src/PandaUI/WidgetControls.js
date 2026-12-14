@@ -17,7 +17,6 @@
     this.root.setAttribute('aria-label', node.title)
     this.bindings = []
     this.disposers = []
-    this.pending = null
     this.root.addEventListener('pointerdown', function (event) {
       event.stopPropagation()
       canvas.closeMenu()
@@ -41,11 +40,7 @@
     return this.node.type === 'widget/slider' ? Math.pow(10, -this.node.properties.precision) : Number(this.node.properties.step) || 0.01
   }
   WidgetControl.prototype.invalidate = function () {
-    if (this.pending != null) return
-    this.pending = requestAnimationFrame(function () {
-      this.pending = null
-      if (this.node.graph) this.node.graph.invalidateNode(this.node, { source: true, propagate: true, reason: 'widget-input' })
-    }.bind(this))
+    if (this.node.graph) this.node.graph.enqueueInteraction(this.node)
   }
   WidgetControl.prototype.change = function (key, value) {
     var node = this.node
@@ -55,20 +50,20 @@
     if (typeof node.normalizeWidget === 'function') node.normalizeWidget()
     if (node.widgetUI === 'text' && !node.isInputConnected(0)) node._displayValue = String(node.properties.value)
     if (previous !== node.properties[key]) {
-      if (key === 'value' && (node.widgetUI === 'combo' || node.widgetUI === 'toggle')) node.triggerSlot(1, node.properties.value)
-      if (node.graph && typeof node.graph.onWidgetChanged === 'function') node.graph.onWidgetChanged(node, key, node.properties[key], previous, null)
+      if (node.graph) node.graph.notifyWidgetChange(node, key, function () {
+        if (key === 'value' && (node.widgetUI === 'combo' || node.widgetUI === 'toggle')) node.triggerSlot(1, node.properties.value)
+        if (typeof node.graph.onWidgetChanged === 'function') node.graph.onWidgetChanged(node, key, node.properties[key], previous, null)
+      })
       if (node.widgetUI === 'scene-material') node.queue()
-      this.invalidate()
+      if (node.widgetUI === 'slider' && key === 'value' && node.graph) node.graph.enqueueSliderValue(node, node.properties.value)
+      else this.invalidate()
     }
     node.setDirtyCanvas()
     this.syncValues()
   }
   WidgetControl.prototype.commit = function () {
-    if (this.pending != null) {
-      cancelAnimationFrame(this.pending)
-      this.pending = null
-      if (this.node.graph) this.node.graph.invalidateNode(this.node, { source: true, propagate: true, reason: 'widget-input' })
-    }
+    // The trailing batch already holds the final value. History commits must
+    // not bypass its interval or abort an active async solution.
     if (this.node.graph) this.node.graph.commitHistory('widget-edit', this.node)
   }
   WidgetControl.prototype.field = function (parent, label, key, type) {
@@ -376,30 +371,65 @@
     var portBottom = slots ? 34 + slots * slotHeight : 12
     return Math.max(requested, portBottom)
   }
-  // The AI assistant surface. Unlike every other widget here it does not write a
-  // property through change()/commit() -- the node's GraphAgent owns the edits
-  // and the undo transaction for the whole turn, so this only sends text and
-  // renders what comes back.
+  // AI assistant chat surface.
+  //
+  // Layout follows the DeepSeek Harness conversation panel rather than a generic chat
+  // box: a quiet toolbar, a flat transcript where only the user gets a bubble, reasoning
+  // collapsed to one line that opens on demand, and one compact stat row under the
+  // composer. The design tokens are DSH's (`--dsw-*`), declared in widget-controls.css,
+  // so the panel reads as the same product.
   WidgetControl.prototype.chat = function (root) {
     var node = this.node
+
+    // ── toolbar: provider + model + context ──────────────────────────────────────
     var providers = element('div', 'pandaui-chat-providers')
     providers.setAttribute('role', 'group')
     providers.setAttribute('aria-label', 'AI provider')
     providers.title = 'Each provider keeps a separate conversation.'
-    var providerButtons = ['claude', 'gpt'].map(function (provider) {
-      var button = element('button', '', provider === 'gpt' ? 'GPT' : 'Claude')
-      button.type = 'button'
-      button.dataset.provider = provider
-      button.addEventListener('click', function () { node.selectProvider(provider) })
-      providers.appendChild(button)
-      return button
-    })
+
+    var modelSelect = element('select', 'pandaui-chat-model')
+    modelSelect.setAttribute('aria-label', 'Model')
+    modelSelect.title = 'The model used by the selected provider.'
+
+    var providerButtons = []
+    var rebuildProviderButtons = function () {
+      providers.replaceChildren()
+      providerButtons = node.providerList().map(function (entry) {
+        var button = element('button', '', entry.label)
+        button.type = 'button'
+        button.dataset.provider = entry.key
+        button.title = entry.configured ? entry.label : entry.label + ' (no key on the backend)'
+        if (!entry.configured) button.dataset.unconfigured = 'true'
+        button.addEventListener('click', function () { node.selectProvider(entry.key) })
+        providers.appendChild(button)
+        return button
+      })
+      if (!providerButtons.length) providers.appendChild(element('span', 'pandaui-chat-empty', 'No providers'))
+    }
+
+    // Which provider the current <select> options belong to. Switching tabs must
+    // repopulate the list, and comparing against this is what detects the switch.
+    var modelsProvider = null
+    var rebuildModels = function () {
+      var models = node.modelsFor()
+      modelsProvider = node.properties.provider || 'deepseek'
+      var current = node.properties.model || (node._providers && node._providers[node.properties.provider] || {}).model || ''
+      modelSelect.replaceChildren()
+      models.forEach(function (id) {
+        var option = element('option', '', id)
+        option.value = id
+        if (id === current) option.selected = true
+        modelSelect.appendChild(option)
+      })
+      modelSelect.disabled = !models.length
+    }
+
     var contextRow = element('div', 'pandaui-chat-context')
-    var budgetLabel = element('label', '', 'Context budget')
+    var budgetLabel = element('label', '', 'Context')
     var contextBudget = element('select')
     contextBudget.setAttribute('aria-label', 'Context budget')
     ;[2000, 4000, 6000, 8000, 12000, 16000].forEach(function (value) {
-      var option = element('option', '', value / 1000 + 'k tokens')
+      var option = element('option', '', value / 1000 + 'k')
       option.value = String(value)
       contextBudget.appendChild(option)
     })
@@ -407,35 +437,97 @@
     budgetLabel.appendChild(contextBudget)
     var contextInfo = element('span', 'pandaui-chat-context-info')
     contextRow.appendChild(budgetLabel); contextRow.appendChild(contextInfo)
+
+    var header = element('div', 'pandaui-chat-header')
+    var controls = element('div', 'pandaui-chat-controls')
+    controls.appendChild(providers); controls.appendChild(modelSelect)
+    header.appendChild(controls); header.appendChild(contextRow)
+    var settings = element('details')
+    settings.appendChild(element('summary', '', 'API settings'))
+    var connection = element('div', 'pandaui-chat-credentials')
+    var apiKey = element('input')
+    apiKey.type = 'password'
+    apiKey.placeholder = 'API key'
+    apiKey.setAttribute('aria-label', 'API key')
+    var address = element('input')
+    address.setAttribute('aria-label', 'API address')
+    address.value = PandaUI.aiGateway.get()?.base || PandaUI.aiGateway.defaultBase
+    var save = element('button', '', 'Save')
+    var forget = element('button', '', 'Forget')
+    var feedback = element('small')
+    feedback.setAttribute('aria-live', 'polite')
+    connection.append(apiKey, address, save, forget)
+    settings.append(connection, feedback)
+    header.appendChild(settings)
+    save.onclick = function () {
+      try {
+        PandaUI.aiGateway.save(apiKey.value, address.value)
+        apiKey.value = ''
+        feedback.textContent = 'Saved in this browser.'
+        settings.open = false
+      } catch (error) { feedback.textContent = error.message }
+    }
+    forget.onclick = function () {
+      try {
+        PandaUI.aiGateway.clear()
+        apiKey.value = ''
+        address.value = PandaUI.aiGateway.defaultBase
+        feedback.textContent = 'Saved settings removed.'
+      } catch (error) { feedback.textContent = error.message }
+    }
+    function settingsChanged () {
+      address.value = PandaUI.aiGateway.get()?.base || PandaUI.aiGateway.defaultBase
+      node.checkBackend()
+      if (node.onChatUpdate) node.onChatUpdate()
+    }
+    window.addEventListener('pandaui-ai-settings', settingsChanged)
+    this.disposers.push(function () { window.removeEventListener('pandaui-ai-settings', settingsChanged) })
+
+    // ── transcript ───────────────────────────────────────────────────────────────
     var transcript = element('div', 'pandaui-chat-transcript')
     transcript.setAttribute('role', 'log')
     transcript.setAttribute('aria-live', 'polite')
     transcript.setAttribute('aria-label', 'Conversation')
     var status = element('div', 'pandaui-chat-status')
+
+    // ── composer ─────────────────────────────────────────────────────────────────
     var form = element('div', 'pandaui-chat-compose')
     var input = element('textarea', 'pandaui-chat-input')
-    input.rows = 2
-    input.placeholder = 'Describe what to model...'
+    input.rows = 1
+    input.placeholder = 'Describe what to model…'
     input.setAttribute('aria-label', 'Message')
     var send = element('button', 'pandaui-chat-send', 'Send')
     send.type = 'button'
     var stop = element('button', 'pandaui-chat-stop', 'Stop')
     stop.type = 'button'
     stop.hidden = true
-    var clear = element('button', 'pandaui-chat-clear', 'Clear')
+    var clear = element('button', 'pandaui-chat-clear', 'New chat')
     clear.type = 'button'
-    clear.title = 'Clear the conversation'
+    clear.title = 'Start a new conversation'
     var actions = element('div', 'pandaui-chat-actions')
     actions.appendChild(clear); actions.appendChild(stop); actions.appendChild(send)
-    form.appendChild(input); form.appendChild(actions)
-    root.appendChild(providers); root.appendChild(contextRow); root.appendChild(transcript); root.appendChild(status); root.appendChild(form)
+    var composer = element('div', 'pandaui-chat-composer')
+    composer.appendChild(input)
+    composer.appendChild(actions)
+    form.appendChild(composer)
+    // Stats live under the composer, as one muted row.
+    var stats = element('div', 'pandaui-chat-stats')
+
+    root.appendChild(header); root.appendChild(transcript); root.appendChild(status)
+    root.appendChild(form); root.appendChild(stats)
 
     var submit = function () {
       var text = input.value.trim()
-      if (!text || node._session && node._session.busy) return
+      if (!text || send.disabled) return
       input.value = ''
+      autosize()
       node.send(text)
     }
+    var autosize = function () {
+      input.style.height = 'auto'
+      input.style.height = Math.min(120, Math.max(28, input.scrollHeight)) + 'px'
+    }
+    input.addEventListener('input', autosize)
     send.addEventListener('click', submit)
     stop.addEventListener('click', function () { node.cancel() })
     clear.addEventListener('click', function () { node.clearConversation() })
@@ -443,6 +535,11 @@
     // propagating at the root, so the canvas never sees these keys.
     input.addEventListener('keydown', function (event) {
       if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); submit() }
+    })
+    modelSelect.addEventListener('change', function () {
+      if (node.setProperty('model', modelSelect.value) === false) return
+      if (typeof node.onChatUpdate === 'function') node.onChatUpdate()
+      node.setDirtyCanvas()
     })
 
     var rendered = null
@@ -469,43 +566,79 @@
       })
       if (pinned) transcript.scrollTop = transcript.scrollHeight
     }
+
+    var renderedProviders
     this.bindings.push(function () {
+      if (renderedProviders !== node._providers) {
+        renderedProviders = node._providers
+        rebuildProviderButtons()
+        modelsProvider = null
+      }
+      if (modelsProvider !== (node.properties.provider || 'deepseek')) rebuildModels()
       render()
       var busy = Boolean(node._session && node._session.busy)
+      var provider = node._providers && node._providers[node.properties.provider]
+      // No key on the node and none configured on the backend: the send button cannot work.
+      var missingKey = typeof node.hasCredentials === 'function' ? !node.hasCredentials() : node._configured === false
+      var keyName = provider && provider.label ? provider.label : node.properties.provider
       contextBudget.disabled = busy
       contextBudget.value = String(node.properties.contextTokenBudget || 6000)
-      var stats = node._contextStats
-      contextInfo.textContent = stats ? '≈' + stats.estimatedTokens.toLocaleString() + ' tokens' + (stats.archivedMessages ? ' · ' + stats.archivedMessages + ' archived' : '') : 'Automatic compaction'
-      contextInfo.title = 'Estimated conversation tokens; system instructions and tools are extra. Older messages stay saved and can be retrieved.' +
-        (node._lastUsage && Number.isFinite(node._lastUsage.input_tokens) ? ' Last API input: ' + node._lastUsage.input_tokens + ' tokens.' : '')
+      var contextStats = node._contextStats
+      contextInfo.textContent = contextStats
+        ? '≈' + contextStats.estimatedTokens.toLocaleString() + ' tok' + (contextStats.archivedMessages ? ' · ' + contextStats.archivedMessages + ' archived' : '')
+        : ''
+      contextInfo.title = 'Estimated conversation tokens; system instructions and tools are extra.'
       providerButtons.forEach(function (button) {
         button.disabled = busy
-        button.setAttribute('aria-pressed', String(button.dataset.provider === (node.properties.provider || 'claude')))
+        button.setAttribute('aria-pressed', String(button.dataset.provider === (node.properties.provider || 'deepseek')))
       })
-      send.disabled = busy
+      modelSelect.disabled = busy || !modelSelect.options.length
+      var selectedModel = node.properties.model || (provider && provider.model)
+      if (selectedModel && modelSelect.value !== selectedModel) modelSelect.value = selectedModel
+      var browserKey = Boolean(PandaUI.aiGateway.get())
+      save.disabled = busy
+      forget.disabled = busy || !browserKey
+      apiKey.placeholder = browserKey ? 'Replace saved key' : 'API key'
+      send.disabled = busy || !provider || (!browserKey && (missingKey || node._offline))
       clear.disabled = busy
       stop.hidden = !busy
       input.readOnly = busy
-      var keyName = node.properties.provider === 'gpt' ? 'OPENAI_API_KEY' : 'ANTHROPIC_API_KEY'
-      status.textContent = node.properties.lastError || (node._configured === false ? 'Set ' + keyName + ' on the backend to use the assistant.' : '') ||
-        (node.properties.status === 'thinking' ? 'Thinking...' : node.properties.status === 'working' ? 'Editing the graph...' : '')
-      status.dataset.state = node.properties.lastError || node._configured === false ? 'error' : node.properties.status
+      status.textContent = node.properties.lastError ||
+        (!browserKey && node._offline ? 'AI service offline. Open API settings to connect this browser.' : '') ||
+        (!browserKey && missingKey ? 'Open API settings to connect to ' + keyName + '.' : '') ||
+        (node.properties.status === 'thinking' ? 'Thinking…' : node.properties.status === 'working' ? 'Editing the graph…' : '')
+      status.dataset.state = node.properties.lastError || (!browserKey && (node._offline || missingKey)) ? 'error' : node.properties.status
+      // One muted stat row: model, then tokens for the last call when it is known.
+      var usage = node._lastUsage || null
+      var parts = []
+      if (node.properties.model || provider && provider.model) parts.push(node.properties.model || provider.model)
+      if (usage && Number.isFinite(usage.input_tokens)) {
+        parts.push(usage.input_tokens.toLocaleString() + ' in')
+        if (Number.isFinite(usage.output_tokens)) parts.push(usage.output_tokens.toLocaleString() + ' out')
+      }
+      stats.textContent = parts.join('  ·  ')
     })
     var onChatUpdate = function () { this.syncValues() }.bind(this)
     node.onChatUpdate = onChatUpdate
     this.disposers.push(function () { if (node.onChatUpdate === onChatUpdate) delete node.onChatUpdate })
-    node.checkBackend().then(function () { if (!this.disposed) this.syncValues() }.bind(this))
+    node.checkBackend()
   }
-  // Renders one transcript entry. Tool calls collapse to a single line each --
-  // the full JSON is noise in a chat log, and the interesting part is which
-  // tools ran and whether they failed.
+
+  // Renders one transcript entry in the DSH conversation idiom.
+  //
+  // Rules that make the transcript readable at graph-node size:
+  //   * a user turn is the only bubble, right aligned;
+  //   * an assistant turn is plain text on the panel, no bubble;
+  //   * reasoning collapses to one dim line and opens on click — it is the model's
+  //     thinking, useful but never the answer;
+  //   * tool activity is one dim line per call, failures only shown when they fail.
   function renderMessage (message) {
     var content = message && message.content
     if (typeof content === 'string') {
       if (!content.trim()) return null
       var entry = element('div', 'pandaui-chat-message')
       entry.dataset.role = message.role
-      entry.appendChild(element('p', 'pandaui-chat-text', content))
+      entry.appendChild(element('div', 'pandaui-chat-text', content))
       return entry
     }
     if (!Array.isArray(content)) return null
@@ -513,15 +646,63 @@
     container.dataset.role = message.role
     content.forEach(function (block) {
       if (!block) return
-      if (block.type === 'text' && block.text && block.text.trim()) container.appendChild(element('p', 'pandaui-chat-text', block.text))
-      else if (block.type === 'tool_use') container.appendChild(element('div', 'pandaui-chat-tool', block.name))
-      else if (block.type === 'tool_result' && block.is_error) {
+      if (block.type === 'reasoning') {
+        var text = typeof block.text === 'string' ? block.text.trim() : ''
+        if (!text) return
+        container.appendChild(reasoningRow(text))
+      } else if (block.type === 'text' && block.text && block.text.trim()) {
+        container.appendChild(element('div', 'pandaui-chat-text', block.text))
+      } else if (block.type === 'tool_use') {
+        var call = element('div', 'pandaui-chat-tool')
+        call.dataset.state = 'running'
+        call.appendChild(element('span', 'pandaui-chat-tool-dot', ''))
+        call.appendChild(element('span', 'pandaui-chat-tool-name', String(block.name || 'tool')))
+        var summary = toolSummary(block.input)
+        if (summary) call.appendChild(element('span', 'pandaui-chat-tool-args', summary))
+        container.appendChild(call)
+      } else if (block.type === 'tool_result' && block.is_error) {
         var failure = element('div', 'pandaui-chat-tool', (block._tool || 'tool') + ' failed')
         failure.dataset.state = 'error'
         container.appendChild(failure)
       }
     })
     return container.childNodes.length ? container : null
+  }
+
+  // A reasoning block: one dim line, click to expand. The line shows the first thing the
+  // model said so the reader can decide whether to open it.
+  function reasoningRow (text) {
+    var row = element('div', 'pandaui-chat-reasoning')
+    var toggle = element('button', 'pandaui-chat-reasoning-toggle')
+    toggle.type = 'button'
+    toggle.setAttribute('aria-expanded', 'false')
+    var caret = element('span', 'pandaui-chat-caret', '\u203a')
+    var label = element('span', 'pandaui-chat-reasoning-label', 'Thought')
+    var preview = element('span', 'pandaui-chat-reasoning-preview', text.split('\n')[0].slice(0, 120))
+    toggle.appendChild(caret); toggle.appendChild(label)
+    toggle.appendChild(element('span', 'pandaui-chat-sep', ''))
+    toggle.appendChild(preview)
+    var body = element('div', 'pandaui-chat-reasoning-body', text)
+    body.hidden = true
+    toggle.addEventListener('click', function () {
+      var open = body.hidden
+      body.hidden = !open
+      toggle.setAttribute('aria-expanded', String(open))
+      caret.textContent = open ? '\u2039' : '\u203a'
+    })
+    row.appendChild(toggle); row.appendChild(body)
+    return row
+  }
+
+  // One short phrase describing a tool call, so the row reads as an action rather than
+  // as raw JSON.
+  function toolSummary (input) {
+    if (!input || typeof input !== 'object') return ''
+    for (var key of ['query', 'type', 'name', 'title', 'id']) {
+      var value = input[key]
+      if (typeof value === 'string' && value.trim()) return value.trim().slice(0, 60)
+    }
+    return ''
   }
   WidgetControl.prototype.syncValues = function (force) { this.bindings.forEach(function (binding) { binding(force) }) }
   WidgetControl.prototype.sync = function () {
@@ -533,9 +714,12 @@
     this.root.style.pointerEvents = canvas.editorModeActive ? 'auto' : 'none'
     if (!canvas.editorModeActive && node.clicked && node.release) node.release()
     if (!visible) { if (node.clicked && node.release) node.release(); return }
+    var compact = ['slider', 'number', 'knob', 'combo', 'button', 'toggle', 'progress', 'text', 'panel'].includes(node.widgetUI)
+    var minimumWidth = Math.ceil(250 * Math.max(1, canvas.appearance.fontSize / 12))
+    if (compact && node.size[0] < minimumWidth) { node.size[0] = minimumWidth; canvas.setDirty() }
     var rect = canvas.canvas.getBoundingClientRect()
     var top = this.getContentTop()
-    var signature = [rect.left, rect.top, node.pos[0], node.pos[1], node.size[0], node.size[1], top, canvas.offset[0], canvas.offset[1], canvas.scale].join(',')
+    var signature = [rect.left, rect.top, node.pos[0], node.pos[1], node.size[0], node.size[1], top, canvas.offset[0], canvas.offset[1], canvas.scale, canvas.appearance.fontSize, canvas.appearance.fontFamily].join(',')
     if (this.layoutSignature !== signature) {
       this.layoutSignature = signature
       this.root.style.left = rect.left + (node.pos[0] + canvas.offset[0] + 12) * canvas.scale + 'px'
@@ -543,6 +727,16 @@
       this.root.style.width = Math.max(0, node.size[0] - 24) + 'px'
       this.root.style.height = Math.max(0, node.size[1] - top - 12) + 'px'
       this.root.style.transform = 'scale(' + canvas.scale + ')'
+      // Compact input widgets must fit their controls even at larger text sizes.
+      // Material lists and chat retain their intentionally scrollable viewports.
+      if (compact) {
+        var contentHeight = this.root.scrollHeight
+        if (contentHeight > this.root.clientHeight + 1) {
+          node.size[1] = Math.max(node.size[1], top + contentHeight + 12)
+          this.root.style.height = contentHeight + 'px'
+          canvas.setDirty()
+        }
+      }
     }
     this.syncValues()
   }
@@ -550,7 +744,6 @@
     this.disposed = true
     this.disposers.forEach(function (dispose) { dispose() })
     this.disposers.length = 0
-    if (this.pending != null) cancelAnimationFrame(this.pending)
     if (this.node.clicked && this.node.release) this.node.release()
     this.root.remove()
   }

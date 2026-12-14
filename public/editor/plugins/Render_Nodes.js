@@ -345,7 +345,7 @@
     this.setOutputData(0, result)
     var key = JSON.stringify(result)
     if (this.graph && !this.graph._restoring && key !== this._lastKey) {
-      send({ type: 'pandaui-render-config', nodeId: String(this.id), descriptor: result })
+      global.PandaUIPostNodePreview(this, { type: 'pandaui-render-config', nodeId: String(this.id), descriptor: result })
       this._lastKey = key
       outputs.add(this)
     }

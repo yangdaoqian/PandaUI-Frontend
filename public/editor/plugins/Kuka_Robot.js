@@ -29,7 +29,7 @@
       /^(?:panda|rhino)\.(?:transform|matrix)$/.test(value.__geo)
     if (isRhinoTransform && (Array.isArray(value.data) || ArrayBuffer.isView(value.data))) {
       var rowMajor = Array.prototype.slice.call(value.data, 0, 16).map(Number)
-      if (rowMajor.length !== 16 || !rowMajor.every(Number.isFinite)) return null
+      if (rowMajor.length !== 16) return Array(16).fill(NaN)
       return [
         rowMajor[0], rowMajor[4], rowMajor[8], rowMajor[12],
         rowMajor[1], rowMajor[5], rowMajor[9], rowMajor[13],
@@ -41,7 +41,7 @@
     if (value && typeof value === 'object' && Array.isArray(value.matrix)) value = value.matrix
     if (!Array.isArray(value) && !ArrayBuffer.isView(value)) return null
     var elements = Array.prototype.slice.call(value, 0, 16).map(Number)
-    return elements.length === 16 && elements.every(Number.isFinite) ? elements : null
+    return value.length === 16 && Array.prototype.every.call(value, function (item) { return typeof item === 'number' || typeof item === 'string' }) ? elements : null
   }
 
   function identity () {
@@ -51,7 +51,7 @@
   function collectTransforms (value, output) {
     value = unwrap(value)
     if (value == null || output.length >= transformCount) return output
-    if ((Array.isArray(value) || ArrayBuffer.isView(value)) && value.length > 16 && value.length % 16 === 0 && Array.prototype.every.call(value, function (item) { return Number.isFinite(Number(item)) })) {
+    if ((Array.isArray(value) || ArrayBuffer.isView(value)) && value.length > 16 && value.length % 16 === 0 && Array.prototype.every.call(value, function (item) { return typeof item === 'number' || typeof item === 'string' })) {
       for (var offset = 0; offset < value.length && output.length < transformCount; offset += 16) {
         var packedElements = matrixElements(value.slice(offset, offset + 16))
         if (packedElements != null) output.push(packedElements)
@@ -121,9 +121,15 @@
     var red = Math.round(Number(value[0]) * 255)
     var green = Math.round(Number(value[1]) * 255)
     var blue = Math.round(Number(value[2]) * 255)
-    return Math.abs(red - 255) <= 2 && Math.abs(green - 57) <= 2 && Math.abs(blue) <= 2
-      ? [1, 57 / 255, 0]
-      : null
+    // C# emits black for an empty override; black means "keep the source
+    // material". Every other explicit color must reach the robot preview so
+    // collision/axis-limit red is visible on the corresponding part.
+    if (red === 0 && green === 0 && blue === 0) return null
+    return [
+      Math.max(0, Math.min(1, Number(value[0]))),
+      Math.max(0, Math.min(1, Number(value[1]))),
+      Math.max(0, Math.min(1, Number(value[2])))
+    ]
   }
 
   function collectColors (value, output) {
@@ -194,6 +200,12 @@
   }
 
   function transformSummary (transforms) {
+    var invalid = transforms.map(function (elements, index) {
+      var valid = elements.every(function (v) { return Number.isFinite(v) && Number.isFinite(Math.fround(v)) }) &&
+        [3, 7, 11].every(function (i) { return Math.abs(elements[i]) <= 1e-8 }) && Math.abs(elements[15] - 1) <= 1e-8
+      return valid ? null : (definitionNames[index] || 'Tool')
+    }).filter(Boolean)
+    if (invalid.length) return 'Invalid/Unset transforms: ' + invalid.join(', ') + '; pose retained. Check robot model/calibration.'
     var changed = transforms.map(function (elements, index) {
       var x = Number(elements[12]) || 0
       var y = Number(elements[13]) || 0
@@ -216,7 +228,7 @@
     this.addInput('Transforms', 'list,transform,matrix,array')
     this.addInput('Colors', 'list,colour,color,string,array')
     this.addInput('Robot Name', 'string')
-    this.addInput('Tool', 'scene_object,geometry,brep,surface,mesh,curve,subd,list')
+    this.addInput('Tool', 'scene_object,geometry,brep,surface,mesh,curve,pnurbs,subd,list')
   }
 
   KukaRobot.title = 'Kuka 2700'
@@ -225,7 +237,7 @@
   KukaRobot.prototype.sendPreview = function (transforms, colors, robotName, tools) {
     var values = transforms || definitionNames.map(function () { return identity() })
     var resolvedName = robotNameValue(robotName)
-    send({
+    global.PandaUIPostNodePreview(this, {
       type: 'pandaui-kuka-robot',
       nodeId: String(this.id),
       revision: ++this._revision,
@@ -249,7 +261,7 @@
     if (this.inputs.length === 0) this.addInput('Transforms', 'list,transform,matrix,array')
     if (this.inputs.length < 2) this.addInput('Colors', 'list,colour,color,string,array')
     if (this.inputs.length < 3) this.addInput('Robot Name', 'string')
-    if (this.inputs.length < 4) this.addInput('Tool', 'scene_object,geometry,brep,surface,mesh,curve,subd,list')
+    if (this.inputs.length < 4) this.addInput('Tool', 'scene_object,geometry,brep,surface,mesh,curve,pnurbs,subd,list')
     this.inputs[0].name = 'Transforms'
     this.inputs[0].label = 'Transforms'
     this.inputs[0].type = 'list,transform,matrix,array'
@@ -260,7 +272,7 @@
     this.inputs[2].label = 'Robot Name'
     this.inputs[2].type = 'string'
     this.inputs[3].name = this.inputs[3].label = 'Tool'
-    this.inputs[3].type = 'scene_object,geometry,brep,surface,mesh,curve,subd,list'
+    this.inputs[3].type = 'scene_object,geometry,brep,surface,mesh,curve,pnurbs,subd,list'
     this.properties.toolObjects = toolList(this.properties.toolObjects)
     this.size = [Math.max(270, this.size[0]), Math.max(150, this.size[1])]
     this._lastKey = ''
@@ -273,7 +285,8 @@
     var toolInput = this.getInputData(3)
     var tools = toolList(this.isInputConnected(3) || toolInput != null ? toolInput : this.properties.toolObjects)
     var key = robotName + '|' + transformKey(transforms) + '|' + JSON.stringify(colors) + '|' + JSON.stringify(tools)
-    if (key !== this._lastKey) {
+    if (key !== this._lastKey || !this._loaded) {
+      this._loaded = false
       this._lastKey = key
       this.sendPreview(transforms, colors, robotName, tools)
     }
@@ -304,7 +317,6 @@
 
   KukaRobot.prototype.onRemoved = function () {
     if (this._toolPickToken) send({ type: 'pandaui-parameter-pick-cancel', token: this._toolPickToken })
-    send({ type: 'pandaui-kuka-robot-clear', nodeId: String(this.id) })
   }
 
   KukaRobot.prototype.getExtraMenuOptions = function () {

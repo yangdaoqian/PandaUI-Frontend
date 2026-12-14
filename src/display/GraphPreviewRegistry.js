@@ -1,3 +1,4 @@
+import { brepWireVisible } from './BrepWireDisplay'
 import * as THREE from 'three'
 import { isDisplayOnlySharedObject } from './SharedSelectionPolicy'
 import RhinoGeometryConverter from '../RhinoGeometryConverter.js'
@@ -5,15 +6,24 @@ import { documentGeometryVisible, sceneObjectLocked } from '../GeometryDocumentV
 import { expandVisibleSceneBounds } from '../SceneBounds'
 import { captureGeometry, restoreGeometryPreview } from '../SceneGeometryPreview.js'
 import { createBrepSelection, releaseBrepSelection, materializeBrepSelection } from '../BrepDisplayRanges'
-import { createPointMaterial, setPointDisplaySettings } from '../PointDisplaySettings'
+import { configurePreviewPoint, createPointMaterial, setPointDisplaySettings } from '../PointDisplaySettings'
 import { renderPreviewSurfaceDepth } from '../PreviewSurfaceRendering'
 import { removeDocumentDisplay } from '../DocumentObjectMoves'
 import { DEFAULT_SHADING_SETTINGS } from '../DisplayMaterialSettings'
 
+// Keep graph selection above the scene regardless of the enclosing group.
+// Within the selection, draw surfaces first so their points and wires stay visible.
+export function sortPreviewTransparency (a, b) {
+  return (a.object.userData.graphPreviewSelected || 0) - (b.object.userData.graphPreviewSelected || 0) ||
+    a.groupOrder - b.groupOrder || a.renderOrder - b.renderOrder || b.z - a.z || a.id - b.id
+}
+
 export default class GraphPreviewRegistry {
   #services
+  #brepWireSettings = {}
   #previewScene = new THREE.Scene()
   #previewObjects = new Map()
+  #archiveJobs = new Map()
   #documentObjects = new Set()
   #nodeState = { visibility: new Map(), selected: new Set() }
 
@@ -33,6 +43,7 @@ export default class GraphPreviewRegistry {
   }
 
   removeGraphGeometry (id) {
+    this.#archiveJobs.get(id)?.controller.abort()
     const object = this.#previewObjects.get(id)
     if (object == null) return false
     this.disposeGraphObject(object)
@@ -231,8 +242,9 @@ export default class GraphPreviewRegistry {
   }
 
   setGraphPoint (id, point) {
+    this.#archiveJobs.get(id)?.controller.abort()
     let drawPoint = this.#previewObjects.get(id)
-    if (drawPoint != null && !drawPoint.isPoints) {
+    if (drawPoint != null && (!drawPoint.isPoints || drawPoint.geometry.attributes.position.count !== 1)) {
       this.disposeGraphObject(drawPoint)
       this.#previewScene.remove(drawPoint)
       this.#previewObjects.delete(id)
@@ -288,10 +300,15 @@ export default class GraphPreviewRegistry {
   }
 
   setGraphPointCloud (id, pointCloud) {
+    this.#archiveJobs.get(id)?.controller.abort()
     let drawPoints = this.#previewObjects.get(id)
+    if (drawPoints && !drawPoints.isPoints) {
+      this.removeGraphGeometry(id)
+      drawPoints = null
+    }
     if (drawPoints == null) {
       const material = createPointMaterial({
-        color: pointCloud.color || '#31ccec',
+        color: pointCloud.color ?? '#31ccec',
         sizeAttenuation: false,
         transparent: true,
         alphaTest: 0.5,
@@ -304,7 +321,7 @@ export default class GraphPreviewRegistry {
       this.#previewObjects.set(id, drawPoints)
       this.#previewScene.add(drawPoints)
     }
-    const values = []
+    const values = pointCloud.positions || []
     ;(pointCloud.points || []).forEach(point => {
       const x = Number(Array.isArray(point) ? point[0] : point?.x)
       const y = Number(Array.isArray(point) ? point[1] : point?.y)
@@ -317,7 +334,7 @@ export default class GraphPreviewRegistry {
     drawPoints.geometry.computeBoundingSphere()
     drawPoints.visible = pointCloud.visible !== false
     delete drawPoints.material.userData.graphPreviewBaseColor
-    drawPoints.material.color.set(pointCloud.color || '#31ccec')
+    drawPoints.material.color.set(pointCloud.color ?? '#31ccec')
     drawPoints.material.needsUpdate = true
     this.applyGraphPreviewMetadata(drawPoints, id, pointCloud)
     this.#services.setDirtyFlag()
@@ -366,8 +383,8 @@ export default class GraphPreviewRegistry {
     }
     const result = []
     for (const reference of references) {
-      if (reference?.kind !== 'geometryRef' || !/brep|surface|curve|mesh/i.test(reference.geometryType || '') ||
-          (reference.pickType && !['geometry', 'brep', 'surface', 'curve', 'mesh'].includes(reference.pickType))) return null
+      if (reference?.kind !== 'geometryRef' || !/brep|surface|curve|mesh|pnurbs|subd/i.test(reference.geometryType || '') ||
+          (reference.pickType && !['geometry', 'brep', 'surface', 'curve', 'mesh', 'pnurbs'].includes(reference.pickType))) return null
       const subobject = reference.subobject
       const matches = []
       let incompatibleTransform = false
@@ -432,12 +449,34 @@ export default class GraphPreviewRegistry {
   }
 
   setGraphGeometry (id, raw, displayInfo) {
+    this.#archiveJobs.get(id)?.controller.abort()
     const geometryRef = raw?.geometryRef || (raw?.kind === 'geometryRef' ? raw : null)
     const converterPayload = geometryRef != null
       ? { __geo: this.rhinoGeometryType(geometryRef.geometryType), preview: raw?.preview, renderParts: raw?.renderParts }
       : raw
     console.log('[DisplayPipeline] setGraphGeometry id=' + id + ', geometryId=' + (geometryRef?.geometryId || 'legacy') + ', displayInfo.type=' + displayInfo?.type)
-    let existing = this.#previewObjects.get(id)
+    const existing = this.#previewObjects.get(id)
+    if (displayInfo?.nodeId != null && !raw?.sceneGeometry?.length && RhinoGeometryConverter.needsArchiveWorker(converterPayload, displayInfo)) {
+      const controller = new AbortController()
+      const job = { controller, displayInfo }
+      this.#archiveJobs.set(id, job)
+      const done = this.#services.trackPendingPreview?.(displayInfo.nodeId, () => controller.abort(), true)
+      let outcome = 'failed'
+      return RhinoGeometryConverter.buildAsync(converterPayload, displayInfo, controller.signal)
+        .then(object => {
+          if (!object) return null
+          if (controller.signal.aborted || this.#archiveJobs.get(id) !== job) {
+            this.disposeGraphObject(object)
+            return null
+          }
+          const installed = this.#installGraphGeometry(id, raw, displayInfo, geometryRef, object, this.#previewObjects.get(id))
+          outcome = 'complete'
+          return installed
+        }).finally(() => {
+          if (this.#archiveJobs.get(id) === job) this.#archiveJobs.delete(id)
+          done?.(controller.signal.aborted ? 'cancelled' : outcome)
+        })
+    }
 
     // Try synchronous build first (RhinoGeometryConverter may already be loaded)
     let obj = raw?.sceneGeometry ? restoreGeometryPreview(raw.sceneGeometry, displayInfo?.previewRole, displayInfo) : null
@@ -465,25 +504,30 @@ export default class GraphPreviewRegistry {
       return existing
     }
 
+    return this.#installGraphGeometry(id, raw, displayInfo, geometryRef, obj, existing)
+  }
+
+  #installGraphGeometry (id, raw, displayInfo, geometryRef, obj, existing) {
     if (obj) {
       if (raw?.__geo) obj.traverse(child => { child.userData.originalType = raw.__geo.replace(/^(?:panda|rhino)\./, '') })
       if (raw?.pickValues?.length) obj.userData.parameterPickValues = raw.pickValues
+      if (raw?.segmentPick) obj.userData.segmentPick = raw.segmentPick
       if (raw?.pickAmbiguous) obj.userData.parameterPickAmbiguous = true
       if (raw?.__geo && raw.data != null) {
         obj.userData.parameterPickValue = raw
       }
-      if (existing != null) {
-        this.disposeGraphObject(existing)
-        this.#previewScene.remove(existing)
-      }
       if (geometryRef != null) this.applyGeometryReference(obj, geometryRef)
+      obj.renderOrder = 100
       this.applyGraphPreviewMetadata(obj, id, displayInfo)
       this.#previewObjects.set(id, obj)
       this.#previewScene.add(obj)
-      obj.renderOrder = 100
+      if (existing != null) {
+        this.#previewScene.remove(existing)
+        this.disposeGraphObject(existing)
+      }
 
       console.log('[DisplayPipeline] added to preview scene, total objects: ' + this.#previewObjects.size)
-      this.#services.applyDisplaySettings(this.#services.getShadingSettings(), this.#services.getRenderSettings(), this.#services.isRenderEnabled())
+      this.#services.applyPreviewMaterials?.(obj)
     }
 
     this.#services.setDirtyFlag()
@@ -499,20 +543,33 @@ export default class GraphPreviewRegistry {
     if (object == null) return
     object.userData.nodePreview = true
     const opacity = displayInfo.opacity ?? displayInfo.previewOpacity
-    if (opacity != null && Number.isFinite(Number(opacity))) {
-      object.userData.previewOpacity = THREE.MathUtils.clamp(Number(opacity), 0, 1)
-      object.traverse(child => {
-        const variants = child.userData.displayMaterials
-        const materials = new Set([child.material, variants?.shading, variants?.render].flat().filter(Boolean))
-        materials.forEach(material => {
-          material.opacity = object.userData.previewOpacity
-          material.transparent = material.opacity < 1
-          material.depthWrite = !material.transparent && !child.isPoints
-          if (child.isPoints) material.alphaTest = Math.max(0.000001, material.opacity * 0.5)
-          material.needsUpdate = true
-        })
+    const hasOpacity = opacity != null && Number.isFinite(Number(opacity))
+    if (hasOpacity) object.userData.previewOpacity = THREE.MathUtils.clamp(Number(opacity), 0, 1)
+    object.traverse(child => {
+      const solid = child.isLine || child.isPoints || child.userData.cadText || object.userData.annotationPreview
+      if (!solid && !hasOpacity) return
+      const variants = child.userData.displayMaterials
+      const materials = new Set([child.material, variants?.shading, variants?.render].flat().filter(Boolean))
+      materials.forEach(material => {
+        // Metadata can change while the node is selected. Refresh the base
+        // state before the highlight below captures the new normal settings.
+        const previous = material.userData.graphPreviewDepth
+        if (previous) {
+          material.depthTest = previous[0]
+          material.depthWrite = previous[1]
+          material.transparent = previous[2]
+          delete material.userData.graphPreviewDepth
+        }
+        material.opacity = solid ? 1 : object.userData.previewOpacity
+        material.transparent = material.opacity < 1
+        material.depthWrite = !material.transparent && !child.isPoints
+        if (child.isPoints) {
+          child.userData.nodePreview = true
+          configurePreviewPoint(material)
+        }
+        material.needsUpdate = true
       })
-    }
+    })
     const previewVisibility = {
       visible: displayInfo.previewVisibility?.visible !== false,
       meshVisible: displayInfo.previewVisibility?.meshVisible !== false,
@@ -537,7 +594,7 @@ export default class GraphPreviewRegistry {
       if (role == null) return
       child.userData.pandauiPreviewRole = role
       if (child.userData.pandauiPreviewBaseVisible == null) child.userData.pandauiPreviewBaseVisible = child.visible !== false
-      child.visible = child.userData.pandauiPreviewBaseVisible && (role === 'mesh' ? previewVisibility.meshVisible : previewVisibility.wireVisible)
+      child.visible = child.userData.pandauiPreviewBaseVisible && (!child.userData.brepWireKind || brepWireVisible(child.userData, this.#brepWireSettings)) && (role === 'mesh' ? previewVisibility.meshVisible : previewVisibility.wireVisible)
     })
     const rootRole = object.userData.pandauiPreviewRole
     object.visible = rootRole == null
@@ -568,7 +625,11 @@ export default class GraphPreviewRegistry {
   applyGraphNodeHighlight (object) {
     const selected = this.#nodeState.selected.has(String(object.userData.nodeId))
     object.traverse(child => {
-      if (child.material != null) {
+      if (selected) child.userData.graphPreviewSelected = child.isPoints ? 3 : child.isLine ? 2 : 1
+      else delete child.userData.graphPreviewSelected
+      if (child.userData.componentPreviewDot && child.element) child.element.style.background = selected ? '#ffff00' : child.userData.componentPreviewBaseColor
+      // Three sorts by the enclosing group's order before the primitive's order.
+      if (child.material != null || child.isGroup) {
         if (selected) {
           if (child.userData.graphPreviewBaseRenderOrder == null) child.userData.graphPreviewBaseRenderOrder = child.renderOrder
           child.renderOrder = Math.max(1100, child.userData.graphPreviewBaseRenderOrder)
@@ -584,20 +645,30 @@ export default class GraphPreviewRegistry {
         if (selected) {
           if (material.userData.graphPreviewBaseColor == null) material.userData.graphPreviewBaseColor = material.color.clone()
           material.color.setHex(0xffff00)
-          if (child.isLine || child.isPoints) {
-            if (material.userData.graphPreviewDepth == null) material.userData.graphPreviewDepth = [material.depthTest, material.depthWrite]
-            material.depthTest = false
-            material.depthWrite = false
-          }
+          if (material.userData.graphPreviewDepth == null) material.userData.graphPreviewDepth = [material.depthTest, material.depthWrite, material.transparent]
+          material.depthTest = false
+          material.depthWrite = false
+          material.transparent = true
         } else if (material.userData.graphPreviewBaseColor != null) {
           material.color.copy(material.userData.graphPreviewBaseColor)
           delete material.userData.graphPreviewBaseColor
           if (material.userData.graphPreviewDepth != null) {
-            [material.depthTest, material.depthWrite] = material.userData.graphPreviewDepth
+            [material.depthTest, material.depthWrite, material.transparent] = material.userData.graphPreviewDepth
             delete material.userData.graphPreviewDepth
           }
         }
       })
+    })
+  }
+
+  updateGraphBrepWires (settings) {
+    this.#brepWireSettings = settings
+    for (const root of this.#documentObjects) root.traverse(child => {
+      if (child.userData.brepWireKind) child.visible = brepWireVisible(child.userData, settings)
+    })
+    for (const root of this.#previewObjects.values()) root.traverse(child => {
+      if (child.userData.brepWireKind) child.visible = child.userData.pandauiPreviewBaseVisible !== false &&
+        root.userData.previewVisibility?.wireVisible !== false && brepWireVisible(child.userData, settings)
     })
   }
 
@@ -622,7 +693,7 @@ export default class GraphPreviewRegistry {
         const previewRole = child.userData.pandauiPreviewRole || (child.isMesh ? 'mesh' : ((child.isLine || child.isLineSegments || child.isPoints) ? 'wire' : null))
         if (previewRole == null) return
         if (child.userData.pandauiPreviewBaseVisible == null) child.userData.pandauiPreviewBaseVisible = child.visible !== false
-        child.visible = child.userData.pandauiPreviewBaseVisible && (previewRole === 'mesh' ? settings.meshVisible : settings.wireVisible)
+        child.visible = child.userData.pandauiPreviewBaseVisible && (!child.userData.brepWireKind || brepWireVisible(child.userData, this.#brepWireSettings)) && (previewRole === 'mesh' ? settings.meshVisible : settings.wireVisible)
       })
       const rootRole = object.userData.pandauiPreviewRole
       object.visible = rootRole == null
@@ -637,13 +708,19 @@ export default class GraphPreviewRegistry {
     return changed
   }
 
-  clearGraphPreview (marker, role) {
+  clearGraphPreview (marker, role, keep) {
     if (marker == null) return 0
     const nodeId = marker.nodeId == null ? null : String(marker.nodeId)
     const portIndex = Number(marker.portIndex)
+    for (const [id, { controller, displayInfo }] of this.#archiveJobs) {
+      if (keep?.has(id) || (nodeId != null && String(displayInfo.nodeId) !== nodeId)) continue
+      if (Number.isFinite(portIndex) && Number(displayInfo.portIndex) !== portIndex) continue
+      if (role != null && displayInfo.previewRole !== role) continue
+      controller.abort()
+    }
     const removals = []
     this.#previewObjects.forEach((object, id) => {
-      if (object == null) return
+      if (object == null || keep?.has(id)) return
       if (nodeId != null && String(object.userData.nodeId) !== nodeId) return
       if (Number.isFinite(portIndex) && Number(object.userData.portIndex) !== portIndex) return
       if (role != null && (object.userData.previewCollectionRole || object.userData.pandauiPreviewRole) !== role) return
@@ -694,6 +771,7 @@ export default class GraphPreviewRegistry {
     }
     const previewFields = ['nodePreview', 'nonselectable', 'graphId', 'nodeId', 'portIndex', 'portName', 'previewCollectionRole', 'previewVisibility', 'previewOpacity', 'documentTreeBaseVisible', 'pandauiPreviewRole', 'pandauiPreviewBaseVisible', 'graphPreviewBaseRenderOrder', 'documentId', 'geometryId', 'previewId', 'poolGeneration', 'pandauiObjectId', 'revision']
     const promote = object => {
+      delete object.userData.graphPreviewSelected
       previewFields.forEach(key => { delete object.userData[key] })
       object.renderOrder = object.isLine ? 20 : 0
       if (object.onBeforeRender === renderPreviewSurfaceDepth) delete object.onBeforeRender
@@ -705,7 +783,7 @@ export default class GraphPreviewRegistry {
           object.userData.displayMaterials = Object.fromEntries(Object.entries(object.userData.displayMaterials).map(([mode, material]) => [mode, Array.isArray(material) ? material.map(value => copyMaterial(value, !object.isMesh)) : copyMaterial(material, !object.isMesh)]))
         }
         delete object.raycast
-        object.visible = true
+        object.visible = !object.userData.brepWireKind || brepWireVisible(object.userData, this.#brepWireSettings)
       }
       object.children.forEach(promote)
     }
@@ -756,22 +834,29 @@ export default class GraphPreviewRegistry {
     })
   }
 
-  async tryAsyncGeometryConversion (id, raw, displayInfo, expectedObject) {
+  tryAsyncGeometryConversion (id, raw, displayInfo, expectedObject) {
+    const timer = setTimeout(() => {
+      done?.()
+      this.retryGeometryConversion(id, raw, displayInfo, expectedObject)
+    }, 500)
+    const done = this.#services.trackPendingPreview?.(displayInfo?.nodeId, () => clearTimeout(timer))
+  }
+
+  retryGeometryConversion (id, raw, displayInfo, expectedObject) {
     // 延迟重试（等待 Rhino3d.js WASM 初始化完成后替换为完整模型）
-    await new Promise(resolve => setTimeout(resolve, 500))
     if (this.#previewObjects.get(id) !== expectedObject) return
     try {
       const obj = RhinoGeometryConverter.build(raw, displayInfo || {})
       if (obj) {
         const existing = this.#previewObjects.get(id)
+        obj.renderOrder = 100
+        this.applyGraphPreviewMetadata(obj, id, displayInfo)
+        this.#previewScene.add(obj)
         if (existing) {
           this.disposeGraphObject(existing)
           this.#previewScene.remove(existing)
         }
         this.#previewObjects.set(id, obj)
-        this.#previewScene.add(obj)
-        this.applyGraphPreviewMetadata(obj, id, displayInfo)
-        obj.renderOrder = 100
         this.#services.setDirtyFlag()
       }
     } catch (e) { /* keep fallback representation */ }
@@ -780,6 +865,7 @@ export default class GraphPreviewRegistry {
   disposeGraphObject (obj) {
     if (obj == null) return
     obj.traverse(child => {
+      if (child.userData.componentPreviewDot) child.element?.remove()
       if (child.releaseGeometryResource) child.releaseGeometryResource()
       else if (child.geometry != null) child.geometry.dispose()
       const materials = new Set([child.material, ...Object.values(child.userData?.displayMaterials || {})].flat().filter(Boolean))
@@ -810,7 +896,7 @@ export default class GraphPreviewRegistry {
     // selection and editing belong to the outermost placed block instance.
     let instance = null
     for (let ancestor = object; ancestor; ancestor = ancestor.parent) {
-      if (ancestor.userData?.importedBlockInstance) instance = ancestor
+      if (ancestor.userData?.importedBlockInstance || ancestor.userData?.curveNetworkId) instance = ancestor
     }
     if (instance) return instance
     for (let ancestor = object; ancestor; ancestor = ancestor.parent) if (ancestor.userData?.importedModelObject) return ancestor
@@ -1184,6 +1270,8 @@ export default class GraphPreviewRegistry {
   get size () { return this.#previewObjects.size }
   isNodeVisible (id) { return this.#nodeState.visibility.get(String(id)) !== false }
   dispose () {
+    for (const { controller } of this.#archiveJobs.values()) controller.abort()
+    this.#archiveJobs.clear()
     this.#previewObjects.forEach(object => { object.parent?.remove(object); this.disposeGraphObject(object) })
     this.#previewObjects.clear()
     this.#documentObjects.forEach(object => { object.parent?.remove(object); this.disposeGraphObject(object) })

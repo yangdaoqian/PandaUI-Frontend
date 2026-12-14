@@ -12,6 +12,8 @@ const TREES = ['src/', 'public/editor/', 'public/nodec/', 'public/shared/']
 // Changes to this list require review; a manifest entry is not permission to export.
 const EXTRA_FILES = new Set([
   'scripts/backend-dev-proxy.js',
+  'scripts/pixmoving-gateway.js',
+  'deploy/pixmoving-gateway.nginx.conf',
   'scripts/SceneFileWebpack.js',
   'scripts/editor-test-kernel.js',
   'scripts/test-editor-pandaui-runtime.js',
@@ -49,6 +51,14 @@ const EXTRA_FILES = new Set([
   'scripts/test-cad-frontend-import.js',
   'scripts/test-node-packages.cjs',
   'scripts/test-node-packages-browser.cjs',
+  'scripts/test-native-node-solvers.cjs',
+  'scripts/helpers/subd-fixture.cjs',
+  'scripts/helpers/pnurbs-hole-fixture.cjs',
+  'scripts/test-nodec-number-transport.cjs',
+  'scripts/test-make2d-scene-browser.cjs',
+  'scripts/test-kuka-nodec.cjs',
+  'scripts/test-robot-render-cache.cjs',
+  'docs/ROBOT_RENDER_CACHE.md',
   'scripts/test-mesh-worker-pool.js',
   'docs/BREP_MESHING.md',
   'docs/WASM_NODE_PACKAGES.md',
@@ -59,6 +69,18 @@ const EXTRA_FILES = new Set([
   'docs/STEP_IMPORT.md',
   'docs/LOCAL_DOCUMENT_STORAGE.md',
   'docs/FRONTEND_SYNC.md',
+  'docs/parameter-types.md',
+  'scripts/test-param-cast.js',
+  'scripts/test-rhino-geometry-converter.cjs',
+  'scripts/test-offset-surface.cjs',
+  'scripts/test-node-menu-flat.js',
+  'scripts/test-param-input-port.js',
+  'scripts/test-param-scene-pick.js',
+  'scripts/test-param-pick-direct.js',
+  'docs/offset-surface-fix.md',
+  'docs/solid-boolean-notes.md',
+  'scripts/test-brep-input-bridge.cjs',
+  'scripts/test-boolean-containment.cjs',
   'AGENTS.md'
 ])
 const ADAPTED = new Set([
@@ -180,7 +202,7 @@ function markdown (value) {
     .replace(/\|/g, '&#124;').replace(/`/g, '&#96;').replace(/\r?\n/g, '<br>')
 }
 
-function makePlan ({ sourceRoot, targetRoot, paths, message, allowAdapted = false }) {
+function makePlan ({ sourceRoot, targetRoot, paths, message, allowAdapted = false, mergeAdapted }) {
   if (typeof message !== 'string' || !message.trim() || /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(message)) {
     fail('A nonempty --message is required')
   }
@@ -245,9 +267,11 @@ function makePlan ({ sourceRoot, targetRoot, paths, message, allowAdapted = fals
       fail(`Untracked target conflict: ${name}; no recorded export hash`)
     }
     snapshots.push({ root: sourceRoot, name, before: data }, { root: targetRoot, name, before })
-    if (entry && entry.sourceSha256.toLowerCase() === sourceHash && beforeHash === sourceHash) continue
-    changes.push({ name, data, before, sourceHash, beforeHash, previousSourceHash: entry?.sourceSha256 || null, adapted: !!adapted })
-    const updated = { ...entry, source: name, destination: name, bytes: data.length, sourceSha256: sourceHash, exportSha256: sourceHash }
+    const output = adapted && allowAdapted && mergeAdapted ? mergeAdapted(name, data, before) : data
+    const exportHash = sha256(output)
+    if (entry && entry.sourceSha256.toLowerCase() === sourceHash && beforeHash === exportHash) continue
+    changes.push({ name, data: output, before, sourceHash, exportHash, beforeHash, previousSourceHash: entry?.sourceSha256 || null, adapted: !!adapted })
+    const updated = { ...entry, source: name, destination: name, bytes: output.length, sourceSha256: sourceHash, exportSha256: exportHash }
     if (entry) manifest.copied[manifest.copied.indexOf(entry)] = updated
     else manifest.copied.push(updated)
   }
@@ -255,14 +279,14 @@ function makePlan ({ sourceRoot, targetRoot, paths, message, allowAdapted = fals
   manifest.copied.sort((a, b) => compare(a.destination, b.destination))
   const previousLogHash = sourceLog ? sha256(sourceLog) : null
   const changeId = sha256(JSON.stringify({ previousLogHash, message: message.trim(), files: changes.map(item => ({
-    path: item.name, before: item.beforeHash, previousSource: item.previousSourceHash, after: item.sourceHash, adapted: item.adapted
+    path: item.name, before: item.beforeHash, previousSource: item.previousSourceHash, after: item.exportHash, source: item.sourceHash, adapted: item.adapted
   })) }))
   let log = sourceLog ? sourceLog.toString('utf8') : '# Frontend change log\n\nAll hashes are SHA-256. Entries are ordered by successful synchronization.\n'
   log += `\n## ${changeId}\n\nMessage: ${markdown(message.trim())}\n\n`
   log += '| File | Previous source | Previous export (actual) | Source SHA-256 | Export SHA-256 | Adapted override |\n'
   log += '| --- | --- | --- | --- | --- | --- |\n'
   for (const item of changes) {
-    log += `| ${markdown(item.name)} | ${item.previousSourceHash || 'absent'} | ${item.beforeHash || 'absent'} | ${item.sourceHash} | ${item.sourceHash} | ${item.adapted ? 'yes' : 'no'} |\n`
+    log += `| ${markdown(item.name)} | ${item.previousSourceHash || 'absent'} | ${item.beforeHash || 'absent'} | ${item.sourceHash} | ${item.exportHash} | ${item.adapted ? 'yes' : 'no'} |\n`
   }
   const logBytes = Buffer.from(log, 'utf8')
   manifest.frontendSync = { ...manifest.frontendSync, lastChangeId: changeId, changeLogSha256: sha256(logBytes) }
@@ -353,7 +377,7 @@ function syncFrontendExport (options) {
   if (!options.check && plan.changes.length) commit(plan)
   return {
     status: plan.changes.length ? (options.check ? 'pending' : 'synced') : 'unchanged',
-    files: plan.changes.map(item => ({ path: item.name, previousExportSha256: item.beforeHash, sourceSha256: item.sourceHash, exportSha256: item.sourceHash }))
+    files: plan.changes.map(item => ({ path: item.name, previousExportSha256: item.beforeHash, sourceSha256: item.sourceHash, exportSha256: item.exportHash }))
   }
 }
 

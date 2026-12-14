@@ -1,5 +1,8 @@
-import { documentItemVisible, setDocumentItemVisible, applySharedDocumentVisibility, applyLocalDocumentVisibility, sceneDocumentReference, sceneObjectLocked, setDocumentItemLocked, documentViewSnapshot, restoreDocumentViewSnapshot, setDocumentIsolation, documentReferenceContains } from '../GeometryDocumentViewState'
+import { documentIsolationActive, documentItemLocked, documentItemVisible, hasDocumentLocks, hasDocumentVisibilityOverrides, setDocumentItemVisible, applySharedDocumentVisibility, applyLocalDocumentVisibility, sceneDocumentReference, sceneObjectLocked, setDocumentItemLocked, documentViewSnapshot, restoreDocumentViewSnapshot, setDocumentIsolation, documentReferenceContains } from '../GeometryDocumentViewState'
 import { materializeBrepSelection } from '../BrepDisplayRanges'
+
+import { filterOptions, filterSelection, propertyRoot } from './SelectionFilter'
+import { isDisplayOnlySharedObject } from './SharedSelectionPolicy'
 
 export default class SceneVisibility {
   #services
@@ -16,7 +19,7 @@ export default class SceneVisibility {
         scene?.traverse(object => {
           const data = object.userData || {}
           if (data.renderBatch || data.nodePreview || data.selectionHighlight || data.groupEditBounds || object.isLight || object.isCamera || object.isScene) return
-          if (data.importedModelObject || data.importedBlockInstance || data.sharedObject || data.sharedDocument || data.selectionRole === 'whole' || (object.parent === scene && data.pandauiObjectId)) objects.set(object, document)
+          if (data.importedModelObject || data.importedBlockInstance || (data.blockMemberKey && !object.parent?.userData.blockMemberKey) || data.sharedObject || data.sharedDocument || data.selectionRole === 'whole' || (object.parent === scene && data.pandauiObjectId)) objects.set(object, document)
         })
       }
       document.objectsByGeometryId?.forEach(object => objects.set(object, document))
@@ -33,12 +36,15 @@ export default class SceneVisibility {
       if (object.userData.sharedObject || object.userData.sharedDocument) applySharedDocumentVisibility(object)
       else applyLocalDocumentVisibility(object, document)
     })
-    const selected = this.#services.getSelectedObjectRoot()
-    let hidden = false
-    for (let ancestor = selected; ancestor; ancestor = ancestor.parent) if (!ancestor.visible) hidden = true
-    if (selected && (hidden || sceneObjectLocked(selected))) {
+    const selected = this.#services.getSelectedObjects?.() || [this.#services.getSelectedObjectRoot()].filter(Boolean)
+    const remaining = selected.filter(object => {
+      for (let part = object; part; part = part.parent) if (!part.visible) return false
+      return !sceneObjectLocked(object)
+    })
+    if (remaining.length !== selected.length) {
       this.#services.controlPoints?.stop?.(false)
-      this.#services.setSelectedObject(null)
+      if (remaining.length) this.#services.setSelectedObjects(remaining)
+      else this.#services.setSelectedObject(null)
     }
     this.#services.getModelDocuments().forEach(document => document.rebuildRenderBatches?.())
     this.#services.setDirtyFlag(false)
@@ -134,13 +140,15 @@ export default class SceneVisibility {
 
   getHiddenObjects () {
     const hidden = new Set()
+    const checkOverrides = hasDocumentVisibilityOverrides()
     const visited = new Set()
     const inspect = object => {
       if (!object || visited.has(object)) return
       visited.add(object)
       const data = object.userData
       if (data.nodePreview || data.nonselectable || data.kukaPreview || data.kukaNonSelectable) return
-      if (data.pandauiHidden === true ||
+      const reference = checkOverrides && this.objectReference(object)
+      if (data.pandauiHidden === true || (reference && !documentItemVisible({ ...reference, visible: true })) ||
           (data.selectionRole === 'whole' && data.documentId && data.geometryId && !documentItemVisible(data))) hidden.add(object)
       object.children.forEach(inspect)
     }
@@ -153,28 +161,120 @@ export default class SceneVisibility {
     return Array.from(hidden)
   }
 
+  selectionRoots () {
+    return [...new Set(this.#services.getSelectedObjects().map(object => this.selectionTarget(object)))].filter(Boolean)
+  }
+
+  selectionTarget (object) {
+    const root = this.#services.getTransformTarget(object)
+    return root && this.#services.getCurrentGroupEditContext() && !root.userData.pandauiObjectId ? propertyRoot(root) : root
+  }
+
+  objectReference (object) {
+    const reference = sceneDocumentReference(object)
+    if (reference.objectId || (reference.documentId && reference.geometryId)) return reference
+    return null
+  }
+
+  applyFilter ({ choices, scope }) {
+    if (!choices?.length) return
+    const group = this.#services.getCurrentGroupEditContext()
+    const roots = scope === 'selection' ? this.selectionRoots() : [...new Set(
+      [...this.treeObjects().keys(), ...this.selectionRoots()].filter(object => {
+        if (!group) return true
+        for (let part = object.parent; part; part = part.parent) if (part === group) return true
+        return false
+      })
+        .map(object => this.selectionTarget(object))
+    )]
+    const candidates = roots.filter(object => {
+      if (!object || isDisplayOnlySharedObject(object) || sceneObjectLocked(object)) return false
+      for (let part = object; part; part = part.parent) {
+        if ((!part.visible && !part.userData.renderBatched) || part.userData.pandauiHidden || part.userData.nonselectable || part.userData.nodePreview) return false
+      }
+      return true
+    })
+    this.#services.setSelectedObjects(filterSelection(candidates, choices))
+  }
+
+  selectedReferences () {
+    return this.selectionRoots().map(object => this.objectReference(object)).filter(Boolean)
+  }
+
+  isolateSelection () {
+    const refs = this.selectedReferences()
+    if (refs.length) this.changeDocumentView('Isolate selected objects', () => setDocumentIsolation(refs))
+  }
+
+  lockSelection () {
+    const refs = this.selectedReferences()
+    if (!refs.length) return
+    this.#services.setSelectedObject(null)
+    this.changeDocumentView('Lock selected objects', () => refs.forEach(ref => setDocumentItemLocked(ref, true)))
+  }
+
+  lockedObjects () {
+    if (!hasDocumentLocks()) return []
+    return [...this.treeObjects().keys()].filter(object => {
+      const ref = this.objectReference(object)
+      return ref && documentItemLocked(ref)
+    })
+  }
+
+  unlockObjects (id) {
+    const objects = this.lockedObjects().filter(object => !id || object.uuid === id)
+    if (objects.length) this.changeDocumentView('Unlock objects', () => objects.forEach(object => setDocumentItemLocked(this.objectReference(object), false)))
+  }
+
   showContextMenu (clientX, clientY) {
     const hidden = this.getHiddenObjects()
-    const selected = this.#services.getSelectedObjectRoot()
-    const disabled = !selected || this.#hiddenObjects.has(selected)
-    const items = [
-      { type: 'zoom-selected', label: 'Zoom Selected', disabled },
-      { type: 'hide-selected', label: 'Hide Selected Object', disabled: disabled || selected?.userData?.readOnly === true },
-      { type: 'control-points-on', label: 'Control Points On · F10', disabled: disabled || !this.#services.controlPoints?.canStart(selected) },
-      { type: 'control-points-off', label: 'Control Points Off · F11', disabled: !this.#services.controlPoints?.active || this.#services.controlPoints?.busy },
-      { separator: true }, { heading: 'Show Hidden Object' }
-    ]
-    if (!hidden.length) items.push({ label: 'No hidden objects', disabled: true })
-    else {
-      hidden.slice(0, 12).forEach(object => items.push({ type: 'show-object', label: this.contextObjectName(object), marker: this.#services.createSceneObjectMarker(object) }))
-      items.push({ type: 'show-all', label: 'Show All Hidden Objects (' + hidden.length + ')' })
-    }
+    const locked = this.lockedObjects()
+    const roots = this.selectionRoots()
+    if (!roots.length && !hidden.length && !locked.length && !documentIsolationActive()) return false
+    const selected = roots.length === 1 ? roots[0] : null
+    const manageable = roots.length > 0 && roots.every(root => this.objectReference(root))
+    const items = []
+    if (roots.length) {
+      const filters = filterOptions(roots)
+      items.push(
+        { type: 'zoom-selected', label: 'Zoom Selected', disabled: !selected },
+        { label: 'Selection Filter', filters, scope: selected ? 'scene' : 'selection' },
+        { type: 'isolate-selected', label: 'Isolate Selected', disabled: !manageable },
+        { type: 'lock-selected', label: 'Lock Selected', disabled: !manageable },
+        { type: 'hide-selected', label: 'Hide Selected', disabled: roots.some(root => root.userData.readOnly) || (!selected && !manageable) },
+        { type: 'control-points-on', label: 'Control Points On · F10', disabled: !selected || !this.#services.controlPoints?.canStart(selected) },
+        { type: 'control-points-off', label: 'Control Points Off · F11', disabled: !this.#services.controlPoints?.active || this.#services.controlPoints?.busy }
+      )
+    } else items.push({ type: 'add-node-menu', label: 'Add Node', x: clientX, y: clientY })
+    if (documentIsolationActive()) items.push({ type: 'end-isolation', label: 'End Isolation' })
+    items.push({ separator: true },
+      { label: 'Unhide',
+        disabled: !hidden.length,
+        children: [
+          { type: 'show-all', label: 'Unhide All (' + hidden.length + ')' },
+          ...hidden.map(object => ({ type: 'unhide-object', label: this.contextObjectName(object), id: object.uuid }))
+        ] },
+      { label: 'Unlock',
+        disabled: !locked.length,
+        children: [
+          { type: 'unlock-objects', label: 'Unlock All (' + locked.length + ')' },
+          ...locked.map(object => ({ type: 'unlock-objects', label: this.contextObjectName(object), id: object.uuid }))
+        ] })
     this.#services.ui.showMenu(items, clientX, clientY)
+    return true
   }
 
   hideSelectedObject () {
-    if (this.#services.getSelectedObject() == null) return
-    const root = this.#services.getTransformTarget(this.#services.getSelectedObject())
+    const roots = this.selectionRoots()
+    if (!roots.length) return
+    if (roots.length > 1) {
+      const refs = this.selectedReferences()
+      if (refs.length !== roots.length || roots.some(root => root.userData.readOnly)) return
+      this.#services.setSelectedObject(null)
+      this.changeDocumentView('Hide selected objects', () => refs.forEach(ref => setDocumentItemVisible(ref, false)))
+      return
+    }
+    const root = roots[0]
     if (root?.userData?.readOnly) return
     if (root.userData.selectionRole === 'brepFace' || root.userData.selectionRole === 'brepEdge') {
       materializeBrepSelection(root)
@@ -198,6 +298,11 @@ export default class SceneVisibility {
 
   showHiddenObject (object) {
     if (object == null) return
+    const reference = this.objectReference(object)
+    if (reference && !documentItemVisible({ ...reference, visible: true })) {
+      this.setDocumentTreeVisibility(reference, true)
+      return
+    }
     if (object.userData.selectionRole === 'brepFace' || object.userData.selectionRole === 'brepEdge') {
       const apply = visible => { object.visible = visible; object.userData.pandauiHidden = !visible; this.#services.setDirtyFlag() }
       apply(true)
@@ -217,7 +322,14 @@ export default class SceneVisibility {
   }
 
   showAllHiddenObjects () {
-    this.getHiddenObjects().forEach(object => this.showHiddenObject(object))
+    const references = [], individual = []
+    this.getHiddenObjects().forEach(object => {
+      const ref = this.objectReference(object)
+      if (ref && !object.userData.pandauiHidden && !documentItemVisible({ ...ref, visible: true })) references.push(ref)
+      else individual.push(object)
+    })
+    if (references.length) this.changeDocumentView('Unhide objects', () => references.forEach(ref => setDocumentItemVisible(ref, true)))
+    individual.forEach(object => this.showHiddenObject(object))
   }
 
   applyObjectVisibilityState (state) {

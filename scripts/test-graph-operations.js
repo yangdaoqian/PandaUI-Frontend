@@ -33,6 +33,204 @@ const cases = [
     assert(graph.events instanceof context.PandaUIKernel.DocumentEventBus)
     assert.strictEqual(graph._history, undefined)
   }],
+  ['a replacement solve discards obsolete previews and finishes unaffected nodes', async ({ context, graph, create }) => {
+    context.graph = graph
+    context.location = { origin: 'http://localhost' }
+    const posted = []
+    context.parent = { postMessage: message => posted.push(message) }
+    const a = graph.add(create('a'))
+    const b = graph.add(create('b'))
+    let count = 4
+    let enter, finish
+    const entered = new Promise(resolve => { enter = resolve })
+    const gate = new Promise(resolve => { finish = resolve })
+    function preview (node, index) {
+      context.PandaUIPostNodePreview(node, { type: 'point', nodeId: node.id, portIndex: 0, index })
+    }
+    a.onExecute = () => { for (let i = 0; i < count; i++) preview(a, i) }
+    b.onExecute = async () => { enter(); await gate; preview(b, 0) }
+    const running = graph.solveAll()
+    await entered
+    const scheduler = graph.scheduler
+    const old = scheduler.previewGeneration
+    assert.equal(scheduler.nextPreview(old), null)
+    assert(!posted.some(message => message.type === 'point' || message.type === 'pandaui-solution-previews-ready'))
+    finish()
+    await running
+    assert.equal(scheduler.nextPreview(old).nodeId, 'a')
+    count = 1
+    graph.invalidateNode(a, { schedule: false })
+    await graph.flushDirty()
+    assert.equal(scheduler.nextPreview(old), null)
+    const displayed = []
+    while (scheduler.pendingPreviews.size) {
+      const item = scheduler.nextPreview(scheduler.previewGeneration)
+      displayed.push(item.type === 'pandaui-clear-param-preview' ? [item.marker.nodeId, 'retire', item.marker.portIndex] : [item.nodeId, item.index])
+    }
+    assert.deepEqual(displayed, [['b', 0], ['a', 0], ['a', 'retire', 0]])
+    graph.invalidateNode(a, { schedule: false })
+    await graph.flushDirty()
+    graph.remove(a)
+    assert.equal(scheduler.nextPreview(scheduler.previewGeneration), null)
+    assert.deepEqual(posted.at(-1).marker, { nodeId: 'a' })
+  }],
+  ['abort cancels a queued solve and yields to input between synchronous nodes', async ({ graph, create }) => {
+    const first = graph.add(create('first'))
+    const second = graph.add(create('second'))
+    graph.connect(first, 0, second, 0)
+    const runs = []
+    first.onExecute = () => {
+      runs.push('first')
+      setTimeout(() => graph.abortSolution(), 0)
+    }
+    second.onExecute = () => runs.push('second')
+    graph.setStepMode(true)
+    await graph.abortSolution()
+    assert.deepStrictEqual(runs, [])
+    await graph.requestSolution()
+    assert.deepStrictEqual(runs, ['first'])
+    assert.deepStrictEqual(Array.from(graph._dirty), ['second'])
+    await graph.requestSolution()
+    assert.deepStrictEqual(runs, ['first', 'second'])
+  }],
+  ['explicit abort invalidates late writes and queued manual and automatic solves', async ({ graph, create }) => {
+    const node = graph.add(create('source'))
+    graph.setStepMode(true)
+    await graph._flushPromise
+    let release, signal, afterLateWrite
+    const gate = new Promise(resolve => { release = resolve })
+    let runs = 0
+    node.onExecute = async () => {
+      runs++
+      signal = node.getActiveExecutionContext().signal
+      node.setOutputData(0, 2)
+      await gate
+      node.setOutputData(0, 3)
+      afterLateWrite = node.getOutputData(0)
+      throw new Error('interrupted')
+    }
+    const errors = []
+    graph.onNodeSolutionError = (_, error) => errors.push(error)
+    const active = graph.solveAll()
+    const queuedManual = graph.solveAll()
+    const queuedAuto = graph.requestSolution()
+    const stopped = graph.abortSolution()
+    assert(signal.aborted)
+    assert.strictEqual(node.getOutputData(0), 1)
+    release()
+    await Promise.all([active, queuedAuto, queuedManual, stopped])
+    assert.deepStrictEqual(errors, [])
+    assert.strictEqual(afterLateWrite, 1)
+    assert.strictEqual(node.getOutputData(0), 1)
+    assert.strictEqual(node._executionState, 'ready')
+    assert.strictEqual(runs, 1)
+    assert(graph._dirty.has('source'))
+    node.onExecute = () => node.setOutputData(0, 4)
+    await graph.requestSolution()
+    assert.strictEqual(node.getOutputData(0), 4)
+  }],
+  ['abort retires published preview work while preserving the displayed preview', async ({ context, graph, create }) => {
+    context.graph = graph
+    context.location = { origin: 'http://localhost' }
+    const messages = []
+    context.parent = { postMessage: message => messages.push(message.type) }
+    const node = graph.add(create('preview'))
+    const scheduler = graph.scheduler
+    let runs = 0
+    node.onExecute = () => {
+      const value = ++runs
+      context.PandaUIPostNodePreview(node, { type: 'point', portIndex: 0, value })
+    }
+    graph.setStepMode(true)
+    await graph._flushPromise
+    const displayed = scheduler.nextPreview(scheduler.previewGeneration)
+    assert.strictEqual(displayed.value, 1)
+    scheduler.finishPreviews(scheduler.previewGeneration)
+    await graph.solveAll()
+    const generation = scheduler.previewGeneration
+    let cancelled = 0
+    scheduler.trackPreviewTask(node, removed => { assert.strictEqual(removed, false); cancelled++ })
+    graph.notifyWidgetChange(node, 'value', () => { throw new Error('obsolete callback') })
+    graph.enqueueInteraction(node, 12)
+    await graph.abortSolution()
+    scheduler.finishPreviews(generation)
+    assert.strictEqual(scheduler.nextPreview(generation), null)
+    assert.strictEqual(scheduler.previewsReady, false)
+    assert.strictEqual(scheduler.pendingPreviews.size + scheduler.previewTasks.size, 0)
+    assert.strictEqual(scheduler.widgetNotifications.size + graph._sliderSteps.length, 0)
+    assert.strictEqual(cancelled, 1)
+    assert.strictEqual(runs, 2)
+    assert(!messages.includes('pandaui-clear-param-preview'))
+    assert(graph._dirty.has('preview'))
+    await graph.requestSolution()
+    assert.strictEqual(scheduler.nextPreview(scheduler.previewGeneration).value, 3)
+  }],
+  ['preview byte budget spans nodes, splits shared packs and admits one oversized item', async ({ context, graph, create }) => {
+    context.graph = graph
+    context.location = { origin: 'http://localhost' }
+    context.parent = { postMessage () {} }
+    const scheduler = graph.scheduler
+    const mib = 1024 * 1024
+    function add (id, sizes) {
+      const node = graph.add(create(id))
+      node.onExecute = () => context.PandaUIPostNodePreview(node, {
+        type: 'buffer', portIndex: 0, buffer: {
+          packs: [{ data: new ArrayBuffer(0) }],
+          items: sizes.map((size, index) => ({ id: id + index, packIndex: 0, preview: { positionCount: size * mib / 4 } }))
+        }
+      })
+    }
+    add('a', [4]); add('b', [6, 5, 11, 1])
+    await graph.solveAll()
+    const frames = []
+    while (scheduler.pendingPreviews.size) {
+      let remaining = scheduler.previewByteLimit
+      const ids = []
+      while (remaining > 0) {
+        const message = scheduler.nextPreview(scheduler.previewGeneration, remaining)
+        if (!message) break
+        remaining -= scheduler.lastPreviewBytes
+        ids.push(...message.buffer.items.map(item => item.id))
+      }
+      assert(ids.length)
+      frames.push(ids)
+    }
+    assert.deepEqual(frames, [['a0', 'b0'], ['b1'], ['b2'], ['b3']])
+  }],
+  ['widgets coalesce and start a new solution before the viewport acknowledges the old one', async ({ context, graph, create }) => {
+    context.graph = graph
+    context.location = { origin: 'http://localhost' }
+    context.parent = { postMessage () {} }
+    const widget = graph.add(create('input'))
+    const other = graph.add(create('other'))
+    const observed = []
+    const changed = []
+    widget.onExecute = () => {
+      observed.push(widget.properties.value)
+      context.PandaUIPostNodePreview(widget, { type: 'point', nodeId: widget.id, portIndex: 0 })
+    }
+    graph.setStepMode(true)
+    await graph._flushPromise
+    const scheduler = graph.scheduler
+    const generation = scheduler.previewGeneration
+    assert(scheduler.awaitingPreview)
+    scheduler.nextPreview(generation)
+    for (const value of [2, 3, 4]) {
+      widget.properties.value = value
+      graph.notifyWidgetChange(widget, 'value', () => changed.push(value))
+      graph.enqueueSliderValue(widget, value)
+    }
+    graph.enqueueInteraction(other)
+    scheduler.finishPreviews(generation - 1)
+    await graph._flushPromise
+    assert(scheduler.previewGeneration > generation)
+    scheduler.finishPreviews(generation)
+    assert(scheduler.awaitingPreview)
+    assert.deepEqual(observed, [1, 4])
+    assert.deepEqual(changed, [4])
+    assert.equal(graph._sliderSteps.length, 0)
+    graph.stop()
+  }],
   ['UI commands replay into another copy of the same document', async ({ PandaUI, graph, create }) => {
     const operations = []
     graph.events.on('operation-applied', event => operations.push(JSON.parse(JSON.stringify(event.detail.operation))))

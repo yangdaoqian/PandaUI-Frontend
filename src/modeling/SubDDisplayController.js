@@ -18,7 +18,7 @@ export default class SubDDisplayController {
         if (root.userData?.geometryType === 'SubD' && this.controls.documentFor(root) === doc && (all || root === selectedRoot || selected?.getObjectById(root.id))) targets.push([doc, root])
       })
     }
-    if (!targets.length) throw new Error('Select an imported SubD object first.')
+    if (!targets.length) throw new Error('Select an imported PNurbs object first.')
     let updated = 0
     try {
       for (const [doc, root] of targets) {

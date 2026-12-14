@@ -848,6 +848,12 @@
         e.registerNode("basic/download", w),
         (D.title = "Watch"),
         (D.desc = "Scrollable tree view of the input value"),
+        (D.prototype.getMinimumSize = function () { return [260, 180]; }),
+        (D.prototype.computeSize = function () {
+            this.size = [Math.max(260, this.size[0]), Math.max(180, this.size[1])];
+            this.ensurePortLabelWidth();
+            return this.size;
+        }),
         (D.prototype.onConfigure = function () {
             (!this.size || this.size[0] < 260 || this.size[1] < 180) && (this.size = [340, 240]);
         }),
@@ -863,6 +869,7 @@
             return this.flags.collapsed ? "Watch" : this.title;
         }),
         (D.formatLeaf = function (t) {
+            if (t && t.__kuka) return String(t.label || t.type || "KUKA value");
             return null == t
                 ? "null"
                 : "number" === typeof t
@@ -886,7 +893,7 @@
                         if ((o.push(e), Array.isArray(e))) {
                             t.push({ level: i, text: n + "[" + e.length + "]", branch: !0 });
                             for (var r = 0; r < e.length; r++) D.appendValueRows(t, e[r], i + 1, "[" + r + "]", o);
-                        } else if (e.__geo) t.push({ level: i, text: n + D.formatLeaf(e), leaf: !0 });
+                        } else if (e.__geo || e.__kuka) t.push({ level: i, text: n + D.formatLeaf(e), leaf: !0 });
                         else {
                             var a = Object.keys(e);
                             t.push({ level: i, text: n + "{" + a.length + "}", branch: !0 });
@@ -900,6 +907,29 @@
         (D.createRows = function (t) {
             var e = [],
                 i = t && t._isDualData && t.display ? t.display.treeData : t;
+            var DataTree = window.PandaUIKernel && window.PandaUIKernel.DataTree;
+            if (i && i.kind === "paramRef") i = i.dataTreeSummary;
+            if (DataTree && DataTree.isTreeData(i)) {
+                var tree = DataTree.from(i);
+                // Wire trees may contain empty branches; keep them visible too.
+                Object.keys(i).filter(function (key) { return /^path\d+$/.test(key); }).forEach(function (key) {
+                    var tuple = i[key];
+                    if (Array.isArray(tuple) && Array.isArray(tuple[1])) tree.ensurePath(tuple[0]);
+                });
+                var shown = Object.create(null);
+                tree.paths().forEach(function (path) {
+                    var key = path.toString(), parts = key.slice(1, -1).split(";"), values = tree.getBranch(path);
+                    for (var depth = 0; depth < parts.length; depth++) {
+                        var prefix = "{" + parts.slice(0, depth + 1).join(";") + "}";
+                        if (shown[prefix]) continue;
+                        shown[prefix] = true;
+                        e.push({ level: depth, text: prefix + (prefix === key ? " · " + values.length + (values.length === 1 ? " item" : " items") : ""), branch: true });
+                    }
+                    values.forEach(function (value, index) { D.appendValueRows(e, value, parts.length, "[" + index + "]", []); });
+                });
+                if (!e.length) e.push({ level: 0, text: "{} · 0 items", branch: true });
+                return e;
+            }
             if (!i || "object" !== typeof i || !Array.isArray(i.datas) || !Array.isArray(i.path))
                 return (D.appendValueRows(e, t, 0, "value", []), e);
             for (var s = {}, o = 0; o < i.datas.length; o++) {
@@ -915,18 +945,22 @@
             }
             return (e.length || e.push({ level: 0, text: "{}", leaf: !0 }), e);
         }),
+        (D.prototype.contentTop = function () {
+            return 34 + Math.max(this.inputs.length, this.outputs.length) * 22;
+        }),
         (D.prototype.visibleRowCount = function () {
-            return Math.max(1, Math.floor((this.size[1] - 34) / this._rowHeight));
+            return Math.max(1, Math.floor((this.size[1] - this.contentTop() - 8) / this._rowHeight));
         }),
         (D.prototype.onDrawBackground = function () {
             this.inputs[0].label = "";
         }),
-        (D.prototype.onDrawForeground = function (t) {
+        (D.prototype.onDrawForeground = function (t, canvas) {
             if (!this.flags.collapsed) {
+                this._rowHeight = Math.max(18, (canvas && canvas.appearance ? canvas.appearance.fontSize : 12) + 8);
                 var e = this.inputs[0] && null != this.inputs[0].link ? this.getInputData(0) : void 0;
                 this.inputs[0] && null != this.inputs[0].link && e !== this.value && this.updateRows(e);
                 var i = this.size[0],
-                    s = 24,
+                    s = this.contentTop(),
                     o = this.size[1] - s - 8,
                     n = this._rowHeight,
                     r = this._treeRows.length

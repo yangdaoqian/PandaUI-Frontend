@@ -134,19 +134,19 @@ export default {
 </script>
 
 <style scoped>
-.node-documents { color: #29475a; font: 12px/1.4 Arial, sans-serif; padding: 10px; }
+.node-documents { color: var(--panel-ink, #29475a); font: 12px/1.4 Arial, sans-serif; padding: 10px; }
 .node-documents__title { font-size: 14px; font-weight: 600; }
 .node-documents__actions { display: flex; flex-wrap: wrap; gap: 2px; margin: 8px 0; }
 .node-documents__actions :deep(.q-btn) { font-size: 11px; padding: 4px 6px; background: rgba(238, 243, 245, 0.25); }
 .node-documents__heading { display: flex; justify-content: space-between; margin: 12px 0 4px; font-weight: 600; }
-.node-documents__heading span { font-weight: 400; color: #607b88; }
+.node-documents__heading span { font-weight: 400; color: var(--panel-ink, #607b88); }
 .node-documents__list { max-height: 170px; overflow: auto; }
 .node-documents__entry { display: flex; align-items: center; border: 1px solid transparent; border-radius: 4px; }
 .node-documents__entry.is-active { border-color: #267c87; background: rgba(210, 236, 237, 0.25); }
 .node-documents__file { display: flex; align-items: center; gap: 7px; width: 100%; min-width: 0; padding: 7px 5px; border: 0; background: transparent; color: inherit; text-align: left; font: inherit; cursor: pointer; }
 .node-documents__file:hover { background: rgba(225, 236, 241, 0.25); }
 .node-documents__file span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.node-documents__file small { display: block; overflow: hidden; text-overflow: ellipsis; color: #607b88; }
+.node-documents__file small { display: block; overflow: hidden; text-overflow: ellipsis; color: var(--panel-ink, #607b88); }
 .node-documents__file:disabled { cursor: wait; opacity: 0.6; }
 .node-documents__empty, .node-documents__message { padding: 6px 0; }
 .node-documents__message.is-error { color: #a33137; }

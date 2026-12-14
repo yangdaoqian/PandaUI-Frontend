@@ -49,7 +49,13 @@
     function relatedLinks (graph, nodeId) {
       return Array.from(graph.links.values()).filter(function (link) { return String(link.origin_id) === String(nodeId) || String(link.target_id) === String(nodeId) }).map(clone)
     }
-    function restoreLinks (graph, links) {
+    function restoreLinks (graph, links, configuredNode) {
+      if (configuredNode) links = links.map(function (link) {
+        var restored = Object.assign({}, link)
+        if (String(link.origin_id) === String(configuredNode.id) && configuredNode._restoredOutputSlotMap) restored.origin_slot = configuredNode._restoredOutputSlotMap[link.origin_slot]
+        if (String(link.target_id) === String(configuredNode.id) && configuredNode._restoredInputSlotMap) restored.target_slot = configuredNode._restoredInputSlotMap[link.target_slot]
+        return restored
+      }).filter(function (link) { return link.origin_slot != null && link.target_slot != null })
       var ids = new Set()
       links.forEach(function (link) {
         if (!link || !instanceId(link.id) || ids.has(String(link.id)) || graph.links.has(String(link.id))) reject('Invalid or duplicate connection ID.')
@@ -61,6 +67,7 @@
         var source = nodeAt(graph, link.origin_id); var target = nodeAt(graph, link.target_id)
         raw.connect.call(graph, source, link.origin_slot, target, link.target_slot, { id: link.id, silent: true, append: true })
       })
+      if (configuredNode) { delete configuredNode._restoredInputSlotMap; delete configuredNode._restoredOutputSlotMap }
     }
     function remember (graph, node) { if (node && node.graph === graph) graph._nodeStates.set(String(node.id), clone(node.serialize())) }
     function patchNode (graph, node, patch) {
@@ -107,7 +114,7 @@
       restoreLinks(graph, patch.links || links.filter(function (link) {
         var source = graph.getNodeById(link.origin_id); var target = graph.getNodeById(link.target_id)
         return source && target && source.outputs[link.origin_slot] && target.inputs[link.target_slot]
-      }))
+      }), node)
       node.setPreviewVisible(node.flags.previewVisible !== false)
       if ((patch.properties || []).length || (patch.fields || []).some(function (change) { return ['inputs', 'outputs'].indexOf(change.name) >= 0 })) graph.invalidateNode(node, { propagate: true, reason: 'operation' })
       node.setDirtyCanvas()
@@ -143,7 +150,7 @@
         try {
           raw.add.call(this, node, { silent: true })
           if (Number.isInteger(payload.index)) { this._nodes.splice(this._nodes.indexOf(node), 1); this._nodes.splice(payload.index, 0, node) }
-          if (payload.links) restoreLinks(this, payload.links)
+          if (payload.links) restoreLinks(this, payload.links, node)
         } catch (error) {
           if (node.graph === this) raw.remove.call(this, node, { silent: true })
           throw error

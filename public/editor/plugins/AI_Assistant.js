@@ -10,7 +10,7 @@
   }
 
   function AiAssistant () {
-    this.properties = { provider: 'claude', conversations: {}, conversation: [], contextTokenBudget: 6000, status: 'idle', lastError: '' }
+    this.properties = { provider: 'deepseek', model: '', conversations: {}, conversation: [], contextTokenBudget: 6000, status: 'idle', lastError: '' }
     this.size = [420, 480]
     this._session = null
     this._agent = null
@@ -33,7 +33,10 @@
   // untrusted input: drop anything that is not a well formed message.
   AiAssistant.prototype.onConfigure = function () {
     var settings = this.properties
-    settings.provider = settings.provider === 'gpt' ? 'gpt' : 'claude'
+    settings.provider = typeof settings.provider === 'string' && settings.provider ? settings.provider : 'deepseek'
+    settings.model = typeof settings.model === 'string' ? settings.model : ''
+    delete settings.apiKey
+    delete settings.baseUrl
     settings.contextTokenBudget = PandaUI.ConversationContext.budget(settings.contextTokenBudget)
     if (!settings.conversations || typeof settings.conversations !== 'object' || Array.isArray(settings.conversations)) settings.conversations = {}
     settings.status = 'idle'
@@ -59,6 +62,7 @@
     if (this._session) {
       this._session.messages = settings.conversation
       this._session.provider = settings.provider
+      this._session.model = settings.model
       this._session.contextTokenBudget = settings.contextTokenBudget
     }
     this.updateBackendStatus()
@@ -74,6 +78,8 @@
     this._session = new PandaUI.AgentSession(this._agent, {
       messages: this.properties.conversation,
       provider: this.properties.provider,
+      model: this.properties.model,
+      defaultModel: function () { return this._providers?.[this.properties.provider]?.model }.bind(this),
       contextTokenBudget: this.properties.contextTokenBudget,
       onUpdate: this.onSessionUpdate.bind(this)
     })
@@ -101,10 +107,20 @@
       if (this._session) this._session.contextTokenBudget = value
       return
     }
+    if (name === 'model') {
+      // A model change keeps the conversation: providers accept any of their own ids
+      // mid-thread. It only has to reach the session before the next request.
+      if (this._session && this._session.busy) return false
+      if (this._session) this._session.model = value
+      return
+    }
     if (name !== 'provider') return
-    if (value !== 'gpt' && value !== 'claude' || this._session && this._session.busy) return false
+    // The set of legal providers comes from the backend, so a new one needs no change
+    // here; only an unknown value is refused.
+    if (!this.isKnownProvider(value) || this._session && this._session.busy) return false
     if (value === previous) return
-    this.properties.conversations[previous || 'claude'] = this.properties.conversation
+    this.properties.model = ''
+    this.properties.conversations[previous || 'deepseek'] = this.properties.conversation
     this.properties.conversation = this.properties.conversations[value] || []
     delete this.properties.conversations[value]
     this.properties.status = 'idle'
@@ -112,6 +128,7 @@
     this._contextStats = null
     this._lastUsage = null
     if (this._session) {
+      this._session.model = this.properties.model
       this._session.provider = value
       this._session.messages = this.properties.conversation
       this._session.status = 'idle'
@@ -120,10 +137,14 @@
       this._session.lastUsage = null
     }
   }
+  AiAssistant.prototype.hasCredentials = function () {
+    var provider = this._providers && this._providers[this.properties.provider]
+    return Boolean(provider && provider.configured)
+  }
   AiAssistant.prototype.selectProvider = function (provider) {
     if (this.setProperty('provider', provider) === false) return false
     this.updateBackendStatus()
-    this.checkBackend().then(function () { this.setDirtyCanvas() }.bind(this))
+    this.checkBackend()
     if (typeof this.onChatUpdate === 'function') this.onChatUpdate()
     this.setDirtyCanvas()
     return true
@@ -148,18 +169,72 @@
   // letting the first message fail.
   AiAssistant.prototype.checkBackend = function () {
     var node = this
-    return fetch('/api/ai/status')
-      .then(function (response) { return response.ok ? response.json() : { configured: false } })
-      .then(function (body) {
-        node._providers = body && body.providers || { claude: { configured: Boolean(body && body.configured) }, gpt: { configured: false } }
-        node.updateBackendStatus()
-        return node._configured
+    var browserMode = Boolean(PandaUI.aiGateway.get())
+    if (node._statusRequest && node._statusBrowserMode === browserMode) return node._statusRequest
+    node._statusBrowserMode = browserMode
+    function localCatalog () {
+      return fetch('ai-models.json').then(function (response) {
+        if (!response.ok) throw new Error('Cannot load the local model list.')
+        return response.json()
       })
-      .catch(function () { node._configured = false; return false })
+    }
+    var request = browserMode ? localCatalog() : fetch('/api/ai/status', { cache: 'no-store' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('AI service unavailable')
+        return response.json()
+      }).then(function (body) {
+        if (!body.providers || !Object.keys(body.providers).length) throw new Error('Missing model catalog')
+        return body.providers
+      })
+    var offline = false
+    node._statusRequest = request.catch(function (error) {
+      if (browserMode) throw error
+      offline = true
+      return node._providers || localCatalog()
+    }).then(function (providers) {
+      if (node._statusBrowserMode !== browserMode) return
+      node._providers = providers
+      node._offline = offline
+      if (!offline && node.properties.model && !node.modelsFor().includes(node.properties.model)) {
+        node.properties.model = ''
+        if (node._session) node._session.model = ''
+      }
+    }).catch(function (error) {
+      if (node._statusBrowserMode === browserMode) node.properties.lastError = error.message
+    }).finally(function () {
+      if (node._statusBrowserMode !== browserMode) return
+      node._statusRequest = null
+      node.updateBackendStatus()
+      if (node.onChatUpdate) node.onChatUpdate()
+    })
+    return node._statusRequest
   }
   AiAssistant.prototype.updateBackendStatus = function () {
     var provider = this._providers && this._providers[this.properties.provider]
     this._configured = provider ? Boolean(provider.configured) : null
+  }
+  // The provider table is the backend's, so the UI never carries its own list of
+  // names. Before the first status reply there is nothing to validate against, and an
+  // unvalidated value is preferable to silently rejecting the saved one.
+  AiAssistant.prototype.isKnownProvider = function (provider) {
+    if (!this._providers) return true
+    return Object.prototype.hasOwnProperty.call(this._providers, provider)
+  }
+  AiAssistant.prototype.providerList = function () {
+    if (!this._providers) return []
+    return Object.keys(this._providers).map(function (key) {
+      var entry = this._providers[key] || {}
+      return { key: key, label: entry.label || key, models: entry.models || [entry.model].filter(Boolean), model: entry.model, configured: Boolean(entry.configured) }
+    }, this)
+  }
+  AiAssistant.prototype.modelsFor = function (provider) {
+    var entry = this._providers && this._providers[provider || this.properties.provider]
+    if (!entry) return []
+    var models = entry.models || []
+    if (entry.model && models.indexOf(entry.model) < 0) models = [entry.model].concat(models)
+    var saved = this.properties.model
+    if (this._offline && saved && (!provider || provider === this.properties.provider) && models.indexOf(saved) < 0) models = [saved].concat(models)
+    return models
   }
 
   AiAssistant.prototype.onRemoved = function () {

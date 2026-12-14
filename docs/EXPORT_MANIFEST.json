@@ -52,6 +52,13 @@
       "exportSha256": "cb6cbec710b3ee9e83891fe763485a647350a76f3c0f53bd2a9071c25493a377"
     },
     {
+      "source": "deploy/pixmoving-gateway.nginx.conf",
+      "destination": "deploy/pixmoving-gateway.nginx.conf",
+      "bytes": 961,
+      "sourceSha256": "01333e20a77ac8e0182e2bd5fc172c0a30d527d8ba438fe740b474d7a1296929",
+      "exportSha256": "01333e20a77ac8e0182e2bd5fc172c0a30d527d8ba438fe740b474d7a1296929"
+    },
+    {
       "source": "docs/BREP_MESHING.md",
       "destination": "docs/BREP_MESHING.md",
       "bytes": 3700,
@@ -61,9 +68,9 @@
     {
       "source": "docs/FRONTEND_SYNC.md",
       "destination": "docs/FRONTEND_SYNC.md",
-      "bytes": 12978,
-      "sourceSha256": "85de3fab6044c5416162bbdb48bdb08617c135672dbeaece0306a7400eaa1a7d",
-      "exportSha256": "85de3fab6044c5416162bbdb48bdb08617c135672dbeaece0306a7400eaa1a7d"
+      "bytes": 14687,
+      "sourceSha256": "91a785867c3483723153582a42feb342f54d976a65e2b038adc6909f2711bbc1",
+      "exportSha256": "91a785867c3483723153582a42feb342f54d976a65e2b038adc6909f2711bbc1"
     },
     {
       "source": "docs/LOCAL_DOCUMENT_STORAGE.md",
@@ -87,6 +94,13 @@
       "exportSha256": "bb3a40da4144ee6803df5f472be2d26b1b32340d9120952b312b65bd441cd02f"
     },
     {
+      "source": "docs/ROBOT_RENDER_CACHE.md",
+      "destination": "docs/ROBOT_RENDER_CACHE.md",
+      "bytes": 5142,
+      "sourceSha256": "f21c04c8524e5587906f655ee117aeebf0d56cdeb198b76934a3a098de800f3d",
+      "exportSha256": "f21c04c8524e5587906f655ee117aeebf0d56cdeb198b76934a3a098de800f3d"
+    },
+    {
       "source": "docs/SKP_IMPORT.md",
       "destination": "docs/SKP_IMPORT.md",
       "bytes": 13587,
@@ -103,9 +117,30 @@
     {
       "source": "docs/WASM_NODE_PACKAGES.md",
       "destination": "docs/WASM_NODE_PACKAGES.md",
-      "bytes": 8632,
-      "sourceSha256": "48ad7bdbc4ae53902bb6351ee861e8694e07b209f354189b311e06afda1f73c0",
-      "exportSha256": "48ad7bdbc4ae53902bb6351ee861e8694e07b209f354189b311e06afda1f73c0"
+      "bytes": 74195,
+      "sourceSha256": "722a00d4cfe16119be764be62cd6b2a5caef0139a522720b32015f56801db469",
+      "exportSha256": "722a00d4cfe16119be764be62cd6b2a5caef0139a522720b32015f56801db469"
+    },
+    {
+      "source": "docs/offset-surface-fix.md",
+      "destination": "docs/offset-surface-fix.md",
+      "bytes": 2879,
+      "sourceSha256": "1a5a6a823dca65a042960544e187917058997e6faa37201e4874aaac72039c7a",
+      "exportSha256": "1a5a6a823dca65a042960544e187917058997e6faa37201e4874aaac72039c7a"
+    },
+    {
+      "source": "docs/parameter-types.md",
+      "destination": "docs/parameter-types.md",
+      "bytes": 17907,
+      "sourceSha256": "52b17f760164cd06dc8c7d2d1b5ebf42058ff9d4006172dca947f12e82a822be",
+      "exportSha256": "52b17f760164cd06dc8c7d2d1b5ebf42058ff9d4006172dca947f12e82a822be"
+    },
+    {
+      "source": "docs/solid-boolean-notes.md",
+      "destination": "docs/solid-boolean-notes.md",
+      "bytes": 7228,
+      "sourceSha256": "4edc4b4b2fb8d1d003fc004765a9a5e2a5516a35186227ae0a542a34c8eebca2",
+      "exportSha256": "4edc4b4b2fb8d1d003fc004765a9a5e2a5516a35186227ae0a542a34c8eebca2"
     },
     {
       "source": "node_modules/@quasar/extras/material-icons-outlined/LICENSE",
@@ -206,6 +241,20 @@
       "exportSha256": "a083072456d1cfdea12fe95e3d3bacd7329b3caf0a46d7f67082f9fae5c53289"
     },
     {
+      "source": "public/editor/ai-models.json",
+      "destination": "public/editor/ai-models.json",
+      "bytes": 941,
+      "sourceSha256": "28aab66e2e5fe76bf22c2e8e8fdb9c76c9bc0de57aab2fb57ebdc8ff01c9e127",
+      "exportSha256": "28aab66e2e5fe76bf22c2e8e8fdb9c76c9bc0de57aab2fb57ebdc8ff01c9e127"
+    },
+    {
+      "source": "public/editor/ai-tool-contract.json",
+      "destination": "public/editor/ai-tool-contract.json",
+      "bytes": 9100,
+      "sourceSha256": "5c4d24f3c2d2e12386518fa1547255ff6e2bc33da25b6780375af84fd7043094",
+      "exportSha256": "5c4d24f3c2d2e12386518fa1547255ff6e2bc33da25b6780375af84fd7043094"
+    },
+    {
       "source": "public/editor/css/codemirror-foldgutter.css",
       "destination": "public/editor/css/codemirror-foldgutter.css",
       "bytes": 435,
@@ -250,9 +299,9 @@
     {
       "source": "public/editor/css/pandaui-node-editor.css",
       "destination": "public/editor/css/pandaui-node-editor.css",
-      "bytes": 2932,
-      "sourceSha256": "e8199cdc11b5dd281b18da2519dcd841b62c7db106d98515553eefaf3933d2cc",
-      "exportSha256": "e8199cdc11b5dd281b18da2519dcd841b62c7db106d98515553eefaf3933d2cc"
+      "bytes": 7957,
+      "sourceSha256": "4fd1f070be6e5f1678e74c3582f7d25ccca499a6f4c4bb2a14629b0ba7030964",
+      "exportSha256": "4fd1f070be6e5f1678e74c3582f7d25ccca499a6f4c4bb2a14629b0ba7030964"
     },
     {
       "source": "public/editor/css/sketch-widget.css",
@@ -264,9 +313,9 @@
     {
       "source": "public/editor/css/widget-controls.css",
       "destination": "public/editor/css/widget-controls.css",
-      "bytes": 12332,
-      "sourceSha256": "17005a000c34765c657ee02765935ae25693c1f528b751fa29b429ff5e90a511",
-      "exportSha256": "17005a000c34765c657ee02765935ae25693c1f528b751fa29b429ff5e90a511"
+      "bytes": 22983,
+      "sourceSha256": "a27b45ab6a816017a2ce4504a2a5d866077cdcf306ca99021f42effd66a30252",
+      "exportSha256": "a27b45ab6a816017a2ce4504a2a5d866077cdcf306ca99021f42effd66a30252"
     },
     {
       "source": "public/editor/fonts/material-icons.woff2",
@@ -278,16 +327,16 @@
     {
       "source": "public/editor/index.html",
       "destination": "public/editor/index.html",
-      "bytes": 6663,
-      "sourceSha256": "cfcdbb67ceef4954c119c8da495a1c127301822b0e77157094265c6b0d22ba50",
-      "exportSha256": "488cb3addd5f2a9d7b237f5806116df6836aadbd8775f58b72595a7b8d7ee457"
+      "bytes": 7074,
+      "sourceSha256": "45a9fa16d27645a44f706c7a4f3a2f50d7ddfa16c0313431abe602b8ca270d6d",
+      "exportSha256": "5de05d4cb1880094697639b24d64f208c08827beec14cf35cb8a9f7e089ed72e"
     },
     {
       "source": "public/editor/js/code.js",
       "destination": "public/editor/js/code.js",
-      "bytes": 14650,
-      "sourceSha256": "8ba981b02ed72aefbe8fe3580888cb3b84a53d3e42ac2bcb556d6547c9a575a1",
-      "exportSha256": "8ba981b02ed72aefbe8fe3580888cb3b84a53d3e42ac2bcb556d6547c9a575a1"
+      "bytes": 16724,
+      "sourceSha256": "b7a1f856ff9de95376ee338a6aab950920e1d9d2bb6267fcd5867ba4660418ce",
+      "exportSha256": "b7a1f856ff9de95376ee338a6aab950920e1d9d2bb6267fcd5867ba4660418ce"
     },
     {
       "source": "public/editor/js/libs/codemirror/active-line.js",
@@ -390,30 +439,37 @@
     {
       "source": "public/editor/plugins/AI_Assistant.js",
       "destination": "public/editor/plugins/AI_Assistant.js",
-      "bytes": 7907,
-      "sourceSha256": "2e8b5219a0fa0ee0dc1814839793f55fc13a4e5b68a4174b2ce1eebb170e8e7b",
-      "exportSha256": "2e8b5219a0fa0ee0dc1814839793f55fc13a4e5b68a4174b2ce1eebb170e8e7b"
+      "bytes": 11795,
+      "sourceSha256": "a4113e36d2860fd10e68da620f5489efb5c3e11c0bdc85b65c339708be848475",
+      "exportSha256": "a4113e36d2860fd10e68da620f5489efb5c3e11c0bdc85b65c339708be848475"
+    },
+    {
+      "source": "public/editor/plugins/Annotation_Nodes.js",
+      "destination": "public/editor/plugins/Annotation_Nodes.js",
+      "bytes": 8702,
+      "sourceSha256": "ead2eaa91c60d99b45d4bf427c42ebf4e34937739f75005bc3dc2f96e437affa",
+      "exportSha256": "ead2eaa91c60d99b45d4bf427c42ebf4e34937739f75005bc3dc2f96e437affa"
     },
     {
       "source": "public/editor/plugins/Clipping_Plane.js",
       "destination": "public/editor/plugins/Clipping_Plane.js",
-      "bytes": 4894,
-      "sourceSha256": "4c1f6431bdf437211b9e8d920b82d7574caf27c7461e9b51c8d8308618d49772",
-      "exportSha256": "4c1f6431bdf437211b9e8d920b82d7574caf27c7461e9b51c8d8308618d49772"
+      "bytes": 5002,
+      "sourceSha256": "fe5d3252735ca99c18b90798791924f1a47aea5d041c69eddcee2c48c07a238d",
+      "exportSha256": "fe5d3252735ca99c18b90798791924f1a47aea5d041c69eddcee2c48c07a238d"
     },
     {
       "source": "public/editor/plugins/Kuka_Robot.js",
       "destination": "public/editor/plugins/Kuka_Robot.js",
-      "bytes": 15165,
-      "sourceSha256": "c9321a436ad96e4cd4e490639b33467803c0a0b100d71e4bf6d0b9b9d2587b2c",
-      "exportSha256": "c9321a436ad96e4cd4e490639b33467803c0a0b100d71e4bf6d0b9b9d2587b2c"
+      "bytes": 16462,
+      "sourceSha256": "03f237c8bfbdc3653e7d9f4a9ede89f9f736fe6dcfaf5447d824afe123b814b5",
+      "exportSha256": "03f237c8bfbdc3653e7d9f4a9ede89f9f736fe6dcfaf5447d824afe123b814b5"
     },
     {
       "source": "public/editor/plugins/MNurbs_Nodes.js",
       "destination": "public/editor/plugins/MNurbs_Nodes.js",
-      "bytes": 2504,
-      "sourceSha256": "383011dec7b5cd3cb46bb166c15c169261cb0137566ed70fc1b3191f138d4c75",
-      "exportSha256": "383011dec7b5cd3cb46bb166c15c169261cb0137566ed70fc1b3191f138d4c75"
+      "bytes": 20226,
+      "sourceSha256": "beeb1bc40b769172eb570787518d7ef947956f340d56579b0801805b4ef1be86",
+      "exportSha256": "beeb1bc40b769172eb570787518d7ef947956f340d56579b0801805b4ef1be86"
     },
     {
       "source": "public/editor/plugins/Mantis_CSharp.js",
@@ -439,30 +495,30 @@
     {
       "source": "public/editor/plugins/Panel_Nodes.js",
       "destination": "public/editor/plugins/Panel_Nodes.js",
-      "bytes": 2994,
-      "sourceSha256": "272d908edaf0f7c20ee78f8f9502c6c2aa80009bce8a1fb68bf76ade66cb5689",
-      "exportSha256": "272d908edaf0f7c20ee78f8f9502c6c2aa80009bce8a1fb68bf76ade66cb5689"
+      "bytes": 4451,
+      "sourceSha256": "2295766c11df1a38ef4b50f00851b660335ff9c043d4fb60d1f4eae5926b3afa",
+      "exportSha256": "2295766c11df1a38ef4b50f00851b660335ff9c043d4fb60d1f4eae5926b3afa"
     },
     {
       "source": "public/editor/plugins/Render_Nodes.js",
       "destination": "public/editor/plugins/Render_Nodes.js",
-      "bytes": 27063,
-      "sourceSha256": "e4eb378bfa0a977e2ef62db4ec0a9df7e26316de80002476424a1307bd898593",
-      "exportSha256": "e4eb378bfa0a977e2ef62db4ec0a9df7e26316de80002476424a1307bd898593"
+      "bytes": 27117,
+      "sourceSha256": "3e50c70c2f1c7e436a067c76bcab19a1a0afbea50cd2f6df3dfad1813a3afe7d",
+      "exportSha256": "3e50c70c2f1c7e436a067c76bcab19a1a0afbea50cd2f6df3dfad1813a3afe7d"
     },
     {
       "source": "public/editor/plugins/Sketch_Widget.js",
       "destination": "public/editor/plugins/Sketch_Widget.js",
-      "bytes": 15893,
-      "sourceSha256": "098dd4e2856dea415d38f2fc2a82197527acae0b1a689fa5c53a75b832c35d3b",
-      "exportSha256": "098dd4e2856dea415d38f2fc2a82197527acae0b1a689fa5c53a75b832c35d3b"
+      "bytes": 16603,
+      "sourceSha256": "031c96b8484df061918dc5b2b90b49935b44675f50de41d7fc7705b1ec769dcb",
+      "exportSha256": "031c96b8484df061918dc5b2b90b49935b44675f50de41d7fc7705b1ec769dcb"
     },
     {
       "source": "public/editor/plugins/TTransform.js",
       "destination": "public/editor/plugins/TTransform.js",
-      "bytes": 13965,
-      "sourceSha256": "8c9288743dae9887e3f9923ea3a44c06674a3a89ca940d5d977d00d380ebcb82",
-      "exportSha256": "8c9288743dae9887e3f9923ea3a44c06674a3a89ca940d5d977d00d380ebcb82"
+      "bytes": 14379,
+      "sourceSha256": "9eb7a1394d2f4104700e392b4cde3620116dac1a6ee204de70c9aac91f4ecad1",
+      "exportSha256": "9eb7a1394d2f4104700e392b4cde3620116dac1a6ee204de70c9aac91f4ecad1"
     },
     {
       "source": "public/editor/plugins/UV_Nodes.js",
@@ -572,23 +628,23 @@
     {
       "source": "public/editor/src/Kernel/Document/GraphDocument.js",
       "destination": "public/editor/src/Kernel/Document/GraphDocument.js",
-      "bytes": 18013,
-      "sourceSha256": "d8c8ce7f6a40c558f0abf6cadeb197c964d81e019b641553de1bc8a80222e3fb",
-      "exportSha256": "d8c8ce7f6a40c558f0abf6cadeb197c964d81e019b641553de1bc8a80222e3fb"
+      "bytes": 19908,
+      "sourceSha256": "195aeddd2b6dae86a89e38d091d733a1885335d4f8ce7c0a969d70ae725bc049",
+      "exportSha256": "195aeddd2b6dae86a89e38d091d733a1885335d4f8ce7c0a969d70ae725bc049"
     },
     {
       "source": "public/editor/src/Kernel/Document/GraphOperations.js",
       "destination": "public/editor/src/Kernel/Document/GraphOperations.js",
-      "bytes": 30212,
-      "sourceSha256": "bf6a35d648fed0bb453d808d42b2246af5712da7ac7640a663c7cf93d20ad73c",
-      "exportSha256": "bf6a35d648fed0bb453d808d42b2246af5712da7ac7640a663c7cf93d20ad73c"
+      "bytes": 30960,
+      "sourceSha256": "fe083cdaa343e0a1dd0ad04676eec0477c33197903d6749848b110c09913861e",
+      "exportSha256": "fe083cdaa343e0a1dd0ad04676eec0477c33197903d6749848b110c09913861e"
     },
     {
       "source": "public/editor/src/Kernel/Document/SolutionScheduler.js",
       "destination": "public/editor/src/Kernel/Document/SolutionScheduler.js",
-      "bytes": 3952,
-      "sourceSha256": "577011bfdc7b8304c4d10a831d12c2f9a68f48483aca1ddac6dedd038915f7cb",
-      "exportSha256": "577011bfdc7b8304c4d10a831d12c2f9a68f48483aca1ddac6dedd038915f7cb"
+      "bytes": 22085,
+      "sourceSha256": "885d6c4f0c71963aa4cd88bc66ba61ed425f1ca12c1591fe776e4a4741c57a24",
+      "exportSha256": "885d6c4f0c71963aa4cd88bc66ba61ed425f1ca12c1591fe776e4a4741c57a24"
     },
     {
       "source": "public/editor/src/Kernel/Interaction/CanvasInteractionController.js",
@@ -607,23 +663,44 @@
     {
       "source": "public/editor/src/Kernel/Parameters/Param.js",
       "destination": "public/editor/src/Kernel/Parameters/Param.js",
-      "bytes": 3596,
-      "sourceSha256": "bec47490f9c92bd9025127803e69d4b9e1c4f1a6b0e5b564075c71d17df543d3",
-      "exportSha256": "bec47490f9c92bd9025127803e69d4b9e1c4f1a6b0e5b564075c71d17df543d3"
+      "bytes": 8129,
+      "sourceSha256": "f2e9012c8955dcbf6af38cc8313f4b1f98a5659db13fe12145f17d941a4f4c1a",
+      "exportSha256": "f2e9012c8955dcbf6af38cc8313f4b1f98a5659db13fe12145f17d941a4f4c1a"
+    },
+    {
+      "source": "public/editor/src/Kernel/Parameters/ParamCast.js",
+      "destination": "public/editor/src/Kernel/Parameters/ParamCast.js",
+      "bytes": 37076,
+      "sourceSha256": "d2137fd6811f356a52d7e52e666d7dd11aada2981d7c3f5a35225fa8b5a93090",
+      "exportSha256": "d2137fd6811f356a52d7e52e666d7dd11aada2981d7c3f5a35225fa8b5a93090"
+    },
+    {
+      "source": "public/editor/src/Kernel/Parameters/ParamTree.js",
+      "destination": "public/editor/src/Kernel/Parameters/ParamTree.js",
+      "bytes": 4617,
+      "sourceSha256": "7b346bfab619c0e7630d88c7aa062b58e750bea5b24299e0507a4fb1286ad1a8",
+      "exportSha256": "7b346bfab619c0e7630d88c7aa062b58e750bea5b24299e0507a4fb1286ad1a8"
     },
     {
       "source": "public/editor/src/Kernel/Rendering/CanvasRenderer.js",
       "destination": "public/editor/src/Kernel/Rendering/CanvasRenderer.js",
-      "bytes": 2658,
-      "sourceSha256": "c5bffeefc175e3c3dcf3dba9b512fc54b23a3f0a32fb9097b8e49362b9cd3b37",
-      "exportSha256": "c5bffeefc175e3c3dcf3dba9b512fc54b23a3f0a32fb9097b8e49362b9cd3b37"
+      "bytes": 2677,
+      "sourceSha256": "a9c91b58f8466c0cac246f8caa00548ee96e757a5eb758ae07e57b17fc0720a1",
+      "exportSha256": "a9c91b58f8466c0cac246f8caa00548ee96e757a5eb758ae07e57b17fc0720a1"
     },
     {
       "source": "public/editor/src/PandaUI/AgentSession.js",
       "destination": "public/editor/src/PandaUI/AgentSession.js",
-      "bytes": 9269,
-      "sourceSha256": "f0f0b7ae6ddc13d85b15ef2760daca32fbed90c0b3ab5435d89c2df7ddd1a354",
-      "exportSha256": "f0f0b7ae6ddc13d85b15ef2760daca32fbed90c0b3ab5435d89c2df7ddd1a354"
+      "bytes": 11722,
+      "sourceSha256": "49a18d9966cd0585962e0c662c118afe003a7aa0520e289c1ad9b373906c0927",
+      "exportSha256": "49a18d9966cd0585962e0c662c118afe003a7aa0520e289c1ad9b373906c0927"
+    },
+    {
+      "source": "public/editor/src/PandaUI/BrowserAiTransport.js",
+      "destination": "public/editor/src/PandaUI/BrowserAiTransport.js",
+      "bytes": 5867,
+      "sourceSha256": "a610272819e3c2b5d09a019831155613816c765816f0d9c8bc1c3c9bbed84596",
+      "exportSha256": "a610272819e3c2b5d09a019831155613816c765816f0d9c8bc1c3c9bbed84596"
     },
     {
       "source": "public/editor/src/PandaUI/CSharpAssistance.js",
@@ -670,51 +747,51 @@
     {
       "source": "public/editor/src/PandaUI/ConversationContext.js",
       "destination": "public/editor/src/PandaUI/ConversationContext.js",
-      "bytes": 11143,
-      "sourceSha256": "61bc282932f987827c99780d4dfc5a64633ea7ca9da9020baf33e6f89a6642aa",
-      "exportSha256": "61bc282932f987827c99780d4dfc5a64633ea7ca9da9020baf33e6f89a6642aa"
+      "bytes": 11685,
+      "sourceSha256": "54afeec7276f30e4bc447a296af0666f2802b9e048e67ad432eeafe001b0c52f",
+      "exportSha256": "54afeec7276f30e4bc447a296af0666f2802b9e048e67ad432eeafe001b0c52f"
     },
     {
       "source": "public/editor/src/PandaUI/GraphAgent.js",
       "destination": "public/editor/src/PandaUI/GraphAgent.js",
-      "bytes": 24566,
-      "sourceSha256": "c24375c915c9aa2ab87b9e95c346fda3463db216bdda58c60c7333ebae03f2dd",
-      "exportSha256": "c24375c915c9aa2ab87b9e95c346fda3463db216bdda58c60c7333ebae03f2dd"
+      "bytes": 25254,
+      "sourceSha256": "6bdaa049f050dfd75db87aaf415b8c963ff9124a91631e6a4bc36a3cb35c461c",
+      "exportSha256": "6bdaa049f050dfd75db87aaf415b8c963ff9124a91631e6a4bc36a3cb35c461c"
     },
     {
       "source": "public/editor/src/PandaUI/GraphCanvas.js",
       "destination": "public/editor/src/PandaUI/GraphCanvas.js",
-      "bytes": 87211,
-      "sourceSha256": "8e2660b1f00501754cee9e54e61c33d1968cd5fac6c02675c20ad57012075e13",
-      "exportSha256": "8e2660b1f00501754cee9e54e61c33d1968cd5fac6c02675c20ad57012075e13"
+      "bytes": 141159,
+      "sourceSha256": "6a2c17c03107c0ce2b2e8e5b93a0b7f719f2a947f1c864314b7e6398d8dbaf47",
+      "exportSha256": "6a2c17c03107c0ce2b2e8e5b93a0b7f719f2a947f1c864314b7e6398d8dbaf47"
     },
     {
       "source": "public/editor/src/PandaUI/NativeNodes.js",
       "destination": "public/editor/src/PandaUI/NativeNodes.js",
-      "bytes": 9438,
-      "sourceSha256": "0f8db9d0d940ad8829bc7b41203096034dda5594557b5bb786562325c62cf20f",
-      "exportSha256": "0f8db9d0d940ad8829bc7b41203096034dda5594557b5bb786562325c62cf20f"
+      "bytes": 9752,
+      "sourceSha256": "b1e73f6492cf4b352a8a01d819c9aa6c560a95a34d88313724498893f84f0eaa",
+      "exportSha256": "b1e73f6492cf4b352a8a01d819c9aa6c560a95a34d88313724498893f84f0eaa"
     },
     {
       "source": "public/editor/src/PandaUI/NodeAppearance.js",
       "destination": "public/editor/src/PandaUI/NodeAppearance.js",
-      "bytes": 3150,
-      "sourceSha256": "ef6a139ff1cf8c42b4cd877cb86614e9760363b459bd4b1fc579d03ee5bd1bc7",
-      "exportSha256": "ef6a139ff1cf8c42b4cd877cb86614e9760363b459bd4b1fc579d03ee5bd1bc7"
+      "bytes": 3285,
+      "sourceSha256": "31aadee8e6ca6e6a3b1d6f3023630e4500f9ae7881b8036ec008c52df05039a5",
+      "exportSha256": "31aadee8e6ca6e6a3b1d6f3023630e4500f9ae7881b8036ec008c52df05039a5"
     },
     {
       "source": "public/editor/src/PandaUI/NodeTooltip.js",
       "destination": "public/editor/src/PandaUI/NodeTooltip.js",
-      "bytes": 21253,
-      "sourceSha256": "ed9c22f4ef0f59d22f497d3def3deaa42dc6fc4aa79351068a0003db59cc74e1",
-      "exportSha256": "ed9c22f4ef0f59d22f497d3def3deaa42dc6fc4aa79351068a0003db59cc74e1"
+      "bytes": 23103,
+      "sourceSha256": "2361e3d39cf43220e969ac3dc3c71069bdc3182b3fc645ebab1d4b3998aac2fd",
+      "exportSha256": "2361e3d39cf43220e969ac3dc3c71069bdc3182b3fc645ebab1d4b3998aac2fd"
     },
     {
       "source": "public/editor/src/PandaUI/Nodes/BaseNodes.js",
       "destination": "public/editor/src/PandaUI/Nodes/BaseNodes.js",
-      "bytes": 48630,
-      "sourceSha256": "5437c6520bce7a615a6f4172df0360853ec26bfefee1e81d6af6a7fe2e2660bc",
-      "exportSha256": "5437c6520bce7a615a6f4172df0360853ec26bfefee1e81d6af6a7fe2e2660bc"
+      "bytes": 50867,
+      "sourceSha256": "cc6d04a9b400688e3fbd9c445ee4c25ce578bf48241db5fd316995f9fcb90e78",
+      "exportSha256": "cc6d04a9b400688e3fbd9c445ee4c25ce578bf48241db5fd316995f9fcb90e78"
     },
     {
       "source": "public/editor/src/PandaUI/Nodes/EventNodes.js",
@@ -740,16 +817,16 @@
     {
       "source": "public/editor/src/PandaUI/Nodes/InterfaceNodeFixes.js",
       "destination": "public/editor/src/PandaUI/Nodes/InterfaceNodeFixes.js",
-      "bytes": 6121,
-      "sourceSha256": "7cdfd22394551ea04e3a0c7a85117a60a73ae94ee3c11db77714576f3a724604",
-      "exportSha256": "7cdfd22394551ea04e3a0c7a85117a60a73ae94ee3c11db77714576f3a724604"
+      "bytes": 6357,
+      "sourceSha256": "d82bca244b7c9b9ca7a7cb1a20cb163fad2393799cbdce9d2032892e7b8f4cc2",
+      "exportSha256": "d82bca244b7c9b9ca7a7cb1a20cb163fad2393799cbdce9d2032892e7b8f4cc2"
     },
     {
       "source": "public/editor/src/PandaUI/Nodes/InterfaceNodes.js",
       "destination": "public/editor/src/PandaUI/Nodes/InterfaceNodes.js",
-      "bytes": 7070,
-      "sourceSha256": "8ebeb2fac3b0cf72dc80ec0462dd18d27274dcaad1f9196441f79fdc45a04cbe",
-      "exportSha256": "8ebeb2fac3b0cf72dc80ec0462dd18d27274dcaad1f9196441f79fdc45a04cbe"
+      "bytes": 7188,
+      "sourceSha256": "f05433ec2416286ea4ae1cfafa8174b0a881ae06d47b4954237d51f4b86d4925",
+      "exportSha256": "f05433ec2416286ea4ae1cfafa8174b0a881ae06d47b4954237d51f4b86d4925"
     },
     {
       "source": "public/editor/src/PandaUI/Nodes/LogicNodes.js",
@@ -780,6 +857,13 @@
       "exportSha256": "311297e1044fedb8bcce35de42972812b5801c4b7db0284ec484a746e1be2cd4"
     },
     {
+      "source": "public/editor/src/PandaUI/Nodes/ParamNodes.js",
+      "destination": "public/editor/src/PandaUI/Nodes/ParamNodes.js",
+      "bytes": 10881,
+      "sourceSha256": "fd149c9535e1fac0b42f7b091338baf48b177baea31cf5b2ba78e8ab6ad92fca",
+      "exportSha256": "fd149c9535e1fac0b42f7b091338baf48b177baea31cf5b2ba78e8ab6ad92fca"
+    },
+    {
       "source": "public/editor/src/PandaUI/Nodes/StringNodes.js",
       "destination": "public/editor/src/PandaUI/Nodes/StringNodes.js",
       "bytes": 2813,
@@ -787,18 +871,39 @@
       "exportSha256": "14dfc13ecb5abd6e9e21080e24467561ebafca0a61bdb6185cbb8c9b66f4085a"
     },
     {
+      "source": "public/editor/src/PandaUI/ParamDataDialog.js",
+      "destination": "public/editor/src/PandaUI/ParamDataDialog.js",
+      "bytes": 12315,
+      "sourceSha256": "008bf4f36bd5cd571eefb1529ae72e7910e33f2689f76fc1578c7459b6c12fe5",
+      "exportSha256": "008bf4f36bd5cd571eefb1529ae72e7910e33f2689f76fc1578c7459b6c12fe5"
+    },
+    {
+      "source": "public/editor/src/PandaUI/ParamIcons.js",
+      "destination": "public/editor/src/PandaUI/ParamIcons.js",
+      "bytes": 18292,
+      "sourceSha256": "4f1c691f1816e4b6d3e4ad4f1a911507583144b1fed72f0402130d0c1c03d683",
+      "exportSha256": "4f1c691f1816e4b6d3e4ad4f1a911507583144b1fed72f0402130d0c1c03d683"
+    },
+    {
+      "source": "public/editor/src/PandaUI/ParamPick.js",
+      "destination": "public/editor/src/PandaUI/ParamPick.js",
+      "bytes": 4270,
+      "sourceSha256": "2ed0ad09b3cd32e3b71343ad489c46c0116af85ebcad286a4c34c07f85817359",
+      "exportSha256": "2ed0ad09b3cd32e3b71343ad489c46c0116af85ebcad286a4c34c07f85817359"
+    },
+    {
       "source": "public/editor/src/PandaUI/Runtime.js",
       "destination": "public/editor/src/PandaUI/Runtime.js",
-      "bytes": 27499,
-      "sourceSha256": "0bc726db63ee6fd57c62445f70bb254c699b08216c770e7a5f1d9654b3966990",
-      "exportSha256": "0bc726db63ee6fd57c62445f70bb254c699b08216c770e7a5f1d9654b3966990"
+      "bytes": 30296,
+      "sourceSha256": "b5fc46c089e00331304b8522893e2a607cb5422bcea788d94d498377e3440f5b",
+      "exportSha256": "b5fc46c089e00331304b8522893e2a607cb5422bcea788d94d498377e3440f5b"
     },
     {
       "source": "public/editor/src/PandaUI/WidgetControls.js",
       "destination": "public/editor/src/PandaUI/WidgetControls.js",
-      "bytes": 33876,
-      "sourceSha256": "d31fca658f2ef527d8636df9927e0f91a1425b84b293d6fcb36c130cef4bbe0a",
-      "exportSha256": "d31fca658f2ef527d8636df9927e0f91a1425b84b293d6fcb36c130cef4bbe0a"
+      "bytes": 43978,
+      "sourceSha256": "a23520190d6395443e4629ceb2526d22b9bb2f618dd5be478290b1401d8cb21e",
+      "exportSha256": "a23520190d6395443e4629ceb2526d22b9bb2f618dd5be478290b1401d8cb21e"
     },
     {
       "source": "public/editor/src/PandaUI/WidgetPickers.js",
@@ -817,16 +922,16 @@
     {
       "source": "public/editor/src/pandaui-plugins.js",
       "destination": "public/editor/src/pandaui-plugins.js",
-      "bytes": 71019,
-      "sourceSha256": "e01d109e5af865caed5b6592997d4faa8f754ed6e36a10ccf1faf60c99c2c176",
-      "exportSha256": "e01d109e5af865caed5b6592997d4faa8f754ed6e36a10ccf1faf60c99c2c176"
+      "bytes": 84342,
+      "sourceSha256": "4c8a2f9ca031b3a557f1486d1a1e44d65d9aced1648edb3e294280bbedca6917",
+      "exportSha256": "4c8a2f9ca031b3a557f1486d1a1e44d65d9aced1648edb3e294280bbedca6917"
     },
     {
       "source": "public/editor/src/pandaui-wasm-packages.js",
       "destination": "public/editor/src/pandaui-wasm-packages.js",
-      "bytes": 4981,
-      "sourceSha256": "bea85ed247d8b3bca841a12d45b9c5069792ebb42ddea97a3b988a08e022e2f3",
-      "exportSha256": "bea85ed247d8b3bca841a12d45b9c5069792ebb42ddea97a3b988a08e022e2f3"
+      "bytes": 37753,
+      "sourceSha256": "1024efca1e408ea5c487444c4fe5dafa914613a857d2c9b99df26710d61eec8d",
+      "exportSha256": "1024efca1e408ea5c487444c4fe5dafa914613a857d2c9b99df26710d61eec8d"
     },
     {
       "source": "public/editor/style.css",
@@ -859,9 +964,9 @@
     {
       "source": "public/nodec/GeometryControlPoints.js",
       "destination": "public/nodec/GeometryControlPoints.js",
-      "bytes": 15067,
-      "sourceSha256": "c353173bbc3fb6423ccf0132affee3751cde5d3be1fb7af0c2e4578541e6b1d0",
-      "exportSha256": "c353173bbc3fb6423ccf0132affee3751cde5d3be1fb7af0c2e4578541e6b1d0"
+      "bytes": 29147,
+      "sourceSha256": "6c13e6ce18ca11686d71d5c58842cc350e3f8961330f5246663084a642fe70a5",
+      "exportSha256": "6c13e6ce18ca11686d71d5c58842cc350e3f8961330f5246663084a642fe70a5"
     },
     {
       "source": "public/nodec/GraphControlPointExecution.js",
@@ -901,51 +1006,58 @@
     {
       "source": "public/nodec/NodeC.js",
       "destination": "public/nodec/NodeC.js",
-      "bytes": 160256,
-      "sourceSha256": "7c8c997d71ef93badad490c740f2158023256087e43603199961437784e8f602",
-      "exportSha256": "7c8c997d71ef93badad490c740f2158023256087e43603199961437784e8f602"
+      "bytes": 187364,
+      "sourceSha256": "474de5ece1b261a12a685b6afe919e8355930891c29c06e0dff2c556ef2c80fa",
+      "exportSha256": "474de5ece1b261a12a685b6afe919e8355930891c29c06e0dff2c556ef2c80fa"
     },
     {
       "source": "public/nodec/NodeC.wasm",
       "destination": "public/nodec/NodeC.wasm",
-      "bytes": 3958201,
-      "sourceSha256": "1546892536492dcb23723be59146d82b8bcd7ece8cbc34ea36840c65dab67ac1",
-      "exportSha256": "1546892536492dcb23723be59146d82b8bcd7ece8cbc34ea36840c65dab67ac1"
+      "bytes": 10544148,
+      "sourceSha256": "be2e10242f8ef72741cee71e21363dbf50520b601464c8c953c53a2b3e0e5edb",
+      "exportSha256": "be2e10242f8ef72741cee71e21363dbf50520b601464c8c953c53a2b3e0e5edb"
     },
     {
       "source": "public/nodec/NodeC.worker.js",
       "destination": "public/nodec/NodeC.worker.js",
-      "bytes": 6840,
-      "sourceSha256": "7c0cb523ab4138ab12ec34034453d77d190b50fa1f940e7bac54d6132def7f2b",
-      "exportSha256": "7c0cb523ab4138ab12ec34034453d77d190b50fa1f940e7bac54d6132def7f2b"
+      "bytes": 7095,
+      "sourceSha256": "d2cef05292db25e0b8577b45a6cc469585a392dd1d8cabc7ca63e16b837fc880",
+      "exportSha256": "d2cef05292db25e0b8577b45a6cc469585a392dd1d8cabc7ca63e16b837fc880"
     },
     {
       "source": "public/nodec/NodeCClient.mjs",
       "destination": "public/nodec/NodeCClient.mjs",
-      "bytes": 3049,
-      "sourceSha256": "f190491406f68699a6005a37b129ad6d83a20af07a81e17d40c2bdc6f879ec8f",
-      "exportSha256": "f190491406f68699a6005a37b129ad6d83a20af07a81e17d40c2bdc6f879ec8f"
+      "bytes": 3040,
+      "sourceSha256": "6a253fc675928f5aa025d85fb5e526f4e1b24a32aa01e028cef7bb6989e656d4",
+      "exportSha256": "6a253fc675928f5aa025d85fb5e526f4e1b24a32aa01e028cef7bb6989e656d4"
     },
     {
       "source": "public/nodec/NodePackage.worker.mjs",
       "destination": "public/nodec/NodePackage.worker.mjs",
-      "bytes": 1712,
-      "sourceSha256": "692627f6a047ca90eaf1eb3fe83f19c59037c8d3723c0e9df174e348ede3dcab",
-      "exportSha256": "692627f6a047ca90eaf1eb3fe83f19c59037c8d3723c0e9df174e348ede3dcab"
+      "bytes": 2733,
+      "sourceSha256": "d378e66ba67d004e900d34f8c8e73d532bd1bfb38b49d5d78b7407ac4dc97866",
+      "exportSha256": "d378e66ba67d004e900d34f8c8e73d532bd1bfb38b49d5d78b7407ac4dc97866"
+    },
+    {
+      "source": "public/nodec/NodePackageExecution.js",
+      "destination": "public/nodec/NodePackageExecution.js",
+      "bytes": 18439,
+      "sourceSha256": "e28c73d38e5b69a226637ec5337b4993e1839bd6118122df1366c80190701973",
+      "exportSha256": "e28c73d38e5b69a226637ec5337b4993e1839bd6118122df1366c80190701973"
     },
     {
       "source": "public/nodec/NodePackageLoader.mjs",
       "destination": "public/nodec/NodePackageLoader.mjs",
-      "bytes": 4274,
-      "sourceSha256": "07e4861c3c91832feae2c0433a9ae004170bbb8ab1657479ebfecaf1be0af8f4",
-      "exportSha256": "07e4861c3c91832feae2c0433a9ae004170bbb8ab1657479ebfecaf1be0af8f4"
+      "bytes": 12869,
+      "sourceSha256": "3b01e360eab0142ba036599df2757626913f92b3d5eeb8f950c240a157281264",
+      "exportSha256": "3b01e360eab0142ba036599df2757626913f92b3d5eeb8f950c240a157281264"
     },
     {
       "source": "public/nodec/NodePackageProtocol.mjs",
       "destination": "public/nodec/NodePackageProtocol.mjs",
-      "bytes": 5247,
-      "sourceSha256": "1ca4d07a70ce3c9af5a9ec1b98a5340ed96264469596caf316d4ae63ebf74670",
-      "exportSha256": "1ca4d07a70ce3c9af5a9ec1b98a5340ed96264469596caf316d4ae63ebf74670"
+      "bytes": 6312,
+      "sourceSha256": "c7a3781dc4938dd1a1c563ccf112b772ca20fbe9ed5660e4be31ca6e6e96292c",
+      "exportSha256": "c7a3781dc4938dd1a1c563ccf112b772ca20fbe9ed5660e4be31ca6e6e96292c"
     },
     {
       "source": "public/nodec/licenses/draco.txt",
@@ -955,11 +1067,25 @@
       "exportSha256": "d3709b0fb4b8a94bbb1d02b8a2e484f258b0d9c5c5a01f940391f3fe662cd1a4"
     },
     {
+      "source": "public/nodec/licenses/nlohmann-json.txt",
+      "destination": "public/nodec/licenses/nlohmann-json.txt",
+      "bytes": 1076,
+      "sourceSha256": "86b998c792894ccb911a1cb7994f7a9652894e7a094c0b5e45be2f553f45cf14",
+      "exportSha256": "86b998c792894ccb911a1cb7994f7a9652894e7a094c0b5e45be2f553f45cf14"
+    },
+    {
       "source": "public/nodec/licenses/opennurbs.txt",
       "destination": "public/nodec/licenses/opennurbs.txt",
       "bytes": 2191,
       "sourceSha256": "de437cd429817f50999710543b9d3e743b17b35b4c96842393b9d39f7bb9b3bd",
       "exportSha256": "de437cd429817f50999710543b9d3e743b17b35b4c96842393b9d39f7bb9b3bd"
+    },
+    {
+      "source": "public/nodec/licenses/pugixml.txt",
+      "destination": "public/nodec/licenses/pugixml.txt",
+      "bytes": 1079,
+      "sourceSha256": "90974fbb120e966b452654eaae3ba6ee55f3647db3b28918a7649733ee99da97",
+      "exportSha256": "90974fbb120e966b452654eaae3ba6ee55f3647db3b28918a7649733ee99da97"
     },
     {
       "source": "public/nodec/licenses/rhino3dm.txt",
@@ -971,114 +1097,142 @@
     {
       "source": "public/nodec/packages/NOTICE.txt",
       "destination": "public/nodec/packages/NOTICE.txt",
-      "bytes": 633,
-      "sourceSha256": "20890620265bdbc531704107ee654e0bdf64ca694047e9bb0efb49931cb67a68",
-      "exportSha256": "20890620265bdbc531704107ee654e0bdf64ca694047e9bb0efb49931cb67a68"
+      "bytes": 1176,
+      "sourceSha256": "9cc7c1f71011a44caa7e987644c3493acece75d6aba5be61d859babad0e2f088",
+      "exportSha256": "9cc7c1f71011a44caa7e987644c3493acece75d6aba5be61d859babad0e2f088"
     },
     {
       "source": "public/nodec/packages/index.json",
       "destination": "public/nodec/packages/index.json",
-      "bytes": 286,
-      "sourceSha256": "c5b7e663fd2260430f769a40d1308d4ea966e53a93f143d48a394235afc0b4ae",
-      "exportSha256": "c5b7e663fd2260430f769a40d1308d4ea966e53a93f143d48a394235afc0b4ae"
+      "bytes": 545,
+      "sourceSha256": "f4b0fceeea4fb58f941da6fc32b1c8243c1c0b56de6f63d2c950e609e575856c",
+      "exportSha256": "f4b0fceeea4fb58f941da6fc32b1c8243c1c0b56de6f63d2c950e609e575856c"
+    },
+    {
+      "source": "public/nodec/packages/kukanodec/KukaNodeC.wasm",
+      "destination": "public/nodec/packages/kukanodec/KukaNodeC.wasm",
+      "bytes": 105629,
+      "sourceSha256": "152ec3f6517a55a9eff90c4d033987253e6637a7fa09ea355c5dfb065358f6fd",
+      "exportSha256": "152ec3f6517a55a9eff90c4d033987253e6637a7fa09ea355c5dfb065358f6fd"
+    },
+    {
+      "source": "public/nodec/packages/kukanodec/manifest.json",
+      "destination": "public/nodec/packages/kukanodec/manifest.json",
+      "bytes": 152114,
+      "sourceSha256": "bb8e11c1923213d8bc353a335cbbe8f03fc29b24e059dc0b615fdfed29212f4d",
+      "exportSha256": "bb8e11c1923213d8bc353a335cbbe8f03fc29b24e059dc0b615fdfed29212f4d"
     },
     {
       "source": "public/nodec/packages/nodecurvec/NodeCurveC.wasm",
       "destination": "public/nodec/packages/nodecurvec/NodeCurveC.wasm",
-      "bytes": 87688,
-      "sourceSha256": "c03df3edc6d47fed94b00479870cff35b929f2cdf73e5038c94651b3d6145354",
-      "exportSha256": "c03df3edc6d47fed94b00479870cff35b929f2cdf73e5038c94651b3d6145354"
+      "bytes": 117974,
+      "sourceSha256": "8ae4597fdd851124f6b1795cbbafed0c513288a3d77a3bd9f0063bab3f43372f",
+      "exportSha256": "8ae4597fdd851124f6b1795cbbafed0c513288a3d77a3bd9f0063bab3f43372f"
     },
     {
       "source": "public/nodec/packages/nodecurvec/manifest.json",
       "destination": "public/nodec/packages/nodecurvec/manifest.json",
-      "bytes": 142364,
-      "sourceSha256": "70157aa78f9a31735e90dabc7ca38765d54ee39951715d83078cc7e28b9e7605",
-      "exportSha256": "70157aa78f9a31735e90dabc7ca38765d54ee39951715d83078cc7e28b9e7605"
+      "bytes": 187561,
+      "sourceSha256": "49ab9f486623fedff5288d1d37931ebfef6539dc3895ec90c1facf56eda6b355",
+      "exportSha256": "49ab9f486623fedff5288d1d37931ebfef6539dc3895ec90c1facf56eda6b355"
     },
     {
       "source": "public/nodec/packages/nodemathc/NodeMathC.wasm",
       "destination": "public/nodec/packages/nodemathc/NodeMathC.wasm",
-      "bytes": 106781,
-      "sourceSha256": "b88c93a987e3f2215f9a250fa1a11b2a1a3a721d93b0010abc2b2f679154c399",
-      "exportSha256": "b88c93a987e3f2215f9a250fa1a11b2a1a3a721d93b0010abc2b2f679154c399"
+      "bytes": 128492,
+      "sourceSha256": "d15b330dc6a0c7d386b2beae7b0ffb5ffc5ed85f109bd49a75a3c9e971edea9c",
+      "exportSha256": "d15b330dc6a0c7d386b2beae7b0ffb5ffc5ed85f109bd49a75a3c9e971edea9c"
     },
     {
       "source": "public/nodec/packages/nodemathc/manifest.json",
       "destination": "public/nodec/packages/nodemathc/manifest.json",
-      "bytes": 171708,
-      "sourceSha256": "23a84189c3b0823700d26e4cb67da343ab44ee9c3e39e1a5c67e9c989d9927ef",
-      "exportSha256": "23a84189c3b0823700d26e4cb67da343ab44ee9c3e39e1a5c67e9c989d9927ef"
+      "bytes": 201547,
+      "sourceSha256": "0024c826344df141c4cefb76a11a0b7b5ae0caf8c5e4f8817a2562e2965a01db",
+      "exportSha256": "0024c826344df141c4cefb76a11a0b7b5ae0caf8c5e4f8817a2562e2965a01db"
     },
     {
       "source": "public/nodec/packages/nodemeshc/NodeMeshC.wasm",
       "destination": "public/nodec/packages/nodemeshc/NodeMeshC.wasm",
-      "bytes": 10594,
-      "sourceSha256": "09747870cd1fcde7fd3e0069c1e01a221d01c7a03236e03ce40795e36f7a3363",
-      "exportSha256": "09747870cd1fcde7fd3e0069c1e01a221d01c7a03236e03ce40795e36f7a3363"
+      "bytes": 13856,
+      "sourceSha256": "df9bd8e5fed8cb6a210839eb3d7ac24b58ce8dea13d089defe8eaf0a76b3523e",
+      "exportSha256": "df9bd8e5fed8cb6a210839eb3d7ac24b58ce8dea13d089defe8eaf0a76b3523e"
     },
     {
       "source": "public/nodec/packages/nodemeshc/manifest.json",
       "destination": "public/nodec/packages/nodemeshc/manifest.json",
-      "bytes": 16020,
-      "sourceSha256": "8a3cc36fbc71bce8367f62473af38413472ee26ee7533ab990db22967426f248",
-      "exportSha256": "8a3cc36fbc71bce8367f62473af38413472ee26ee7533ab990db22967426f248"
+      "bytes": 20393,
+      "sourceSha256": "165088aec5b7d25928175835b316868a571af3a8c154524b46e8a1e125da8d26",
+      "exportSha256": "165088aec5b7d25928175835b316868a571af3a8c154524b46e8a1e125da8d26"
     },
     {
       "source": "public/nodec/packages/nodepointc/NodePointC.wasm",
       "destination": "public/nodec/packages/nodepointc/NodePointC.wasm",
-      "bytes": 64250,
-      "sourceSha256": "6751de6332d77a317d6c0e0607c47c4e5c9692c395e4147789c570f94147743f",
-      "exportSha256": "6751de6332d77a317d6c0e0607c47c4e5c9692c395e4147789c570f94147743f"
+      "bytes": 76366,
+      "sourceSha256": "ae06af4d7eaf0dbecd0406400a9d34159d7ccbe159f2ef7d84a734f965b08ed6",
+      "exportSha256": "ae06af4d7eaf0dbecd0406400a9d34159d7ccbe159f2ef7d84a734f965b08ed6"
     },
     {
       "source": "public/nodec/packages/nodepointc/manifest.json",
       "destination": "public/nodec/packages/nodepointc/manifest.json",
-      "bytes": 104215,
-      "sourceSha256": "3795dc3b3a5c715966aa1363c655b63426d68ae625db999f9e05252a73800580",
-      "exportSha256": "3795dc3b3a5c715966aa1363c655b63426d68ae625db999f9e05252a73800580"
+      "bytes": 120910,
+      "sourceSha256": "1f181a3b02dbcfe5e0a4374f7d44a30db2d0ef1f89298512c842ed5f447b3ef0",
+      "exportSha256": "1f181a3b02dbcfe5e0a4374f7d44a30db2d0ef1f89298512c842ed5f447b3ef0"
     },
     {
       "source": "public/nodec/packages/nodesurfacec/NodeSurfaceC.wasm",
       "destination": "public/nodec/packages/nodesurfacec/NodeSurfaceC.wasm",
-      "bytes": 88735,
-      "sourceSha256": "94d0784dac5c249f24ab963b4b6daf1781ae8dd2dbfecdf4dd6f68b18088f738",
-      "exportSha256": "94d0784dac5c249f24ab963b4b6daf1781ae8dd2dbfecdf4dd6f68b18088f738"
+      "bytes": 124853,
+      "sourceSha256": "b8a506f4bee1a1399d4dc971ab05436eafe1dc9c6a1f0f32576a8b0fee6ca224",
+      "exportSha256": "b8a506f4bee1a1399d4dc971ab05436eafe1dc9c6a1f0f32576a8b0fee6ca224"
     },
     {
       "source": "public/nodec/packages/nodesurfacec/manifest.json",
       "destination": "public/nodec/packages/nodesurfacec/manifest.json",
-      "bytes": 143451,
-      "sourceSha256": "2b571d5e4b17a9457637a6781549ea30e94ff2d4b37526366b860fc4c625ccd7",
-      "exportSha256": "2b571d5e4b17a9457637a6781549ea30e94ff2d4b37526366b860fc4c625ccd7"
+      "bytes": 196457,
+      "sourceSha256": "a9ab9bf010b86c7363ac1bebf84e64526cdb9cf28a6774e12ba2ff1270234513",
+      "exportSha256": "a9ab9bf010b86c7363ac1bebf84e64526cdb9cf28a6774e12ba2ff1270234513"
+    },
+    {
+      "source": "public/nodec/packages/nodesurfacesubc/NodeSurfaceSubC.wasm",
+      "destination": "public/nodec/packages/nodesurfacesubc/NodeSurfaceSubC.wasm",
+      "bytes": 81466,
+      "sourceSha256": "bd4847ccb530e13dcc266e1aa4f5a9ddf02aee6029b502b73f470b67d403daf7",
+      "exportSha256": "bd4847ccb530e13dcc266e1aa4f5a9ddf02aee6029b502b73f470b67d403daf7"
+    },
+    {
+      "source": "public/nodec/packages/nodesurfacesubc/manifest.json",
+      "destination": "public/nodec/packages/nodesurfacesubc/manifest.json",
+      "bytes": 125516,
+      "sourceSha256": "c343881b928287f2ada22421a073a49a15e0a25c57fa1c0a0e0ed139a6e18b3f",
+      "exportSha256": "c343881b928287f2ada22421a073a49a15e0a25c57fa1c0a0e0ed139a6e18b3f"
     },
     {
       "source": "public/nodec/packages/nodetrianglec/NodeTriangleC.wasm",
       "destination": "public/nodec/packages/nodetrianglec/NodeTriangleC.wasm",
-      "bytes": 14894,
-      "sourceSha256": "1a5b430778b10c741db90665f897a791901203355e59deaca6c54f87088c29f8",
-      "exportSha256": "1a5b430778b10c741db90665f897a791901203355e59deaca6c54f87088c29f8"
+      "bytes": 17099,
+      "sourceSha256": "f1766235d4b6d3ad64621095f686305112048299d1beb0824acd61274b971681",
+      "exportSha256": "f1766235d4b6d3ad64621095f686305112048299d1beb0824acd61274b971681"
     },
     {
       "source": "public/nodec/packages/nodetrianglec/manifest.json",
       "destination": "public/nodec/packages/nodetrianglec/manifest.json",
-      "bytes": 23298,
-      "sourceSha256": "4c6c3fc9b875c510e92e068c9aa2b65361ce0ae4747b97ca48ff9108df9dcb78",
-      "exportSha256": "4c6c3fc9b875c510e92e068c9aa2b65361ce0ae4747b97ca48ff9108df9dcb78"
+      "bytes": 26491,
+      "sourceSha256": "5b2a805f0904693bca56645ec5c5a9102ebf30632b07cf8ab138a71a2717fc61",
+      "exportSha256": "5b2a805f0904693bca56645ec5c5a9102ebf30632b07cf8ab138a71a2717fc61"
     },
     {
       "source": "public/nodec/packages/nodexformc/NodeXformC.wasm",
       "destination": "public/nodec/packages/nodexformc/NodeXformC.wasm",
-      "bytes": 42585,
-      "sourceSha256": "6f2bdee1772cdc3b37be8833dc80ac7b0a76dd76b90e4c6a045ac291f95a78dd",
-      "exportSha256": "6f2bdee1772cdc3b37be8833dc80ac7b0a76dd76b90e4c6a045ac291f95a78dd"
+      "bytes": 103860,
+      "sourceSha256": "8a9e9a40e4cc1a0c26fe871496cebd9094edc88e0852c4239fd5b88e964ce692",
+      "exportSha256": "8a9e9a40e4cc1a0c26fe871496cebd9094edc88e0852c4239fd5b88e964ce692"
     },
     {
       "source": "public/nodec/packages/nodexformc/manifest.json",
       "destination": "public/nodec/packages/nodexformc/manifest.json",
-      "bytes": 69211,
-      "sourceSha256": "c1df244de6adb69a3bf783466bf12331db88926fd75755351916006f18d720d3",
-      "exportSha256": "c1df244de6adb69a3bf783466bf12331db88926fd75755351916006f18d720d3"
+      "bytes": 161786,
+      "sourceSha256": "d8cfeb2a806838f38866584ff18059f9e95129cd2a2974b4f55e787935775556",
+      "exportSha256": "d8cfeb2a806838f38866584ff18059f9e95129cd2a2974b4f55e787935775556"
     },
     {
       "source": "public/shared/DisplayPack.js",
@@ -1086,6 +1240,13 @@
       "bytes": 2099,
       "sourceSha256": "df0473f579cca64cc5fd59aa0ae10962645734cd26c9e749b36e4a42954f1b98",
       "exportSha256": "df0473f579cca64cc5fd59aa0ae10962645734cd26c9e749b36e4a42954f1b98"
+    },
+    {
+      "source": "public/shared/draco/draco_encoder.js",
+      "destination": "public/shared/draco/draco_encoder.js",
+      "bytes": 954360,
+      "sourceSha256": "6d4132d7b68d26d20a43a1ed59ff4b4a694fbaad41b339158db050dbd0e68f56",
+      "exportSha256": "6d4132d7b68d26d20a43a1ed59ff4b4a694fbaad41b339158db050dbd0e68f56"
     },
     {
       "source": "public/shared/libredwg/GPL-3.0.txt",
@@ -1195,9 +1356,9 @@
     {
       "source": "quasar.conf.js",
       "destination": "quasar.conf.js",
-      "bytes": 6710,
-      "sourceSha256": "c4bf7f86ccf6fe25e8a04bc1aa570d36d59da12e5769ee54ab7d0befed10f480",
-      "exportSha256": "c4bf7f86ccf6fe25e8a04bc1aa570d36d59da12e5769ee54ab7d0befed10f480"
+      "bytes": 6871,
+      "sourceSha256": "5f25f69f20211773e1423dcf90798805149f086e90fba1a045dd6f3e1847422e",
+      "exportSha256": "e18bf4e22189a46bd91e2e70e4bb859fdbe1521c1eb0ac46ffea801a7fa7ad7f"
     },
     {
       "source": "scripts/SceneFileWebpack.js",
@@ -1230,9 +1391,23 @@
     {
       "source": "scripts/editor-test-kernel.js",
       "destination": "scripts/editor-test-kernel.js",
-      "bytes": 739,
-      "sourceSha256": "6b37de62e6b14333785add5ccdbd98b052c40a300152cf29a3fd941863cd8bce",
-      "exportSha256": "6b37de62e6b14333785add5ccdbd98b052c40a300152cf29a3fd941863cd8bce"
+      "bytes": 793,
+      "sourceSha256": "41393b75ea82f05bda985036e7755299862c62cbe829c0a909372d7819d27040",
+      "exportSha256": "41393b75ea82f05bda985036e7755299862c62cbe829c0a909372d7819d27040"
+    },
+    {
+      "source": "scripts/helpers/pnurbs-hole-fixture.cjs",
+      "destination": "scripts/helpers/pnurbs-hole-fixture.cjs",
+      "bytes": 1050,
+      "sourceSha256": "d17f5fb17b65bdae28fd055ad8d5c04bf95c01cb9c9b845cf9ec9ccef9c39e91",
+      "exportSha256": "d17f5fb17b65bdae28fd055ad8d5c04bf95c01cb9c9b845cf9ec9ccef9c39e91"
+    },
+    {
+      "source": "scripts/helpers/subd-fixture.cjs",
+      "destination": "scripts/helpers/subd-fixture.cjs",
+      "bytes": 534,
+      "sourceSha256": "bc19fad3b0e4b51b9d644e915aa0bdcdef60bcddb7c83702e2c90a94bfc6e8ed",
+      "exportSha256": "bc19fad3b0e4b51b9d644e915aa0bdcdef60bcddb7c83702e2c90a94bfc6e8ed"
     },
     {
       "source": "scripts/pathtracer-runtime/glslSmartDeNoise-LICENSE.txt",
@@ -1263,11 +1438,18 @@
       "exportSha256": "0f96b0b299c3a8899400f46c440f5e24d9dcc468d9e82701b773a7dd5082ad94"
     },
     {
+      "source": "scripts/pixmoving-gateway.js",
+      "destination": "scripts/pixmoving-gateway.js",
+      "bytes": 1287,
+      "sourceSha256": "24d2b28059b3b6e97badd48fca8a7069f868e9b9da979d3e75c5f0c3562324c9",
+      "exportSha256": "24d2b28059b3b6e97badd48fca8a7069f868e9b9da979d3e75c5f0c3562324c9"
+    },
+    {
       "source": "scripts/sync-frontend-export.cjs",
       "destination": "scripts/sync-frontend-export.cjs",
-      "bytes": 18626,
-      "sourceSha256": "d655a4ac879ad8cb5ae68b88fee65af2bdead5b2092d41450fff95ab18cb7a31",
-      "exportSha256": "d655a4ac879ad8cb5ae68b88fee65af2bdead5b2092d41450fff95ab18cb7a31"
+      "bytes": 20078,
+      "sourceSha256": "c55b4cd5b755a756d1f32f6e371240492a514e2ae4d209961f1f93d7aa2b4c53",
+      "exportSha256": "c55b4cd5b755a756d1f32f6e371240492a514e2ae4d209961f1f93d7aa2b4c53"
     },
     {
       "source": "scripts/sync-frontend-import-assets.js",
@@ -1275,6 +1457,20 @@
       "bytes": 1794,
       "sourceSha256": "4d288b9f469a687cafc768c7335302fa7b17c67f016c404cbcc10441ff6a3494",
       "exportSha256": "5e2099d222fa384a5c9ced6798617bfb2521505c04aa4041c574252fa09b3a04"
+    },
+    {
+      "source": "scripts/test-boolean-containment.cjs",
+      "destination": "scripts/test-boolean-containment.cjs",
+      "bytes": 6644,
+      "sourceSha256": "e1fddabae012696e7aadf75080c57dfdb0affe39c338f8fa906a837335c34313",
+      "exportSha256": "e1fddabae012696e7aadf75080c57dfdb0affe39c338f8fa906a837335c34313"
+    },
+    {
+      "source": "scripts/test-brep-input-bridge.cjs",
+      "destination": "scripts/test-brep-input-bridge.cjs",
+      "bytes": 5460,
+      "sourceSha256": "b1bbb640aa59b444172c4cc9d0b6da97b89f4835fbbc6c02be086b472199c1a9",
+      "exportSha256": "b1bbb640aa59b444172c4cc9d0b6da97b89f4835fbbc6c02be086b472199c1a9"
     },
     {
       "source": "scripts/test-cad-frontend-import.js",
@@ -1286,9 +1482,9 @@
     {
       "source": "scripts/test-editor-pandaui-runtime.js",
       "destination": "scripts/test-editor-pandaui-runtime.js",
-      "bytes": 24556,
-      "sourceSha256": "12af5c068562218dc176203d9f842751e7f2c43c1661d7f4b8594eed3c991472",
-      "exportSha256": "12af5c068562218dc176203d9f842751e7f2c43c1661d7f4b8594eed3c991472"
+      "bytes": 30340,
+      "sourceSha256": "dcdd665226674662fcc2fe85b8bcd84992f5083989f04f85a2ac59f8952d6456",
+      "exportSha256": "dcdd665226674662fcc2fe85b8bcd84992f5083989f04f85a2ac59f8952d6456"
     },
     {
       "source": "scripts/test-folder-document-store.cjs",
@@ -1300,9 +1496,9 @@
     {
       "source": "scripts/test-graph-operations.js",
       "destination": "scripts/test-graph-operations.js",
-      "bytes": 14613,
-      "sourceSha256": "bac25382f4c444559500682467d7ba5426bc24c9a3ae8c90c1621ba56a7c284e",
-      "exportSha256": "bac25382f4c444559500682467d7ba5426bc24c9a3ae8c90c1621ba56a7c284e"
+      "bytes": 23654,
+      "sourceSha256": "eb2ae94481a0f401f504c1d64c1b6dab676b831150299b1ce580256bb9c0d8df",
+      "exportSha256": "eb2ae94481a0f401f504c1d64c1b6dab676b831150299b1ce580256bb9c0d8df"
     },
     {
       "source": "scripts/test-imported-material-editor.js",
@@ -1312,11 +1508,25 @@
       "exportSha256": "b63b009b1e099ddfb46f68b9c5717a656647a6c0065d31bbf3358a6db0e03275"
     },
     {
+      "source": "scripts/test-kuka-nodec.cjs",
+      "destination": "scripts/test-kuka-nodec.cjs",
+      "bytes": 13605,
+      "sourceSha256": "2e1cb540414b544d1ac5c4672480da9a915bf529e8f5341df2272d9b5030387f",
+      "exportSha256": "2e1cb540414b544d1ac5c4672480da9a915bf529e8f5341df2272d9b5030387f"
+    },
+    {
       "source": "scripts/test-local-document-folder-browser.cjs",
       "destination": "scripts/test-local-document-folder-browser.cjs",
       "bytes": 12158,
       "sourceSha256": "bc59593533cd42cf9d037cd17f9b6e819ab89fdc84d96ecc36af66e6ebbac586",
       "exportSha256": "bc59593533cd42cf9d037cd17f9b6e819ab89fdc84d96ecc36af66e6ebbac586"
+    },
+    {
+      "source": "scripts/test-make2d-scene-browser.cjs",
+      "destination": "scripts/test-make2d-scene-browser.cjs",
+      "bytes": 25419,
+      "sourceSha256": "fdd4ce81936e70194be3b244d6a8373e2bda5df546be8a02667f482a4656fd89",
+      "exportSha256": "fdd4ce81936e70194be3b244d6a8373e2bda5df546be8a02667f482a4656fd89"
     },
     {
       "source": "scripts/test-mesh-worker-pool.js",
@@ -1326,18 +1536,74 @@
       "exportSha256": "38755b8f8775cad4fc21a488ef077adb981154b4acf108ad0a97787c9b41acd8"
     },
     {
+      "source": "scripts/test-native-node-solvers.cjs",
+      "destination": "scripts/test-native-node-solvers.cjs",
+      "bytes": 352534,
+      "sourceSha256": "2d8925551ae2216012270908f6fc40ee2473fe1f857b1c3b86f156f840d31eac",
+      "exportSha256": "2d8925551ae2216012270908f6fc40ee2473fe1f857b1c3b86f156f840d31eac"
+    },
+    {
+      "source": "scripts/test-node-menu-flat.js",
+      "destination": "scripts/test-node-menu-flat.js",
+      "bytes": 8404,
+      "sourceSha256": "fd9b7e4f106b14de6fe1ba39438b8992ea5cec2d63948467c95526fd54a42fda",
+      "exportSha256": "fd9b7e4f106b14de6fe1ba39438b8992ea5cec2d63948467c95526fd54a42fda"
+    },
+    {
       "source": "scripts/test-node-packages-browser.cjs",
       "destination": "scripts/test-node-packages-browser.cjs",
-      "bytes": 8245,
-      "sourceSha256": "5f5c7ad184855b740bff0cd113b3faf936d01e5605e52c3d4c975161c5a0540f",
-      "exportSha256": "5f5c7ad184855b740bff0cd113b3faf936d01e5605e52c3d4c975161c5a0540f"
+      "bytes": 42132,
+      "sourceSha256": "890d9734ea9a76dfb46f8d63a7b3517bb38c4434fadd7a908c0e667bca6c0a4f",
+      "exportSha256": "890d9734ea9a76dfb46f8d63a7b3517bb38c4434fadd7a908c0e667bca6c0a4f"
     },
     {
       "source": "scripts/test-node-packages.cjs",
       "destination": "scripts/test-node-packages.cjs",
-      "bytes": 2781,
-      "sourceSha256": "16ea98ddef52972d12d87e15db14e72be732ee9d96402b9c1183d5b9d3aa4df5",
-      "exportSha256": "16ea98ddef52972d12d87e15db14e72be732ee9d96402b9c1183d5b9d3aa4df5"
+      "bytes": 22102,
+      "sourceSha256": "7f870e1776c127cc2c55f521ef448bf0a58215284f1389d054fa9e94b9e8f1f8",
+      "exportSha256": "7f870e1776c127cc2c55f521ef448bf0a58215284f1389d054fa9e94b9e8f1f8"
+    },
+    {
+      "source": "scripts/test-nodec-number-transport.cjs",
+      "destination": "scripts/test-nodec-number-transport.cjs",
+      "bytes": 3161,
+      "sourceSha256": "445dd8049f50aaad4ff0fb3efcccd5ed4288c34d5b2190072ebf0da03548addd",
+      "exportSha256": "445dd8049f50aaad4ff0fb3efcccd5ed4288c34d5b2190072ebf0da03548addd"
+    },
+    {
+      "source": "scripts/test-offset-surface.cjs",
+      "destination": "scripts/test-offset-surface.cjs",
+      "bytes": 11875,
+      "sourceSha256": "220696deda92323bbfb4fe3e287df9b94f26491ef3417de2b2c1e0fc6d56362c",
+      "exportSha256": "220696deda92323bbfb4fe3e287df9b94f26491ef3417de2b2c1e0fc6d56362c"
+    },
+    {
+      "source": "scripts/test-param-cast.js",
+      "destination": "scripts/test-param-cast.js",
+      "bytes": 30161,
+      "sourceSha256": "99e935b323e8f461cd4f7b8435bd525ba3c75bc6b71e115114ed225031071814",
+      "exportSha256": "99e935b323e8f461cd4f7b8435bd525ba3c75bc6b71e115114ed225031071814"
+    },
+    {
+      "source": "scripts/test-param-input-port.js",
+      "destination": "scripts/test-param-input-port.js",
+      "bytes": 6498,
+      "sourceSha256": "1244e9cdd91bb4cec96547b6800ad765bd41dc9aaf46b03c96b0dc1592fb1107",
+      "exportSha256": "1244e9cdd91bb4cec96547b6800ad765bd41dc9aaf46b03c96b0dc1592fb1107"
+    },
+    {
+      "source": "scripts/test-param-pick-direct.js",
+      "destination": "scripts/test-param-pick-direct.js",
+      "bytes": 6292,
+      "sourceSha256": "6d97d59faf3a2ca0c649283478ebeefd6c51199f0f36db451322f30c4f13bddc",
+      "exportSha256": "6d97d59faf3a2ca0c649283478ebeefd6c51199f0f36db451322f30c4f13bddc"
+    },
+    {
+      "source": "scripts/test-param-scene-pick.js",
+      "destination": "scripts/test-param-scene-pick.js",
+      "bytes": 11317,
+      "sourceSha256": "935b53ab438ab26426decbbcf32681ce56a9c2030e59950959dff2c674a1a153",
+      "exportSha256": "935b53ab438ab26426decbbcf32681ce56a9c2030e59950959dff2c674a1a153"
     },
     {
       "source": "scripts/test-pathtrace-scene-materials.cjs",
@@ -1401,6 +1667,20 @@
       "bytes": 27214,
       "sourceSha256": "c173dd0bfd74fa8e7ad30d3f3c0f49aefaeacf44c39a6de86a7e4fac220779cf",
       "exportSha256": "c173dd0bfd74fa8e7ad30d3f3c0f49aefaeacf44c39a6de86a7e4fac220779cf"
+    },
+    {
+      "source": "scripts/test-rhino-geometry-converter.cjs",
+      "destination": "scripts/test-rhino-geometry-converter.cjs",
+      "bytes": 16719,
+      "sourceSha256": "a2161115fa9bf077fee13656b568eb9d572e826d091e849e76a0201db08c5e43",
+      "exportSha256": "a2161115fa9bf077fee13656b568eb9d572e826d091e849e76a0201db08c5e43"
+    },
+    {
+      "source": "scripts/test-robot-render-cache.cjs",
+      "destination": "scripts/test-robot-render-cache.cjs",
+      "bytes": 13874,
+      "sourceSha256": "71b19624e2b37d280499201b694af826d60f59b64756f745aa4889977935fead",
+      "exportSha256": "71b19624e2b37d280499201b694af826d60f59b64756f745aa4889977935fead"
     },
     {
       "source": "scripts/test-skp-browser.cjs",
@@ -1503,9 +1783,9 @@
     {
       "source": "src/BackendPandaUIDoc.js",
       "destination": "src/BackendPandaUIDoc.js",
-      "bytes": 93466,
-      "sourceSha256": "49aff12959a73ba5a2cc2e9263d657aaea159dafd36dffe7ffa0a20fd7d86060",
-      "exportSha256": "49aff12959a73ba5a2cc2e9263d657aaea159dafd36dffe7ffa0a20fd7d86060"
+      "bytes": 71594,
+      "sourceSha256": "cfc44b7d75d28bb0cc3928b26c62fd8b3507bb0baed41d1bf9bc5526499a72b0",
+      "exportSha256": "cfc44b7d75d28bb0cc3928b26c62fd8b3507bb0baed41d1bf9bc5526499a72b0"
     },
     {
       "source": "src/BrepDisplayRanges.js",
@@ -1531,9 +1811,9 @@
     {
       "source": "src/ClippingPlaneDisplay.js",
       "destination": "src/ClippingPlaneDisplay.js",
-      "bytes": 18410,
-      "sourceSha256": "e415ebe233e938523b3513ba61725a61aef4068a8c8f44e81806ffa467523a86",
-      "exportSha256": "e415ebe233e938523b3513ba61725a61aef4068a8c8f44e81806ffa467523a86"
+      "bytes": 21457,
+      "sourceSha256": "68f4611a3ea651929038ca6aabfe96a81a65aeec7b1834417271a6fdfb16a7ba",
+      "exportSha256": "68f4611a3ea651929038ca6aabfe96a81a65aeec7b1834417271a6fdfb16a7ba"
     },
     {
       "source": "src/CursorWheelZoom.js",
@@ -1552,23 +1832,23 @@
     {
       "source": "src/DisplayMaterialSettings.js",
       "destination": "src/DisplayMaterialSettings.js",
-      "bytes": 5149,
-      "sourceSha256": "1e05e75dfcee5fb7001ab4a37d29f1c23c79bee04e7b4a8acc8be23c2f26322a",
-      "exportSha256": "1e05e75dfcee5fb7001ab4a37d29f1c23c79bee04e7b4a8acc8be23c2f26322a"
+      "bytes": 5484,
+      "sourceSha256": "f4502b2a49d1dd4f5bb208ed266fa7ff426c3196160032d1b665aabf7976bd22",
+      "exportSha256": "f4502b2a49d1dd4f5bb208ed266fa7ff426c3196160032d1b665aabf7976bd22"
     },
     {
       "source": "src/DisplayMode.js",
       "destination": "src/DisplayMode.js",
-      "bytes": 1397,
-      "sourceSha256": "d64128bfd472d489d92e2830d314743a4f77642b281c0cf241bf08a2d3e6d74c",
-      "exportSha256": "d64128bfd472d489d92e2830d314743a4f77642b281c0cf241bf08a2d3e6d74c"
+      "bytes": 1308,
+      "sourceSha256": "3b3be001c1f6297eb763c9c5943d90b939151dd48c63b3a78f82cc543962085f",
+      "exportSha256": "3b3be001c1f6297eb763c9c5943d90b939151dd48c63b3a78f82cc543962085f"
     },
     {
       "source": "src/DisplayPipeline.js",
       "destination": "src/DisplayPipeline.js",
-      "bytes": 70511,
-      "sourceSha256": "1e64e2bff22950f5768b4becaf29a33c3eaa6d07f87c84c40e767559c3cf3af0",
-      "exportSha256": "1e64e2bff22950f5768b4becaf29a33c3eaa6d07f87c84c40e767559c3cf3af0"
+      "bytes": 99769,
+      "sourceSha256": "597732d0ba984d572f6ef237780a821679916938e4e00576dd59024179106036",
+      "exportSha256": "597732d0ba984d572f6ef237780a821679916938e4e00576dd59024179106036"
     },
     {
       "source": "src/DisplayResources.js",
@@ -1594,9 +1874,9 @@
     {
       "source": "src/DocumentObjectMoves.js",
       "destination": "src/DocumentObjectMoves.js",
-      "bytes": 5803,
-      "sourceSha256": "db35fcc21ec41a4208e92cac9b96fc39d39fcd5f6608df82874e781bd813034f",
-      "exportSha256": "db35fcc21ec41a4208e92cac9b96fc39d39fcd5f6608df82874e781bd813034f"
+      "bytes": 6012,
+      "sourceSha256": "dfdc4f3a2d1c15001952f7d6b470a62fdecbf31b777216d272015fd392cf7096",
+      "exportSha256": "dfdc4f3a2d1c15001952f7d6b470a62fdecbf31b777216d272015fd392cf7096"
     },
     {
       "source": "src/EdgeDisplayRenderer.js",
@@ -1615,9 +1895,9 @@
     {
       "source": "src/FileObj.js",
       "destination": "src/FileObj.js",
-      "bytes": 1521,
-      "sourceSha256": "d332c251170a1a9ccea8c7d87c49cab3bd342a7a432eaf6d0279292e05f06b17",
-      "exportSha256": "d332c251170a1a9ccea8c7d87c49cab3bd342a7a432eaf6d0279292e05f06b17"
+      "bytes": 1564,
+      "sourceSha256": "7829dadffe90d84a4029a1d2a5b1375c6790b2ce7715e253ea457398e48c59d9",
+      "exportSha256": "7829dadffe90d84a4029a1d2a5b1375c6790b2ce7715e253ea457398e48c59d9"
     },
     {
       "source": "src/FilePly.js",
@@ -1629,16 +1909,16 @@
     {
       "source": "src/FileStl.js",
       "destination": "src/FileStl.js",
-      "bytes": 1753,
-      "sourceSha256": "50d1447a1ee586242a29cd278c27678f18686b6b8ad311572177e5d985dc6ce3",
-      "exportSha256": "50d1447a1ee586242a29cd278c27678f18686b6b8ad311572177e5d985dc6ce3"
+      "bytes": 2202,
+      "sourceSha256": "3ab9af7376c38b5a9918112f492319b29d810145d5b8a66ed28d45d443949058",
+      "exportSha256": "3ab9af7376c38b5a9918112f492319b29d810145d5b8a66ed28d45d443949058"
     },
     {
       "source": "src/GeometryDocumentViewState.js",
       "destination": "src/GeometryDocumentViewState.js",
-      "bytes": 8684,
-      "sourceSha256": "4fa7ec5605bf40263b25b1d60e3c312b1b3b9efbcd3f42d675a5cfe7738269b6",
-      "exportSha256": "4fa7ec5605bf40263b25b1d60e3c312b1b3b9efbcd3f42d675a5cfe7738269b6"
+      "bytes": 10682,
+      "sourceSha256": "980b9d31b72305ff44a9734449592b65452a738a72a912bc3efdab05649fb20e",
+      "exportSha256": "980b9d31b72305ff44a9734449592b65452a738a72a912bc3efdab05649fb20e"
     },
     {
       "source": "src/GlslLineList.js",
@@ -1678,30 +1958,30 @@
     {
       "source": "src/PandaUIApp.js",
       "destination": "src/PandaUIApp.js",
-      "bytes": 61816,
-      "sourceSha256": "a867334e4be4dd842b2dfbfbac3d972a0113c00df3bc9eabfe998070b106677f",
-      "exportSha256": "a867334e4be4dd842b2dfbfbac3d972a0113c00df3bc9eabfe998070b106677f"
+      "bytes": 73174,
+      "sourceSha256": "acd01598909e9757becedd83e88429b7c7c3ac5885189439a6dca805a89c2c38",
+      "exportSha256": "acd01598909e9757becedd83e88429b7c7c3ac5885189439a6dca805a89c2c38"
     },
     {
       "source": "src/PandaUIDoc.js",
       "destination": "src/PandaUIDoc.js",
-      "bytes": 47424,
-      "sourceSha256": "41cf344b71e3dfa54d1384a43512d10a8c5db03af60d164f65df0f2bd3c449a1",
-      "exportSha256": "41cf344b71e3dfa54d1384a43512d10a8c5db03af60d164f65df0f2bd3c449a1"
+      "bytes": 60360,
+      "sourceSha256": "db344ac07507149c7196d47304569aa9694e90ddf5fae4fdfe425eb28ed3cbf6",
+      "exportSha256": "db344ac07507149c7196d47304569aa9694e90ddf5fae4fdfe425eb28ed3cbf6"
     },
     {
       "source": "src/ParameterScenePicker.js",
       "destination": "src/ParameterScenePicker.js",
-      "bytes": 14058,
-      "sourceSha256": "afc7080d1d74da3e697ccf3d7d8d399d7e6d2301224cfc4d0f66a9b97aaa9f6d",
-      "exportSha256": "afc7080d1d74da3e697ccf3d7d8d399d7e6d2301224cfc4d0f66a9b97aaa9f6d"
+      "bytes": 25608,
+      "sourceSha256": "7ad8521e405e58ee2c3f0f38adde0b5cc5ee9947223082474ac7cfde23e6f641",
+      "exportSha256": "7ad8521e405e58ee2c3f0f38adde0b5cc5ee9947223082474ac7cfde23e6f641"
     },
     {
       "source": "src/PointDisplaySettings.js",
       "destination": "src/PointDisplaySettings.js",
-      "bytes": 2125,
-      "sourceSha256": "87b4f3a6ef7895a1bdb8f546df3b51ad7075dbf3ff94e8ba6805de6d9ba6337a",
-      "exportSha256": "87b4f3a6ef7895a1bdb8f546df3b51ad7075dbf3ff94e8ba6805de6d9ba6337a"
+      "bytes": 3820,
+      "sourceSha256": "9638a664662c397e8c4301c0804b569823879e08ce8fb72c96003c887f814ec6",
+      "exportSha256": "9638a664662c397e8c4301c0804b569823879e08ce8fb72c96003c887f814ec6"
     },
     {
       "source": "src/PreviewSurfaceRendering.js",
@@ -1720,9 +2000,9 @@
     {
       "source": "src/RhinoGeometryConverter.js",
       "destination": "src/RhinoGeometryConverter.js",
-      "bytes": 22769,
-      "sourceSha256": "197e60665ccf5e9ea95bb534277cf89a6f2726dbf41b4d1b69aec2029e06c0d3",
-      "exportSha256": "197e60665ccf5e9ea95bb534277cf89a6f2726dbf41b4d1b69aec2029e06c0d3"
+      "bytes": 30912,
+      "sourceSha256": "d7ddf857a5157161c0528c4422d94904cabce98356cc7623a79499910a5c29b4",
+      "exportSha256": "d7ddf857a5157161c0528c4422d94904cabce98356cc7623a79499910a5c29b4"
     },
     {
       "source": "src/SceneBounds.js",
@@ -1734,16 +2014,23 @@
     {
       "source": "src/SceneGeometryPreview.js",
       "destination": "src/SceneGeometryPreview.js",
-      "bytes": 3456,
-      "sourceSha256": "f9a60e8ad298e0523de026116543fed7a09e6b5a70c1eac794cd0f6f871ca3e1",
-      "exportSha256": "f9a60e8ad298e0523de026116543fed7a09e6b5a70c1eac794cd0f6f871ca3e1"
+      "bytes": 3815,
+      "sourceSha256": "70e67266269398c6c70fd094c7cb7cfad1de97b449537cf1559df1d3221781a7",
+      "exportSha256": "70e67266269398c6c70fd094c7cb7cfad1de97b449537cf1559df1d3221781a7"
+    },
+    {
+      "source": "src/SceneModelExport.js",
+      "destination": "src/SceneModelExport.js",
+      "bytes": 49517,
+      "sourceSha256": "107120afac7b1867671fed06e2d0dd1f4be6c4cfbb209ba976dc79843f88f439",
+      "exportSha256": "107120afac7b1867671fed06e2d0dd1f4be6c4cfbb209ba976dc79843f88f439"
     },
     {
       "source": "src/SceneUtilities.js",
       "destination": "src/SceneUtilities.js",
-      "bytes": 30423,
-      "sourceSha256": "afbd9ab2a037ac073b37a2143eb9c887d90f236b7aa2c8ed55e276076d7982c2",
-      "exportSha256": "afbd9ab2a037ac073b37a2143eb9c887d90f236b7aa2c8ed55e276076d7982c2"
+      "bytes": 48780,
+      "sourceSha256": "570af7f178ced1b11a888763b269ab8fcf2461a7d89691748db845f1f5062bb3",
+      "exportSha256": "570af7f178ced1b11a888763b269ab8fcf2461a7d89691748db845f1f5062bb3"
     },
     {
       "source": "src/ViewportGestureRouter.js",
@@ -1797,16 +2084,16 @@
     {
       "source": "src/collaboration/FrontendGeometryPublisher.js",
       "destination": "src/collaboration/FrontendGeometryPublisher.js",
-      "bytes": 7332,
-      "sourceSha256": "d5cff3f7e0f64d9618dba7c4f8a991bcc9aa032ad93773c5d0c9a4a1d665ddac",
-      "exportSha256": "d5cff3f7e0f64d9618dba7c4f8a991bcc9aa032ad93773c5d0c9a4a1d665ddac"
+      "bytes": 7597,
+      "sourceSha256": "c432b6ad17f8ac0f8d7d074376b079b9742dfc12fbf28824193762507148c200",
+      "exportSha256": "c432b6ad17f8ac0f8d7d074376b079b9742dfc12fbf28824193762507148c200"
     },
     {
       "source": "src/collaboration/SceneDisplayPacket.js",
       "destination": "src/collaboration/SceneDisplayPacket.js",
-      "bytes": 25430,
-      "sourceSha256": "099a16d1fdca4e91e1ef0dfe02f1d04123031499f3d4aae7004a041fd19dfac8",
-      "exportSha256": "099a16d1fdca4e91e1ef0dfe02f1d04123031499f3d4aae7004a041fd19dfac8"
+      "bytes": 28181,
+      "sourceSha256": "4bfcb0bac3ca58c7747217d93950f5926dbb2588908b9706d5fb7ee4ce7fe21a",
+      "exportSha256": "4bfcb0bac3ca58c7747217d93950f5926dbb2588908b9706d5fb7ee4ce7fe21a"
     },
     {
       "source": "src/collaboration/SceneRequest.js",
@@ -1846,9 +2133,9 @@
     {
       "source": "src/components/DisplaySettingsPanel.vue",
       "destination": "src/components/DisplaySettingsPanel.vue",
-      "bytes": 9976,
-      "sourceSha256": "e5dbc8de94a7be6b36d9e20fbe6691af1bfb3e277b20dec0c4aa4ecc098209d8",
-      "exportSha256": "e5dbc8de94a7be6b36d9e20fbe6691af1bfb3e277b20dec0c4aa4ecc098209d8"
+      "bytes": 11279,
+      "sourceSha256": "6baf2fda9af2b425e3ba51d6d2e20534f08d85b74013da57943eb269c4a4803e",
+      "exportSha256": "6baf2fda9af2b425e3ba51d6d2e20534f08d85b74013da57943eb269c4a4803e"
     },
     {
       "source": "src/components/EditorSettingsPanel.vue",
@@ -1860,9 +2147,9 @@
     {
       "source": "src/components/GeometryDocumentTree.vue",
       "destination": "src/components/GeometryDocumentTree.vue",
-      "bytes": 33629,
-      "sourceSha256": "826f471a242a32d655b879e7a91506d045f9ee0faf310ef5f5e7d04f7526ae58",
-      "exportSha256": "826f471a242a32d655b879e7a91506d045f9ee0faf310ef5f5e7d04f7526ae58"
+      "bytes": 33732,
+      "sourceSha256": "d0c8bc50fc44391da0f619b3f20a7f08cd4e55c3dfb2568be85c8edc3564fc9b",
+      "exportSha256": "d0c8bc50fc44391da0f619b3f20a7f08cd4e55c3dfb2568be85c8edc3564fc9b"
     },
     {
       "source": "src/components/GpuPreferenceNotice.vue",
@@ -1870,6 +2157,13 @@
       "bytes": 2185,
       "sourceSha256": "6c401d6002e20b6bec0137d11ecebcfd47e6574cc9d6eb8bf72a81ac4b4732db",
       "exportSha256": "6c401d6002e20b6bec0137d11ecebcfd47e6574cc9d6eb8bf72a81ac4b4732db"
+    },
+    {
+      "source": "src/components/LayerManagementPanel.vue",
+      "destination": "src/components/LayerManagementPanel.vue",
+      "bytes": 8438,
+      "sourceSha256": "f8da994dae99ebdc11138ffd84da4e4694ee5434d45e2915f5356bf7e264fcb0",
+      "exportSha256": "f8da994dae99ebdc11138ffd84da4e4694ee5434d45e2915f5356bf7e264fcb0"
     },
     {
       "source": "src/components/LayerTreeItem.vue",
@@ -1881,9 +2175,16 @@
     {
       "source": "src/components/LoginScene.vue",
       "destination": "src/components/LoginScene.vue",
-      "bytes": 3592,
-      "sourceSha256": "82bbf384d6ef67a3c5cc81675347081bf2b1d2c73f52a0acc54596e0a6ba8e18",
-      "exportSha256": "82bbf384d6ef67a3c5cc81675347081bf2b1d2c73f52a0acc54596e0a6ba8e18"
+      "bytes": 3306,
+      "sourceSha256": "59d4d80d456ef99a16d9e03c4cc18c6ea041a8d0cf6f14fdf4ed8c0c60d5bcd1",
+      "exportSha256": "59d4d80d456ef99a16d9e03c4cc18c6ea041a8d0cf6f14fdf4ed8c0c60d5bcd1"
+    },
+    {
+      "source": "src/components/ModelAnnotationsPanel.vue",
+      "destination": "src/components/ModelAnnotationsPanel.vue",
+      "bytes": 5327,
+      "sourceSha256": "b23246dc24c4560ab47bd36bf70fd92a5d1d8e54367e98c0e7134c56aef0683f",
+      "exportSha256": "b23246dc24c4560ab47bd36bf70fd92a5d1d8e54367e98c0e7134c56aef0683f"
     },
     {
       "source": "src/components/NodeAppearancePanel.vue",
@@ -1895,23 +2196,30 @@
     {
       "source": "src/components/NodeDocumentManager.vue",
       "destination": "src/components/NodeDocumentManager.vue",
-      "bytes": 9115,
-      "sourceSha256": "73574950f03df15db121c2046ffcead8ddd7c2ed5c200f0c5b98d23d980d1490",
-      "exportSha256": "73574950f03df15db121c2046ffcead8ddd7c2ed5c200f0c5b98d23d980d1490"
+      "bytes": 9169,
+      "sourceSha256": "0b81df430d10f7f1d62f9d15c32e14351398730f3dd55bfa1476b7c708fd4961",
+      "exportSha256": "0b81df430d10f7f1d62f9d15c32e14351398730f3dd55bfa1476b7c708fd4961"
+    },
+    {
+      "source": "src/components/ObjectPropertiesPanel.vue",
+      "destination": "src/components/ObjectPropertiesPanel.vue",
+      "bytes": 7653,
+      "sourceSha256": "1b70d2a5b22631e2e8086601a0c352a47fe3522408ad3d884b7988a276a84e1d",
+      "exportSha256": "1b70d2a5b22631e2e8086601a0c352a47fe3522408ad3d884b7988a276a84e1d"
     },
     {
       "source": "src/components/PanelNodeSurface.vue",
       "destination": "src/components/PanelNodeSurface.vue",
-      "bytes": 2528,
-      "sourceSha256": "9daa9eee1f741f414837a3d332d4e3cb7dddf9df170b0fa22d11483143b0ee71",
-      "exportSha256": "9daa9eee1f741f414837a3d332d4e3cb7dddf9df170b0fa22d11483143b0ee71"
+      "bytes": 3016,
+      "sourceSha256": "f29d446ec7a94a6cd582c63cb56df292ffd57b5f47cb564270729df3e0bfc8e5",
+      "exportSha256": "f29d446ec7a94a6cd582c63cb56df292ffd57b5f47cb564270729df3e0bfc8e5"
     },
     {
       "source": "src/components/SceneDocumentsPanel.vue",
       "destination": "src/components/SceneDocumentsPanel.vue",
-      "bytes": 23130,
-      "sourceSha256": "e9e89511ceffd8bd3370edeecf9f1f8e99c25ed97ef63b9d7fba071525088811",
-      "exportSha256": "e9e89511ceffd8bd3370edeecf9f1f8e99c25ed97ef63b9d7fba071525088811"
+      "bytes": 24711,
+      "sourceSha256": "a211d4f833cb9f6498d792c4b6754e68153d4f95cf9902e513ed6117e109d0f7",
+      "exportSha256": "a211d4f833cb9f6498d792c4b6754e68153d4f95cf9902e513ed6117e109d0f7"
     },
     {
       "source": "src/components/ViewportFps.vue",
@@ -1923,9 +2231,9 @@
     {
       "source": "src/components/ViewportOverlay.vue",
       "destination": "src/components/ViewportOverlay.vue",
-      "bytes": 5255,
-      "sourceSha256": "4ce9b5ba75035d3ced13088c7255f2987f278b8c0a7e6ad72cd65e028c7fc142",
-      "exportSha256": "4ce9b5ba75035d3ced13088c7255f2987f278b8c0a7e6ad72cd65e028c7fc142"
+      "bytes": 12473,
+      "sourceSha256": "75a4a7fdb759f263a1ad1160f35839d1613c6ab63bf53c49babc97f5d371d5c7",
+      "exportSha256": "75a4a7fdb759f263a1ad1160f35839d1613c6ab63bf53c49babc97f5d371d5c7"
     },
     {
       "source": "src/composables/useCameraSettings.js",
@@ -1937,16 +2245,16 @@
     {
       "source": "src/composables/useDisplaySettings.js",
       "destination": "src/composables/useDisplaySettings.js",
-      "bytes": 9103,
-      "sourceSha256": "3b4e64ce9ac95b14589cda86e9fd91dffb8fd97b9c28eaf349926f0b9be16287",
-      "exportSha256": "3b4e64ce9ac95b14589cda86e9fd91dffb8fd97b9c28eaf349926f0b9be16287"
+      "bytes": 10215,
+      "sourceSha256": "03cdf0df97416ddc1f6c5a5ff22cccd3aae205d45e45f5ebe8dddfbfe0711e03",
+      "exportSha256": "03cdf0df97416ddc1f6c5a5ff22cccd3aae205d45e45f5ebe8dddfbfe0711e03"
     },
     {
       "source": "src/composables/useEditorBridge.js",
       "destination": "src/composables/useEditorBridge.js",
-      "bytes": 22946,
-      "sourceSha256": "c31bc77d7c9a89a9a0d23d2ce8a1af0f4fb9d17a585f3429b67cd35e1aedbd22",
-      "exportSha256": "c31bc77d7c9a89a9a0d23d2ce8a1af0f4fb9d17a585f3429b67cd35e1aedbd22"
+      "bytes": 41828,
+      "sourceSha256": "12b46e10167f884243d17320737213c3a89cf65e05bc1544cf33e08e615b0390",
+      "exportSha256": "12b46e10167f884243d17320737213c3a89cf65e05bc1544cf33e08e615b0390"
     },
     {
       "source": "src/composables/useMeshProgress.js",
@@ -1958,9 +2266,9 @@
     {
       "source": "src/composables/useModelImport.js",
       "destination": "src/composables/useModelImport.js",
-      "bytes": 25616,
-      "sourceSha256": "13dbd24a020f575c3121450aad3196f91e48dd720f43e0f5f8480b3e3f14178f",
-      "exportSha256": "13dbd24a020f575c3121450aad3196f91e48dd720f43e0f5f8480b3e3f14178f"
+      "bytes": 25336,
+      "sourceSha256": "5cde63f49b7db5695bdc16b825e10a991a6f75a3da957b7ebc8806e75f133189",
+      "exportSha256": "5cde63f49b7db5695bdc16b825e10a991a6f75a3da957b7ebc8806e75f133189"
     },
     {
       "source": "src/composables/useNodeAppearance.js",
@@ -1972,9 +2280,9 @@
     {
       "source": "src/composables/useNodePlugins.js",
       "destination": "src/composables/useNodePlugins.js",
-      "bytes": 9167,
-      "sourceSha256": "82ab88f7cd1042b65046e36c99dfbc3079e51cbcfd18d3c973a2fee076188612",
-      "exportSha256": "c02b3c010ee84199e56da520fd65f9cba6a9ae3295edd15b926f2968fe3edd5c"
+      "bytes": 9861,
+      "sourceSha256": "e63059d565879fa3d108cdcae375578a590ce748def17082a6c72c4b64b454bd",
+      "exportSha256": "e63059d565879fa3d108cdcae375578a590ce748def17082a6c72c4b64b454bd"
     },
     {
       "source": "src/composables/useRecentFiles.js",
@@ -2012,11 +2320,53 @@
       "exportSha256": "a0c3f48de7b59ae50ccfdb942c63d6b9f700edab8df4a79def2074805fff1bc4"
     },
     {
+      "source": "src/display/ArchivePreview.worker.js",
+      "destination": "src/display/ArchivePreview.worker.js",
+      "bytes": 695,
+      "sourceSha256": "7d019ffba07ee5bf81f532d84d25e582516b61cd19c61d65c41bb4ce9462541d",
+      "exportSha256": "7d019ffba07ee5bf81f532d84d25e582516b61cd19c61d65c41bb4ce9462541d"
+    },
+    {
+      "source": "src/display/ArchivePreviewClient.js",
+      "destination": "src/display/ArchivePreviewClient.js",
+      "bytes": 2129,
+      "sourceSha256": "f7b2e55aabf595a75bfe3e01a1a4ba0307a4bf9b5adbaa1d520fd3d251301a93",
+      "exportSha256": "f7b2e55aabf595a75bfe3e01a1a4ba0307a4bf9b5adbaa1d520fd3d251301a93"
+    },
+    {
+      "source": "src/display/ArchivePreviewParts.js",
+      "destination": "src/display/ArchivePreviewParts.js",
+      "bytes": 3601,
+      "sourceSha256": "c32f9ec91bf9a57c36362c001f41ad9a0780909f10f8b4ea98c106325bb8e9e8",
+      "exportSha256": "c32f9ec91bf9a57c36362c001f41ad9a0780909f10f8b4ea98c106325bb8e9e8"
+    },
+    {
+      "source": "src/display/BrepWireDisplay.js",
+      "destination": "src/display/BrepWireDisplay.js",
+      "bytes": 1883,
+      "sourceSha256": "35d057ef60a1d337dbe47df12a46cf583c7c9899dbad7e73beaef22fd6928579",
+      "exportSha256": "35d057ef60a1d337dbe47df12a46cf583c7c9899dbad7e73beaef22fd6928579"
+    },
+    {
       "source": "src/display/DisplayMemorySnapshot.js",
       "destination": "src/display/DisplayMemorySnapshot.js",
       "bytes": 3364,
       "sourceSha256": "2a1e2c032d5393390175b41906d4cf5a776b875a97a3499e516ca1add238dc79",
       "exportSha256": "2a1e2c032d5393390175b41906d4cf5a776b875a97a3499e516ca1add238dc79"
+    },
+    {
+      "source": "src/display/DraftingBackdrop.js",
+      "destination": "src/display/DraftingBackdrop.js",
+      "bytes": 2277,
+      "sourceSha256": "4758b1e5788cfa55da341274048f2d93c58d8ce39a8b77d25700c2c8196ba88d",
+      "exportSha256": "4758b1e5788cfa55da341274048f2d93c58d8ce39a8b77d25700c2c8196ba88d"
+    },
+    {
+      "source": "src/display/DrawnCurve.js",
+      "destination": "src/display/DrawnCurve.js",
+      "bytes": 3919,
+      "sourceSha256": "d4b5aee315f5aace3ba899e3da70d494d9209bccb81f3859bfbddd8c9263a1fe",
+      "exportSha256": "d4b5aee315f5aace3ba899e3da70d494d9209bccb81f3859bfbddd8c9263a1fe"
     },
     {
       "source": "src/display/GpuPreference.js",
@@ -2028,58 +2378,93 @@
     {
       "source": "src/display/GraphPreviewRegistry.js",
       "destination": "src/display/GraphPreviewRegistry.js",
-      "bytes": 60018,
-      "sourceSha256": "0023309a4e4bb27d07c160d1a00deeccdc11496e1d19bf938e86e015a92c434f",
-      "exportSha256": "0023309a4e4bb27d07c160d1a00deeccdc11496e1d19bf938e86e015a92c434f"
+      "bytes": 66289,
+      "sourceSha256": "d20b45537a6f337e276d6353c7f63152564b8824cfab6d5336d1f21b8d58857e",
+      "exportSha256": "d20b45537a6f337e276d6353c7f63152564b8824cfab6d5336d1f21b8d58857e"
     },
     {
       "source": "src/display/GroupEditContext.js",
       "destination": "src/display/GroupEditContext.js",
-      "bytes": 7637,
-      "sourceSha256": "e7c2d1f018f1ee1faa781d09eca8a80d2645de88d7119b64fd671c6daa1e1bf1",
-      "exportSha256": "e7c2d1f018f1ee1faa781d09eca8a80d2645de88d7119b64fd671c6daa1e1bf1"
+      "bytes": 7684,
+      "sourceSha256": "3af6a9b4f8315cbb4b50decb727596282b6a33e6c9c6b8644a9b543cc4c9ae2c",
+      "exportSha256": "3af6a9b4f8315cbb4b50decb727596282b6a33e6c9c6b8644a9b543cc4c9ae2c"
     },
     {
       "source": "src/display/ImportedRenderBatcher.js",
       "destination": "src/display/ImportedRenderBatcher.js",
-      "bytes": 15730,
-      "sourceSha256": "6142218ccae4c8999e8f58bd717dfd75095e1cf4f8feef675f6f4bd353beae6d",
-      "exportSha256": "6142218ccae4c8999e8f58bd717dfd75095e1cf4f8feef675f6f4bd353beae6d"
+      "bytes": 16245,
+      "sourceSha256": "ffcc1a6484df9c5f680bda0c540292b01bc444d9d608509a8d6557b55c5afdb4",
+      "exportSha256": "ffcc1a6484df9c5f680bda0c540292b01bc444d9d608509a8d6557b55c5afdb4"
+    },
+    {
+      "source": "src/display/LayerCommands.js",
+      "destination": "src/display/LayerCommands.js",
+      "bytes": 7679,
+      "sourceSha256": "c398e0d9219576a2fda2c28b263adfe573aa8dbf415d1f81e7c0e01f6f4137c9",
+      "exportSha256": "c398e0d9219576a2fda2c28b263adfe573aa8dbf415d1f81e7c0e01f6f4137c9"
+    },
+    {
+      "source": "src/display/MeshFeatureEdges.js",
+      "destination": "src/display/MeshFeatureEdges.js",
+      "bytes": 16076,
+      "sourceSha256": "8b6333800002913262dad63d580abd2cb0183353a6c09168f1a3556291a6fde9",
+      "exportSha256": "8b6333800002913262dad63d580abd2cb0183353a6c09168f1a3556291a6fde9"
     },
     {
       "source": "src/display/MeshTriangleEdges.js",
       "destination": "src/display/MeshTriangleEdges.js",
-      "bytes": 2457,
-      "sourceSha256": "d2e3757ea924eaf5c45c2d655c73d6e74c03b83ad25bb457acee915080b2585e",
-      "exportSha256": "d2e3757ea924eaf5c45c2d655c73d6e74c03b83ad25bb457acee915080b2585e"
+      "bytes": 2454,
+      "sourceSha256": "7574e11374340c2c555981a8ec472553accaea28d01c706c7c43246ef3f47630",
+      "exportSha256": "7574e11374340c2c555981a8ec472553accaea28d01c706c7c43246ef3f47630"
+    },
+    {
+      "source": "src/display/ObjectProperties.js",
+      "destination": "src/display/ObjectProperties.js",
+      "bytes": 14470,
+      "sourceSha256": "5c0ea59918e0f55c0c0bf4a07dd596dcc14ea4f276b0ac7e96db34c0e3d8d119",
+      "exportSha256": "5c0ea59918e0f55c0c0bf4a07dd596dcc14ea4f276b0ac7e96db34c0e3d8d119"
+    },
+    {
+      "source": "src/display/ObjectSnaps.js",
+      "destination": "src/display/ObjectSnaps.js",
+      "bytes": 12493,
+      "sourceSha256": "4a445d61078035a8347ee49556c56325f9a10c41951a78e5e60341df94c59f78",
+      "exportSha256": "4a445d61078035a8347ee49556c56325f9a10c41951a78e5e60341df94c59f78"
     },
     {
       "source": "src/display/SceneInteraction.js",
       "destination": "src/display/SceneInteraction.js",
-      "bytes": 29881,
-      "sourceSha256": "7efd34b8169fba545d5f305162cbf85126f3f2dd8bce01289636f018b78f5a0b",
-      "exportSha256": "7efd34b8169fba545d5f305162cbf85126f3f2dd8bce01289636f018b78f5a0b"
+      "bytes": 45732,
+      "sourceSha256": "6afb08c1a2dfe4fa422bc930f1a0c7574de2641401d50a9a8966cd07dbba0920",
+      "exportSha256": "6afb08c1a2dfe4fa422bc930f1a0c7574de2641401d50a9a8966cd07dbba0920"
     },
     {
       "source": "src/display/SceneMaterialEditor.js",
       "destination": "src/display/SceneMaterialEditor.js",
-      "bytes": 31095,
-      "sourceSha256": "e0ba9deffc11c160587c98c714c481274ff6b74111a85b276835f9af84fba8ec",
-      "exportSha256": "e0ba9deffc11c160587c98c714c481274ff6b74111a85b276835f9af84fba8ec"
+      "bytes": 31311,
+      "sourceSha256": "cc3c17e72237b8ca181e8c54d36a2a26848e1355d648aed88f658d598c2bd4cb",
+      "exportSha256": "cc3c17e72237b8ca181e8c54d36a2a26848e1355d648aed88f658d598c2bd4cb"
     },
     {
       "source": "src/display/SceneSelection.js",
       "destination": "src/display/SceneSelection.js",
-      "bytes": 10886,
-      "sourceSha256": "7cf45b1f90233677aa6c54d3f7c34641345c791b34c9525d6967fe83da4c540b",
-      "exportSha256": "7cf45b1f90233677aa6c54d3f7c34641345c791b34c9525d6967fe83da4c540b"
+      "bytes": 15273,
+      "sourceSha256": "a8b9d3c7e139677688a05c3bea328ee7026ea41d3f74636daf8d041d86bc0dd6",
+      "exportSha256": "a8b9d3c7e139677688a05c3bea328ee7026ea41d3f74636daf8d041d86bc0dd6"
     },
     {
       "source": "src/display/SceneVisibility.js",
       "destination": "src/display/SceneVisibility.js",
-      "bytes": 12512,
-      "sourceSha256": "3b00cb19b18799561ad975344eccdd0dc1b3f78bf8e736c1a9d7b28d7745f44c",
-      "exportSha256": "3b00cb19b18799561ad975344eccdd0dc1b3f78bf8e736c1a9d7b28d7745f44c"
+      "bytes": 17716,
+      "sourceSha256": "94b08542f455c0cdb9297baed01a773c07ca2b45742a60eec2782891ea5b88eb",
+      "exportSha256": "94b08542f455c0cdb9297baed01a773c07ca2b45742a60eec2782891ea5b88eb"
+    },
+    {
+      "source": "src/display/SelectionFilter.js",
+      "destination": "src/display/SelectionFilter.js",
+      "bytes": 3601,
+      "sourceSha256": "1b814dbcae9a5dab45fe536e0dbd26bb24ec86133d009f6f46d78b1e47a9c30f",
+      "exportSha256": "1b814dbcae9a5dab45fe536e0dbd26bb24ec86133d009f6f46d78b1e47a9c30f"
     },
     {
       "source": "src/display/SharedSelectionPolicy.js",
@@ -2105,9 +2490,9 @@
     {
       "source": "src/display/ViewportOverlayState.js",
       "destination": "src/display/ViewportOverlayState.js",
-      "bytes": 887,
-      "sourceSha256": "4190abb376c8d8e4c04388ed3cd5385946fd5fad6cafc125ccb0d9a731d9dc55",
-      "exportSha256": "4190abb376c8d8e4c04388ed3cd5385946fd5fad6cafc125ccb0d9a731d9dc55"
+      "bytes": 1905,
+      "sourceSha256": "9ca1701211807d9480149da63fdc1228e572ccd5b679b485610681e9cdb8b616",
+      "exportSha256": "9ca1701211807d9480149da63fdc1228e572ccd5b679b485610681e9cdb8b616"
     },
     {
       "source": "src/display/clearObjectChildren.js",
@@ -2119,9 +2504,16 @@
     {
       "source": "src/editor/EditorMessageRouter.js",
       "destination": "src/editor/EditorMessageRouter.js",
-      "bytes": 767,
-      "sourceSha256": "fe45bfcc4bd445c597f2777ab645ffd881827414dcfe88c5cbaaa3cf513f7f88",
-      "exportSha256": "fe45bfcc4bd445c597f2777ab645ffd881827414dcfe88c5cbaaa3cf513f7f88"
+      "bytes": 1121,
+      "sourceSha256": "76b0be7c0c53860a49ad0ba63ffb6183bf26a2b6be37e12fd039d1144c6305c1",
+      "exportSha256": "76b0be7c0c53860a49ad0ba63ffb6183bf26a2b6be37e12fd039d1144c6305c1"
+    },
+    {
+      "source": "src/editor/Make2DSceneAdapter.js",
+      "destination": "src/editor/Make2DSceneAdapter.js",
+      "bytes": 9021,
+      "sourceSha256": "05e00e0daec61136ac716181b34764d5d386d3d8873a95aba1721dded62da4f3",
+      "exportSha256": "05e00e0daec61136ac716181b34764d5d386d3d8873a95aba1721dded62da4f3"
     },
     {
       "source": "src/import/BrepMesh.worker.js",
@@ -2138,18 +2530,25 @@
       "exportSha256": "5fe9a138c95f95ffbb60c781f76670726c51364784ffb14e47f4298c69384a28"
     },
     {
+      "source": "src/import/CadTextDisplay.js",
+      "destination": "src/import/CadTextDisplay.js",
+      "bytes": 8466,
+      "sourceSha256": "ba4b63149cff8d9a492f4f29baf46a1ab3aff75526db9149ac0926b51a260dab",
+      "exportSha256": "ba4b63149cff8d9a492f4f29baf46a1ab3aff75526db9149ac0926b51a260dab"
+    },
+    {
       "source": "src/import/DisplayObjectImport.js",
       "destination": "src/import/DisplayObjectImport.js",
-      "bytes": 22239,
-      "sourceSha256": "d812f1cde99674bb855aadf01404693a0227524cf028361ab24d30be198fcebc",
-      "exportSha256": "d812f1cde99674bb855aadf01404693a0227524cf028361ab24d30be198fcebc"
+      "bytes": 25710,
+      "sourceSha256": "0062a7caa26dedf275f702070f99c822e337a60f2e6edd491bf86a094f9bc185",
+      "exportSha256": "0062a7caa26dedf275f702070f99c822e337a60f2e6edd491bf86a094f9bc185"
     },
     {
       "source": "src/import/DisplayRecord.js",
       "destination": "src/import/DisplayRecord.js",
-      "bytes": 1379,
-      "sourceSha256": "3c37ce1b6811fe925e1833f3a8b009def26e928c4a08696dd921e2ac2b788692",
-      "exportSha256": "3c37ce1b6811fe925e1833f3a8b009def26e928c4a08696dd921e2ac2b788692"
+      "bytes": 2081,
+      "sourceSha256": "6a37b4f100d966e8a16203d3c327422b2b7438dc75601193a1a2ed721e678593",
+      "exportSha256": "6a37b4f100d966e8a16203d3c327422b2b7438dc75601193a1a2ed721e678593"
     },
     {
       "source": "src/import/DisplayResources.js",
@@ -2161,9 +2560,9 @@
     {
       "source": "src/import/DxfImport.js",
       "destination": "src/import/DxfImport.js",
-      "bytes": 22361,
-      "sourceSha256": "c504ae25a7c1934fc85e6b603d435975002c320181748296898ce9043673b27a",
-      "exportSha256": "c504ae25a7c1934fc85e6b603d435975002c320181748296898ce9043673b27a"
+      "bytes": 26122,
+      "sourceSha256": "92b543e3f43d36cab9b67ccc2a3fb96f42643647b791dc5cc679dff7d78b75e4",
+      "exportSha256": "92b543e3f43d36cab9b67ccc2a3fb96f42643647b791dc5cc679dff7d78b75e4"
     },
     {
       "source": "src/import/ImportMeshFeed.js",
@@ -2210,9 +2609,9 @@
     {
       "source": "src/import/LocalImport.worker.js",
       "destination": "src/import/LocalImport.worker.js",
-      "bytes": 11787,
-      "sourceSha256": "b67ec2f6be8fa6f0b7247616e1322ac552b245b37d66da2f3a16eaff12455e7a",
-      "exportSha256": "b67ec2f6be8fa6f0b7247616e1322ac552b245b37d66da2f3a16eaff12455e7a"
+      "bytes": 14027,
+      "sourceSha256": "4067a1cc0d603a8308e8f415337616c5f872a4de5e8f67d0c4142044e4f3b53b",
+      "exportSha256": "4067a1cc0d603a8308e8f415337616c5f872a4de5e8f67d0c4142044e4f3b53b"
     },
     {
       "source": "src/import/LocalImportClient.js",
@@ -2238,23 +2637,23 @@
     {
       "source": "src/import/ModelFileFormats.js",
       "destination": "src/import/ModelFileFormats.js",
-      "bytes": 2059,
-      "sourceSha256": "710deeb90a33f53563916409ba6cd23601210d685be98bcaf0ad9843c2005dc8",
-      "exportSha256": "710deeb90a33f53563916409ba6cd23601210d685be98bcaf0ad9843c2005dc8"
+      "bytes": 2324,
+      "sourceSha256": "c385f77ed1ce859d16c501f1a3235abd753ba632637e2c82ac94bf2c5b7f0a4c",
+      "exportSha256": "c385f77ed1ce859d16c501f1a3235abd753ba632637e2c82ac94bf2c5b7f0a4c"
     },
     {
       "source": "src/import/ProgressiveStepImport.js",
       "destination": "src/import/ProgressiveStepImport.js",
-      "bytes": 15654,
-      "sourceSha256": "467867f53f867030411c5c32ae669a986e6104943401e374cd023d4b5f9bce79",
-      "exportSha256": "467867f53f867030411c5c32ae669a986e6104943401e374cd023d4b5f9bce79"
+      "bytes": 17548,
+      "sourceSha256": "29aa9d264af1a07332807891fc63214070380ad89ed1c138d1c655611a4d4ab4",
+      "exportSha256": "29aa9d264af1a07332807891fc63214070380ad89ed1c138d1c655611a4d4ab4"
     },
     {
       "source": "src/import/RhinoMaterials.js",
       "destination": "src/import/RhinoMaterials.js",
-      "bytes": 7974,
-      "sourceSha256": "3a42e0439c078e5f51b4dfcdf4efe895f42bcde9e86fe3b565d36c9873d1ec74",
-      "exportSha256": "3a42e0439c078e5f51b4dfcdf4efe895f42bcde9e86fe3b565d36c9873d1ec74"
+      "bytes": 8177,
+      "sourceSha256": "45de4e6b0065e19dd085d63ada41c0fe3019d8c9e4971fe777df8d9130ce25c4",
+      "exportSha256": "45de4e6b0065e19dd085d63ada41c0fe3019d8c9e4971fe777df8d9130ce25c4"
     },
     {
       "source": "src/import/SceneFile.worker.js",
@@ -2315,9 +2714,9 @@
     {
       "source": "src/import/SketchUpImport.js",
       "destination": "src/import/SketchUpImport.js",
-      "bytes": 15776,
-      "sourceSha256": "0277834d8e4786c187676474c5de04405def73596107aa4e6149544c9bb64f14",
-      "exportSha256": "0277834d8e4786c187676474c5de04405def73596107aa4e6149544c9bb64f14"
+      "bytes": 15462,
+      "sourceSha256": "40bdca7dd0988cf77451ef8010f891d2c3e28e1a047dbcb928c487705067711e",
+      "exportSha256": "40bdca7dd0988cf77451ef8010f891d2c3e28e1a047dbcb928c487705067711e"
     },
     {
       "source": "src/import/StepBrep.js",
@@ -2343,9 +2742,9 @@
     {
       "source": "src/import/StepNativeImport.js",
       "destination": "src/import/StepNativeImport.js",
-      "bytes": 26477,
-      "sourceSha256": "c0885133b4be99c4beb21c8a225ead160da02278a5df98a352c3b11c97735556",
-      "exportSha256": "c0885133b4be99c4beb21c8a225ead160da02278a5df98a352c3b11c97735556"
+      "bytes": 39334,
+      "sourceSha256": "6fc9f67e91c6aaf5980c9c3099e086838b46c7b347e66f323e64435c1ba91af4",
+      "exportSha256": "6fc9f67e91c6aaf5980c9c3099e086838b46c7b347e66f323e64435c1ba91af4"
     },
     {
       "source": "src/import/StepOpenNurbsImport.js",
@@ -2357,9 +2756,9 @@
     {
       "source": "src/import/StepPart21.js",
       "destination": "src/import/StepPart21.js",
-      "bytes": 52914,
-      "sourceSha256": "5096413a1d5f877ced9199841d4bb922dcf9e8d4ac6d5189b7b0d52702a8845b",
-      "exportSha256": "5096413a1d5f877ced9199841d4bb922dcf9e8d4ac6d5189b7b0d52702a8845b"
+      "bytes": 56785,
+      "sourceSha256": "dde641f265f8b08f6c8d7ae9ac7318bf44dfab3dac84aa873c669dfec1dc62b1",
+      "exportSha256": "dde641f265f8b08f6c8d7ae9ac7318bf44dfab3dac84aa873c669dfec1dc62b1"
     },
     {
       "source": "src/import/StepRevolvedTrim.js",
@@ -2371,9 +2770,9 @@
     {
       "source": "src/import/StreamingBlocks.js",
       "destination": "src/import/StreamingBlocks.js",
-      "bytes": 4615,
-      "sourceSha256": "2e6b811801b490418d841497622445166d169dfad579c47a30281aab8956a057",
-      "exportSha256": "2e6b811801b490418d841497622445166d169dfad579c47a30281aab8956a057"
+      "bytes": 5205,
+      "sourceSha256": "b6b02befa4df22f05869269bff1074522f03ac0b1a753a846fb9a73b09a39b27",
+      "exportSha256": "b6b02befa4df22f05869269bff1074522f03ac0b1a753a846fb9a73b09a39b27"
     },
     {
       "source": "src/import/StreamingStepInstances.js",
@@ -2381,6 +2780,34 @@
       "bytes": 6230,
       "sourceSha256": "1d583a34681ac5a8b93a14f06e0c58599e3e0db7f3939f438e87cfbddaced098",
       "exportSha256": "1d583a34681ac5a8b93a14f06e0c58599e3e0db7f3939f438e87cfbddaced098"
+    },
+    {
+      "source": "src/import/ThreeMeshBridge.js",
+      "destination": "src/import/ThreeMeshBridge.js",
+      "bytes": 5658,
+      "sourceSha256": "6c5dbe7cb58efd7a9220b9b6c784fff689c6359562eb22dfe2689cb6375fe645",
+      "exportSha256": "6c5dbe7cb58efd7a9220b9b6c784fff689c6359562eb22dfe2689cb6375fe645"
+    },
+    {
+      "source": "src/import/ThreeXmlArchive.mjs",
+      "destination": "src/import/ThreeXmlArchive.mjs",
+      "bytes": 2588,
+      "sourceSha256": "82f2bd361817e12ee1a8eb92747a5e71bdd78541030ff90bec087688e2b0494a",
+      "exportSha256": "82f2bd361817e12ee1a8eb92747a5e71bdd78541030ff90bec087688e2b0494a"
+    },
+    {
+      "source": "src/import/ThreeXmlImport.js",
+      "destination": "src/import/ThreeXmlImport.js",
+      "bytes": 8537,
+      "sourceSha256": "820e2ef2782d26e989cb45990efba7ba538d635d7410f58e9b35609c2aeb4c9a",
+      "exportSha256": "820e2ef2782d26e989cb45990efba7ba538d635d7410f58e9b35609c2aeb4c9a"
+    },
+    {
+      "source": "src/import/ThreeXmlRep.mjs",
+      "destination": "src/import/ThreeXmlRep.mjs",
+      "bytes": 13886,
+      "sourceSha256": "3076f042a6fa4ddc1bee73994d62183f015be3fcfd11a20db936e0e1ab64af81",
+      "exportSha256": "3076f042a6fa4ddc1bee73994d62183f015be3fcfd11a20db936e0e1ab64af81"
     },
     {
       "source": "src/import/collectTransferables.js",
@@ -2392,16 +2819,16 @@
     {
       "source": "src/import/createLocalImport.js",
       "destination": "src/import/createLocalImport.js",
-      "bytes": 944,
-      "sourceSha256": "f9b88d1fbfe4b0c134a239619c899ad4451881c3ddbc5bf79e050acf1ecacb8b",
-      "exportSha256": "f9b88d1fbfe4b0c134a239619c899ad4451881c3ddbc5bf79e050acf1ecacb8b"
+      "bytes": 1056,
+      "sourceSha256": "c4933f9614661cc56171cd4d64b6268251c79eb87f4a17661f2193b83d2a44d4",
+      "exportSha256": "c4933f9614661cc56171cd4d64b6268251c79eb87f4a17661f2193b83d2a44d4"
     },
     {
       "source": "src/import/prepareBrepImportRecord.js",
       "destination": "src/import/prepareBrepImportRecord.js",
-      "bytes": 4443,
-      "sourceSha256": "d61b10ced3b83245917603f09ab7f2f7bb751af530ae0a3f246ea188ed23e674",
-      "exportSha256": "d61b10ced3b83245917603f09ab7f2f7bb751af530ae0a3f246ea188ed23e674"
+      "bytes": 4710,
+      "sourceSha256": "f3fc87afc361b1eb8d38d4b072eb29619a294287e83501b0a9ad31b5e06deda5",
+      "exportSha256": "f3fc87afc361b1eb8d38d4b072eb29619a294287e83501b0a9ad31b5e06deda5"
     },
     {
       "source": "src/import/releaseTable.js",
@@ -2420,9 +2847,9 @@
     {
       "source": "src/import/replaceImportedBrep.js",
       "destination": "src/import/replaceImportedBrep.js",
-      "bytes": 5585,
-      "sourceSha256": "7efcc0e5b1b4ebce9ee9a30685a3576d5ac161b736d85f45dc3960759d0045e5",
-      "exportSha256": "7efcc0e5b1b4ebce9ee9a30685a3576d5ac161b736d85f45dc3960759d0045e5"
+      "bytes": 5665,
+      "sourceSha256": "43d027fd536e69b154b581d76055f9e9f8bc03a847c1f2bf3969a48549191d08",
+      "exportSha256": "43d027fd536e69b154b581d76055f9e9f8bc03a847c1f2bf3969a48549191d08"
     },
     {
       "source": "src/index.template.html",
@@ -2434,51 +2861,72 @@
     {
       "source": "src/layouts/MainLayout.vue",
       "destination": "src/layouts/MainLayout.vue",
-      "bytes": 62626,
-      "sourceSha256": "cfbb6e851a4ed526a5d6d881717bea9d8e47f520d1c0a836a43c88cf48b4b47e",
-      "exportSha256": "cfbb6e851a4ed526a5d6d881717bea9d8e47f520d1c0a836a43c88cf48b4b47e"
+      "bytes": 64694,
+      "sourceSha256": "e9325a6a090e6209de6add04b208674ab99a24ced4cfd3d6c1ee879fd5e65e5a",
+      "exportSha256": "e9325a6a090e6209de6add04b208674ab99a24ced4cfd3d6c1ee879fd5e65e5a"
     },
     {
       "source": "src/modeling/ControlPointController.js",
       "destination": "src/modeling/ControlPointController.js",
-      "bytes": 11425,
-      "sourceSha256": "212e595ee25f9fc4586edd478afb4c61a28d41893f18f1db700fedf63da87690",
-      "exportSha256": "212e595ee25f9fc4586edd478afb4c61a28d41893f18f1db700fedf63da87690"
+      "bytes": 114592,
+      "sourceSha256": "a0518596cf585cfe781e317cf92bf588682df5d2c7cfc2a0568901a924a9908e",
+      "exportSha256": "a0518596cf585cfe781e317cf92bf588682df5d2c7cfc2a0568901a924a9908e"
     },
     {
       "source": "src/modeling/ControlPointGeometrySource.js",
       "destination": "src/modeling/ControlPointGeometrySource.js",
-      "bytes": 13697,
-      "sourceSha256": "e80981d336addf109821ed30dc1e8cf21f552d7851d50d39e0e8f12f5f8112b1",
-      "exportSha256": "e80981d336addf109821ed30dc1e8cf21f552d7851d50d39e0e8f12f5f8112b1"
+      "bytes": 21005,
+      "sourceSha256": "20b7e42fac62e256eb8c235452e32f0eac5937de357f2ee4e796b98b0caf2e4b",
+      "exportSha256": "20b7e42fac62e256eb8c235452e32f0eac5937de357f2ee4e796b98b0caf2e4b"
     },
     {
       "source": "src/modeling/ControlPointSource.worker.js",
       "destination": "src/modeling/ControlPointSource.worker.js",
-      "bytes": 6992,
-      "sourceSha256": "4207a1c16bc28c3010dbef4b1a4a75d29b7d613a9579998b77335cc9a62a2f53",
-      "exportSha256": "4207a1c16bc28c3010dbef4b1a4a75d29b7d613a9579998b77335cc9a62a2f53"
+      "bytes": 40858,
+      "sourceSha256": "e77e196b7d24b25297a20a80fdcf39a462961dab2a39103d034b35d3e0831fa0",
+      "exportSha256": "e77e196b7d24b25297a20a80fdcf39a462961dab2a39103d034b35d3e0831fa0"
     },
     {
       "source": "src/modeling/GumballController.js",
       "destination": "src/modeling/GumballController.js",
-      "bytes": 17310,
-      "sourceSha256": "c64e76d7ec8bf23991895c9b460a29ff290061be382f16c3260c1b39fc93d75e",
-      "exportSha256": "c64e76d7ec8bf23991895c9b460a29ff290061be382f16c3260c1b39fc93d75e"
+      "bytes": 17499,
+      "sourceSha256": "164789cf4878e9dec13ecd419281364e57311e9954c0e120d0047a2820b8025d",
+      "exportSha256": "164789cf4878e9dec13ecd419281364e57311e9954c0e120d0047a2820b8025d"
+    },
+    {
+      "source": "src/modeling/ModelAnnotation.js",
+      "destination": "src/modeling/ModelAnnotation.js",
+      "bytes": 9083,
+      "sourceSha256": "aa97b4d6a14bc8957f9ae9a7562f7eb8ebb9ea9e5ab9e1d876229211fd2fe57d",
+      "exportSha256": "aa97b4d6a14bc8957f9ae9a7562f7eb8ebb9ea9e5ab9e1d876229211fd2fe57d"
     },
     {
       "source": "src/modeling/ModelingController.js",
       "destination": "src/modeling/ModelingController.js",
-      "bytes": 4398,
-      "sourceSha256": "d54f9c9ade98cd0dca4ff3b31ecc84a234291a6d16f3599920a8fe8534449382",
-      "exportSha256": "d54f9c9ade98cd0dca4ff3b31ecc84a234291a6d16f3599920a8fe8534449382"
+      "bytes": 4355,
+      "sourceSha256": "7ebad3333405deb1437082fae6c212ed14abbbf994af2de2dba59ec38ffd63e3",
+      "exportSha256": "7ebad3333405deb1437082fae6c212ed14abbbf994af2de2dba59ec38ffd63e3"
+    },
+    {
+      "source": "src/modeling/PNurbsDisplayController.js",
+      "destination": "src/modeling/PNurbsDisplayController.js",
+      "bytes": 2249,
+      "sourceSha256": "fc7b6c29ce9ec519a28db4d8c5f95f9be4d72c709365fe0c941c241ee9ae0406",
+      "exportSha256": "fc7b6c29ce9ec519a28db4d8c5f95f9be4d72c709365fe0c941c241ee9ae0406"
+    },
+    {
+      "source": "src/modeling/PNurbsEditDisplay.js",
+      "destination": "src/modeling/PNurbsEditDisplay.js",
+      "bytes": 7094,
+      "sourceSha256": "28b7bce58d6feb16e54f881e6ff6f9e22542c5550a6eb937fe7b9802ff56ef59",
+      "exportSha256": "28b7bce58d6feb16e54f881e6ff6f9e22542c5550a6eb937fe7b9802ff56ef59"
     },
     {
       "source": "src/modeling/SubDDisplayController.js",
       "destination": "src/modeling/SubDDisplayController.js",
-      "bytes": 2012,
-      "sourceSha256": "336825c3a941b77f8f15480f3a8a141de2018850175f8dfdeca3065cf8a53ab2",
-      "exportSha256": "336825c3a941b77f8f15480f3a8a141de2018850175f8dfdeca3065cf8a53ab2"
+      "bytes": 2014,
+      "sourceSha256": "f007778f93fd7169eb46756fee7c046aabfa51673535c66f5cd2104ea00d9c51",
+      "exportSha256": "f007778f93fd7169eb46756fee7c046aabfa51673535c66f5cd2104ea00d9c51"
     },
     {
       "source": "src/modeling/ViewportControlSize.js",
@@ -2490,9 +2938,9 @@
     {
       "source": "src/operations/WorkspaceOperations.js",
       "destination": "src/operations/WorkspaceOperations.js",
-      "bytes": 12685,
-      "sourceSha256": "7bfc1c838faa1d296cc468c6675e9678d162dc3ad8e6e8e2c7df139546b0ea8d",
-      "exportSha256": "7bfc1c838faa1d296cc468c6675e9678d162dc3ad8e6e8e2c7df139546b0ea8d"
+      "bytes": 14337,
+      "sourceSha256": "ab8444e1b98d781067546d194380e0b2068e5481c0fd79a35eaf46d28ebc278c",
+      "exportSha256": "ab8444e1b98d781067546d194380e0b2068e5481c0fd79a35eaf46d28ebc278c"
     },
     {
       "source": "src/pages/Error404.vue",
@@ -2637,9 +3085,16 @@
     {
       "source": "src/plugins/KukaPreview.js",
       "destination": "src/plugins/KukaPreview.js",
-      "bytes": 15267,
-      "sourceSha256": "5a37e109ebe1d226f7ddc1d55fc0003edfec90e8ee332469b54fbbc725c6a118",
-      "exportSha256": "5a37e109ebe1d226f7ddc1d55fc0003edfec90e8ee332469b54fbbc725c6a118"
+      "bytes": 20996,
+      "sourceSha256": "b70960694b3c7d4b9a57205f7cf42097549f111f4932aaa8385932aec09b6aff",
+      "exportSha256": "b70960694b3c7d4b9a57205f7cf42097549f111f4932aaa8385932aec09b6aff"
+    },
+    {
+      "source": "src/plugins/RobotRenderCache.js",
+      "destination": "src/plugins/RobotRenderCache.js",
+      "bytes": 2870,
+      "sourceSha256": "d60275ff78e9de75d03bf9acc6f6030eddc066d6e1a8c44940eccaba40ffcb33",
+      "exportSha256": "d60275ff78e9de75d03bf9acc6f6030eddc066d6e1a8c44940eccaba40ffcb33"
     },
     {
       "source": "src/plugins/RobotToolPreview.js",
@@ -2647,6 +3102,13 @@
       "bytes": 4323,
       "sourceSha256": "a2d95b96b4f9affca5a9c891953ab12f9011e1aecdc2b2598ff3583c747fbe58",
       "exportSha256": "a2d95b96b4f9affca5a9c891953ab12f9011e1aecdc2b2598ff3583c747fbe58"
+    },
+    {
+      "source": "src/render/DocumentRenderMaterials.js",
+      "destination": "src/render/DocumentRenderMaterials.js",
+      "bytes": 25758,
+      "sourceSha256": "9d2c2efba4f578c6df729665ae470c0a508d8e2e185f01816370eacddf2538bc",
+      "exportSha256": "9d2c2efba4f578c6df729665ae470c0a508d8e2e185f01816370eacddf2538bc"
     },
     {
       "source": "src/render/ImportedMaterialEditor.js",
@@ -2749,9 +3211,9 @@
     {
       "source": "src/render/RenderResourceLighting.js",
       "destination": "src/render/RenderResourceLighting.js",
-      "bytes": 10477,
-      "sourceSha256": "6b90915e2216a73b9b43f17f758305211f2ee50afcb8959eb0ee0efa572dfffb",
-      "exportSha256": "6b90915e2216a73b9b43f17f758305211f2ee50afcb8959eb0ee0efa572dfffb"
+      "bytes": 10762,
+      "sourceSha256": "38ccbba926db66198991e51c76a121e2aed62e69cbcbd2b217544009e66f1662",
+      "exportSha256": "38ccbba926db66198991e51c76a121e2aed62e69cbcbd2b217544009e66f1662"
     },
     {
       "source": "src/render/RenderResourceMaterials.js",
@@ -2882,16 +3344,16 @@
     {
       "source": "src/storage/FolderDocumentStore.mjs",
       "destination": "src/storage/FolderDocumentStore.mjs",
-      "bytes": 10562,
-      "sourceSha256": "60e6fdfb3e1916b4fb9cd5f3a2106b71215507de7e7d631be9cf09ef255d3ba9",
-      "exportSha256": "60e6fdfb3e1916b4fb9cd5f3a2106b71215507de7e7d631be9cf09ef255d3ba9"
+      "bytes": 11611,
+      "sourceSha256": "e6cba786399250dbd2239e55fbd639626c9a0fe7f278251db4846ffc6303a2e3",
+      "exportSha256": "e6cba786399250dbd2239e55fbd639626c9a0fe7f278251db4846ffc6303a2e3"
     },
     {
       "source": "src/storage/LocalDocumentArchive.js",
       "destination": "src/storage/LocalDocumentArchive.js",
-      "bytes": 27777,
-      "sourceSha256": "a0f847195c5fd8c9171b7538b6583dbf72e12d5dd2f419f5b03f26288cebbe92",
-      "exportSha256": "a0f847195c5fd8c9171b7538b6583dbf72e12d5dd2f419f5b03f26288cebbe92"
+      "bytes": 31431,
+      "sourceSha256": "3877e70f20531e3e7c54454100aa60096fe4bce3e714fb525df4834456b99b7e",
+      "exportSha256": "3877e70f20531e3e7c54454100aa60096fe4bce3e714fb525df4834456b99b7e"
     },
     {
       "source": "src/storage/sha256.mjs",
@@ -2965,7 +3427,7 @@
     "nativeSourceIncluded": false
   },
   "frontendSync": {
-    "lastChangeId": "658eca6396cb644ae2a73a0b8f9ddb705227cebeeffa0795927c701d7d007617",
-    "changeLogSha256": "f87852483ea0942717315301c2e440fcc69ca87920928a49103dc265edc594d1"
+    "lastChangeId": "a8a1af9a1bd2da2767cc6ea8e6f9adb4403adc56ee3cd766366ba48a1bbbbe89",
+    "changeLogSha256": "ea4701b67e1c57ec7804cd07c182f0269114aea067c59eae10db1b66bdac9842"
   }
 }

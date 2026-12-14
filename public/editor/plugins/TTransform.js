@@ -9,7 +9,7 @@
     return reference != null && reference.kind === 'geometryRef' && typeof reference.geometryId === 'string' ? reference : null
   }
 
-  var geometryOutputTypes = 'geometry,brep,mesh,curve,surface,subd,point,line,arc,circle'
+  var geometryOutputTypes = 'geometry,brep,mesh,curve,surface,pnurbs,subd,point,line,arc,circle'
 
   function send (message) {
     if (window.parent === window) return
@@ -275,7 +275,7 @@
         this._error = 'Transform input does not contain a valid 4x4 matrix.'
         this.boxcolor = '#b33'
       } else if (transform != null) {
-        send({
+        window.PandaUIPostNodePreview(this, {
           type: 'pandaui-transform-display-buffer-matrix',
           nodeId: this.id,
           marker: marker,
@@ -283,7 +283,7 @@
           relative: relative
         })
       } else {
-        send({
+        window.PandaUIPostNodePreview(this, {
           type: 'pandaui-transform-display-buffer',
           nodeId: this.id,
           marker: marker,

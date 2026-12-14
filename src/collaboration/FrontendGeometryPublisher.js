@@ -53,6 +53,7 @@ export default class FrontendGeometryPublisher {
   async publish (entries, { signal, progress = () => {} } = {}) {
     const results = new Map(entries.map(entry => [entry.objectId, { objectId: entry.objectId, expectedRevision: entry.revision, archiveIds: [] }]))
     const scans = new Map(), immediate = []
+    const requiresOriginal = type => /brep|pnurbs|subd|surface|extrusion/i.test(type)
     const check = entry => {
       if (signal?.aborted || entry.doc.disposed || !entry.root.parent) throw abortError()
       if (entry.doc.localImportInProgress || entry.doc.remeshStream) throw new Error('Wait for import / remeshing to finish before publishing.')
@@ -62,12 +63,12 @@ export default class FrontendGeometryPublisher {
       entry.root.updateWorldMatrix(true, true)
       const inverse = new THREE.Matrix4().getInverse(entry.root.matrixWorld)
       const visit = async part => {
-        if (part.userData?.renderBatch || part.userData?.meshFaceEdges || part.userData?.selectionHighlight || part.userData?.nonselectable) return
+        if (part.userData?.featureEdges || part.userData?.surfaceWires || part.userData?.renderBatch || part.userData?.meshFaceEdges || part.userData?.selectionHighlight || part.userData?.nonselectable) return
         const id = sourceId(part)
         const matrix = new THREE.Matrix4().multiplyMatrices(inverse, part.matrixWorld).toArray()
         const edit = entry.doc.geometryEdits?.get(part.userData.pandauiObjectId) || await entry.doc.loadLocalGeometryEdit?.(part.userData.pandauiObjectId)
         if (edit) { immediate.push({ entry, geometry: edit.geometry, sourceGeometryId: id, matrix }); return }
-        const imported = id && (entry.doc.importedGeometrySources?.get(id) || await entry.doc.loadLocalGeometry?.(id))
+        const imported = id && (entry.doc.importedGeometrySources?.get(id) || entry.doc.subdSources?.get(id) || await entry.doc.loadLocalGeometry?.(id))
         if (imported) { immediate.push({ entry, geometry: imported.geometry, sourceGeometryId: id, matrix }); return }
         if (id && /\.3dm$/i.test(entry.doc.sourceFile?.name || '')) {
           let scan = scans.get(entry.doc)
@@ -76,8 +77,11 @@ export default class FrontendGeometryPublisher {
           targets.push({ entry, matrix }); scan.set(key, targets)
           return
         }
+        if (/\.3dm$/i.test(entry.doc.sourceFile?.name || '') && (part.geometry || part.userData.importedModelObject) &&
+            (requiresOriginal(part.userData.originalType) || requiresOriginal(part.userData.geometryType))) {
+          throw new Error('Original source ID is missing. Reopen this model before publishing it.')
+        }
         if (part.geometry && (part.isMesh || part.isLine || part.isPoints)) {
-          if (/\.3dm$/i.test(entry.doc.sourceFile?.name || '') && /brep|subd|surface|extrusion/i.test(part.userData.originalType || part.userData.geometryType || '')) throw new Error('Original source ID is missing. Reopen this model before publishing it.')
           immediate.push({ entry, part, matrix })
           return
         }

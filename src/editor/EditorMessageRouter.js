@@ -6,6 +6,12 @@ export function createEditorMessageRouter (handlers, { getFrame, getOrigin, onEr
     const message = event.data
     if (!message || typeof message !== 'object' || typeof message.type !== 'string') return false
     if (message.version != null && message.version !== 1) return false
+    if (message.previewOwner != null) {
+      const graph = source.graph
+      const owner = graph?.getNodeById(message.previewOwner)
+      if (!owner || owner._previewOwnerSerial !== message.previewOwnerSerial || graph.documentId !== message.previewDocument ||
+        graph.scheduler.previewGeneration !== message.previewGeneration) return false
+    }
     const handler = routes.get(message.type)
     if (!handler) return false
     try {

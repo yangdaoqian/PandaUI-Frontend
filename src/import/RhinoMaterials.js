@@ -60,7 +60,8 @@ function makeMaterial (descriptor) {
 }
 
 export default class RhinoMaterials {
-  constructor (resources, invalidate = () => {}, loader = null) {
+  constructor (resources, invalidate = () => {}, loader = null, onMaterial = null) {
+    this.onMaterial = onMaterial
     this.resources = resources; this.invalidate = invalidate
     this.loader = loader
     this.descriptors = new Map(); this.materials = new Map(); this.textures = new Map(); this.files = []
@@ -73,12 +74,16 @@ export default class RhinoMaterials {
     const id = source.id || source.name
     if (!this.descriptors.has(id)) this.descriptors.set(id, describeRhinoMaterial(source, module))
     const descriptor = this.descriptors.get(id)
-    // Names and archive IDs do not affect appearance. Texture paths and UV
+    // Names distinguish editable entries. Texture paths and UV
     // transforms remain in the key, even before their images finish loading.
     const appearance = { ...descriptor }
-    delete appearance.id; delete appearance.name; delete appearance.physical
+    delete appearance.id; delete appearance.physical
     const materialKey = JSON.stringify(appearance)
-    if (this.materials.has(materialKey)) return this.materials.get(materialKey)
+    if (this.materials.has(materialKey)) {
+      const existing = this.materials.get(materialKey)
+      this.onMaterial?.(id, existing)
+      return existing
+    }
     const material = makeMaterial(descriptor)
     for (const [slot, settings] of Object.entries(descriptor.textures)) {
       const key = JSON.stringify([slot, settings])
@@ -103,7 +108,9 @@ export default class RhinoMaterials {
       material[slot] = this.textures.get(key).texture
     }
     if (material.alphaMap) { material.transparent = true; material.depthWrite = false }
+    material.userData.pandauiPhysicallyBased = descriptor.physical
     this.materials.set(materialKey, material)
+    this.onMaterial?.(id, material)
     this.resources.push(material)
     return material
   }

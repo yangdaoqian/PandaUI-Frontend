@@ -168,7 +168,8 @@ export function parseSketchUp (runtime, buffer, name, notify = () => {}) {
         const edgeBuckets = new Map()
         const edgePacket = (positions, shownPart) => ({ displayObject: { ...base, kind: 'lines', skpDisplay: true, edgeLines: true, sharpEdge: true, visible: shown && shownPart, positions: new Float32Array(positions) } })
         for (const edge of definition.edges) {
-          if (edge.soft || edge.smooth) continue
+          // Soft controls line visibility. Smooth independently controls corner normals.
+          if (edge.soft) continue
           const a = lookup.vertices.get(edge.v1Id), b = lookup.vertices.get(edge.v2Id)
           if (!a || !b || !a.every(Number.isFinite) || !b.every(Number.isFinite)) { warnings.add('Some SKP edges have missing or invalid vertices.'); continue }
           const isVisible = visible(edge)
@@ -193,7 +194,7 @@ export function parseSketchUp (runtime, buffer, name, notify = () => {}) {
               sourceMaterial = { id: bucket.materialId, name: bucket.material?.name || 'SketchUp Default', color: bucket.color, opacity: bucket.opacity }
               if (texture?.data?.length) { sourceMaterial.texture = { name: texture.filename, bytes: new Uint8Array(texture.data) }; texture.data = null }
             }
-            yield { displayObject: { ...base, sourceMaterialId: bucket.materialId, sourceMaterial, kind: 'mesh', skpDisplay: true, visible: shown && bucket.visible, color: bucket.color, opacity: bucket.opacity, roughness: 0.72, metalness: 0, clearcoat: 0, positions: new Float32Array(bucket.positions), normals: new Float32Array(bucket.normals), uv: bucket.uv.length ? new Float32Array(bucket.uv) : undefined, indices: new Uint32Array(bucket.indices), children: [{ kind: 'lines', skpDisplay: true, meshGeometryEdges: true, positions: new Float32Array(bucket.lines) }] } }
+            yield { displayObject: { ...base, sourceMaterialId: bucket.materialId, sourceMaterial, kind: 'mesh', skpDisplay: true, visible: shown && bucket.visible, color: bucket.color, opacity: bucket.opacity, roughness: 0.72, metalness: 0, clearcoat: 0, positions: new Float32Array(bucket.positions), normals: new Float32Array(bucket.normals), uv: bucket.uv.length ? new Float32Array(bucket.uv) : undefined, indices: new Uint32Array(bucket.indices) } }
           }
           buckets = new Map(); pendingVertices = 0; lastFlush = performance.now()
         }
@@ -206,7 +207,7 @@ export function parseSketchUp (runtime, buffer, name, notify = () => {}) {
             const color = material ? [material.color.r, material.color.g, material.color.b].map(c => c / 255) : [154 / 255, 167 / 255, 181 / 255]
             const opacity = Math.max(0, Math.min(1, material?.transparency ?? 1)), isVisible = visible(face)
             const key = `${materialId}:${isVisible}`
-            if (!buckets.has(key)) buckets.set(key, { materialId, material, color, opacity, visible: isVisible, positions: [], normals: [], indices: [], lines: [], uv: [] })
+            if (!buckets.has(key)) buckets.set(key, { materialId, material, color, opacity, visible: isVisible, positions: [], normals: [], indices: [], uv: [] })
             const bucket = buckets.get(key), offset = bucket.positions.length / 3
             if (material?.texture) {
               const { xr, yr } = runtime.faceUvBasis(mesh.normal)
@@ -217,15 +218,6 @@ export function parseSketchUp (runtime, buffer, name, notify = () => {}) {
             }
             mesh.points.forEach((point, i) => { for (const v of point) bucket.positions.push(v * SCALE); for (const v of lookup.normals.get(mesh.ids[i])?.get(face) || mesh.normal) bucket.normals.push(v) })
             for (const index of mesh.indices) bucket.indices.push(offset + index)
-            const seen = new Set()
-            for (let i = 0; i < mesh.indices.length; i += 3) {
-              for (let j = 0; j < 3; j++) {
-                const a = mesh.indices[i + j], b = mesh.indices[i + (j + 1) % 3], key = a < b ? `${a}:${b}` : `${b}:${a}`
-                if (seen.has(key)) continue
-                seen.add(key)
-                for (const point of [mesh.points[a], mesh.points[b]]) for (const value of point) bucket.lines.push(value * SCALE)
-              }
-            }
             pendingVertices += mesh.points.length
           } catch (error) { skippedFaces++; warnings.add(`Some SKP faces could not be triangulated (${error.message}); their source edges are retained.`) }
           if (pendingVertices >= 12000 || performance.now() - lastFlush >= 40) yield * flush()

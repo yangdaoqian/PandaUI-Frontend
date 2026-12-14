@@ -34,7 +34,7 @@ export default class GroupEditContext {
   }
 
   hasEditableGroupChildren (group) {
-    return !isDisplayOnlySharedObject(group) && group?.isGroup === true && group.children.some(child => child.isGroup || child.userData.faceRanges?.length || child.userData.edgeRanges?.length)
+    return !isDisplayOnlySharedObject(group) && group?.isGroup === true && group.userData.geometryType !== 'Dimension' && group.children.some(child => child.isGroup || child.userData.faceRanges?.length || child.userData.edgeRanges?.length)
   }
 
   findEnterableGroup (object) {

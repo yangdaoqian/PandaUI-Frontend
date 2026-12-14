@@ -13,8 +13,7 @@ function addUniquePoint (points, point) {
   if (!points.some(candidate => candidate.key === key)) points.push({ key, point: point.clone() })
 }
 
-function triangleSection (points, plane) {
-  const distances = points.map(point => plane.distanceToPoint(point))
+function triangleSection (points, distances) {
   const intersections = []
   for (let index = 0; index < 3; index++) {
     const next = (index + 1) % 3
@@ -111,6 +110,42 @@ function sectionLoops (segments, planeData) {
 function objectIsVisible (object) {
   for (let current = object; current; current = current.parent) if (!current.visible) return false
   return true
+}
+
+// Bounds belong to the displayed slice; material batches may share the same vertex buffer.
+const sectionBounds = new WeakMap()
+const SECTION_BLOCK_SIZE = 512 * 3
+
+function boundsForSection (geometry, position, index) {
+  const start = Math.max(0, geometry.drawRange.start)
+  const end = Math.min(index?.count ?? position.count, start + geometry.drawRange.count)
+  const positionVersion = (position.data || position).version
+  const indexVersion = index?.version
+  const cached = sectionBounds.get(geometry)
+  if (cached && cached.position === position && cached.positionVersion === positionVersion &&
+      cached.index === index && cached.indexVersion === indexVersion && cached.start === start && cached.end === end) return cached
+
+  const blocks = []
+  const bounds = new THREE.Box3()
+  const point = new THREE.Vector3()
+  for (let first = start; first + 2 < end; first += SECTION_BLOCK_SIZE) {
+    const limit = Math.min(first + SECTION_BLOCK_SIZE, end)
+    const box = new THREE.Box3()
+    for (let i = first; i < limit; i++) box.expandByPoint(point.fromBufferAttribute(position, index ? index.getX(i) : i))
+    blocks.push({ box, first, limit })
+    bounds.union(box)
+  }
+  const result = { position, positionVersion, index, indexVersion, start, end, bounds, blocks }
+  sectionBounds.set(geometry, result)
+  return result
+}
+
+function sectionCrossesBox (plane, box) {
+  const { min, max } = box
+  const { x, y, z, w } = plane
+  const low = x * (x >= 0 ? min.x : max.x) + y * (y >= 0 ? min.y : max.y) + z * (z >= 0 ? min.z : max.z) + w
+  const high = x * (x >= 0 ? max.x : min.x) + y * (y >= 0 ? max.y : min.y) + z * (z >= 0 ? max.z : min.z) + w
+  return low <= SECTION_EPSILON && high >= -SECTION_EPSILON
 }
 
 function vector (value) {
@@ -238,6 +273,11 @@ export default class ClippingPlaneDisplay {
     if (!entry.enabled || !entry.previewVisible || (!entry.showSection && !entry.fillSection)) return
     const segments = []
     const segmentKeys = new Set()
+    const points = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()]
+    const distances = [0, 0, 0]
+    const localPlane = new THREE.Vector4()
+    const transposed = new THREE.Matrix4()
+    const instanceWorld = new THREE.Matrix4()
     const addSegment = (first, second) => {
       if (!first || !second || first.key === second.key) return
       const key = first.key < second.key ? `${first.key}|${second.key}` : `${second.key}|${first.key}`
@@ -246,21 +286,38 @@ export default class ClippingPlaneDisplay {
       segments.push({ first, second })
     }
     for (const scene of scenes || []) {
-      if (!scene) continue
+      if (!scene || !objectIsVisible(scene)) continue
       scene.updateMatrixWorld(true)
-      scene.traverse(object => {
-        if (!objectIsVisible(object) || !object.isMesh || object.userData?.clippingHelper || object.userData?.clippingSection) return
+      scene.traverseVisible(object => {
+        if (!object.isMesh || object.userData?.clippingHelper || object.userData?.clippingSection) return
         const position = object.geometry?.getAttribute?.('position')
         if (!position || position.count < 3) return
         const index = object.geometry.getIndex?.()
-        const matrix = object.matrixWorld
-        const readPoint = vertexIndex => new THREE.Vector3().fromBufferAttribute(position, vertexIndex).applyMatrix4(matrix)
-        const triangleCount = index ? Math.floor(index.count / 3) : Math.floor(position.count / 3)
-        for (let triangle = 0; triangle < triangleCount; triangle++) {
-          const offset = triangle * 3
-          const points = [readPoint(index ? index.getX(offset) : offset), readPoint(index ? index.getX(offset + 1) : offset + 1), readPoint(index ? index.getX(offset + 2) : offset + 2)]
-          const section = triangleSection(points, entry.plane)
-          if (section) addSegment(section[0], section[1])
+        const { blocks, bounds } = boundsForSection(object.geometry, position, index)
+        const count = object.isInstancedMesh ? object.count : 1
+        for (let instance = 0; instance < count; instance++) {
+          let matrix = object.matrixWorld
+          if (object.isInstancedMesh) {
+            object.getMatrixAt(instance, instanceWorld)
+            matrix = instanceWorld.premultiply(object.matrixWorld)
+          }
+          // M-transpose times the world plane yields world-unit signed distances at local vertices.
+          const normal = entry.plane.normal
+          localPlane.set(normal.x, normal.y, normal.z, entry.plane.constant).applyMatrix4(transposed.copy(matrix).transpose())
+          if (!blocks.length || !sectionCrossesBox(localPlane, bounds)) continue
+          for (const { box, first, limit } of blocks) {
+            if (!sectionCrossesBox(localPlane, box)) continue
+            for (let offset = first; offset + 2 < limit; offset += 3) {
+              for (let k = 0; k < 3; k++) {
+                const point = points[k].fromBufferAttribute(position, index ? index.getX(offset + k) : offset + k)
+                distances[k] = point.x * localPlane.x + point.y * localPlane.y + point.z * localPlane.z + localPlane.w
+              }
+              if (Math.min(...distances) > SECTION_EPSILON || Math.max(...distances) < -SECTION_EPSILON) continue
+              for (const point of points) point.applyMatrix4(matrix)
+              const section = triangleSection(points, distances)
+              if (section) addSegment(section[0], section[1])
+            }
+          }
         }
       })
     }
@@ -294,8 +351,11 @@ export default class ClippingPlaneDisplay {
     projectedLoops.forEach((outer, outerIndex) => {
       if (outer.depth % 2 !== 0) return
       const holes = projectedLoops.filter(loop => loop.depth === outer.depth + 1 && loop.parent === outerIndex).map(loop => loop.projected)
-      THREE.ShapeUtils.triangulateShape(outer.projected, holes).forEach(triangle => {
-        triangle.forEach(point => {
+      const triangles = THREE.ShapeUtils.triangulateShape(outer.projected, holes)
+      const vertices = outer.projected.concat(...holes)
+      triangles.forEach(triangle => {
+        triangle.forEach(index => {
+          const point = vertices[index]
           const position = entry.planeData.origin.clone().addScaledVector(entry.planeData.xAxis, point.x).addScaledVector(entry.planeData.yAxis, point.y)
           fillPositions.push(position.x, position.y, position.z)
         })
@@ -361,7 +421,11 @@ export default class ClippingPlaneDisplay {
 
   setPreviewVisible (id, visible) {
     const entry = this.entries.get(String(id))
-    if (entry) { entry.previewVisible = visible !== false; this.refresh() }
+    if (entry && entry.previewVisible !== (visible !== false)) {
+      entry.previewVisible = visible !== false
+      entry.sectionDirty = true
+      this.refresh()
+    }
   }
 
   refresh () {

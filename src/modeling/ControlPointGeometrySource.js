@@ -3,6 +3,7 @@ import SceneUtilities from '../SceneUtilities'
 import { decodeDisplayRecord } from '../import/DisplayRecord'
 import { meshQualityOptions } from '../import/MeshQuality'
 import releaseTable from '../import/releaseTable'
+import { removeDocumentDisplay } from '../DocumentObjectMoves'
 
 const abortError = () => Object.assign(new Error('Control point geometry operation cancelled.'), { name: 'AbortError' })
 const fail = (code, message) => { throw Object.assign(new Error(message), { code }) }
@@ -35,13 +36,13 @@ export default class ControlPointGeometrySource {
     if (this.disposed || doc?.disposed || signal?.aborted) throw abortError()
   }
 
-  root (doc, selected) {
+  root (doc, selected, { allowDisplayPart = false } = {}) {
     let root = selected
     if (typeof selected === 'string') {
       root = null
       doc.three?.middleground?.traverse(part => { if (part.userData?.pandauiObjectId === selected && part.userData?.importedModelObject) root = part })
     } else {
-      while (root && !root.userData?.importedModelObject) root = root.parent
+      while (root && !root.userData?.importedModelObject && !(allowDisplayPart && root.userData?.sourceGeometryId)) root = root.parent
     }
     if (!root?.userData?.pandauiObjectId || !root.userData.sourceGeometryId) fail('INVALID_PLACEMENT', 'Select an imported curve or surface placement.')
     for (let ancestor = root; ancestor; ancestor = ancestor.parent) if (ancestor === doc.three?.middleground) return root
@@ -79,9 +80,9 @@ export default class ControlPointGeometrySource {
     })
   }
 
-  async read (doc, selected, { signal } = {}) {
+  async read (doc, selected, { signal, allowDisplayPart = false } = {}) {
     this.check(doc, signal)
-    const root = this.root(doc, selected), objectId = root.userData.pandauiObjectId
+    const root = this.root(doc, selected, { allowDisplayPart }), objectId = root.userData.pandauiObjectId
     const sourceGeometryId = root.userData.sourceGeometryId
     const edit = doc.geometryEdits?.get(objectId) || await doc.loadLocalGeometryEdit?.(objectId)
     let cache = this.documents.get(doc)
@@ -117,7 +118,7 @@ export default class ControlPointGeometrySource {
       } finally { attributes?.delete(); geometry?.delete(); object?.delete(); releaseTable(table) }
       if (!original) original = await this.request('source.load', { file: doc.sourceFile, sourceGeometryId }, { signal })
       this.check(doc, signal)
-      this.root(doc, root)
+      this.root(doc, root, { allowDisplayPart })
       cache.header = original.header
       delete original.header
       cache.originals.set(sourceGeometryId, original)
@@ -125,6 +126,17 @@ export default class ControlPointGeometrySource {
     // Re-read the map after await: another edit may have committed while loading.
     const current = doc.geometryEdits?.get(objectId) || edit || original
     return { documentId: doc.documentId, objectId, sourceGeometryId, geometry: copyArchive(current.geometry), attributes: Array.from(current.attributes), displayAttributes: original?.displayAttributes }
+  }
+
+  async modelTolerance (doc) {
+    const module = await this.getModule()
+    this.check(doc)
+    const model = doc.rhinoDoc || module.File3dm.fromByteArray(this.documents.get(doc).header)
+    let settings
+    try {
+      settings = model.settings()
+      return settings.modelAbsoluteTolerance
+    } finally { settings?.delete(); if (!doc.rhinoDoc) model?.delete() }
   }
 
   async prepare (doc, selected, state, { signal, quality = doc.meshPrecision, subdDisplayMode } = {}) {
@@ -147,7 +159,7 @@ export default class ControlPointGeometrySource {
       metadata = module.File3dm.fromByteArray(this.documents.get(doc).header)
       if (!metadata) fail('INVALID_SOURCE_FILE', 'Unable to decode model display metadata.')
       decoded = decodeDisplayRecord(module, { ...preview, attributes: Uint8Array.from(attributes) })
-      pairs = this.sceneUtilities.createThreeGeometryOnLayer([[decoded.geometry, decoded.attributes, preview.brepPreview, preview.edgePreview]], metadata, resources, true)
+      pairs = this.sceneUtilities.createThreeGeometryOnLayer([[decoded.geometry, decoded.attributes, preview.brepPreview, preview.edgePreview]], metadata, resources, preview.type !== 'Mesh')
       if (!pairs.length || pairs.some(([part]) => !part.isObject3D)) fail('PREVIEW_FAILED', 'The edited geometry has no usable display.')
       // Include alternate appearance resources created during conversion.
       pairs.forEach(([part]) => part.traverse(child => {
@@ -160,6 +172,8 @@ export default class ControlPointGeometrySource {
         root,
         objectId,
         previous,
+        geometryType: preview.type,
+        subdDisplayMode: preview.subdDisplayMode,
         geometry,
         attributes,
         signal,
@@ -232,7 +246,7 @@ export default class ControlPointGeometrySource {
       this.check(doc, signal)
       check?.()
       const root = roots.get(id)
-      if (!root) continue
+      if (!root || root.userData.modelAnnotation || root.userData.annotationProperties) continue
       let prepared
       try {
         const previous = doc.geometryEdits?.get(id)
@@ -249,6 +263,121 @@ export default class ControlPointGeometrySource {
       } finally { prepared?.dispose() }
     }
     return { updated, failures }
+  }
+
+  addConvertedCopy (doc, original, id, prepared, documentSpace, name) {
+    this.check(doc, prepared.signal)
+    this.root(doc, original)
+    if (!this.prepared.has(prepared) || prepared.root !== original || prepared.previous !== doc.geometryEdits?.get(prepared.objectId)) throw new Error('The source changed while preparing the copy.')
+    const root = new THREE.Group()
+    root.name = name || original.name
+    root.fullLayerPath = original.fullLayerPath
+    root.visible = original.visible
+    if (original.matrixAutoUpdate) original.updateMatrix()
+    root.matrixAutoUpdate = false
+    if (!documentSpace) root.matrix.copy(original.matrix)
+    root.matrix.decompose(root.position, root.quaternion, root.scale)
+    root.boundingBox = prepared.bounds.clone()
+    root.userData = {
+      importedModelObject: true, geometryType: prepared.geometryType, sourceGeometryId: id,
+      pandauiObjectId: doc.documentId + ':object:' + id + ':0'
+    }
+    if (prepared.subdDisplayMode) root.userData.subdDisplayMode = prepared.subdDisplayMode
+    const parent = documentSpace ? doc.three.middleground : original.parent
+    parent.add(root)
+    try {
+      if (!doc.replaceBrepDisplay([root], prepared.parts, prepared.resources, original)) throw new Error('Could not add the converted display.')
+      doc.importedGeometryHeader ||= this.documents.get(doc).header
+      doc.importedGeometrySources.set(id, { geometry: prepared.geometry, attributes: prepared.attributes })
+      prepared.applied = true
+      this.prepared.delete(prepared)
+      doc.invalidateLayerObjectIndex()
+      return root
+    } catch (error) { root.parent?.remove(root); throw error }
+  }
+
+  forgetCopy (doc, id) {
+    this.documents.get(doc)?.originals.delete(id)
+    doc.importedGeometrySources.delete(id)
+  }
+
+  async removeCurveGroup (doc, groupId, signal) {
+    const module = await this.getModule()
+    this.check(doc, signal)
+    const model = module.File3dm.fromByteArray(doc.importedGeometryHeader)
+    let groups
+    try {
+      groups = model.groups()
+      if (!groups.deleteId(groupId)) throw new Error('The curve group is missing from the document.')
+      doc.importedGeometryHeader = model.toByteArray()
+    } finally { releaseTable(groups); model.delete() }
+  }
+
+  async addControlEdges (doc, { edges, layer, layerIndex, groupId }, signal) {
+    const module = await this.getModule()
+    this.check(doc, signal)
+    const header = doc.importedGeometryHeader || this.documents.get(doc)?.header
+    const model = header && module.File3dm.fromByteArray(header)
+    if (!model) throw new Error('Control polygon display needs the document layer table.')
+    const added = []
+    let groups, definition, stored, group
+    try {
+      if (groupId) {
+        groups = model.groups()
+        definition = new module.Group()
+        definition.id = groupId
+        definition.name = 'Extrusion ' + groupId
+        groups.add(definition)
+        stored = groups.findName(definition.name)
+        if (!stored || stored.id.toLowerCase() !== groupId) throw new Error('Could not create the extrusion group.')
+        group = new THREE.Group()
+        group.name = 'Extruded curves'
+        group.userData = { curveNetworkId: groupId, geometryType: 'Group' }
+        doc.tagImportedObject(group, 'group:' + groupId, layer, group.name)
+        doc.three.middleground.add(group)
+      }
+      for (const edge of edges) {
+        if (doc.importedGeometrySources.has(edge.id)) throw new Error('The control curve already exists.')
+        const curve = edge.geometry ? module.CommonObject.decode(edge.geometry) : new module.LineCurve(edge.start, edge.end)
+        const attributes = new module.ObjectAttributes()
+        const resources = []
+        try {
+          attributes.id = edge.id
+          attributes.name = (group ? 'Extrusion edge ' : 'PNurbs Control Edge ') + edge.number
+          if (stored) attributes.addToGroup(stored.index)
+          if (Number.isInteger(layerIndex)) attributes.layerIndex = layerIndex
+          const geometry = edge.geometry || curve.encode()
+          if (!(curve instanceof module.Curve) || !curve.isValid || !geometry?.data) throw new Error('Invalid control edge geometry.')
+          const encodedAttributes = module.nodecEncodeAttributes(attributes)
+          const settings = meshQualityOptions(doc.meshPrecision)
+          const preview = edge.geometry ? module.nodecEdgePreview(curve, settings.tolerance, settings.angleTolerance) :
+            { positions: Float32Array.of(0,0,0,...edge.end.map((x,i) => x-edge.start[i])), origin: edge.start }
+          const parts = this.sceneUtilities.createThreeGeometry(curve, attributes, model, resources, false, true, new Set(), preview)
+          const root = new THREE.Group()
+          for (const [part,bounds] of parts) { root.add(part); bounds?.delete() }
+          if (!root.children.length) throw new Error('Could not create the control curve display.')
+          root.name = attributes.name
+          root.userData = { importedModelObject: true, geometryType: 'Curve', sourceGeometryId: edge.id }
+          const bounds = curve.getBoundingBox()
+          try { root.boundingBox = new THREE.Box3(new THREE.Vector3(...bounds.min), new THREE.Vector3(...bounds.max)) }
+          finally { bounds.delete() }
+          doc.tagImportedObject(root, 'object:' + edge.id, layer, root.name)
+          ;(group || doc.three.middleground).add(root)
+          added.push(root)
+          doc.configureImportedObject(root, layer, false)
+          doc.importedGeometrySources.set(edge.id, { geometry, attributes: encodedAttributes })
+        } finally {
+          attributes.delete(); curve?.delete()
+          for (const resource of resources) if (!doc.disposableResources.has(resource)) resource.dispose()
+        }
+      }
+      doc.importedGeometryHeader = group ? model.toByteArray() : header
+      return group
+    } catch (error) {
+      removeDocumentDisplay(doc, group || added)
+      for (const root of added) doc.importedGeometrySources.delete(root.userData.sourceGeometryId)
+      throw error
+    } finally { stored?.delete(); definition?.delete(); releaseTable(groups); model.delete() }
   }
 
   dispose () {

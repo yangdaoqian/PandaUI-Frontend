@@ -1,12 +1,16 @@
 import * as THREE from 'three'
+import { CSS2DObject } from 'three/examples/jsm/renderers/CSS2DRenderer.js'
+import { usesMeshFeatureEdges, geometryWithFeatureEdges } from '../display/MeshFeatureEdges'
 import FolderDocumentStore from './FolderDocumentStore.mjs'
-import { encodeSceneDisplay, decodeSceneDisplay, sceneDisplayReady, disposeSceneDisplay, displaySignature, localDisplayMetadata } from '../collaboration/SceneDisplayPacket'
+import { encodeSceneDisplay, decodeSceneDisplay, sceneDisplayReady, disposeSceneDisplay, displaySignature, localDisplayMetadata, restoreTopologyMetadata } from '../collaboration/SceneDisplayPacket'
 import FrontendGeometryPublisher from '../collaboration/FrontendGeometryPublisher'
 import { documentGeometryVisible } from '../GeometryDocumentViewState'
+import { buffersForMesh, encodeImportedMesh } from '../import/ThreeMeshBridge'
 import releaseTable from '../import/releaseTable'
+import { textDotElement } from '../import/CadTextDisplay'
 
 const yieldFrame = () => new Promise(resolve => setTimeout(resolve, 0))
-const excluded = root => root.isLight || root.isCamera || root.userData?.renderBatch || root.userData?.nodePreview || root.userData?.sharedScene || root.userData?.selectionHighlight || root.userData?.groupEditBounds || root.userData?.pandauiGumball || root.userData?.renderShadowGround || root.userData?.meshFaceEdges
+const excluded = root => root.isLight || root.isCamera || root.userData?.renderBatch || root.userData?.nodePreview || root.userData?.sharedScene || root.userData?.selectionHighlight || root.userData?.groupEditBounds || root.userData?.pandauiGumball || root.userData?.renderShadowGround || root.userData?.meshFaceEdges || root.userData?.featureEdges
 const check = (doc, signal) => {
   if (doc.disposed || signal?.aborted) throw new DOMException('Document operation cancelled.', 'AbortError')
   if (doc.localImportInProgress || doc.remeshStream) throw new Error('Wait for import or remeshing to finish before saving.')
@@ -24,15 +28,27 @@ const materialsOf = root => [
 const cloneJson = value => value == null ? value : JSON.parse(JSON.stringify(value))
 const sourceId = root => root.userData.sourceGeometryId
 
-export function localDocumentNodes (doc) {
+export function localDocumentNodes (doc, renderOnly = false) {
   const result = []
-  const visit = (root, parent = null, scene = 'middleground') => {
+  const visit = (root, parent = null, scene = 'middleground', ownerType = '') => {
     if (excluded(root) || root.isScene || root === doc.displayLighting?.shading || root === doc.displayLighting?.render) return
+    if (renderOnly) {
+      const data = root.userData
+      ownerType = data.definitionObjectType || data.originalType || data.geometryType || ownerType
+      if (data.meshGeometryEdges) return
+      if (data.surfaceWires || data.edgeLines || data.selectionRole === 'edge') {
+        // 3DM marks sampled Brep edges with BOTH flags, even inside untyped
+        // block definitions. A triangle wire overlay sets surfaceWires alone.
+        const brepEdges = (data.surfaceWires && data.edgeLines) || data.edgeRanges?.length ||
+          Number.isInteger(data.edgeIndex) || /brep|surface|extrusion/i.test(ownerType)
+        if (!brepEdges && (data.surfaceWires || !/curve|polyline|^line$/i.test(ownerType))) return
+      }
+    }
     if (root.matrixAutoUpdate) root.updateMatrix()
     root.userData.pandauiObjectId ||= root.uuid
     const index = result.length
     result.push({ root, parent, scene, id: root.userData.pandauiObjectId })
-    root.children.forEach(child => visit(child, index, scene))
+    root.children.forEach(child => visit(child, index, scene, ownerType))
   }
   for (const scene of ['middleground', 'foreground']) doc.three[scene]?.children.forEach(root => visit(root, null, scene))
   return result
@@ -78,7 +94,7 @@ export function localDocumentSummary (doc) {
 function fingerprint (doc, nodes) {
   return JSON.stringify([doc.layers, (doc.pandaMaterialLibrary || []).map(m => [m.uuid, m.version, m.name]), nodes.map(({ root, id, parent }) => {
     const view = Object.create(root); view.children = []
-    return [id, parent, root.matrix.toArray(), root.visible, root.userData.pandauiHidden, root.fullLayerPath, displaySignature(view), doc.geometryEdits?.get(id)?.geometry?.data]
+    return [id, parent, root.matrix.toArray(), root.visible, root.userData.pandauiHidden, root.userData.pnurbsObjectSets, root.userData.pnurbsComponentSets, root.name, root.userData.objectUserText, root.userData.annotationProperties, root.userData.modelAnnotation, root.userData.objectDisplayColor, root.fullLayerPath, displaySignature(view), doc.geometryEdits?.get(id)?.geometry?.data]
   })])
 }
 
@@ -196,7 +212,7 @@ export async function saveLocalDocument (doc, module, directory, { signal, onPro
     // parser has already released its transient objects after streaming. Keep
     // the loaded buffers as geometry; never apply this fallback to CAD/3DM.
     if (/\.(obj|ply|drc|stl)$/i.test(doc.sourceFile?.name || '')) {
-      const analyticIds = new Set(nodes.filter(({ root }) => /brep|subd|surface|extrusion|curve/i.test(root.userData.geometryType || root.userData.originalType || '')).map(({ root }) => sourceId(root)))
+      const analyticIds = new Set(nodes.filter(({ root }) => /brep|pnurbs|subd|surface|extrusion|curve/i.test(root.userData.geometryType || root.userData.originalType || '')).map(({ root }) => sourceId(root)))
       for (const id of [...needed]) {
         if (analyticIds.has(id)) continue
         bufferSourceIds.add(id); needed.delete(id)
@@ -229,6 +245,8 @@ export async function saveLocalDocument (doc, module, directory, { signal, onPro
       const displayRef = await transaction.put('display', encodeSceneDisplay(view, { externalMaterialIds: materialIds, local: true }))
       const bounds = root.boundingBox?.isBox3 ? root.boundingBox : root.geometry ? (root.geometry.computeBoundingBox(), root.geometry.boundingBox) : null
       const data = cloneJson(localDisplayMetadata(root.userData))
+      if (root.userData.pnurbsObjectSets?.length) data.pnurbsObjectSets = [...root.userData.pnurbsObjectSets]
+      if (root.userData.pnurbsComponentSets?.length) data.pnurbsComponentSets = cloneJson(root.userData.pnurbsComponentSets)
       if (bufferSourceIds.has(sourceId(root))) delete data.sourceGeometryId
       rows.push({ id,
         parent,
@@ -277,12 +295,12 @@ export async function saveLocalDocument (doc, module, directory, { signal, onPro
 // Render-only archives intentionally contain display packets, materials and
 // viewport settings, but no analytic geometry, geometry headers or edit data.
 // They can therefore be opened quickly as a visual reference document.
-export async function saveLocalRenderDocument (doc, directory, { signal, onProgress = () => {}, workspace = {} } = {}) {
+export async function saveLocalRenderDocument (doc, directory, { signal, includeMeshEdges = false, onProgress = () => {}, workspace = {} } = {}) {
   check(doc, signal)
   doc.finishRenderBatches?.()
-  const nodes = localDocumentNodes(doc), initial = fingerprint(doc, nodes)
+  const nodes = localDocumentNodes(doc, true), initial = fingerprint(doc, nodes)
   const store = new FolderDocumentStore(directory)
-  const transaction = await store.begin(doc.documentId, { signal })
+  const transaction = await store.begin(doc.documentId, { signal, compress: true })
   const rows = [], indexRefs = []
   let phase = 'preparing the render archive'
   try {
@@ -303,7 +321,10 @@ export async function saveLocalRenderDocument (doc, directory, { signal, onProgr
       view.name = ''; view.fullLayerPath = ''
       view.matrix = new THREE.Matrix4(); view.matrixAutoUpdate = false
       view.userData = { displayMaterials: root.userData.displayMaterials, pandauiObjectId: 'display-template' }
-      const displayRef = await transaction.put('display', encodeSceneDisplay(view, { externalMaterialIds: materialIds, local: true }))
+      const meshFeatureEdges = usesMeshFeatureEdges(root)
+      const exportEdges = includeMeshEdges && meshFeatureEdges
+      if (exportEdges) view.geometry = geometryWithFeatureEdges(root.geometry)
+      const displayRef = await transaction.put('display', encodeSceneDisplay(view, { externalMaterialIds: materialIds, local: true, includeMeshEdges: exportEdges }))
       rows.push({
         id,
         parent,
@@ -312,8 +333,8 @@ export async function saveLocalRenderDocument (doc, directory, { signal, onProgr
         layerPath: root.fullLayerPath || 'Default',
         matrix: root.matrix.toArray(),
         matrixAutoUpdate: root.matrixAutoUpdate,
-        visible: (root.geometry ? true : root.visible) && !root.userData.pandauiHidden && !root.userData.importedHiddenObject && documentGeometryVisible({ documentId: doc.documentId, geometryId: id, layerPath: root.fullLayerPath }),
-        data: cloneJson(localDisplayMetadata(root.userData)),
+        visible: (root.geometry || root.userData.edgeLines ? true : root.visible) && !root.userData.pandauiHidden && !root.userData.importedHiddenObject && documentGeometryVisible({ documentId: doc.documentId, geometryId: id, layerPath: root.fullLayerPath }),
+        data: { ...cloneJson(localDisplayMetadata(root.userData)), ...(meshFeatureEdges ? { renderEdgesOmitted: !exportEdges } : {}) },
         bounds: null,
         displayRef,
         edgeFirst: root.isLine === true,
@@ -327,7 +348,7 @@ export async function saveLocalRenderDocument (doc, directory, { signal, onProgr
     await flushRows()
     phase = 'checking for scene changes'
     check(doc, signal)
-    if (initial !== fingerprint(doc, localDocumentNodes(doc))) throw new Error('The document changed during saving. Please save again after editing.')
+    if (initial !== fingerprint(doc, localDocumentNodes(doc, true))) throw new Error('The document changed during saving. Please save again after editing.')
     phase = 'committing the render archive'
     const result = await transaction.commit({ name: doc.name, objectCount: nodes.length, indexRefs, materialRef, layers: cloneJson(doc.layers), meshPrecision: doc.meshPrecision, displayCacheVersion: 1, renderOnly: true, workspace: savedWorkspace, clippingPlanes: doc.clippingPlanes.map(plane => ({ normal: plane.normal.toArray(), constant: plane.constant })) })
     doc.localRenderDirectory = directory; doc.localRenderCommitHash = result.hash; doc.localSavedAt = new Date().toISOString()
@@ -355,7 +376,7 @@ export async function readLocalDocument (directory) {
   return { store, snapshot, metadata, rows, directory }
 }
 
-export async function mountLocalDocument (doc, archive, { signal, onProgress = () => {}, changed = () => {} } = {}) {
+export async function mountLocalDocument (doc, archive, { module, signal, onProgress = () => {}, changed = () => {} } = {}) {
   const { snapshot, metadata, rows, directory } = archive
   doc.layers = cloneJson(metadata.layers || [])
   doc.meshPrecision = metadata.meshPrecision
@@ -378,7 +399,7 @@ export async function mountLocalDocument (doc, archive, { signal, onProgress = (
   const roots = []
   for (const row of rows) {
     const root = new THREE.Group()
-    root.name = row.name; root.userData = { ...row.data, pandauiObjectId: row.id, localDocumentId: doc.documentId }
+    root.name = row.name; root.userData = restoreTopologyMetadata({ ...row.data, pandauiObjectId: row.id, localDocumentId: doc.documentId })
     root.fullLayerPath = row.layerPath; root.visible = row.visible
     root.matrixAutoUpdate = false
     root.matrix.fromArray(row.matrix).decompose(root.position, root.quaternion, root.scale)
@@ -413,11 +434,29 @@ export async function mountLocalDocument (doc, archive, { signal, onProgress = (
       // Geometry and material resources remain shared between placements. Each
       // object keeps independent transforms, metadata and selection identity.
       const view = Object.create(template); view.children = []; view.userData = {}
-      const root = view.clone(false)
+      const dot = row.data.annotationDot
+      const root = dot ? new CSS2DObject(textDotElement(dot)) : view.clone(false)
       root.userData = { ...template.userData }
       const placeholder = roots[index], children = placeholder.children.slice(), parent = placeholder.parent
       const position = parent.children.indexOf(placeholder)
       root.userData = { ...root.userData, ...placeholder.userData }
+      // Older full documents could store a standalone mesh only as a display
+      // buffer. Its native source is recoverable from the saved vertex data.
+      if (module && !metadata.renderOnly && row.geometryFormat === 'display-buffer' && root.isMesh) {
+        let owner = index
+        while (owner != null && !roots[owner].userData.sourceGeometryId) owner = rows[owner].parent
+        if (owner == null) {
+          const buffers = buffersForMesh(root.geometry)
+          if (buffers && root.geometry.drawRange.count !== Infinity) {
+            const { start, count } = root.geometry.drawRange
+            buffers.indices = buffers.indices ? buffers.indices.subarray(start, start + count) : Uint32Array.from({ length: count }, (_, i) => start + i)
+          }
+          if (buffers && (buffers.indices?.length ?? buffers.positions.length / 3) >= 3) {
+            root.userData.sourceGeometryId = doc.retainImportedMesh(module, encodeImportedMesh(module, buffers), row.name)
+            root.userData.geometryType = 'Mesh'
+          }
+        }
+      }
       root.name = row.name
       root.visible = row.visible
       root.matrixAutoUpdate = row.matrixAutoUpdate ?? template.matrixAutoUpdate

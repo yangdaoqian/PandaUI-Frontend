@@ -152,6 +152,7 @@ export function createResourceLights (settings, bounds, scope, issue, maxTexture
     const intensity = resourceNumber(spec.intensity, 1)
     let light
     switch (spec.type) {
+      case 'ambient': light = new THREE.AmbientLight(color, intensity); break
       case 'sun': light = new THREE.DirectionalLight(color, intensity); break
       case 'point': light = new THREE.PointLight(color, intensity, 0, 2); break
       case 'spot': light = new THREE.SpotLight(color, intensity, 0, resourceNumber(spec.angle, Math.PI / 6, 0.001, Math.PI / 2), 0.2, 2); break

@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <meta http-equiv="X-UA-Compatible" content="chrome=1">
   <title>PandaUI Node Editor</title>
-  <link rel="stylesheet" type="text/css" href="css/pandaui-node-editor.css?v=20260923-1">
+  <link rel="stylesheet" type="text/css" href="css/pandaui-node-editor.css?v=20261123-4">
   <link rel="stylesheet" href="css/sketch-widget.css?v=20260909-1">
-  <link rel="stylesheet" href="css/widget-controls.css?v=20261111-2">
+  <link rel="stylesheet" href="css/widget-controls.css?v=20261124-3">
   <link rel="stylesheet" href="css/node-tooltip.css?v=20260928-2">
   <link rel="stylesheet" href="css/codemirror.css?v=5.65.16">
   <link rel="stylesheet" href="css/codemirror-foldgutter.css?v=5.65.16">
@@ -22,7 +22,9 @@
   <script src="src/WorkspaceSession.js?v=20260928-login"></script>
   <script src="src/Kernel/Data/Path.js"></script>
   <script src="src/Kernel/Data/DataTree.js"></script>
-  <script src="src/Kernel/Parameters/Param.js?v=20260928-2"></script>
+  <script src="src/Kernel/Parameters/ParamCast.js?v=20261123-4"></script>
+  <script src="src/Kernel/Parameters/ParamTree.js?v=20261123-4"></script>
+  <script src="src/Kernel/Parameters/Param.js?v=20261123-4"></script>
   <script src="src/Kernel/Objects/GraphGroup.js?v=20260915-3"></script>
   <script src="src/Kernel/Attributes/NodeAttributes.js?v=20260915-3"></script>
   <script src="src/Kernel/Rendering/CanvasRenderer.js"></script>
@@ -36,11 +38,14 @@
   <script src="src/PandaUI/NodeAppearance.js?v=20260916-2"></script>
   <script src="src/PandaUI/Runtime.js?v=20260921-3"></script>
   <script src="src/PandaUI/GraphAgent.js?v=20260916-7"></script>
-  <script src="src/PandaUI/ConversationContext.js?v=20260916-7"></script>
-  <script src="src/PandaUI/AgentSession.js?v=20260916-7"></script>
-  <script src="src/PandaUI/NodeTooltip.js?v=20261109-1"></script>
+  <script src="src/PandaUI/ConversationContext.js?v=20261124-1"></script>
+  <script src="src/PandaUI/AgentSession.js?v=20261124-2"></script>
+  <script src="src/PandaUI/NodeTooltip.js?v=20261123-4"></script>
+  <script src="src/PandaUI/ParamIcons.js?v=20261123-4"></script>
+  <script src="src/PandaUI/ParamPick.js?v=20261123-4"></script>
+  <script src="src/PandaUI/ParamDataDialog.js?v=20261123-4"></script>
   <script src="src/PandaUI/WidgetPickers.js?v=20261111-1"></script>
-  <script src="src/PandaUI/GraphCanvas.js?v=20261111-1"></script>
+  <script src="src/PandaUI/GraphCanvas.js?v=20261124-4"></script>
   <script src="src/PandaUI/Nodes/BaseNodes.js"></script>
   <script src="src/PandaUI/Nodes/LogicNodes.js"></script>
   <script src="src/PandaUI/Nodes/EventNodes.js"></script>
@@ -50,9 +55,10 @@
   <script src="src/PandaUI/Nodes/InterfaceNodes.js?v=20260910-3"></script>
   <script src="src/PandaUI/Nodes/InputNodes.js"></script>
   <script src="src/PandaUI/Nodes/GeometryNodes.js"></script>
+  <script src="src/PandaUI/Nodes/ParamNodes.js?v=20261123-4"></script>
   <script src="src/PandaUI/Nodes/NodeTypeDefaults.js"></script>
   <script src="src/PandaUI/NativeNodes.js?v=20260909-2"></script>
-  <script src="src/PandaUI/WidgetControls.js?v=20261111-3"></script>
+  <script src="src/PandaUI/WidgetControls.js?v=20261124-2"></script>
   <script src="js/libs/codemirror/codemirror.js?v=5.65.16"></script>
   <script src="js/libs/codemirror/clike.js?v=5.65.16"></script>
   <script src="js/libs/codemirror/foldcode.js?v=5.65.16"></script>
@@ -73,7 +79,8 @@
     <script src="plugins/UV_Nodes.js?v=20261111-2"></script>
     <script src="plugins/MNurbs_Nodes.js?v=20261111-1"></script>
   <script src="plugins/Panel_Nodes.js?v=20260916-2"></script>
-  <script src="plugins/AI_Assistant.js?v=20260916-7"></script>
+  <script src="plugins/Annotation_Nodes.js"></script>
+  <script src="plugins/AI_Assistant.js?v=20261124-2"></script>
     <script src="/nodec/GeometryControlPoints.js?v=20261110-1"></script>
     <script src="/nodec/GraphControlPointExecution.js?v=20261110-1"></script>
     <script src="/nodec/GraphPointExecution.js?v=20261109-2"></script>

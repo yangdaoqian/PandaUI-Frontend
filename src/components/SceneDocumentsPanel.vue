@@ -29,13 +29,18 @@
         <q-btn flat dense no-caps icon="add" label="New" :disable="busy || importing" @click="creating = creating === 'private' ? '' : 'private'" />
         <q-btn flat dense no-caps icon="save" label="Save locally" :disable="busy || importing || state.localFolderBusy || !localSelection" @click="saveFolder(false)" />
         <q-btn flat dense no-caps icon="save_as" label="Save as" :disable="busy || importing || state.localFolderBusy || !localSelection" @click="saveFolder(true)" />
+        <q-checkbox dense v-model="includeMeshEdges" label="Export mesh feature edges" :disable="busy" />
         <q-btn flat dense no-caps icon="image" label="Save render data" :loading="busy" :disable="busy || importing || state.localFolderBusy || !localOptions.length" @click="saveRenderFolder" />
         <q-btn flat dense no-caps icon="image_search" label="Import render data" :disable="busy || importing || state.localFolderBusy" @click="openRenderFolder" />
+        <q-select v-model="exportFormat" dense outlined emit-value map-options :options="exportOptions" label="Export format" :disable="busy || importing" />
+        <q-btn flat dense no-caps icon="file_download" label="Export all" :disable="busy || importing" @click="exportScene(false)" />
+        <q-btn flat dense no-caps icon="download_for_offline" label="Export selected" :disable="busy || importing || selectedExportDisabled" @click="exportScene(true)" />
         <q-btn flat dense no-caps icon="cloud" label="Server library" :disable="busy || state.busy || !state.publicDocumentId || state.localMode" @click="openLibrary('open')" />
         <q-btn flat dense no-caps icon="cloud_upload" label="Save to server" :disable="!canCreatePrivate || importing || !state.privateDocumentId" @click="run(() => workspace.saveDocument())" />
         <q-btn flat dense no-caps icon="delete_outline" label="Delete on server" :disable="!canCreatePrivate" @click="openLibrary('delete')" />
       </div>
       <div class="scene-documents__caption">Save locally keeps original geometry; Save render data keeps display data, materials and render settings.</div>
+      <div v-if="selectedExportDisabled" class="scene-documents__caption">Selected export is unavailable for original-source formats. Export all preserves the opened source file.</div>
       <div v-if="!localOptions.length" class="scene-documents__caption">Open, import or create a private document before saving render data.</div>
       <div v-if="localProgress" class="scene-documents__caption" role="status">{{ localProgress }} <q-btn v-if="busy" flat dense no-caps label="Cancel" @click="workspace.app.localFolderController?.abort()" /></div>
     </div>
@@ -108,11 +113,15 @@
 <script>
 import { computed, ref, watch, onBeforeUnmount } from 'vue'
 import { ownsWorkspaceDocument } from '../DocumentHierarchy'
+import { SCENE_EXPORT_TYPES } from '../SceneModelExport'
 
 export default {
   props: { workspace: { type: Object, required: true }, state: { type: Object, required: true }, importing: Boolean },
   emits: ['import'],
   setup (props) {
+    const includeMeshEdges = ref(false)
+    const exportFormat = ref('glb')
+    const selectedExportDisabled = computed(() => SCENE_EXPORT_TYPES.find(type => type.id === exportFormat.value)?.sourceOnly === true)
     const busy = ref(false)
     const error = ref('')
     const creating = ref('')
@@ -181,7 +190,7 @@ export default {
         await ensureFolderWritePermission(parent)
         directory = await projectDirectory(parent, localSelection.value, 'panda-render')
       } catch (failure) { pickerError(failure); return }
-      await run(async () => { localProgress.value = 'Saving render data...'; await props.workspace.app.saveLocalRenderDataFolder(localSelection.value, { directory, permissionChecked: true, onProgress: progress }); localProgress.value = 'Render data saved.' })
+      await run(async () => { localProgress.value = 'Saving render data...'; await props.workspace.app.saveLocalRenderDataFolder(localSelection.value, { directory, permissionChecked: true, includeMeshEdges: includeMeshEdges.value, onProgress: progress }); localProgress.value = 'Render data saved.' })
     }
     const openRenderFolder = async () => {
       if (busy.value || folderPickerActive) return
@@ -189,6 +198,11 @@ export default {
       try { directory = await chooseFolder() } catch (failure) { pickerError(failure); return }
       await run(async () => { localProgress.value = 'Opening render data...'; await props.workspace.app.openLocalRenderDataFolder({ directory, onProgress: progress }); localProgress.value = 'Render data opened.' })
     }
+    const exportScene = selected => run(async () => {
+      localProgress.value = `Exporting ${selected ? 'selected objects' : 'the scene'}...`
+      const result = await props.workspace.app.exportSceneFile(exportFormat.value, { selected })
+      localProgress.value = `Exported ${result.name} · ${result.bytes.toLocaleString()} bytes.`
+    })
     let accountSearch = 0
     const selectedPublic = computed(() => props.state.documents.find(entry => entry.documentId === props.state.publicDocumentId))
     const canCreatePrivate = computed(() => !props.state.localMode && !busy.value && !props.state.busy && ['owner', 'editor'].includes(selectedPublic.value?.role))
@@ -253,7 +267,7 @@ export default {
       await run(() => props.workspace.deleteDocument(pendingDelete.value.documentId))
       if (!error.value) { pendingDelete.value = null; selectedDocumentId.value = '' }
     }
-    return { busy, error, creating, name, publicOptions, run, create, selectedPublic, membersDialog, members, memberName, memberRole, accountOptions, searchAccounts, openMembers, updateMember, canCreatePrivate, openedCount, isOpen, libraryDialog, libraryMode, documentSearch, selectedDocumentId, selectedSavedDocument, savedPrivateDocuments, openLibrary, openSavedDocument, pendingDelete, deleteSavedDocument, localOptions, localSelection, selectLocal, localProgress, openFolder, saveFolder, saveRenderFolder, openRenderFolder }
+    return { includeMeshEdges, exportFormat, selectedExportDisabled, exportOptions: SCENE_EXPORT_TYPES.map(type => ({ label: type.label, value: type.id })), exportScene, busy, error, creating, name, publicOptions, run, create, selectedPublic, membersDialog, members, memberName, memberRole, accountOptions, searchAccounts, openMembers, updateMember, canCreatePrivate, openedCount, isOpen, libraryDialog, libraryMode, documentSearch, selectedDocumentId, selectedSavedDocument, savedPrivateDocuments, openLibrary, openSavedDocument, pendingDelete, deleteSavedDocument, localOptions, localSelection, selectLocal, localProgress, openFolder, saveFolder, saveRenderFolder, openRenderFolder }
   }
 }
 </script>

@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { materializeBrepSelection } from '../BrepDisplayRanges'
 import { detachDisplayMaterials } from '../DisplayResources'
+import { MESH_EDGE_COLOR_SCALE } from './MeshFeatureEdges'
 import TextureAssets from './TextureAssets'
 import { applyMaterialSurface, setSurfaceSettings } from '../render/MaterialSurface'
 
@@ -269,7 +270,10 @@ export default class SceneMaterialEditor {
         if (!(object.isLine || object.isLineSegments) || object.userData?.edgeColorFollowsShading === false) return
         const edgeMaterial = Array.isArray(object.material) ? object.material : [object.material]
         edgeMaterial.forEach(material => {
-          if (shadingColor != null && material.color != null) material.color.set(shadingColor)
+          if (shadingColor != null && material.color != null) {
+            material.color.set(shadingColor)
+            if (object.userData.featureEdges || object.userData.meshEdgeTint) material.color.multiplyScalar(MESH_EDGE_COLOR_SCALE)
+          }
           if (shadingOpacity != null && material.opacity != null) material.opacity = shadingOpacity
           if (shadingOpacity != null && material.transparent != null) material.transparent = shadingOpacity < 0.995
           material.depthWrite = material.depthTest && !material.transparent

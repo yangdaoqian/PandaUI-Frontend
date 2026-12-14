@@ -41,103 +41,6 @@
       </div>
       <div v-if="modelFileDropMessage" class="pandaui-infobar__loading text-warning" role="status">{{ modelFileDropMessage }}</div>
     </div>
-
-    <panel-node-surface panel-id="FILE" :layouts="panelLayouts.FILE" :active="editorMode">
-      <q-toolbar class="pandaui-panel__toolbar pandaui-panel__toolbar--transparent text-info">
-        <q-toolbar-title>Files</q-toolbar-title>
-        <q-btn flat round dense color="info" icon="close" @click="closePanelNode(drawers.FILE)"/>
-      </q-toolbar>
-      <q-list bordered>
-        <q-item>
-          <q-item-section>
-            {{modelLabel()}}
-          </q-item-section>
-          <q-item-section side top v-if="viewmodel.model1.exists">
-            <q-btn flat round color="info" icon="o_info" size="sm">
-              <q-tooltip>Model information</q-tooltip>
-            </q-btn>
-          </q-item-section>
-          <q-item-section side top v-if="viewmodel.model1.exists">
-            <q-btn flat round color="info" icon="close" size="sm" @click="closeModel">
-              <q-tooltip>Close</q-tooltip>
-            </q-btn>
-          </q-item-section>
-        </q-item>
-        <q-item :inset-level="insetLevel">
-          <q-item-section>
-            <q-select v-model="fileProcessing" dense outlined emit-value map-options :options="[{ label: 'Frontend · Local / WASM', value: 'frontend' }, { label: 'Backend · Native', value: 'backend', disable: sceneState.localMode }]" label="File processing" :disable="modelImportBusy" />
-            <q-item-label caption class="q-mt-sm">{{ fileProcessing === 'backend' ? 'Backend: 3DM, STEP, SKP, DWG, DXF.' : 'Frontend: local CAD, mesh and scene import, including DWG/DXF. See Open file for formats. Select a model and its resource files together when needed (for example .gltf + .bin). Files are not uploaded.' }} Applies to open, import and drop.</q-item-label>
-          </q-item-section>
-        </q-item>
-        <q-item :inset-level="insetLevel">
-          <q-btn-dropdown v-model="openFileMenuVisible" class="full-width" flat color="info" no-caps label="Open file..." icon="folder" :disable="modelImportBusy" split @click="openFile()">
-            <q-list>
-              <q-item v-for="fileType in openFileTypes"
-                  :key="fileType.id"
-                  clickable
-                  v-close-popup
-                @click="openFile(fileType)"
-              >
-                <q-item-section avatar><q-icon color="info" :name="fileType.icon" /></q-item-section>
-                <q-item-section>
-                  <q-item-label>{{fileType.label}}</q-item-label>
-                  <q-item-label caption>{{fileType.extensions.join(', ')}}</q-item-label>
-                </q-item-section>
-              </q-item>
-            </q-list>
-          </q-btn-dropdown>
-        </q-item>
-        <q-item :inset-level="insetLevel">
-          <q-btn-dropdown v-model="importFileMenuVisible" class="full-width" flat color="info" no-caps label="Import file..." icon="input" :disable="modelImportBusy" split @click="openFile(null, 'import')">
-            <q-list>
-              <q-item v-for="fileType in importFileTypes"
-                  :key="fileType.id"
-                  clickable
-                  v-close-popup
-                @click="openFile(fileType, 'import')"
-              >
-                <q-item-section avatar><q-icon color="info" :name="fileType.icon" /></q-item-section>
-                <q-item-section>
-                  <q-item-label>{{fileType.label}}</q-item-label>
-                  <q-item-label caption>{{fileType.extensions.join(', ')}}</q-item-label>
-                </q-item-section>
-              </q-item>
-            </q-list>
-          </q-btn-dropdown>
-        </q-item>
-        <q-item :inset-level="insetLevel">
-          <q-btn class="full-width" flat color="info" no-caps icon="note_add" label="New empty 3DM" @click="createEmptyDocument" />
-        </q-item>
-        <q-separator />
-        <q-item-label header>Recent files</q-item-label>
-        <q-item v-if="recentFiles.length === 0">
-          <q-item-section><q-item-label caption>No recently opened files</q-item-label></q-item-section>
-        </q-item>
-        <q-item v-for="entry in recentFiles" :key="entry.path || entry.name" dense clickable @click="selectRecentFile(entry)">
-          <q-item-section avatar><q-icon color="info" name="history" /></q-item-section>
-          <q-item-section>
-            <q-item-label>{{entry.name}}</q-item-label>
-            <q-item-label caption class="recent-file-path">{{entry.displayPath}}</q-item-label>
-          </q-item-section>
-        </q-item>
-      </q-list>
-    </panel-node-surface>
-
-    <q-dialog v-model="recentFileDialogVisible">
-      <q-card class="pandaui-panel" style="min-width: 420px; max-width: 80vw;">
-        <q-card-section>
-          <div class="text-h6">Open recent file</div>
-          <div class="text-caption recent-file-path q-mt-sm">{{pendingRecentFilePath}}</div>
-        </q-card-section>
-        <q-card-section class="q-pt-none">Choose whether to replace the current document or import the model into the current scene.</q-card-section>
-        <q-card-actions align="right">
-          <q-btn flat label="Cancel" color="grey" v-close-popup />
-          <q-btn flat label="Import" color="info" @click="runRecentFileAction('import')" />
-          <q-btn unelevated label="Open" color="info" @click="runRecentFileAction('open')" />
-        </q-card-actions>
-      </q-card>
-    </q-dialog>
-
     <panel-node-surface panel-id="HISTORY" :layouts="panelLayouts.HISTORY" :active="editorMode">
       <q-toolbar class="pandaui-panel__toolbar pandaui-panel__toolbar--transparent text-info">
         <q-toolbar-title>History</q-toolbar-title>
@@ -148,7 +51,7 @@
         <q-item-section side><q-btn flat dense icon="undo" color="info" :disable="historyIndex < 0 || historyBusy" @click="historyUndo" /><q-btn flat dense icon="redo" color="info" :disable="historyIndex >= historyEntries.length - 1 || historyBusy" @click="historyRedo" /></q-item-section>
       </q-item>
       <q-list separator>
-        <q-item v-if="historyEntries.length === 0"><q-item-section caption>No modeling history</q-item-section></q-item>
+        <q-item v-if="historyEntries.length === 0"><q-item-section><q-item-label caption>No modeling history</q-item-label></q-item-section></q-item>
         <q-item v-for="(entry, index) in historyEntries" :key="entry.id" clickable :active="index === historyIndex" active-class="bg-grey-9 text-info" @click="restoreHistory(index)">
           <q-item-section><q-item-label>{{ index + 1 }}. {{ entry.label }}</q-item-label><q-item-label caption>{{ entry.createdAt }}</q-item-label></q-item-section>
         </q-item>
@@ -156,6 +59,66 @@
     </panel-node-surface>
 
     <panel-node-surface panel-id="DOCUMENT" :layouts="panelLayouts.DOCUMENT" :active="editorMode">
+      <q-dialog v-model="recentFileDialogVisible">
+        <q-card class="pandaui-panel" style="min-width: 420px; max-width: 80vw;">
+          <q-card-section>
+            <div class="text-h6">Open recent file</div>
+            <div class="text-caption recent-file-path q-mt-sm">{{ pendingRecentFilePath }}</div>
+          </q-card-section>
+          <q-card-section class="q-pt-none">Choose whether to replace the current document or import the model into the current scene.</q-card-section>
+          <q-card-actions align="right">
+            <q-btn flat label="Cancel" color="grey" v-close-popup />
+            <q-btn flat label="Import" color="info" @click="runRecentFileAction('import')" />
+            <q-btn unelevated label="Open" color="info" @click="runRecentFileAction('open')" />
+          </q-card-actions>
+        </q-card>
+      </q-dialog>
+      <q-toolbar class="pandaui-panel__toolbar pandaui-panel__toolbar--document text-info">
+        <q-icon name="description" size="20px" />
+        <q-toolbar-title>Document</q-toolbar-title>
+        <q-btn flat round dense color="info" icon="close" @click="closePanelNode(drawers.DOCUMENT)">
+          <q-tooltip>Close Document</q-tooltip>
+        </q-btn>
+      </q-toolbar>
+      <section class="document-file-actions" aria-label="Document file actions">
+        <div class="document-file-actions__model">
+          <div class="document-file-actions__model-name">
+            <q-icon name="view_in_ar" size="18px" />
+            <span>{{ modelLabel() }}</span>
+          </div>
+          <q-btn v-if="viewmodel.model1.exists" flat round dense color="info" icon="close" aria-label="Close model" @click="closeModel">
+            <q-tooltip>Close model</q-tooltip>
+          </q-btn>
+        </div>
+        <q-select v-model="fileProcessing" dense outlined emit-value map-options :options="[{ label: 'Frontend · Local / WASM', value: 'frontend' }, { label: 'Backend · Native', value: 'backend', disable: sceneState.localMode }]" label="File processing" :disable="modelImportBusy" />
+        <div class="document-file-actions__buttons">
+          <q-btn-dropdown v-model="openFileMenuVisible" class="document-file-actions__button" flat color="info" no-caps label="Open file" icon="folder_open" :disable="modelImportBusy" split @click="openFile()">
+            <q-list>
+              <q-item v-for="fileType in openFileTypes" :key="fileType.id" clickable v-close-popup @click="openFile(fileType)">
+                <q-item-section avatar><q-icon color="info" :name="fileType.icon" /></q-item-section>
+                <q-item-section><q-item-label>{{ fileType.label }}</q-item-label><q-item-label caption>{{ fileType.extensions.join(', ') }}</q-item-label></q-item-section>
+              </q-item>
+            </q-list>
+          </q-btn-dropdown>
+          <q-btn-dropdown v-model="importFileMenuVisible" class="document-file-actions__button" flat color="info" no-caps label="Import file" icon="input" :disable="modelImportBusy" split @click="openFile(null, 'import')">
+            <q-list>
+              <q-item v-for="fileType in importFileTypes" :key="fileType.id" clickable v-close-popup @click="openFile(fileType, 'import')">
+                <q-item-section avatar><q-icon color="info" :name="fileType.icon" /></q-item-section>
+                <q-item-section><q-item-label>{{ fileType.label }}</q-item-label><q-item-label caption>{{ fileType.extensions.join(', ') }}</q-item-label></q-item-section>
+              </q-item>
+            </q-list>
+          </q-btn-dropdown>
+          <q-btn class="document-file-actions__button" flat color="info" no-caps icon="note_add" label="New 3DM" :disable="modelImportBusy" @click="createEmptyDocument" />
+        </div>
+        <div class="document-file-actions__recent">
+          <div class="document-file-actions__recent-title"><span>Recent files</span><q-icon name="history" size="16px" /></div>
+          <div v-if="recentFiles.length === 0" class="document-file-actions__empty">No recently opened files</div>
+          <q-item v-for="entry in recentFiles" :key="entry.path || entry.name" dense clickable class="document-file-actions__recent-item" @click="selectRecentFile(entry)">
+            <q-item-section avatar><q-icon color="info" name="history" /></q-item-section>
+            <q-item-section><q-item-label>{{ entry.name }}</q-item-label><q-item-label caption class="recent-file-path">{{ entry.displayPath }}</q-item-label></q-item-section>
+          </q-item>
+        </div>
+      </section>
       <div class="document-workspace">
         <scene-documents-panel :workspace="sceneWorkspace" :state="sceneState" :importing="modelImportBusy" @import="openFile(null, 'import')" />
         <geometry-document-tree :workspace="sceneWorkspace" :state="sceneState" :active="editorMode && !!panelLayouts.DOCUMENT?.some(layout => layout.visible)" />
@@ -163,14 +126,7 @@
     </panel-node-surface>
 
     <panel-node-surface panel-id="LAYER" :layouts="panelLayouts.LAYER" :active="editorMode">
-      <q-list dense>
-        <layer-tree-item
-          v-for="layer in viewmodel.layers"
-          :key="layer.fullPath"
-          :node="layer"
-          @visibility-change="setLayerVisibility"
-        />
-      </q-list>
+      <layer-management-panel :state="sceneState" />
     </panel-node-surface>
 
     <panel-node-surface panel-id="VIEW_PRESET" :layouts="panelLayouts.VIEW_PRESET" :active="editorMode">
@@ -277,6 +233,12 @@
       </q-list>
     </panel-node-surface>
 
+    <panel-node-surface panel-id="PROPERTIES" :layouts="panelLayouts.PROPERTIES" :active="editorMode">
+      <object-properties-panel />
+    </panel-node-surface>
+    <panel-node-surface panel-id="ANNOTATIONS" :layouts="panelLayouts.ANNOTATIONS" :active="editorMode">
+      <model-annotations-panel />
+    </panel-node-surface>
     <panel-node-surface panel-id="VIEW" :layouts="panelLayouts.VIEW" :active="editorMode">
       <display-settings-panel :viewmodel="viewmodel" :message="displaySettingsMessage" :meshing-busy="meshingBusy"
         @visibility="updateVisibility" @shading="updateShadingSettings" @render="updateRenderSettings"
@@ -344,7 +306,7 @@
           <q-item-section side class="material-control"><q-slider v-model="shadeMaterial.opacity" :min="0" :max="1" :step="0.01" label @update:model-value="updateShadeMaterial" /></q-item-section>
         </q-item>
 
-        <q-item v-else><q-item-section caption>Select an object to edit Shade material.</q-item-section></q-item>
+        <q-item v-else><q-item-section><q-item-label caption>Select an object to edit Shade material.</q-item-label></q-item-section></q-item>
       </q-list>
 
       <q-separator />
@@ -561,10 +523,12 @@
 <script>
 import PandaUIApp from '../PandaUIApp'
 import DisplayMode from '../DisplayMode'
-import LayerTreeItem from '../components/LayerTreeItem.vue'
+import LayerManagementPanel from '../components/LayerManagementPanel.vue'
 import PanelNodeSurface from '../components/PanelNodeSurface.vue'
 import GeometryDocumentTree from '../components/GeometryDocumentTree.vue'
 import NodeDocumentManager from '../components/NodeDocumentManager.vue'
+import ObjectPropertiesPanel from '../components/ObjectPropertiesPanel.vue'
+import ModelAnnotationsPanel from '../components/ModelAnnotationsPanel.vue'
 import DisplaySettingsPanel from '../components/DisplaySettingsPanel.vue'
 import EditorSettingsPanel from '../components/EditorSettingsPanel.vue'
 import useNodeAppearance from '../composables/useNodeAppearance'
@@ -585,7 +549,7 @@ import useRenderMaterials from '../composables/useRenderMaterials'
 import useModelImport from '../composables/useModelImport'
 
 export default {
-  components: { LayerTreeItem, PanelNodeSurface, GeometryDocumentTree, NodeDocumentManager, DisplaySettingsPanel, EditorSettingsPanel, ViewportOverlay, SceneDocumentsPanel },
+  components: { ObjectPropertiesPanel, ModelAnnotationsPanel, LayerManagementPanel, PanelNodeSurface, GeometryDocumentTree, NodeDocumentManager, DisplaySettingsPanel, EditorSettingsPanel, ViewportOverlay, SceneDocumentsPanel },
 
   setup () {
     const { nodeAppearance, appearanceStorageError, updateNodeAppearance, resetNodeAppearance, applyNodeAppearance } = useNodeAppearance()
@@ -601,8 +565,6 @@ export default {
       onChange: state => { nodeDocumentState.value = state }
     })
     const markNodeDocumentChanged = event => nodeDocuments.markChanged(event.detail?.editToken)
-    const fileDrawerVisible = ref(false)
-
     const historyDrawerVisible = ref(false)
     const historyEntries = ref([])
     const historyIndex = ref(-1)
@@ -617,25 +579,14 @@ export default {
     const editorDrawerVisible = ref(false)
     const pluginDrawerVisible = ref(false)
 
-
-
-
     const viewmodel = ref(PandaUIApp._viewmodel)
-    const drawers = { FILE: 1, LAYER: 2, VIEW: 3, MATERIAL: 4, EDITOR: 5, PLUGINS: 6, VIEW_PRESET: 7, CAMERA: 8, HISTORY: 9, DOCUMENT: 10 }
+    const drawers = { LAYER: 2, VIEW: 3, MATERIAL: 4, EDITOR: 5, PLUGINS: 6, VIEW_PRESET: 7, CAMERA: 8, HISTORY: 9, DOCUMENT: 10, ANNOTATIONS: 11, PROPERTIES: 12 }
     const backgroundModes = DisplayMode.backgroundModes
     const insetLevel = 0.3
 
-
-    
-
-    
-
-
     // 浠嶪ndex.vue绉诲姩鐨勭姸鎬佸彉閲?
-    
-    
-    let viewportGestures = null
 
+    let viewportGestures = null
 
     function modelExists () {
       return viewmodel.value.model1.exists
@@ -645,7 +596,6 @@ export default {
       if (viewmodel.value.model1.exists) return 'Model: ' + viewmodel.value.model1.name
       return 'Model: (none)'
     }
-
 
     function title () {
       let t = PandaUIApp.applicationTitle()
@@ -680,17 +630,9 @@ export default {
       const materialsAdded = !panelLayouts.value.MATERIAL?.length && next.MATERIAL?.length
       panelLayouts.value = next
       if (materialsAdded) refreshRenderMaterials()
-      const states = { FILE: fileDrawerVisible, LAYER: layerDrawerVisible, VIEW_PRESET: viewPresetDrawerVisible, VIEW: viewDrawerVisible, CAMERA: cameraDrawerVisible, MATERIAL: materialDrawerVisible, EDITOR: editorDrawerVisible, PLUGINS: pluginDrawerVisible, HISTORY: historyDrawerVisible }
+      const states = { LAYER: layerDrawerVisible, VIEW_PRESET: viewPresetDrawerVisible, VIEW: viewDrawerVisible, CAMERA: cameraDrawerVisible, MATERIAL: materialDrawerVisible, EDITOR: editorDrawerVisible, PLUGINS: pluginDrawerVisible, HISTORY: historyDrawerVisible }
       Object.keys(states).forEach(key => { states[key].value = Boolean(next[key]?.length) })
     }
-
-    
-
-    
-
-    
-
-    
 
     function syncHistory (state) {
       historyEntries.value = state?.entries || []
@@ -716,7 +658,6 @@ export default {
     }
 
     function closeAllPopupPanels () {
-      fileDrawerVisible.value = false
       layerDrawerVisible.value = false
       viewPresetDrawerVisible.value = false
       viewDrawerVisible.value = false
@@ -770,26 +711,6 @@ export default {
       closeAllPopupPanels()
     }
 
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-
-
-    
-
     const editorStartupError = ref('')
     async function onEditorFrameLoaded () {
       editorStartupError.value = ''
@@ -815,37 +736,6 @@ export default {
         console.error('Unable to initialize the editor:', error)
       }
     }
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
 
     function requestNodeDocumentCommand (command) {
       const editorWindow = document.getElementById('editorFrame')?.contentWindow
@@ -857,89 +747,7 @@ export default {
 
     function loadEditorGraphFromFile () { requestNodeDocumentCommand('open') }
 
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
     // 浠嶪ndex.vue绉诲姩鐨勪簨浠跺鐞嗗嚱鏁?
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
 
     const { recentFiles, rememberRecentEntry, rememberRecentFile, recentFileName } = useRecentFiles()
 
@@ -955,7 +763,7 @@ export default {
 
     const { renderMaterials, selectedRenderMaterial, selectedSceneObject, materialTextureFile, shadeMaterial, materialTypeOptions, materialTypeLabel, uvWrapOptions, refreshRenderMaterials, selectRenderMaterial, selectMaterialObject, createRenderMaterial, updateRenderMaterial, resetRenderMaterial, assignSelectedRenderMaterial, updateShadeMaterial, loadRenderMaterialTexture, clearRenderMaterialTexture } = useRenderMaterials({ editorMode })
 
-    const { fileProcessing, modelImportBusy, cancelFileImport, modelFileDragActive, modelFileDropMessage, openFileMenuVisible, importFileMenuVisible, recentFileDialogVisible, pendingRecentFilePath, openFileTypes, importFileTypes, loadingModel, loadingDetail, closeModel, selectRecentFile, runRecentFileAction, openFile, createEmptyDocument } = useModelImport({ fileDrawerVisible, recentFiles, rememberRecentEntry, rememberRecentFile, refreshRenderMaterials })
+    const { fileProcessing, modelImportBusy, cancelFileImport, modelFileDragActive, modelFileDropMessage, openFileMenuVisible, importFileMenuVisible, recentFileDialogVisible, pendingRecentFilePath, openFileTypes, importFileTypes, loadingModel, loadingDetail, closeModel, selectRecentFile, runRecentFileAction, openFile, createEmptyDocument } = useModelImport({ recentFiles, rememberRecentEntry, rememberRecentFile, refreshRenderMaterials })
 
     watch([loadingModel, meshProgressDone, meshProgressError], ([loading, meshDone, meshError]) => {
       PandaUIApp.viewModel().displayGeometryLoading = loading || (!meshDone && !meshError)
@@ -977,7 +785,6 @@ export default {
       window.addEventListener('pointerup', trackPopupPanelPointerUp, true)
       window.addEventListener('click', closeDrawersOnOutsideClick)
       unsubscribeHistory = PandaUIApp.getDisplayPipeline()?.subscribeModelingHistory(syncHistory)
-
     })
     onUnmounted(() => {
       sceneWorkspace.dispose()
@@ -1000,7 +807,6 @@ export default {
       panelLayouts,
       closePanelNode,
       layerDrawerVisible,
-      fileDrawerVisible,
       historyDrawerVisible,
       historyEntries,
       historyIndex,
@@ -1137,6 +943,83 @@ export default {
 .document-workspace { height: 100%; min-height: 0; display: flex; flex-direction: column; }
 .document-workspace :deep(.scene-documents) { flex: none; }
 .document-workspace :deep(.document-manager) { flex: 1; height: auto; min-height: 150px; }
+.pandaui-panel__toolbar--document {
+  min-height: 42px;
+  padding: 0 10px;
+  background: linear-gradient(110deg, rgba(25, 91, 121, 0.46), rgba(44, 128, 145, 0.22)) !important;
+  border-bottom: 1px solid rgba(190, 235, 240, 0.25);
+}
+.document-file-actions {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  color: var(--panel-ink, #29475a);
+  background: rgba(226, 239, 244, 0.12);
+  border-bottom: 1px solid rgba(120, 155, 175, 0.28);
+}
+.document-file-actions__model {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 7px 8px;
+  border: 1px solid rgba(120, 155, 175, 0.32);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.16);
+}
+.document-file-actions__model-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
+  font-size: 12px;
+  font-weight: 600;
+}
+.document-file-actions__model-name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.document-file-actions__buttons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.document-file-actions__button {
+  min-width: 0;
+  border: 1px solid rgba(120, 155, 175, 0.28);
+  border-radius: 6px;
+  background: rgba(238, 247, 250, 0.13);
+}
+.document-file-actions__recent {
+  display: grid;
+  gap: 3px;
+  max-height: 150px;
+  overflow-y: auto;
+  padding: 4px 2px 0;
+}
+.document-file-actions__recent-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2px 6px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.78;
+}
+.document-file-actions__recent-item {
+  min-height: 34px;
+  border-radius: 5px;
+}
+.document-file-actions__recent-item:hover {
+  background: rgba(87, 167, 181, 0.2);
+}
+.document-file-actions__empty {
+  padding: 6px;
+  font-size: 11px;
+  opacity: 0.68;
+}
 .model-file-drop {
   position: fixed;
   inset: 10px;
@@ -1342,5 +1225,3 @@ export default {
   }
 }
 </style>
-
-

@@ -3,10 +3,40 @@ import { applyMaterialSurface } from '../render/MaterialSurface'
 import { sharedObjectSourceVisible } from '../GeometryDocumentViewState'
 
 const constructors = { Float32Array, Float64Array, Uint32Array, Uint16Array, Uint8Array, Int32Array, Int16Array, Int8Array, Uint8ClampedArray }
-const fields = ['originalType', 'originalName', 'geometryType', 'definitionObjectType', 'selectionRole', 'faceIndex', 'edgeIndex', 'faceRanges', 'edgeRanges', 'meshGeometryEdges', 'meshFaceEdges', 'surfaceWires', 'edgeLines', 'edgeColorFollowsShading', 'parameterPickAmbiguous', 'visible', 'pandauiHidden', 'importedHiddenObject', 'nonselectable', 'pandauiObjectId', 'objectId', 'geometryId', 'sourceGeometryId', 'sourceDisplayId', 'sourceObject', 'sceneFileLogicalNode', 'materialId', 'renderMaterialId']
+const fields = ['curveSnaps', 'snapEdgeEnds', 'cadText', 'originalType', 'originalName', 'geometryType', 'definitionObjectType', 'selectionRole', 'faceIndex', 'edgeIndex', 'faceRanges', 'edgeRanges', 'pnurbsTopologyEdges', 'pnurbsEdgeRanges', 'subdDisplayMode', 'renderEdgesOmitted', 'skpDisplay', 'meshGeometryEdges', 'featureEdges', 'edgeLayer', 'meshFaceEdges', 'surfaceWires', 'brepWireKind', 'edgeLines', 'edgeColorFollowsShading', 'meshEdgeTint', 'parameterPickAmbiguous', 'visible', 'pandauiHidden', 'importedHiddenObject', 'nonselectable', 'pandauiObjectId', 'objectId', 'geometryId', 'sourceGeometryId', 'sourceDisplayId', 'sourceObject', 'sceneFileLogicalNode', 'materialId', 'renderMaterialId']
 const pick = (data, keys) => Object.fromEntries(keys.filter(key => data?.[key] !== undefined).map(key => [key, data[key]]))
 const plainData = data => pick(data, fields)
-export const localDisplayMetadata = data => ({ ...plainData(data), ...pick(data, ['importedModelObject', 'importedBlockInstance', 'sourceFaceCount', 'subdDisplayMode', 'sharpEdge', 'instanceDefinitionId', 'instanceDefinitionPath', 'nodecStepDiagnostics']) })
+
+// Older PNurbs archives serialized a Uint32Array of [edge id, first segment]
+// pairs as a JSON object with numeric keys. Brep ranges contain named records.
+export function restoreTopologyMetadata (data) {
+  const legacy = data.edgeRanges
+  if (!legacy || !Number.isInteger(legacy[0])) return data
+  const values = Object.values(legacy)
+  if (values.length % 2 || values[1] !== 0) return data
+  for (let i = 0; i < values.length; i++) {
+    if (legacy[i] !== values[i] || !Number.isSafeInteger(values[i]) || values[i] < 0) return data
+    if (i > 1 && i % 2 && values[i] < values[i - 2]) return data
+  }
+  data.pnurbsTopologyEdges = true
+  data.pnurbsEdgeRanges = values
+  delete data.edgeRanges
+  return data
+}
+export const localDisplayMetadata = data => ({ ...plainData(data), ...pick(data, ['annotationDot', 'instanceDefinitionName', 'objectUserText', 'objectDisplayColor', 'annotationProperties', 'blockMemberKey', 'blockTextField', 'blockTextValue', 'curveNetworkId', 'modelAnnotation', 'importedModelObject', 'importedBlockInstance', 'sourceFaceCount', 'sharpEdge', 'instanceDefinitionId', 'instanceDefinitionPath', 'nodecStepDiagnostics']) })
+const meshEdgeLayers = [
+  ['nakedEdgeIndices', 'nakedEdgeRule', 'naked'],
+  ['featureEdgeIndices', 'featureEdgeRule', 'unwelded'],
+  ['creaseEdgeIndices', 'creaseEdgeRule', 'crease']
+]
+function meshEdgeData (geometry, encode) {
+  const result = {}
+  for (const [key, tag, rule] of meshEdgeLayers) {
+    const values = geometry?.userData?.[key]
+    if (ArrayBuffer.isView(values) && geometry.userData[tag] === rule) result[key] = encode(values)
+  }
+  return result
+}
 const materialsOf = object => Array.isArray(object.material) ? object.material : object.material ? [object.material] : []
 const bagMaterials = object => Object.values(object.userData?.displayMaterials || {}).flat().filter(Boolean)
 const isHelper = object => object.isLight || object.isCamera || object.userData?.renderBatch || object.userData?.selectionHighlight || object.userData?.groupEditBounds || object.userData?.pandauiGumball || object.userData?.renderShadowGround
@@ -100,14 +130,14 @@ export function displaySignature (root) {
       materialsOf(object).map(material => materialState(material, textureReference)),
       Object.fromEntries(Object.entries(object.userData?.displayMaterials || {}).map(([key, value]) => [key, (Array.isArray(value) ? value : [value]).map(material => material && materialState(material, textureReference))])),
       data, object.fullLayerPath, object.renderOrder, object.castShadow, object.receiveShadow,
-      geometry?.groups, geometry?.drawRange, plainData(geometry?.userData)])
+      geometry?.groups, geometry?.drawRange, plainData(geometry?.userData), meshEdgeData(geometry, values => values.length)])
     object.children.forEach(visit)
   }
   visit(root)
   return JSON.stringify(entries)
 }
 
-export function encodeSceneDisplay (root, { externalMaterialIds, local = false, strictTextures = false } = {}) {
+export function encodeSceneDisplay (root, { externalMaterialIds, libraryIds, local = false, strictTextures = false, includeMeshEdges = true } = {}) {
   const buffers = []
   const geometries = []
   const geometryIds = new Map()
@@ -183,6 +213,7 @@ export function encodeSceneDisplay (root, { externalMaterialIds, local = false, 
   }
   const materialReference = material => {
     if (!material) return null
+    if (libraryIds?.has(material)) return { libraryId: libraryIds.get(material) }
     if (externalMaterialIds) {
       const id = externalMaterialIds.get(material)
       if (id == null) throw new Error('Missing document material.')
@@ -210,7 +241,7 @@ export function encodeSceneDisplay (root, { externalMaterialIds, local = false, 
           temporaryGeometries.push(geometry)
         }
         geometryIds.set(object.geometry, geometries.length)
-        geometries.push({ attributes: Object.fromEntries(Object.entries(geometry.attributes).map(([name, value]) => [name, attribute(value)])), index: attribute(geometry.index), groups: geometry.groups, userData: plainData(geometry.userData), drawRange: { start: geometry.drawRange.start, count: Number.isFinite(geometry.drawRange.count) ? geometry.drawRange.count : null } })
+        geometries.push({ attributes: Object.fromEntries(Object.entries(geometry.attributes).map(([name, value]) => [name, attribute(value)])), index: attribute(geometry.index), meshEdges: includeMeshEdges ? meshEdgeData(geometry, array => attribute({ array, itemSize: 1 })) : undefined, groups: geometry.groups, userData: plainData(geometry.userData), drawRange: { start: geometry.drawRange.start, count: Number.isFinite(geometry.drawRange.count) ? geometry.drawRange.count : null } })
       }
       data.geometry = geometryIds.get(object.geometry)
       data.materials = materialsOf(object).map(materialReference)
@@ -231,7 +262,7 @@ export function encodeSceneDisplay (root, { externalMaterialIds, local = false, 
   } finally { temporaryGeometries.forEach(geometry => geometry.dispose()) }
 }
 
-export function decodeSceneDisplay (input, { shareBuffer = false, externalMaterials } = {}) {
+export function decodeSceneDisplay (input, { shareBuffer = false, externalMaterials, materialLibrary } = {}) {
   const bytes = input instanceof Uint8Array ? input : new Uint8Array(input)
   const buffer = bytes.buffer, base = bytes.byteOffset, length = bytes.byteLength
   const header = new DataView(buffer, base, length)
@@ -259,6 +290,12 @@ export function decodeSceneDisplay (input, { shareBuffer = false, externalMateri
       if (data.index) geometry.setIndex(attribute(data.index))
       geometry.groups = data.groups || []
       geometry.userData = data.userData || {}
+      for (const [key, tag, rule] of meshEdgeLayers) {
+        if (data.meshEdges?.[key]) {
+          geometry.userData[key] = attribute(data.meshEdges[key]).array
+          geometry.userData[tag] = rule
+        }
+      }
       geometry.setDrawRange(data.drawRange.start, data.drawRange.count ?? Infinity)
       return geometry
     })
@@ -332,6 +369,11 @@ export function decodeSceneDisplay (input, { shareBuffer = false, externalMateri
     })
     const materialReference = id => {
       if (id == null) return null
+      if (typeof id === 'object') {
+        const material = materialLibrary?.get(id.libraryId)
+        if (!material) throw new Error('The original document material is missing.')
+        return material
+      }
       if (!materials[id]) throw new Error('Invalid shared display material reference.')
       return materials[id]
     }
@@ -350,7 +392,7 @@ export function decodeSceneDisplay (input, { shareBuffer = false, externalMateri
       else if (data.type === 'Line') object = new THREE.Line(geometry, material)
       else object = new THREE.Group()
       object.name = data.name
-      object.userData = data.userData || {}
+      object.userData = restoreTopologyMetadata(data.userData || {})
       if (data.displayMaterials) object.userData.displayMaterials = Object.fromEntries(Object.entries(data.displayMaterials).map(([key, value]) => [key, Array.isArray(value) ? value.map(materialReference) : materialReference(value)]))
       object.visible = data.visible
       Object.assign(object, pick(data, ['fullLayerPath', 'castShadow', 'receiveShadow', 'renderOrder', 'frustumCulled', 'matrixAutoUpdate']))

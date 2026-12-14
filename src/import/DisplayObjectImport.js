@@ -1,3 +1,4 @@
+import { featureEdgeIndices, MESH_EDGE_COLOR_SCALE } from '../display/MeshFeatureEdges'
 import * as THREE from 'three'
 import { createPointMaterial } from '../PointDisplaySettings'
 import { SCENE_FILE_TEXTURE_SLOTS, SCENE_FILE_MATERIAL_SCALARS } from './SceneFileRecords'
@@ -163,7 +164,12 @@ function materials (packet, descriptor, resources, textureCache, library) {
   const common = { color: color(options.color), vertexColors: !!packet.colors, opacity, transparent: options.transparent ?? opacity < 1, depthTest: true, depthWrite: options.depthWrite ?? opacity === 1 }
   const maps = textureMaps(options.textures, resources, textureCache)
   const retain = material => { resources.add(material); return material }
+  if (packet.cadText) {
+    const material = retain(new THREE.MeshBasicMaterial({ ...common, side: THREE.DoubleSide, toneMapped: false }))
+    return { material, displayMaterials: { shading: material, render: material } }
+  }
   if (packet.kind === 'lines') {
+    if (packet.meshEdgeTint) common.color.multiplyScalar(MESH_EDGE_COLOR_SCALE)
     if (packet.skpDisplay) return { material: retain(new THREE.LineDashedMaterial({ color: packet.meshGeometryEdges ? 0x607d8b : 0x37474f, transparent: true, opacity: packet.meshGeometryEdges ? 0.55 : 0.72, depthTest: true, depthWrite: false, toneMapped: false })) }
     return { material: retain(new THREE.LineBasicMaterial({ ...common, toneMapped: false })) }
   }
@@ -230,7 +236,7 @@ function addSurfaceWires (parent, source, appearance, resources) {
   parent.add(wires)
 }
 
-function build (packet, resources, textureCache = new Map(), library = null) {
+function build (packet, resources, textureCache = new Map(), library = null, archiveMesh = null, brepDisplay = false) {
   // Visibility lives on a wrapper: switching display modes may show a mesh,
   // but must never unhide a hidden source object or a hidden child.
   const root = new THREE.Group()
@@ -258,17 +264,56 @@ function build (packet, resources, textureCache = new Map(), library = null) {
   } else {
     content = new THREE.Group(); content.matrixAutoUpdate = false; content.matrix.copy(matrix); root.add(content)
   }
+  if (packet.cadDimension) {
+    root.userData.geometryType = 'Dimension'
+    for (const child of packet.children) content.add(build(child, resources, textureCache, library, archiveMesh, brepDisplay))
+    return root
+  }
+  // The native mesh uses the same local coordinates as its render parts.
+  // Give nested packets their own source so publication keeps child transforms.
+  let meshParent = content
+  if (archiveMesh && packet.kind === 'mesh' && packet.positions.length) {
+    if (packet.children?.length) { meshParent = new THREE.Group(); content.add(meshParent) }
+    meshParent.userData.sourceGeometryId = archiveMesh(packet)
+    meshParent.userData.geometryType = 'Mesh'
+    meshParent.userData.displayOnly = false
+  }
   const base = geometry(packet, resources)
   const count = base.index?.count ?? base.attributes.position.count
   // One material per child keeps the document's scalar display-material and
   // resource APIs intact. All material ranges still edit as one model object.
   const groups = packet.groups?.length ? packet.groups : [{ start: 0, count, materialIndex: 0 }]
+  // Classify the complete indexed surface before assigning lines to material
+  // ranges. A change of material alone must never create a naked boundary.
+  let groupEdges
+  if (packet.kind === 'mesh' && !packet.sourceMeshEdges && !packet.skpDisplay && !brepDisplay && groups.length > 1) {
+    const owners = new Int32Array(count / 3).fill(-1)
+    groupEdges = groups.map((group, index) => {
+      owners.fill(index, group.start / 3, (group.start + group.count) / 3)
+      return { naked: [], unwelded: [], crease: [] }
+    })
+    featureEdgeIndices(base, { emitLayers (a, b, unwelded, crease, naked, face) {
+      const edges = groupEdges[owners[face]]
+      if (!edges) return
+      if (naked) edges.naked.push(a, b)
+      if (unwelded) edges.unwelded.push(a, b)
+      if (crease) edges.crease.push(a, b)
+    } })
+  }
   groups.forEach((group, index) => {
     const partGeometry = index === 0 ? base : new THREE.BufferGeometry()
     if (index) {
       Object.entries(base.attributes).forEach(([key, attribute]) => partGeometry.setAttribute(key, attribute))
       if (base.index) partGeometry.setIndex(base.index)
       resources.add(partGeometry)
+    }
+    if (groupEdges) {
+      const { naked, unwelded, crease } = groupEdges[index]
+      Object.assign(partGeometry.userData, {
+        nakedEdgeIndices: new Uint32Array(naked), nakedEdgeRule: 'naked',
+        featureEdgeIndices: new Uint32Array(unwelded), featureEdgeRule: 'unwelded',
+        creaseEdgeIndices: new Uint32Array(crease), creaseEdgeRule: 'crease'
+      })
     }
     if (packet.groups?.length) {
       partGeometry.addGroup(group.start, group.count, 0)
@@ -277,7 +322,10 @@ function build (packet, resources, textureCache = new Map(), library = null) {
     const appearance = materials(packet, packet.materials?.[group.materialIndex || 0], resources, textureCache, library)
     const ObjectType = packet.kind === 'mesh' ? THREE.Mesh : packet.kind === 'lines' ? THREE.LineSegments : THREE.Points
     const part = new ObjectType(partGeometry, appearance.material)
+    if (packet.cadText) part.userData.cadText = true
+    if (packet.skpDisplay && part.isMesh) part.userData.skpDisplay = true
     if (packet.edgeLines) part.userData.edgeLines = true
+    if (packet.meshEdgeTint) part.userData.meshEdgeTint = true
     if (packet.sharpEdge) part.userData.sharpEdge = true
     if (packet.meshGeometryEdges) part.userData.meshGeometryEdges = true
     if (packet.skpDisplay && packet.kind === 'lines') {
@@ -290,10 +338,13 @@ function build (packet, resources, textureCache = new Map(), library = null) {
     if (appearance.displayMaterials) part.userData.displayMaterials = appearance.displayMaterials
     part.userData.materialId = packet.sourceMaterialId || group.materialIndex || 0
     if (packet.kind === 'mesh') part.userData.diffuse = appearance.displayMaterials.render.color
-    content.add(part)
-    if (packet.kind === 'mesh' && group.count && !packet.skpDisplay) addSurfaceWires(content, partGeometry, appearance.material, resources)
+    meshParent.add(part)
+    if (packet.kind === 'mesh' && group.count && !packet.sourceMeshEdges && !packet.skpDisplay && !packet.cadText && !brepDisplay) addSurfaceWires(content, partGeometry, appearance.material, resources)
   })
-  for (const child of packet.children || []) content.add(build(child, resources, textureCache, library))
+  for (const child of packet.children || []) {
+    if (packet.kind === 'mesh' && child.skpDisplay && child.meshGeometryEdges) continue
+    content.add(build(child, resources, textureCache, library, archiveMesh, brepDisplay))
+  }
   return root
 }
 
@@ -313,19 +364,20 @@ function ensureLayer (document, path) {
  * objectId optionally joins flat material records into one editable object.
  * lines always contain independent segment pairs. Colors use normalized RGB.
  */
-export function mountDisplayObject (document, packet, exactSource = null) {
+export function mountDisplayObject (document, packet, exactSource = null, archiveMesh = null) {
   if (document.disposed) throw Object.assign(new Error('Import cancelled.'), { name: 'AbortError' })
   if (exactSource && (!exactSource.geometry?.data || !exactSource.id || !exactSource.header)) throw new Error('Incomplete exact geometry source.')
   validate(packet)
   const state = importState(document)
+  const existing = packet.objectId == null ? null : state.objects.get(String(packet.objectId))
+  const brepDisplay = !!exactSource || packet.stepGeometry === 'Brep' || existing?.root.userData.geometryType === 'Brep'
   const resources = new Set()
   let part
-  try { part = build(packet, resources, new Map(), state.materials) } catch (error) {
+  try { part = build(packet, resources, new Map(), state.materials, brepDisplay ? null : archiveMesh, brepDisplay) } catch (error) {
     for (const entry of state.appearances.values()) if (resources.has(entry.render)) entry.render = null
     resources.forEach(resource => resource.dispose()); throw error
   }
   const layerPath = normalizeImportLayerPath(packet.layerPath)
-  const existing = packet.objectId == null ? null : state.objects.get(String(packet.objectId))
   if (existing && existing.layerPath !== layerPath) {
     resources.forEach(resource => resource.dispose())
     throw new Error('Display material records for one object must use the same layer.')
@@ -354,7 +406,7 @@ export function mountDisplayObject (document, packet, exactSource = null) {
   }
   if (!existing) {
     root.userData.importedModelObject = true
-    root.userData.geometryType = packet.kind === 'mesh' ? 'Mesh' : packet.kind === 'points' ? 'Point' : 'Polyline'
+    root.userData.geometryType = packet.cadDimension ? 'Dimension' : packet.kind === 'mesh' ? 'Mesh' : packet.kind === 'points' ? 'Point' : 'Polyline'
     root.userData.sourceDisplayId = id
     root.updateMatrix()
     if (packet.objectId != null) state.objects.set(id, { root, layerPath, inverse: new THREE.Matrix4().getInverse(root.matrix) })
@@ -362,7 +414,8 @@ export function mountDisplayObject (document, packet, exactSource = null) {
     document.three.middleground.add(root)
   }
   // The occurrence may arrive as edges before its first surface batch.
-  if (packet.kind === 'mesh') root.userData.geometryType = 'Mesh'
+  if (brepDisplay) root.userData.geometryType = 'Brep'
+  else if (packet.kind === 'mesh') root.userData.geometryType = 'Mesh'
   resources.forEach(resource => document.disposableResources.push(resource))
   if (exactSource) {
     document.importedGeometrySources ||= new Map()

@@ -10,7 +10,9 @@
         if (node.graph) {
             node.graph._version++;
             if (typeof node.graph.onWidgetChanged === "function" && previousValue !== node.properties.value) {
-                node.graph.onWidgetChanged(node, "value", node.properties.value, previousValue, null);
+                node.graph.notifyWidgetChange(node, "value", function () {
+                    node.graph.onWidgetChanged(node, "value", node.properties.value, previousValue, null);
+                });
             }
             if (typeof node.graph.invalidateNode === "function") {
                 node.graph.invalidateNode(node, { source: true, propagate: true, reason: "node-drag" });

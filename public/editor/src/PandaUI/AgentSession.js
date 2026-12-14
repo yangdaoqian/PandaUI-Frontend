@@ -7,7 +7,40 @@
   // and the undo transaction. One call to send() is one AI turn, which is one
   // undo entry: either every edit lands or none of them do.
 
-  var maxIterations = 24
+  var maxIterations = 64
+  var storageKey = 'pandaui.ai.gateway.v1'
+  var defaultBase = 'https://api.pixmoving.net'
+  var savedGateway
+  function readGateway () {
+    try { savedGateway = JSON.parse(global.localStorage.getItem(storageKey)) } catch (_) { savedGateway = null }
+  }
+  readGateway()
+  global.addEventListener('storage', function (event) {
+    if (!event.key || event.key === storageKey) {
+      readGateway()
+      global.dispatchEvent(new Event('pandaui-ai-settings'))
+    }
+  })
+  PandaUI.aiGateway = {
+    defaultBase: defaultBase,
+    get: function () { return savedGateway },
+    save: function (key, address) {
+      if (!key.trim()) throw new Error('Enter an API key.')
+      var url = new URL(address.trim() || defaultBase)
+      if (!(url.protocol === 'https:' || (url.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname))) || url.username || url.password || url.search || url.hash) {
+        throw new Error('Use an HTTPS gateway base URL, or a localhost URL.')
+      }
+      var settings = { key: key.trim(), base: url.href.replace(/\/+$/, '') }
+      global.localStorage.setItem(storageKey, JSON.stringify(settings))
+      savedGateway = settings
+      global.dispatchEvent(new Event('pandaui-ai-settings'))
+    },
+    clear: function () {
+      global.localStorage.removeItem(storageKey)
+      savedGateway = null
+      global.dispatchEvent(new Event('pandaui-ai-settings'))
+    }
+  }
 
   function now () { return Date.now() }
 
@@ -28,6 +61,10 @@
   }
 
   function defaultTransport (payload, signal) {
+    if (savedGateway) {
+      var settings = savedGateway
+      return import('./BrowserAiTransport.js').then(function (gateway) { return gateway.send(settings, payload, signal) })
+    }
     return fetch('/api/ai/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -47,7 +84,10 @@
     this.options = options || {}
     this.transport = this.options.transport || defaultTransport
     this.messages = this.options.messages || []
-    this.provider = this.options.provider || 'claude'
+    this.provider = this.options.provider || 'deepseek'
+    // Empty means "whatever the provider defaults to"; the node fills this from the
+    // model list the backend reports.
+    this.model = this.options.model || ''
     this.contextTokenBudget = PandaUI.ConversationContext.budget(this.options.contextTokenBudget)
     this.contextStats = null
     this.lastUsage = null
@@ -80,7 +120,11 @@
     var context = PandaUI.ConversationContext.prepare(this.messages, { tokens: this.contextTokenBudget, agent: this.agent })
     this.contextStats = context.stats
     this._emit()
-    return { provider: this.provider, messages: context.messages }
+    return {
+      provider: this.provider,
+      model: this.model || (savedGateway && this.options.defaultModel ? this.options.defaultModel() : undefined),
+      messages: context.messages
+    }
   }
 
   AgentSession.prototype.send = async function (userText) {
@@ -103,6 +147,7 @@
       conflictAbort = function () { if (ownedTurn.conflicted) this._controller.abort() }.bind(this)
       ownedTurn.signal.addEventListener('abort', conflictAbort)
       this._record('user', text)
+      var finished = false
       for (var iteration = 0; iteration < maxIterations; iteration++) {
         if (signal.aborted) throw Object.assign(new Error('Cancelled.'), { code: 'ABORTED' })
         var message = await this.transport(this._payload(), signal)
@@ -113,11 +158,8 @@
 
         var calls = content.filter(function (block) { return block && block.type === 'tool_use' })
         if (message.stop_reason !== 'tool_use' || !calls.length) {
-          var commit = this.agent.commitTurn()
-          if (commit.is_error) throw Object.assign(new Error(commit.error.message), { code: commit.error.code, details: commit.error.details })
-          committed = true
-          this._setStatus('idle')
-          return { ok: true, text: textOf(content) }
+          finished = true
+          break
         }
 
         this._setStatus('working')
@@ -149,7 +191,18 @@
         this._record('user', results)
         this._setStatus('thinking')
       }
-      throw Object.assign(new Error('The assistant used too many steps without finishing. The changes were discarded.'), { code: 'TOO_MANY_STEPS' })
+      if (signal.aborted) throw Object.assign(new Error('Cancelled.'), { code: 'ABORTED' })
+      var commit = this.agent.commitTurn()
+      if (commit.is_error) throw Object.assign(new Error(commit.error.message), { code: commit.error.code, details: commit.error.details })
+      committed = true
+      if (!finished) {
+        var notice = 'Paused after ' + maxIterations + ' model requests. Completed edits were kept. Send “Continue” to resume from the current graph.'
+        this._record('assistant', notice)
+        this._setStatus('idle')
+        return { ok: false, partial: true, text: notice }
+      }
+      this._setStatus('idle')
+      return { ok: true, text: textOf(content) }
     } catch (error) {
       var graphChanged = error && error.code === 'GRAPH_CHANGED' || ownedTurn && ownedTurn.conflicted
       var conflict = error && error.details && error.details.conflict || ownedTurn && ownedTurn.conflict

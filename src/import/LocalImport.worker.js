@@ -2,6 +2,7 @@
 import FileObj from '../FileObj'
 import FilePly from '../FilePly'
 import FileDraco from '../FileDraco'
+import { encodeImportedMesh } from './ThreeMeshBridge'
 import FileStl from '../FileStl'
 import prepareBrepImportRecord from './prepareBrepImportRecord'
 import collectTransferables from './collectTransferables'
@@ -12,6 +13,7 @@ import { parseDxf } from './DxfImport'
 import { convertDwgToAsciiDxf } from './LibredwgImport'
 import ProgressiveStepImport from './ProgressiveStepImport'
 import { parseSketchUp } from './SketchUpImport'
+import { featureEdgeIndices } from '../display/MeshFeatureEdges'
 
 let module, reader, referenceReader, locatedInstances = 0, document, file, cache, cacheStart = 0, processedObjects = 0, totalObjects, stlTriangle = 0, stlCount = null
 let meshingOptions, forceMeshing = false, deferMeshing = false, sampleEdges = false
@@ -20,6 +22,8 @@ let displayProgress = null
 let stepImport = null
 const readWindow = 1024 * 1024
 const syncReader = new FileReaderSync()
+const stlChunkTriangles = 32768
+let stlPositions = []
 
 function readAt (offset, target) {
   let copied = 0
@@ -41,6 +45,7 @@ function readAt (offset, target) {
 }
 
 function release () {
+  stlPositions = []
   stepImport?.dispose(); stepImport = null
   displayRecords?.return?.()
   displayRecords = displayMetadata = null
@@ -116,6 +121,16 @@ async function open (source, settings = {}, notify = () => {}) {
     totalObjects = parsed.totalObjects
     return { header: null, ...displayMetadata, readBytes: file.size, sourceBytes: file.size }
   }
+  if (extension === 'stl' && file.size >= 84) {
+    const prefix = syncReader.readAsArrayBuffer(file.slice(0, 84))
+    const count = new DataView(prefix).getUint32(80, true)
+    if (84 + count * 50 === file.size) {
+      await loadGeometryRuntime()
+      stlCount = count
+      totalObjects = Math.ceil(count / stlChunkTriangles)
+      return { header: null, layers: [{ fullPath: 'Default', visible: true }], readBytes: 84, sourceBytes: file.size, totalObjects }
+    }
+  }
   await loadGeometryRuntime()
   if (file.name.toLowerCase().endsWith('.3dm')) {
     reader = settings.surfaceOnly ? new module.NodeCDocumentReader(file.size, readAt, module.ObjectType.Brep.value) : new module.NodeCDocumentReader(file.size, readAt)
@@ -123,18 +138,6 @@ async function open (source, settings = {}, notify = () => {}) {
     // stores the actual scene placements AFTER gigabytes of block definitions.
     referenceReader = settings.surfaceOnly ? null : new module.NodeCDocumentReader(file.size, readAt, module.ObjectType.InstanceReference.value)
     return { header: reader.header(), phase: referenceReader ? 'Locating block placements' : 'Reading surfaces', readBytes: referenceReader?.position || reader.position, sourceBytes: file.size }
-  }
-  if (file.name.toLowerCase().endsWith('.stl') && file.size >= 84) {
-    const prefix = syncReader.readAsArrayBuffer(file.slice(0, 84))
-    const count = new DataView(prefix).getUint32(80, true)
-    if (84 + count * 50 === file.size) {
-      stlCount = count
-      document = new module.File3dm()
-      const layer = new module.Layer()
-      const layers = document.layers()
-      try { layer.name = 'Default'; layers.add(layer) } finally { releaseTable(layers); layer.delete() }
-      return { header: module.nodecDocumentHeader(document), readBytes: 84, sourceBytes: file.size, totalObjects: Math.ceil(count / 10000) }
-    }
   }
   // These existing codecs require a complete input (not a streaming parser).
   // Run them off the UI thread and drop source buffers before display transfer.
@@ -147,6 +150,23 @@ async function open (source, settings = {}, notify = () => {}) {
   const objects = document.objects()
   try { totalObjects = objects.count } finally { releaseTable(objects) }
   return { header: module.nodecDocumentHeader(document), readBytes: file.size, sourceBytes: file.size, totalObjects }
+}
+
+function stlEdgeLayers () {
+  const verticesPerChunk = stlChunkTriangles * 3
+  const coordinate = (v, axis) => stlPositions[Math.floor(v / verticesPerChunk)][(v % verticesPerChunk) * 3 + axis]
+  const position = { count: stlCount * 3, getX: v => coordinate(v, 0), getY: v => coordinate(v, 1), getZ: v => coordinate(v, 2) }
+  const chunks = stlPositions.map(() => ({ unwelded: [], crease: [], naked: [] }))
+  featureEdgeIndices({ attributes: { position }, drawRange: { start: 0, count: position.count } }, {
+    emitLayers (a, b, unwelded, crease, naked) {
+      const chunk = chunks[Math.floor(a / verticesPerChunk)]
+      const i = a % verticesPerChunk, j = b % verticesPerChunk
+      if (naked) chunk.naked.push(i, j)
+      if (unwelded) chunk.unwelded.push(i, j)
+      if (crease) chunk.crease.push(i, j)
+    }
+  })
+  return chunks.map(({ unwelded, crease, naked }) => ({ nakedEdgeIndices: new Uint32Array(naked), featureEdgeIndices: new Uint32Array(unwelded), creaseEdgeIndices: new Uint32Array(crease) }))
 }
 
 function pull () {
@@ -174,17 +194,37 @@ function pull () {
       record = next.value
       bytes += collectTransferables(record).reduce((sum, buffer) => sum + buffer.byteLength, 0)
     } else if (stlCount != null) {
-      const triangles = Math.min(10000, stlCount - stlTriangle)
-      if (!triangles) { done = true; break }
+      const triangles = Math.min(stlChunkTriangles, stlCount - stlTriangle)
+      if (!triangles) {
+        if (records.length) break
+        if (stlCount) records.push({ stlEdgeLayers: stlEdgeLayers() })
+        done = true
+        break
+      }
       const buffer = syncReader.readAsArrayBuffer(file.slice(84 + stlTriangle * 50, 84 + (stlTriangle + triangles) * 50))
       const view = new DataView(buffer)
       const positions = new Float32Array(triangles * 9)
+      const normals = new Float32Array(positions.length)
       for (let triangle = 0; triangle < triangles; triangle++) {
-        for (let axis = 0; axis < 9; axis++) positions[triangle * 9 + axis] = view.getFloat32(triangle * 50 + 12 + axis * 4, true)
+        const offset = triangle * 9
+        for (let axis = 0; axis < 9; axis++) {
+          const v = view.getFloat32(triangle * 50 + 12 + axis * 4, true)
+          if (!Number.isFinite(v)) throw new Error('STL contains invalid coordinates.')
+          positions[offset + axis] = v
+        }
+        const ax = positions[offset + 3] - positions[offset], ay = positions[offset + 4] - positions[offset + 1], az = positions[offset + 5] - positions[offset + 2]
+        const bx = positions[offset + 6] - positions[offset], by = positions[offset + 7] - positions[offset + 1], bz = positions[offset + 8] - positions[offset + 2]
+        const nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx
+        const length = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1
+        for (let v = offset; v < offset + 9; v += 3) {
+          normals[v] = nx / length; normals[v + 1] = ny / length; normals[v + 2] = nz / length
+        }
       }
+      const stlChunk = stlPositions.length
+      stlPositions.push(positions.slice())
       stlTriangle += triangles
-      record = { positions }
-      bytes += positions.byteLength
+      record = { positions, normals, stlChunk, meshArchive: encodeImportedMesh(module, { positions, normals }) }
+      bytes += positions.byteLength + normals.byteLength
     } else {
       record = reader ? (sampleEdges && reader.nextEdgesOnly ? reader.nextEdgesOnly(meshingOptions.tolerance, meshingOptions.angleTolerance) : sampleEdges && reader.nextWithEdges ? reader.nextWithEdges(meshingOptions.tolerance, meshingOptions.angleTolerance) : reader.next()) : module.nodecTakeObject(document)
       if (!record) { done = true; break }

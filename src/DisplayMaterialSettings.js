@@ -1,6 +1,8 @@
 import * as THREE from 'three'
 
 export const DEFAULT_SHADING_SETTINGS = Object.freeze({
+  shadeBackgroundColor: null,
+  wireBackgroundColor: null,
   environmentIntensity: 0.12,
   skyLight: 0.15,
   keyLight: 0.4,
@@ -38,6 +40,8 @@ function numberSetting (settings, name, fallback, minimum, maximum) {
 
 export function normalizeShadingSettings (settings = {}) {
   return {
+    shadeBackgroundColor: backgroundColor(settings?.shadeBackgroundColor),
+    wireBackgroundColor: backgroundColor(settings?.wireBackgroundColor),
     environmentIntensity: numberSetting(settings, 'environmentIntensity', DEFAULT_SHADING_SETTINGS.environmentIntensity, 0, 1),
     skyLight: numberSetting(settings, 'skyLight', DEFAULT_SHADING_SETTINGS.skyLight, 0, 1.5),
     keyLight: numberSetting(settings, 'keyLight', DEFAULT_SHADING_SETTINGS.keyLight, 0, 2),
@@ -45,6 +49,10 @@ export function normalizeShadingSettings (settings = {}) {
     specularIntensity: numberSetting(settings, 'specularIntensity', DEFAULT_SHADING_SETTINGS.specularIntensity, 0, 1),
     shininess: numberSetting(settings, 'shininess', DEFAULT_SHADING_SETTINGS.shininess, 1, 128)
   }
+}
+
+export function backgroundColor (color) {
+  return typeof color === 'string' && /^#[0-9a-f]{6}$/i.test(color) ? color : null
 }
 
 export function normalizeRenderSettings (settings = {}) {
