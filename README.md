@@ -10,7 +10,7 @@ This repository is the standalone frontend export of PandaUI. It does not includ
 
 | Area | Functionality |
 | --- | --- |
-| Local import | 3DM, STEP/STP, IGES/BREP, DWG/DXF, SKP, common mesh, scene and point-cloud formats; see the format matrix below. |
+| Local import | 3DM, STEP/STP, 3DXML, IGES/BREP, DWG/DXF, SKP, common mesh, scene and point-cloud formats; see the format matrix below. |
 | Progressive display | Worker-based import, early edge display where supported, incremental mesh mounting, mesh-worker scheduling and shared instance geometry. Some formats require indexing/parsing before display. |
 | Scene editing | Document/layer/instance hierarchy, selection, Gumball transforms, nested instance editing, visibility, isolation, locking and clipping planes. Editing depends on retained geometry. |
 | Geometry display | Six mesh/curve quality levels, adaptive curve sampling, cached meshes, remeshing from retained geometry, and supported curve/surface/SubD control-point tools. |
@@ -55,14 +55,15 @@ See the [complete guide](docs/USER_GUIDE.md) for rendering, UVs, storage, troubl
 | --- | --- | --- |
 | `.3dm` | NodeC/OpenNURBS browser runtime | Uses available cached meshes and generates missing display meshes. Source features and plug-in data are not universally supported. |
 | `.stp`, `.step` | Part 21 indexing → supported geometry/topology conversion → OpenNURBS → edge/mesh pipeline | Preserves supported analytic geometry and instances. Unsupported entities or incomplete faces produce diagnostics; not every schema/feature is covered. |
-| `.igs`, `.iges`, `.brep` | Pinned OCCT WASM importer | Display conversion; do not assume the same retained editable Brep representation as the STEP route. |
+| `.3dxml`, `.3dxmlw` | Browser 3DXML archive and 3DRep parser | Preserves supported product instances, mesh materials and source mesh edges. Unsupported representation blocks are reported as warnings. |
+| `.igs`, `.iges`, `.brep` | Compatibility display route with OCCT WASM fallback | Used when the native browser geometry route cannot decode the file. Display conversion does not guarantee the same retained editable Brep representation as the STEP route. |
 | `.dwg`, `.dxf` | Browser LibreDWG runtime / DXF parser and frontend conversion | Text, dimensions, proxies and specialized entities have incomplete fidelity. LibreDWG runtime has GPL-3.0-only terms. |
 | `.skp` | Browser decoder Worker → progressive scene construction | Mesh/edge/material/instance display, not NURBS conversion. Container parsing precedes progressive display generation. |
 | `.obj`, `.stl`, `.ply`, `.drc` | Mesh loaders / Draco runtime | Mesh data does not become original analytic CAD geometry. |
 | `.glb`, `.gltf`, `.fbx`, `.3ds`, `.dae`, `.3mf`, `.amf`, `.wrl`, `.vrml` | Scene loaders | External resources and material interpretation vary by format. |
 | `.vtk`, `.vtp`, `.pcd`, `.xyz`, `.off` | Geometry/point-cloud loaders | Supported variants only. |
 
-These are implemented import routes, not exhaustive certification of all format versions. See [STEP](docs/STEP_IMPORT.md), [SKP](docs/SKP_IMPORT.md) and [meshing](docs/BREP_MESHING.md).
+These are implemented import routes, not exhaustive certification of all format versions. See [STEP](docs/STEP_IMPORT.md), [3DXML](docs/3DXML_IMPORT.md), [SKP](docs/SKP_IMPORT.md) and [meshing](docs/BREP_MESHING.md).
 
 ## Rendering
 

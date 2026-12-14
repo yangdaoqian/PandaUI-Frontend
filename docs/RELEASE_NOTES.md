@@ -7,6 +7,8 @@
 - Added `docs/FEATURE_GUIDE.md` with workflows for file import, geometry nodes, robots, materials and UVs, real-time rendering, path tracing, AI assistance, selection, storage and performance.
 - Added replaceable screenshot and video locations beneath every major feature section. The media files are intentionally left for later recordings.
 - Updated README and user-guide terminology to use Document consistently.
+- Clarified that NodeC/OpenNURBS is the primary geometry route and OCCT is a compatibility fallback for files the native route cannot decode.
+- Documented browser `.3dxml` and `.3dxmlw` import, instance transforms, mesh materials, source mesh edges and warning diagnostics.
 
 ### Validation
 

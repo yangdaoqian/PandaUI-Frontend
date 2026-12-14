@@ -39,7 +39,8 @@ Models imported in the frontend appear under Private documents; selecting a publ
 | --- | --- |
 | 3DM | NodeC reads geometry, attributes and available cached meshes. Objects without usable caches receive generated display meshes. Custom plug-in data is not universally supported. |
 | STEP/STP | Indexes entities, converts supported curves, surfaces and topology into OpenNURBS, then uses the shared display pipeline. Triangle meshes are not presented as original Breps. Initial indexing and individual complex bodies can still take time. |
-| IGES/BREP | OCCT WASM display import. Do not assume the same retained editable Brep representation as the STEP route. |
+| 3DXML | Browser 3DXML archive and 3DRep parser. Product instances, transforms, mesh materials and source mesh edges are retained where readable. Unsupported blocks produce import warnings. |
+| IGES/BREP | Compatibility display route with OCCT WASM fallback. It is used when the native browser geometry route cannot decode the file. Do not assume the same retained editable Brep representation as the STEP route. |
 | DWG/DXF | Browser parsing of supported CAD entities. Text, dimensions, proxy entities and particular format versions still have compatibility limits. |
 | SKP | Worker decoding retains supported instances, edges, meshes and materials, not NURBS. Progressive scene construction follows container parsing. |
 | OBJ/STL/PLY/DRC | Mesh import. Display meshes cannot reconstruct original CAD parameters or topology. |

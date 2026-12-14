@@ -1,6 +1,6 @@
 # Open CASCADE runtime: sources and replacement
 
-This frontend uses facilities provided by Open CASCADE Technology through **occt-import-js 0.0.23**. The JavaScript wrapper is LGPL-2.1; OCCT 7.6.1 is LGPL-2.1 with the Open CASCADE exception. Complete license texts are in `licenses/npm/occt-import-js/`, `licenses/occt/` and, after a build, `/vendor/occt/`.
+This frontend keeps Open CASCADE Technology through **occt-import-js 0.0.23** as a compatibility fallback for file routes that the native browser geometry path cannot decode. The primary STEP and 3DM routes use the bundled NodeC/OpenNURBS runtime where supported. The JavaScript wrapper is LGPL-2.1; OCCT 7.6.1 is LGPL-2.1 with the Open CASCADE exception. Complete license texts are in `licenses/npm/occt-import-js/`, `licenses/occt/` and, after a build, `/vendor/occt/`.
 
 ## Exact upstream inputs
 

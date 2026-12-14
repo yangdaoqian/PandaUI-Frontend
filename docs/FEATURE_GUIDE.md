@@ -30,7 +30,8 @@ Use a short screen recording for the video path and a clean viewport screenshot 
 | --- | --- | --- | --- |
 | 3DM | OpenNURBS / NodeC | Supported Breps, curves, meshes, instances, attributes and cached display data | Plug-in-specific data and unsupported annotation variants may be incomplete |
 | STEP / STP | Part 21 indexer and analytic geometry reconstruction | Supported instances, curves, surfaces and Brep topology | Unsupported entities, invalid faces and very large assemblies can produce warnings |
-| IGES / BREP | OCCT WebAssembly display route | Display geometry and supported materials | Retained editable analytic geometry differs from the STEP route |
+| 3DXML / 3DXMLW | Browser archive and 3DRep parser | Product structure, instance transforms, meshes, mesh materials and readable source mesh edges | Unsupported representation blocks are skipped with warnings |
+| IGES / BREP | Compatibility display route with OCCT WebAssembly fallback | Display geometry and supported materials | Used when the native browser route cannot decode the file. Retained editable analytic geometry differs from the STEP route |
 | DWG / DXF | Browser CAD parser and entity converter | Supported lines, curves, text and dimensions | Proxy entities, specialized annotations and format-version differences remain limited |
 | SKP | Browser decoder worker | Meshes, smooth edges, materials and instances | It does not reconstruct NURBS surfaces |
 | OBJ / STL / PLY / DRC | Mesh and Draco loaders | Mesh vertices, faces, materials where available | The original analytic CAD topology is unavailable |
